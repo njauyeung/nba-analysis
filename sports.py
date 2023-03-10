@@ -8,7 +8,7 @@ import requests
 import re
 import json
 import streamlit as st
-from notion_key import notion_secret, notion_id
+from notion_key import notion_secret, notion_id, authorization_url, oauth_client_secret, oauth_client_id
 
 st.markdown(notion_secret)
 st.markdown(notion_id)
