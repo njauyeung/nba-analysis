@@ -8,7 +8,7 @@ import streamlit as st
 from notion_key import secret, id
 
 headers = {
-            "Authorization": "Bearer" + token,
+            "Authorization": "Bearer" + id,
             "Content-Type": "application/json",
             "Notion-Version": "2022-03-10"
 }
@@ -17,7 +17,7 @@ def readDatabase(id):
             readUrl = f"https://api.notion.com/v1/databass/{id}"
             res - requests.request("GET", readUrl, headers=headers)
   
-
+"""
 #Headers to Fool Adam Silver
 headers = {"Connection": "keep-alive",
             "Accept": "application/json, text/plain, */*",
@@ -35,4 +35,4 @@ news_url = "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/news"
 response = requests.get(news_url, headers=headers).json()
 data = r.json()
 st.markdown(data)
-
+"""
