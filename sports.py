@@ -17,13 +17,13 @@ st.markdown(oauth_client_secret)
 st.markdown(oauth_client_id)
 
 headers = {
-            "Authorization": "Bearer" + notion_secret,
+            "Authorization": "Bearer" + oauth_client_secret,
             "Content-Type": "application/json",
             "Notion-Version": "2023-03-10"
             }
 
 def get_pages():
-            url = f"https://api.notion.com/v1/databases/{notion_id}/query"
+            url = f"https://api.notion.com/v1/databases/{oauth_client_id}/query"
             payload = {"page_size": 10}
             response = requests.post(url, json=payload, headers=headers)
             
