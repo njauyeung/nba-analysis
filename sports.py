@@ -5,7 +5,7 @@ import requests
 import re
 import json
 import streamlit as st
-from notion_key import secret
+from notion_key import secret, id
 
 #Headers to Fool Adam Silver
 headers = {"Connection: "keep-alive",
