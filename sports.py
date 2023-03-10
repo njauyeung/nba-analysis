@@ -1,4 +1,4 @@
-from datetime importa datetime, timezone
+from datetime import datetime, timezone
 import datetime as dt
 import pandas as pd
 import notion
