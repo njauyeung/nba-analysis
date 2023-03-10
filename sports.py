@@ -28,11 +28,7 @@ def get_pages():
             
             #Test
             st.markdown(data)
-            
-            """
-            with open("db.json", "w", encoding='utf8") as f:
-                      json.dump(data, f, ensure_ascii=False, indent=4)
-            """
+  
             results = data["results"]
             return results
 
