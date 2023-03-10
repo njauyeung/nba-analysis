@@ -8,7 +8,7 @@ import requests
 import re
 import json
 import streamlit as st
-from notion_key import notion_secret, notion_id
+from notion_key.py import notion_secret, notion_id
 
 headers = {
             "Authorization": "Bearer" + notion_secret,
