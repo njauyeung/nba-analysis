@@ -20,8 +20,15 @@ def get_pages():
             url = f"https://api.notion.com/v1/databases/{id}/query"
             payload = {"page_size": 100}
             response = requests.post(url, json=payload, headers=headers)
+            
+            #Test
+            st.markdown(response)
+            
             data = response.json()
+            
+            #Test
             st.markdown(data)
+            
             with open("db.json", "w", encoding='utf8") as f:
                       json.dump(data, f, ensure_ascii=False, indent=4)
             
