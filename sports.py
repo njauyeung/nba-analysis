@@ -21,7 +21,7 @@ headers = {
 
 def get_pages():
             url = f"https://api.notion.com/v1/databases/{notion_id}/query"
-            payload = {"page_size": 100}
+            payload = {"page_size": 10}
             response = requests.post(url, json=payload, headers=headers)
             
             #Test
