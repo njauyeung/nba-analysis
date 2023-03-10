@@ -16,7 +16,7 @@ st.markdown(notion_id)
 headers = {
             "Authorization": "Bearer" + notion_secret,
             "Content-Type": "application/json",
-            "Notion-Version": "2022-03-10"
+            "Notion-Version": "2023-03-10"
             }
 
 def get_pages():
