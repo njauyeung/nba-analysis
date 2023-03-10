@@ -12,6 +12,9 @@ from notion_key import notion_secret, notion_id, authorization_url, oauth_client
 
 st.markdown(notion_secret)
 st.markdown(notion_id)
+st.markdown(authorization_url)
+st.markdown(oauth_client_secret)
+st.markdown(oauth_client_id)
 
 headers = {
             "Authorization": "Bearer" + notion_secret,
