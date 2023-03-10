@@ -2,3 +2,5 @@ requests
 pandas
 numpy
 tweepy
+streamlit==1.14.0
+streamlit-option-menu
