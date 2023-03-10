@@ -19,7 +19,7 @@ def readDatabase(id):
   
 
 #Headers to Fool Adam Silver
-headers = {"Connection: "keep-alive",
+headers = {"Connection": "keep-alive",
             "Accept": "application/json, text/plain, */*",
             "x-nba-stats-token": "true",
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36",
