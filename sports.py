@@ -7,6 +7,17 @@ import json
 import streamlit as st
 from notion_key import secret, id
 
+headers = {
+            "Authorization": "Bearer" + token,
+            "Content-Type": "application/json",
+            "Notion-Version": "2022-03-10"
+}
+
+def readDatabase(id):
+            readUrl = f'https://api.notion.com/v1/databass/{id}"
+            res - requests.request("GET", readUrl, headers=headers)
+  
+
 #Headers to Fool Adam Silver
 headers = {"Connection: "keep-alive",
             "Accept": "application/json, text/plain, */*",
