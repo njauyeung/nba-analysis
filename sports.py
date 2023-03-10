@@ -21,7 +21,7 @@ def get_pages():
             payload = {"page_size": 100}
             response = requests.post(url, json=payload, headers=headers)
             data = response.json()
-            
+            st.markdown(data)
             with open("db.json", "w", encoding='utf8") as f:
                       json.dump(data, f, ensure_ascii=False, indent=4)
             
