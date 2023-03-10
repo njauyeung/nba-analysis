@@ -14,7 +14,7 @@ headers = {
 }
 
 def readDatabase(id):
-            readUrl = f'https://api.notion.com/v1/databass/{id}"
+            readUrl = f"https://api.notion.com/v1/databass/{id}"
             res - requests.request("GET", readUrl, headers=headers)
   
 
