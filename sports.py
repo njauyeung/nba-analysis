@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 import datetime as dt
 import pandas as pd
-from nba_columns import column_list
+from nba_columns import columns_list
 import notion
 import numpy as np
 import tweepy
@@ -16,6 +16,31 @@ headers = {
             "Content-Type": "application/json",
             "Notion-Version": "2022-06-28"
             }
+
+#URL VARIABLES TO SCRAPE NBA DATA
+season_id = "2021-22"
+per_mode = "Totals"
+player_info_url = f"https://stats.nba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode={per_mode}&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season={season_id}&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight="
+
+#HEADERS TO FOOL ADAM SILVER
+nba_headers = {
+    "Connection": "keep-alive",
+    "Accept": "application/json, text/plain, */*",
+    "x-nba-stats-token": "true",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36",
+    "x-nba-stats-origin": "stats",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "cors",
+    "Referer": "https://stats.nba.com/",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+nba_response = requests.get(url=player_info_url, headers=nba_headers).json()
+player_info = nba_response["resultSets"][0]["rowSet"]
+
+nba_df = pd.DataFrame(player_info, columns = columns_list)
+st.markdown(nba_df.sample(10))
 
 '''
 #GETTING DATABASE
@@ -128,28 +153,3 @@ data = {
 #RUN THE FUNCTION
 create_page(data)
 '''
-
-#URL VARIABLES TO SCRAPE NBA DATA
-season_id = "2021-22"
-per_mode = "Totals"
-player_info_url = f"https://stats.nba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode={per_mode}&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season={season_id}&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight="
-
-#HEADERS TO FOOL ADAM SILVER
-nba_headers = {
-    "Connection": "keep-alive",
-    "Accept": "application/json, text/plain, */*",
-    "x-nba-stats-token": "true",
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36",
-    "x-nba-stats-origin": "stats",
-    "Sec-Fetch-Site": "same-origin",
-    "Sec-Fetch-Mode": "cors",
-    "Referer": "https://stats.nba.com/",
-    "Accept-Encoding": "gzip, deflate, br",
-    "Accept-Language": "en-US,en;q=0.9",
-}
-
-nba_response = requests.get(url=player_info_url, headers=nba_headers).json()
-player_info = nba_response["resultSets"][0]["rowSet"]
-
-nba_df = pd.DataFrame(player_info, columns = columns_list)
-st.markdown(nba_df.sample(10))
