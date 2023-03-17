@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 import datetime as dt
 import pandas as pd
+from nba_columns import column_list
 import notion
 import numpy as np
 import tweepy
@@ -149,4 +150,6 @@ nba_headers = {
 
 nba_response = requests.get(url=player_info_url, headers=nba_headers).json()
 player_info = nba_response["resultSets"][0]["rowSet"]
-st.markdown(player_info)
+
+nba_df = pd.DataFrame(player_info, columns = columns_list)
+st.markdown(nba_df.sample(10))
