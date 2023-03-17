@@ -40,7 +40,7 @@ nba_response = requests.get(url=player_info_url, headers=nba_headers).json()
 player_info = nba_response["resultSets"][0]["rowSet"]
 
 nba_df = pd.DataFrame(player_info, columns = columns_list)
-st.markdown(nba_df.sample(10))
+st.dataframe(nba_df.sample(10))
 
 '''
 #GETTING DATABASE
