@@ -1,5 +1,4 @@
 from datetime import datetime, timezone
-from datetime import datetime, timezone
 import datetime as dt
 import pandas as pd
 import notion
@@ -35,13 +34,43 @@ def get_pages(num_pages=None):
         data = response.json()
         results.extend(data["results"])
 
-    '''
     #LOOK AT FILE
     with open('db.json', 'w', encoding='utf8') as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
-    '''
 
     return results
+
+#CREATING PAGES IN DATABASE
+def create_page(data: dict):
+    create_url = "https://api.notion.com/v1/pages"
+    payload = {"parent": {"database_id": NOTION_ID}, "properties": data}
+    res = requests.post(create_url, headers=headers, json=payload)
+    print(res.status_code)
+    return res
+
+new_player = "Ja Morant"
+new_position = "PG"
+new_team = "Grizzlies"
+new_ppg = "27.4"
+new_rpg = "8.2"
+new_apg = "6.6"
+new_fgper = "47.5"
+new_ftper = "90.2"
+new_threeptper = "41.1"
+
+data = {
+    "Player": {"title": [{"text": {"content": new_player}}]},
+    "Position": {"rich_text": [{"text": {"content": new_position}}]},
+    "Team": {"rich_text": [{"text": {"content": new_team}}]},
+    "PPG": {"rich_text": [{"text": {"content": new_ppg}}]},
+    "RPG": {"rich_text": [{"text": {"content": new_rpg}}]},
+    "APG": {"rich_text": [{"text": {"content": new_apg}}]},
+    "FG%": {"rich_text": [{"text": {"content": new_fgper}}]},
+    "FT%": {"rich_text": [{"text": {"content": new_ftper}}]},
+    "3PT%": {"rich_text": [{"text": {"content": new_threeptper}}]}
+}
+
+create_page(data)
 
 #READING THE DATABASE
 pages = get_pages()
@@ -57,7 +86,7 @@ for page in pages:
     fgper = props["FG%"]["rich_text"][0]["text"]["content"]
     ftper = props["FT%"]["rich_text"][0]["text"]["content"]
     threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
-
+    print(player, position, team, ppg, rpg, apg, fgper, ftper, threeptper)
 
 """
 #Reading the DataBase
