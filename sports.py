@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from datetime import datetime, timezone
 import datetime as dt
 import pandas as pd
 import notion
@@ -13,39 +14,50 @@ from notion_key import NOTION_SECRET, NOTION_ID, AUTHORIZATION_URL, OAUTH_CLIENT
 headers = {
             "Authorization": f"Bearer {NOTION_SECRET}",
             "Content-Type": "application/json",
-            "Notion-Version": "2023-03-10"
+            "Notion-Version": "2022-06-28"
             }
 
-def get_pages():
-            url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
-            payload = {"page_size": 10}
-            response = requests.post(url, json=payload, headers=headers)
-            
-            #Test
-            st.markdown(response)
-            
-            data = response.json()
-            
-            #Test
-            st.markdown(data)
-  
-            results = data["results"]
-            return results
+#GETTING DATABASE
+def get_pages(num_pages=None):
+    url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
+    
+    get_all = num_pages is None
+    page_size = 100 if get_all else num_pages
 
+    payload = {"page_size": page_size}
+    response = requests.post(url, json=payload, headers=headers)
+    data = response.json()
+    results = data["results"]
+    while data["has_more"] and get_all:
+        payload = {"page_size": page_size, "start_cursor": data["next_cursor"]}
+        url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
+        response = requests.post(url, json=payload, headers=headers)
+        data = response.json()
+        results.extend(data["results"])
+
+    '''
+    #LOOK AT FILE
+    with open('db.json', 'w', encoding='utf8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=4)
+    '''
+
+    return results
+
+#READING THE DATABASE
 pages = get_pages()
 for page in pages:
-          page_id = page["id"]
-          props = page["properties"]
-          player = props["Player"]["rich_text"][0]["text"]["content"]
-          position = props["Position"]["rich_text"][0]["text"]["content"]
-          team = props["Team"]["rich_text"][0]["text"]["content"]
-          ppg = props["PPG"]["rich_text"][0]["text"]["content"]
-          rpg = props["RPG"]["rich_text"][0]["text"]["content"]
-          apg = props["APG"]["rich_text"][0]["text"]["content"]
-          fgper = props["FG%"]["rich_text"][0]["text"]["content"]
-          ftper = props["FT%"]["rich_text"][0]["text"]["content"]
-          threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
-          st.markdown(player, position, team, ppg, rpg, apg, fgper, ftper, threeptper)
+    page_id = page["id"]
+    props = page["properties"]
+    player = props["Player"]["title"][0]["text"]["content"]
+    position = props["Position"]["rich_text"][0]["text"]["content"]
+    team = props["Team"]["rich_text"][0]["text"]["content"]
+    ppg = props["PPG"]["rich_text"][0]["text"]["content"]
+    rpg = props["RPG"]["rich_text"][0]["text"]["content"]
+    apg = props["APG"]["rich_text"][0]["text"]["content"]
+    fgper = props["FG%"]["rich_text"][0]["text"]["content"]
+    ftper = props["FT%"]["rich_text"][0]["text"]["content"]
+    threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
+
 
 """
 #Reading the DataBase
