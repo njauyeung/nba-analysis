@@ -16,6 +16,7 @@ headers = {
             "Notion-Version": "2022-06-28"
             }
 
+'''
 #GETTING DATABASE
 def get_pages(num_pages=None):
     url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
@@ -40,7 +41,59 @@ def get_pages(num_pages=None):
 
     return results
 
-#CREATING PAGES IN DATABASE
+#READING THE DATABASE
+pages = get_pages()
+for page in pages:
+    page_id = page["id"]
+    props = page["properties"]
+    player = props["Player"]["title"][0]["text"]["content"]
+    position = props["Position"]["rich_text"][0]["text"]["content"]
+    team = props["Team"]["rich_text"][0]["text"]["content"]
+    ppg = props["PPG"]["rich_text"][0]["text"]["content"]
+    rpg = props["RPG"]["rich_text"][0]["text"]["content"]
+    apg = props["APG"]["rich_text"][0]["text"]["content"]
+    fgper = props["FG%"]["rich_text"][0]["text"]["content"]
+    ftper = props["FT%"]["rich_text"][0]["text"]["content"]
+    threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
+    print(player, position, team, ppg, rpg, apg, fgper, ftper, threeptper)
+
+
+
+#UPDATE DATA IN THE DATABASE
+def update_page(page_id: str, data: dict):
+    url = f"https://api.notion.com/v1/pages/{page_id}"
+    payload = {"properties": data}
+    res = requests.patch(url, json=payload, headers=headers)
+    print(res.status_code)
+    return res
+
+#DEFINE THE VARIABLES TO UPDATE THE PAGE
+#PAGE ID FROM DB.JSON
+page_id = "77f0eddc-16e6-4522-8472-57db941fcff4"
+new_player = "Ja Morant"
+update_data = {"Player": {"title": [{"text": {"content": new_player}}]}}
+
+#RUN THE FUNCTION
+update_page(page_id, update_data)
+
+
+
+#DELETE ENTRY IN THE DATABASE
+def delete_page(page_id: str):
+    url = f"https://api.notion.com/v1/pages/{page_id}"
+    payload = {"archived": True}
+    res = requests.patch(url, json=payload, headers=headers)
+    print(res.status_code)
+    return res
+
+#PAGE ID FROM DB.JSON
+page_id = "77f0eddc-16e6-4522-8472-57db941fcff4"
+
+#RUN THE FUNCTION
+delete_page(page_id)
+'''
+
+#CREATING DATA IN DATABASE
 def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
     payload = {"parent": {"database_id": NOTION_ID}, "properties": data}
@@ -70,23 +123,8 @@ data = {
     "3PT%": {"rich_text": [{"text": {"content": new_threeptper}}]}
 }
 
+#RUN THE FUNCTION
 create_page(data)
-
-#READING THE DATABASE
-pages = get_pages()
-for page in pages:
-    page_id = page["id"]
-    props = page["properties"]
-    player = props["Player"]["title"][0]["text"]["content"]
-    position = props["Position"]["rich_text"][0]["text"]["content"]
-    team = props["Team"]["rich_text"][0]["text"]["content"]
-    ppg = props["PPG"]["rich_text"][0]["text"]["content"]
-    rpg = props["RPG"]["rich_text"][0]["text"]["content"]
-    apg = props["APG"]["rich_text"][0]["text"]["content"]
-    fgper = props["FG%"]["rich_text"][0]["text"]["content"]
-    ftper = props["FT%"]["rich_text"][0]["text"]["content"]
-    threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
-    print(player, position, team, ppg, rpg, apg, fgper, ftper, threeptper)
 
 """
 #Reading the DataBase
