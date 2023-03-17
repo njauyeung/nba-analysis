@@ -91,7 +91,8 @@ page_id = "77f0eddc-16e6-4522-8472-57db941fcff4"
 
 #RUN THE FUNCTION
 delete_page(page_id)
-'''
+
+
 
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
@@ -125,15 +126,14 @@ data = {
 
 #RUN THE FUNCTION
 create_page(data)
+'''
 
-"""
-#Reading the DataBase
-def readDatabase(id):
-            readUrl = f"https://api.notion.com/v1/databases/{id}/query"
-            res - requests.request("GET", readUrl, headers=headers)
-  
+#URL VARIABLES TO SCRAPE NBA DATA
+season_id = "2021-22"
+per_mode = "Totals"
+player_info_url = "https://stats.nba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode="+per_mode+"&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season="+season_id+"&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight="
 
-#Headers to Fool Adam Silver
+#HEADERS TO FOOL ADAM SILVER
 headers = {"Connection": "keep-alive",
             "Accept": "application/json, text/plain, */*",
             "x-nba-stats-token": "true",
@@ -145,9 +145,3 @@ headers = {"Connection": "keep-alive",
             "Accept-Encoding": "gzip, deflate, br",
             "Accept-Language": "en-US,en;q=0.9",
             }
-
-news_url = "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/news"
-response = requests.get(news_url, headers=headers).json()
-data = r.json()
-st.markdown(data)
-"""
