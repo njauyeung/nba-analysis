@@ -1,5 +1,5 @@
 columns_list = [
-  #'season_id', add in for loop later
+  'season_id', #add in for loop later
   'player_id',
   'player_name',
   'team_id',
