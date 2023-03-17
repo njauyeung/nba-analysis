@@ -149,4 +149,4 @@ nba_headers = {
 
 nba_response = requests.get(url=player_info_url, headers=nba_headers).json()
 player_info = nba_response["resultSets"][0]["rowSet"]
-print(player_info)
+st.markdown(player_info)
