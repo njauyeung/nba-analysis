@@ -8,22 +8,16 @@ import requests
 import re
 import json
 import streamlit as st
-from notion_key import notion_secret, notion_id, authorization_url, oauth_client_secret, oauth_client_id
-
-st.markdown(notion_secret)
-st.markdown(notion_id)
-st.markdown(authorization_url)
-st.markdown(oauth_client_secret)
-st.markdown(oauth_client_id)
+from notion_key import NOTION_SECRET, NOTION_ID, AUTHORIZATION_URL, OAUTH_CLIENT_SECRET, OAUTH_CLIENT_ID
 
 headers = {
-            "Authorization": "Bearer" + notion_secret,
+            "Authorization": f"Bearer {NOTION_SECRET}",
             "Content-Type": "application/json",
             "Notion-Version": "2023-03-10"
             }
 
 def get_pages():
-            url = f"https://api.notion.com/v1/databases/{notion_id}/query"
+            url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
             payload = {"page_size": 10}
             response = requests.post(url, json=payload, headers=headers)
             
