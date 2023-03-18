@@ -17,11 +17,6 @@ headers = {
             "Notion-Version": "2022-06-28"
             }
 
-#URL VARIABLES TO SCRAPE NBA DATA
-season_id = "2021-22"
-per_mode = "Totals"
-player_info_url = f"https://stats.nba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode={per_mode}&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season={season_id}&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight="
-
 #HEADERS TO FOOL ADAM SILVER
 nba_headers = {
     "Connection": "keep-alive",
@@ -36,11 +31,21 @@ nba_headers = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-nba_response = requests.get(url=player_info_url, headers=nba_headers).json()
-player_info = nba_response["resultSets"][0]["rowSet"]
+per_mode = "Totals"
+for season_id in season_list:
+    player_info_url = f"https://stats.nba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode={}&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season={}&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&VsConference=&VsDivision=&Weight=".format(per_mode, season_id)
+    nba_response = requests.get(url=player_info_url, headers=nba_headers).json()
+    player_info = nba_response["resultSets"][0]["rowSet"]
+    df = pd.DataFrame(player_info, columns=columns_list)
+    df['season_id'] = season_id
+    print(season_id)
+    dfs.append(df)
+    time.sleep(randint(1,8))
 
-nba_df = pd.DataFrame(player_info, columns = columns_list)
-st.dataframe(nba_df.sample(10))
+final_df = pd.concat(dfs, sort=False)
+
+st.markdown(final_df.count())
+st.dataframe(final_df.sample(10))
 
 '''
 #GETTING DATABASE
