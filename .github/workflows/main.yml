@@ -20,7 +20,7 @@ jobs:
       - name: Install Python Dependencies
         uses: py-actions/py-dependency-install@v4
         with:
-          path: "SOMA-Kaizen/Sports-Analysis/requirements.txt"
+          path: "/requirements.txt"
       
       - name: Run Python Script
         id: contents
