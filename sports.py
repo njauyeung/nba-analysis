@@ -5,6 +5,7 @@ from nba_list import columns_list, season_list
 import notion
 import numpy as np
 import tweepy
+import random
 import requests
 import re
 import json
@@ -42,7 +43,7 @@ for season_id in season_list:
     df['season_id'] = season_id
     print(season_id)
     dfs.append(df)
-    time.sleep(randint(1,8))
+    time.sleep(random.randint(1,8))
 
 final_df = pd.concat(dfs, sort=False)
 
