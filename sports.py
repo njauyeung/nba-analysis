@@ -44,12 +44,23 @@ for season_id in season_list:
     df['season_id'] = season_id
     print(season_id)
     dfs.append(df)
-    time.sleep(random.randint(1,8))
+    time.sleep(random.randint(1,2))
 
 final_df = pd.concat(dfs, sort=False)
 
 st.markdown(final_df.count())
 st.dataframe(final_df.sample(10))
+
+'''
+#GET A SPECIFIC SEASON FROM THE DATAFRAME
+season_df = df.loc['season_id'] == '2013-14']
+
+#GET A SPECIFIC PLAYER ID COLUMN
+players_df = final_df[['player_id', 'player_name']]
+
+#SAVING TO CSV
+players_df.to_csv('player_id_player_name.csv', index=False)
+'''
 
 '''
 #GETTING DATABASE
