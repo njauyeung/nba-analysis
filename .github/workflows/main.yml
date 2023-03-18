@@ -17,7 +17,12 @@ jobs:
         with:
           python-version: '3.9'
       
-      - name: Run python script
+      - name: Install Python Dependencies
+        uses: py-actions/py-dependency-install@v4
+        with:
+          path: "path/to/requirements.txt"
+      
+      - name: Run Python Script
         id: contents
         run:
           python sports.py
