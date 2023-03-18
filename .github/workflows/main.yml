@@ -11,9 +11,9 @@ jobs:
     
     steps:
       - id: step1
-        run: echo "{name}={value}" >> $hello
+        run: echo "{test}={hello}"
       - id: step2
-        run: echo "{name}={value}" >> $world
+        run: echo "{test}={world}"
   
   job2:
     runs-on: ubuntu-latest
