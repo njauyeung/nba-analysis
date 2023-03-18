@@ -11,6 +11,6 @@ jobs:
     
     steps:
       - id: step1
-        run: echo "::set-output name=test::hello"
+        run: echo "{name}={value}" >> $hello
       - id: step2
-        run: echo "::set-output name=test::world"
+        run: echo "{name}={value}" >> $world
