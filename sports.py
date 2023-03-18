@@ -42,9 +42,9 @@ for season_id in season_list:
     player_info = nba_response["resultSets"][0]["rowSet"]
     df = pd.DataFrame(player_info, columns=columns_list)
     df['season_id'] = season_id
-    print(season_id)
+    st.markdown(season_id)
     dfs.append(df)
-    time.sleep(random.randint(1,2))
+    time.sleep(random.randint(1,4))
 
 final_df = pd.concat(dfs, sort=False)
 
