@@ -42,14 +42,13 @@ for season_id in season_list:
     player_info = nba_response["resultSets"][0]["rowSet"]
     df = pd.DataFrame(player_info, columns=columns_list)
     df['season_id'] = season_id
-    st.markdown(season_id)
     dfs.append(df)
     time.sleep(random.randint(1,4))
 
 final_df = pd.concat(dfs, sort=False)
 
-st.markdown(final_df.count())
-st.dataframe(final_df.sample(10))
+#SAVING TO CSV
+final_df.to_csv('nba_data.csv', index=False)
 
 '''
 #GET A SPECIFIC SEASON FROM THE DATAFRAME
@@ -58,8 +57,7 @@ season_df = df.loc['season_id'] == '2013-14']
 #GET A SPECIFIC PLAYER ID COLUMN
 players_df = final_df[['player_id', 'player_name']]
 
-#SAVING TO CSV
-players_df.to_csv('player_id_player_name.csv', index=False)
+
 '''
 
 '''
