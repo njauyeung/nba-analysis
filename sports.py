@@ -49,7 +49,7 @@ final_df = pd.concat(dfs, sort=False)
 st.dataframe(final_df)
 '''
 
-st.file_uploader(label="NBA Data")
+uploaded_file = st.file_uploader(label="NBA Data")
 if uploaded_file is not None:
     final_df = pd.read_csv(uploaded_file)
     st.dataframe(final_df)
