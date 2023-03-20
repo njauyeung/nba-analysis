@@ -99,15 +99,14 @@ for page in pages:
     page_id = page["id"]
     props = page["properties"]
     player = pd.DataFrame({"Player": props["Player"]["title"][0]["text"]["content"]}, index=[0])
-    st.dataframe(player)
-    position = pd.DataFrame({"Position": props["Position"]["rich_text"][0]["text"]["content"]}, columns=["Position"])
-    team = pd.DataFrame({"PPG": props["Team"]["rich_text"][0]["text"]["content"]}, columns=["Team"])
-    ppg = pd.DataFrame({"RPG": props["PPG"]["rich_text"][0]["text"]["content"]}, columns=["PPG"])
-    rpg = pd.DataFrame({"APG": props["RPG"]["rich_text"][0]["text"]["content"]}, columns=["RPG"])
-    apg = pd.DataFrame({"RPG": props["APG"]["rich_text"][0]["text"]["content"]}, columns=["APG"])
-    fgper = pd.DataFrame({"FG%": props["FG%"]["rich_text"][0]["text"]["content"]}, columns=["FG%"])
-    ftper = pd.DataFrame({"FT%": props["FT%"]["rich_text"][0]["text"]["content"]}, columns=["FT%"])
-    threeptper = pd.DataFrame({"3PT%": props["3PT%"]["rich_text"][0]["text"]["content"]}, columns=["3PT%"])
+    position = pd.DataFrame({"Position": props["Position"]["rich_text"][0]["text"]["content"]}, index=[0])
+    team = pd.DataFrame({"PPG": props["Team"]["rich_text"][0]["text"]["content"]}, index=[0])
+    ppg = pd.DataFrame({"RPG": props["PPG"]["rich_text"][0]["text"]["content"]}, index=[0])
+    rpg = pd.DataFrame({"APG": props["RPG"]["rich_text"][0]["text"]["content"]}, index=[0])
+    apg = pd.DataFrame({"RPG": props["APG"]["rich_text"][0]["text"]["content"]}, index=[0])
+    fgper = pd.DataFrame({"FG%": props["FG%"]["rich_text"][0]["text"]["content"]}, index=[0])
+    ftper = pd.DataFrame({"FT%": props["FT%"]["rich_text"][0]["text"]["content"]}, index=[0])
+    threeptper = pd.DataFrame({"3PT%": props["3PT%"]["rich_text"][0]["text"]["content"]}, index=[0])
             
     notion_dataframe.append(player)
     notion_dataframe.append(position) 
