@@ -14,9 +14,9 @@ import streamlit as st
 from notion_key import NOTION_SECRET, NOTION_ID, AUTHORIZATION_URL, OAUTH_CLIENT_SECRET, OAUTH_CLIENT_ID
 
 headers = {
-            "Authorization": f"Bearer {NOTION_SECRET}",
-            "Content-Type": "application/json",
-            "Notion-Version": "2022-06-28"
+    "Authorization": f"Bearer {NOTION_SECRET}",
+    "Content-Type": "application/json",
+    "Notion-Version": "2022-06-28"
             }
 '''
 #HEADERS TO FOOL ADAM SILVER
@@ -93,19 +93,34 @@ def get_pages(num_pages=None):
 
 #READING THE DATABASE
 pages = get_pages()
+notion_dataframe = []
+
 for page in pages:
     page_id = page["id"]
     props = page["properties"]
-    player = props["Player"]["title"][0]["text"]["content"]
-    position = props["Position"]["rich_text"][0]["text"]["content"]
-    team = props["Team"]["rich_text"][0]["text"]["content"]
-    ppg = props["PPG"]["rich_text"][0]["text"]["content"]
-    rpg = props["RPG"]["rich_text"][0]["text"]["content"]
-    apg = props["APG"]["rich_text"][0]["text"]["content"]
-    fgper = props["FG%"]["rich_text"][0]["text"]["content"]
-    ftper = props["FT%"]["rich_text"][0]["text"]["content"]
-    threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
-    st.markdown(player, position, team, ppg, rpg, apg, fgper, ftper, threeptper)
+    player = pd.DataFrame(props["Player"]["title"][0]["text"]["content"], columns="Player")
+    position = pd.DataFrame(props["Position"]["rich_text"][0]["text"]["content"], columns="Position")
+    team = pd.DataFrame(props["Team"]["rich_text"][0]["text"]["content"], columns="Team")
+    ppg = pd.DataFrame(props["PPG"]["rich_text"][0]["text"]["content"], columns="PPG")
+    rpg = pd.DataFrame(props["RPG"]["rich_text"][0]["text"]["content"], columns="RPG")
+    apg = pd.DataFrame(props["APG"]["rich_text"][0]["text"]["content"], columns="APG")
+    fgper = pd.DataFrame(props["FG%"]["rich_text"][0]["text"]["content"], columns="FG%")
+    ftper = pd.DataFrame(props["FT%"]["rich_text"][0]["text"]["content"], columns="FT%")
+    threeptper = pd.DataFrame(props["3PT%"]["rich_text"][0]["text"]["content"], columns="3PT%")
+            
+    notion_dataframe.append(player)
+    notion_dataframe.append(position) 
+    notion_dataframe.append(team)           
+    notion_dataframe.append(ppg) 
+    notion_dataframe.append(rpg) 
+    notion_dataframe.append(apg) 
+    notion_dataframe.append(fgper) 
+    notion_dataframe.append(ftper) 
+    notion_dataframe.append(threeptper) 
+
+nba_dataframe = pd.concat(notion_dataframe, sort=False)
+
+st.dataframe(nba_dataframe)
 
 
 '''
