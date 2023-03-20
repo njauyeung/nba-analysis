@@ -98,25 +98,28 @@ notion_dataframe = []
 for page in pages:
     page_id = page["id"]
     props = page["properties"]
-    player = pd.DataFrame({"Player": props["Player"]["title"][0]["text"]["content"]}, index=[0])
-    position = pd.DataFrame({"Position": props["Position"]["rich_text"][0]["text"]["content"]}, index=[0])
-    team = pd.DataFrame({"PPG": props["Team"]["rich_text"][0]["text"]["content"]}, index=[0])
-    ppg = pd.DataFrame({"RPG": props["PPG"]["rich_text"][0]["text"]["content"]}, index=[0])
-    rpg = pd.DataFrame({"APG": props["RPG"]["rich_text"][0]["text"]["content"]}, index=[0])
-    apg = pd.DataFrame({"RPG": props["APG"]["rich_text"][0]["text"]["content"]}, index=[0])
-    fgper = pd.DataFrame({"FG%": props["FG%"]["rich_text"][0]["text"]["content"]}, index=[0])
-    ftper = pd.DataFrame({"FT%": props["FT%"]["rich_text"][0]["text"]["content"]}, index=[0])
-    threeptper = pd.DataFrame({"3PT%": props["3PT%"]["rich_text"][0]["text"]["content"]}, index=[0])
-            
-    notion_dataframe.append(player)
-    notion_dataframe.append(position) 
-    notion_dataframe.append(team)           
-    notion_dataframe.append(ppg) 
-    notion_dataframe.append(rpg) 
-    notion_dataframe.append(apg) 
-    notion_dataframe.append(fgper) 
-    notion_dataframe.append(ftper) 
-    notion_dataframe.append(threeptper) 
+    player = props["Player"]["title"][0]["text"]["content"]
+    position = props["Position"]["rich_text"][0]["text"]["content"]
+    team = props["Team"]["rich_text"][0]["text"]["content"]
+    ppg = props["PPG"]["rich_text"][0]["text"]["content"]
+    rpg = props["RPG"]["rich_text"][0]["text"]["content"]
+    apg = props["APG"]["rich_text"][0]["text"]["content"]
+    fgper = props["FG%"]["rich_text"][0]["text"]["content"]
+    ftper = props["FT%"]["rich_text"][0]["text"]["content"]
+    threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
+    
+    player_df = pd.DataFrame({"Player": player,
+                              "Position": position,
+                              "Team": team,
+                              "PPG": ppg,
+                              "RPG": rpg,
+                              "APG": apg,
+                              "FG%": fgper,
+                              "FT%": ftper,
+                              "3PT%": threeptper
+                             }, index=[0])
+    
+    notion_dataframe.append(player_df)
 
 nba_dataframe = pd.concat(notion_dataframe, sort=False)
 
