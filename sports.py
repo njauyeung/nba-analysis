@@ -98,7 +98,8 @@ notion_dataframe = []
 for page in pages:
     page_id = page["id"]
     props = page["properties"]
-    player = pd.DataFrame({"Player": props["Player"]["title"][0]["text"]["content"]}, columns=["Player"])
+    player = pd.DataFrame(data={"Player": props["Player"]["title"][0]["text"]["content"]})
+    st.dataframe(player)
     position = pd.DataFrame({"Position": props["Position"]["rich_text"][0]["text"]["content"]}, columns=["Position"])
     team = pd.DataFrame({"PPG": props["Team"]["rich_text"][0]["text"]["content"]}, columns=["Team"])
     ppg = pd.DataFrame({"RPG": props["PPG"]["rich_text"][0]["text"]["content"]}, columns=["PPG"])
