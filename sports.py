@@ -48,12 +48,6 @@ for season_id in season_list:
 final_df = pd.concat(dfs, sort=False)
 st.dataframe(final_df)
 '''
-
-uploaded_file = st.file_uploader(label="NBA Data")
-if uploaded_file is not None:
-    final_df = pd.read_csv(uploaded_file)
-    st.dataframe(final_df)
-
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
@@ -62,7 +56,12 @@ def create_page(data: dict):
     print(res.status_code)
     return res
 
-for index, row in final_df.iterrows():
+uploaded_file = st.file_uploader(label="NBA Data")
+if uploaded_file is not None:
+    final_df = pd.read_csv(uploaded_file)
+    st.dataframe(final_df)
+    
+    for index, row in final_df.iterrows():
     new_player = row['player_id']
     new_team = row['team_abbreviation']
     new_age = row['age']
@@ -135,7 +134,11 @@ for index, row in final_df.iterrows():
 
     #RUN THE FUNCTION
     create_page(data)
-            
+    time.sleep(0.5)
+    
+if uploaded_file is None:
+    pass
+   
 #GETTING DATABASE
 def get_pages(num_pages=None):
     url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
