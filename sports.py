@@ -43,12 +43,23 @@ for season_id in season_list:
     df = pd.DataFrame(player_info, columns=columns_list)
     df['season_id'] = season_id
     dfs.append(df)
-    time.sleep(random.randint(1,4))
+    time.sleep(random.randint(1,3))
 
 final_df = pd.concat(dfs, sort=False)
+st.dataframe(final_df)
+
+@st.cache
+def convert_df(df):
+    return df.to_csv().encode('utf-8')
+
+nba_data = convert_df(final_df)
+
+st.download_button(label='Download', data=nba_data, file_name='nba_data.csv', mime='text/csv')
 
 #SAVING TO CSV
 final_df.to_csv('nba_data.csv', index=False)
+
+
 
 '''
 #GET A SPECIFIC SEASON FROM THE DATAFRAME
