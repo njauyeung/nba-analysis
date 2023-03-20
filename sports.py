@@ -98,15 +98,15 @@ notion_dataframe = []
 for page in pages:
     page_id = page["id"]
     props = page["properties"]
-    player = pd.DataFrame({"Player": props["Player"]["title"][0]["text"]["content"]}, columns=index)
-    position = pd.DataFrame({"Position": props["Position"]["rich_text"][0]["text"]["content"]}, columns=index)
-    team = pd.DataFrame({"PPG": props["Team"]["rich_text"][0]["text"]["content"]}, columns=index)
-    ppg = pd.DataFrame({"RPG": props["PPG"]["rich_text"][0]["text"]["content"]}, columns=index)
-    rpg = pd.DataFrame({"APG": props["RPG"]["rich_text"][0]["text"]["content"]}, columns=index)
-    apg = pd.DataFrame({"RPG": props["APG"]["rich_text"][0]["text"]["content"]}, columns=index)
-    fgper = pd.DataFrame({"FG%": props["FG%"]["rich_text"][0]["text"]["content"]}, columns=index)
-    ftper = pd.DataFrame({"FT%": props["FT%"]["rich_text"][0]["text"]["content"]}, columns=index)
-    threeptper = pd.DataFrame({"3PT%": props["3PT%"]["rich_text"][0]["text"]["content"]}, columns=index)
+    player = pd.DataFrame({"Player": props["Player"]["title"][0]["text"]["content"]}, columns=["Player"])
+    position = pd.DataFrame({"Position": props["Position"]["rich_text"][0]["text"]["content"]}, columns=["Position"])
+    team = pd.DataFrame({"PPG": props["Team"]["rich_text"][0]["text"]["content"]}, columns=["Team"])
+    ppg = pd.DataFrame({"RPG": props["PPG"]["rich_text"][0]["text"]["content"]}, columns=["PPG"])
+    rpg = pd.DataFrame({"APG": props["RPG"]["rich_text"][0]["text"]["content"]}, columns=["RPG"])
+    apg = pd.DataFrame({"RPG": props["APG"]["rich_text"][0]["text"]["content"]}, columns=["APG"])
+    fgper = pd.DataFrame({"FG%": props["FG%"]["rich_text"][0]["text"]["content"]}, columns=["FG%"])
+    ftper = pd.DataFrame({"FT%": props["FT%"]["rich_text"][0]["text"]["content"]}, columns=["FT%"])
+    threeptper = pd.DataFrame({"3PT%": props["3PT%"]["rich_text"][0]["text"]["content"]}, columns=["3PT%"])
             
     notion_dataframe.append(player)
     notion_dataframe.append(position) 
