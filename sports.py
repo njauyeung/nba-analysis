@@ -62,79 +62,79 @@ if uploaded_file is not None:
     st.dataframe(final_df)
     
     for index, row in final_df.iterrows():
-    new_player = row['player_id']
-    new_team = row['team_abbreviation']
-    new_age = row['age']
-    new_season = row['season_id']
-    new_points = row['pts']
-    new_assists = row['ast']
-    new_rebounds = row['reb']
-    new_steals = row['stl']
-    new_blocks = row['blk']
-    new_turnovers = row['tov']
-    new_fgper = row['fg_pct']
-    new_ftper = row['ft_pct']
-    new_threeptper = row['fg3_pct']
-    new_plusminus = row['plus_minus']
-    new_games_played = row['gp']
-    new_wins = row['w']
-    new_losses = row['l']
-    new_winper = row['w_pct']
-    new_fgm = row['fgm']
-    new_fga = row['fga']
-    new_fg3m = row['fg3m']
-    new_fg3a = row['fg3a']
-    new_ftm = row['ftm']
-    new_fta = row['fta']
-    new_minutes = row['min']
-    new_oreb = row['oreb']
-    new_dreb = row['dreb']
-    new_blka = row['blka']
-    new_pf = row['pf']
-    new_pfd = row['pfd']
-    new_fantasy_pts = row['nba_fantasy_pts']
-    new_dd2 = row['dd2']
-    new_td3 = row['td3']
+        new_player = row['player_id']
+        new_team = row['team_abbreviation']
+        new_age = row['age']
+        new_season = row['season_id']
+        new_points = row['pts']
+        new_assists = row['ast']
+        new_rebounds = row['reb']
+        new_steals = row['stl']
+        new_blocks = row['blk']
+        new_turnovers = row['tov']
+        new_fgper = row['fg_pct']
+        new_ftper = row['ft_pct']
+        new_threeptper = row['fg3_pct']
+        new_plusminus = row['plus_minus']
+        new_games_played = row['gp']
+        new_wins = row['w']
+        new_losses = row['l']
+        new_winper = row['w_pct']
+        new_fgm = row['fgm']
+        new_fga = row['fga']
+        new_fg3m = row['fg3m']
+        new_fg3a = row['fg3a']
+        new_ftm = row['ftm']
+        new_fta = row['fta']
+        new_minutes = row['min']
+        new_oreb = row['oreb']
+        new_dreb = row['dreb']
+        new_blka = row['blka']
+        new_pf = row['pf']
+        new_pfd = row['pfd']
+        new_fantasy_pts = row['nba_fantasy_pts']
+        new_dd2 = row['dd2']
+        new_td3 = row['td3']
 
-    data = {
-        "Player": {"title": [{"text": {"content": new_player}}]},
-        "Team": {"rich_text": [{"text": {"content": new_team}}]},
-        "Age": {"rich_text": [{"text": {"content": new_age}}]},
-        "Season": {"rich_text": [{"text": {"content": new_season}}]},
-        "PTS": {"rich_text": [{"text": {"content": new_points}}]},
-        "REB": {"rich_text": [{"text": {"content": new_rebounds}}]},
-        "AST": {"rich_text": [{"text": {"content": new_assists}}]},
-        "STL": {"rich_text": [{"text": {"content": new_steals}}]},
-        "BLK": {"rich_text": [{"text": {"content": new_blocks}}]},
-        "TOV": {"rich_text": [{"text": {"content": new_turnovers}}]},
-        "FG%": {"rich_text": [{"text": {"content": new_fgper}}]},
-        "FT%": {"rich_text": [{"text": {"content": new_ftper}}]},
-        "3PT%": {"rich_text": [{"text": {"content": new_threeptper}}]},
-        "+/-": {"rich_text": [{"text": {"content": new_plusminus}}]},
-        "Games Played": {"rich_text": [{"text": {"content": new_games_played}}]},
-        "Wins": {"rich_text": [{"text": {"content": new_wins}}]},
-        "Losses": {"rich_text": [{"text": {"content": new_losses}}]},
-        "Win %": {"rich_text": [{"text": {"content": new_winper}}]},
-        "FGM": {"rich_text": [{"text": {"content": new_fgm}}]},
-        "FGA": {"rich_text": [{"text": {"content": new_fga}}]},
-        "FG3M": {"rich_text": [{"text": {"content": new_fg3m}}]},
-        "FG3A": {"rich_text": [{"text": {"content": new_fg3a}}]},
-        "FTM": {"rich_text": [{"text": {"content": new_ftm}}]},
-        "FTA": {"rich_text": [{"text": {"content": new_fta}}]},
-        "Minutes": {"rich_text": [{"text": {"content": new_minutes}}]},
-        "OREB": {"rich_text": [{"text": {"content": new_oreb}}]},
-        "DREB": {"rich_text": [{"text": {"content": new_dreb}}]},
-        "BLKA": {"rich_text": [{"text": {"content": new_blka}}]},
-        "PF": {"rich_text": [{"text": {"content": new_pf}}]},
-        "PFD": {"rich_text": [{"text": {"content": new_pfd}}]},
-        "NBA Fantasy Pts": {"rich_text": [{"text": {"content": new_fantasy_pts}}]},
-        "DD2": {"rich_text": [{"text": {"content": new_dd2}}]},
-        "TD3": {"rich_text": [{"text": {"content": new_td3}}]}
-    }
+        data = {
+            "Player": {"title": [{"text": {"content": new_player}}]},
+            "Team": {"rich_text": [{"text": {"content": new_team}}]},
+            "Age": {"rich_text": [{"text": {"content": new_age}}]},
+            "Season": {"rich_text": [{"text": {"content": new_season}}]},
+            "PTS": {"rich_text": [{"text": {"content": new_points}}]},
+            "REB": {"rich_text": [{"text": {"content": new_rebounds}}]},
+            "AST": {"rich_text": [{"text": {"content": new_assists}}]},
+            "STL": {"rich_text": [{"text": {"content": new_steals}}]},
+            "BLK": {"rich_text": [{"text": {"content": new_blocks}}]},
+            "TOV": {"rich_text": [{"text": {"content": new_turnovers}}]},
+            "FG%": {"rich_text": [{"text": {"content": new_fgper}}]},
+            "FT%": {"rich_text": [{"text": {"content": new_ftper}}]},
+            "3PT%": {"rich_text": [{"text": {"content": new_threeptper}}]},
+            "+/-": {"rich_text": [{"text": {"content": new_plusminus}}]},
+            "Games Played": {"rich_text": [{"text": {"content": new_games_played}}]},
+            "Wins": {"rich_text": [{"text": {"content": new_wins}}]},
+            "Losses": {"rich_text": [{"text": {"content": new_losses}}]},
+            "Win %": {"rich_text": [{"text": {"content": new_winper}}]},
+            "FGM": {"rich_text": [{"text": {"content": new_fgm}}]},
+            "FGA": {"rich_text": [{"text": {"content": new_fga}}]},
+            "FG3M": {"rich_text": [{"text": {"content": new_fg3m}}]},
+            "FG3A": {"rich_text": [{"text": {"content": new_fg3a}}]},
+            "FTM": {"rich_text": [{"text": {"content": new_ftm}}]},
+            "FTA": {"rich_text": [{"text": {"content": new_fta}}]},
+            "Minutes": {"rich_text": [{"text": {"content": new_minutes}}]},
+            "OREB": {"rich_text": [{"text": {"content": new_oreb}}]},
+            "DREB": {"rich_text": [{"text": {"content": new_dreb}}]},
+            "BLKA": {"rich_text": [{"text": {"content": new_blka}}]},
+            "PF": {"rich_text": [{"text": {"content": new_pf}}]},
+            "PFD": {"rich_text": [{"text": {"content": new_pfd}}]},
+            "NBA Fantasy Pts": {"rich_text": [{"text": {"content": new_fantasy_pts}}]},
+            "DD2": {"rich_text": [{"text": {"content": new_dd2}}]},
+            "TD3": {"rich_text": [{"text": {"content": new_td3}}]}
+        }
 
-    #RUN THE FUNCTION
-    create_page(data)
-    time.sleep(0.5)
+        #RUN THE FUNCTION
+        create_page(data)
+        time.sleep(0.5)
     
 if uploaded_file is None:
     pass
