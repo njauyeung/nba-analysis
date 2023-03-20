@@ -18,7 +18,7 @@ headers = {
             "Content-Type": "application/json",
             "Notion-Version": "2022-06-28"
             }
-
+'''
 #HEADERS TO FOOL ADAM SILVER
 nba_headers = {
     "Connection": "keep-alive",
@@ -60,18 +60,13 @@ st.download_button(label='Download', data=nba_data, file_name='nba_data.csv', mi
 final_df.to_csv('nba_data.csv', index=False)
 
 
-
-'''
 #GET A SPECIFIC SEASON FROM THE DATAFRAME
 season_df = df.loc['season_id'] == '2013-14']
 
 #GET A SPECIFIC PLAYER ID COLUMN
 players_df = final_df[['player_id', 'player_name']]
-
-
 '''
 
-'''
 #GETTING DATABASE
 def get_pages(num_pages=None):
     url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
@@ -110,10 +105,10 @@ for page in pages:
     fgper = props["FG%"]["rich_text"][0]["text"]["content"]
     ftper = props["FT%"]["rich_text"][0]["text"]["content"]
     threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
-    print(player, position, team, ppg, rpg, apg, fgper, ftper, threeptper)
+    st.markdown(player, position, team, ppg, rpg, apg, fgper, ftper, threeptper)
 
 
-
+'''
 #UPDATE DATA IN THE DATABASE
 def update_page(page_id: str, data: dict):
     url = f"https://api.notion.com/v1/pages/{page_id}"
