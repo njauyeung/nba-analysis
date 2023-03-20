@@ -18,7 +18,7 @@ headers = {
     "Content-Type": "application/json",
     "Notion-Version": "2022-06-28"
             }
-'''
+
 #HEADERS TO FOOL ADAM SILVER
 nba_headers = {
     "Connection": "keep-alive",
@@ -48,6 +48,8 @@ for season_id in season_list:
 final_df = pd.concat(dfs, sort=False)
 st.dataframe(final_df)
 
+'''
+#DOWNLOADING ON STREAMLIT
 @st.cache
 def convert_df(df):
     return df.to_csv().encode('utf-8')
@@ -59,7 +61,6 @@ st.download_button(label='Download', data=nba_data, file_name='nba_data.csv', mi
 #SAVING TO CSV
 final_df.to_csv('nba_data.csv', index=False)
 
-
 #GET A SPECIFIC SEASON FROM THE DATAFRAME
 season_df = df.loc['season_id'] == '2013-14']
 
@@ -67,6 +68,88 @@ season_df = df.loc['season_id'] == '2013-14']
 players_df = final_df[['player_id', 'player_name']]
 '''
 
+#CREATING DATA IN DATABASE
+def create_page(data: dict):
+    create_url = "https://api.notion.com/v1/pages"
+    payload = {"parent": {"database_id": NOTION_ID}, "properties": data}
+    res = requests.post(create_url, headers=headers, json=payload)
+    print(res.status_code)
+    return res
+
+for index, row in final_df.iterrows():
+    new_player = row['player_id']
+    new_team = row['team_abbreviation']
+    new_age = row['age']
+    new_season = row['season_id']
+    new_points = row['pts']
+    new_assists = row['ast']
+    new_rebounds = row['reb']
+    new_steals = row['stl']
+    new_blocks = row['blk']
+    new_turnovers = row['tov']
+    new_fgper = row['fg_pct']
+    new_ftper = row['ft_pct']
+    new_threeptper = row['fg3_pct']
+    new_plusminus = row['plus_minus']
+    new_games_played = row['gp']
+    new_wins = row['w']
+    new_losses = row['l']
+    new_winper = row['w_pct']
+    new_fgm = row['fgm']
+    new_fga = row['fga']
+    new_fg3m = row['fg3m']
+    new_fg3a = row['fg3a']
+    new_ftm = row['ftm']
+    new_fta = row['fta']
+    new_minutes = row['min']
+    new_oreb = row['oreb']
+    new_dreb = row['dreb']
+    new_blka = row['blka']
+    new_pf = row['pf']
+    new_pfd = row['pfd']
+    new_fantasy_pts = row['nba_fantasy_pts']
+    new_dd2 = row['dd2']
+    new_td3 = row['td3']
+
+    data = {
+        "Player": {"title": [{"text": {"content": new_player}}]},
+        "Team": {"rich_text": [{"text": {"content": new_team}}]},
+        "Age": {"rich_text": [{"text": {"content": new_age}}]},
+        "Season": {"rich_text": [{"text": {"content": new_season}}]},
+        "PTS": {"rich_text": [{"text": {"content": new_points}}]},
+        "REB": {"rich_text": [{"text": {"content": new_rebounds}}]},
+        "AST": {"rich_text": [{"text": {"content": new_assists}}]},
+        "STL": {"rich_text": [{"text": {"content": new_steals}}]},
+        "BLK": {"rich_text": [{"text": {"content": new_blocks}}]},
+        "TOV": {"rich_text": [{"text": {"content": new_turnovers}}]},
+        "FG%": {"rich_text": [{"text": {"content": new_fgper}}]},
+        "FT%": {"rich_text": [{"text": {"content": new_ftper}}]},
+        "3PT%": {"rich_text": [{"text": {"content": new_threeptper}}]},
+        "+/-": {"rich_text": [{"text": {"content": new_plusminus}}]},
+        "Games Played": {"rich_text": [{"text": {"content": new_games_played}}]},
+        "Wins": {"rich_text": [{"text": {"content": new_wins}}]},
+        "Losses": {"rich_text": [{"text": {"content": new_losses}}]},
+        "Win %": {"rich_text": [{"text": {"content": new_winper}}]},
+        "FGM": {"rich_text": [{"text": {"content": new_fgm}}]},
+        "FGA": {"rich_text": [{"text": {"content": new_fga}}]},
+        "FG3M": {"rich_text": [{"text": {"content": new_fg3m}}]},
+        "FG3A": {"rich_text": [{"text": {"content": new_fg3a}}]},
+        "FTM": {"rich_text": [{"text": {"content": new_ftm}}]},
+        "FTA": {"rich_text": [{"text": {"content": new_fta}}]},
+        "Minutes": {"rich_text": [{"text": {"content": new_minutes}}]},
+        "OREB": {"rich_text": [{"text": {"content": new_oreb}}]},
+        "DREB": {"rich_text": [{"text": {"content": new_dreb}}]},
+        "BLKA": {"rich_text": [{"text": {"content": new_blka}}]},
+        "PF": {"rich_text": [{"text": {"content": new_pf}}]},
+        "PFD": {"rich_text": [{"text": {"content": new_pfd}}]},
+        "NBA Fantasy Pts": {"rich_text": [{"text": {"content": new_fantasy_pts}}]},
+        "DD2": {"rich_text": [{"text": {"content": new_dd2}}]},
+        "TD3": {"rich_text": [{"text": {"content": new_td3}}]}
+    }
+
+    #RUN THE FUNCTION
+    create_page(data)
+            
 #GETTING DATABASE
 def get_pages(num_pages=None):
     url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
@@ -99,24 +182,72 @@ for page in pages:
     page_id = page["id"]
     props = page["properties"]
     player = props["Player"]["title"][0]["text"]["content"]
-    position = props["Position"]["rich_text"][0]["text"]["content"]
     team = props["Team"]["rich_text"][0]["text"]["content"]
-    ppg = props["PPG"]["rich_text"][0]["text"]["content"]
-    rpg = props["RPG"]["rich_text"][0]["text"]["content"]
-    apg = props["APG"]["rich_text"][0]["text"]["content"]
+    age = props["Age"]["rich_text"][0]["text"]["content"]
+    season = props["Season"]["rich_text"][0]["text"]["content"]                      
+    points = props["PTS"]["rich_text"][0]["text"]["content"]
+    assists = props["AST"]["rich_text"][0]["text"]["content"]
+    rebounds = props["REB"]["rich_text"][0]["text"]["content"]
+    steals = props["STL"]["rich_text"][0]["text"]["content"]                      
+    blocks = props["BLK"]["rich_text"][0]["text"]["content"]
+    turnovers = props["TOV"]["rich_text"][0]["text"]["content"]    
     fgper = props["FG%"]["rich_text"][0]["text"]["content"]
     ftper = props["FT%"]["rich_text"][0]["text"]["content"]
     threeptper = props["3PT%"]["rich_text"][0]["text"]["content"]
+    plusminus = props["+/-"]["rich_text"][0]["text"]["content"]
+    games_played = props["Games Played"]["rich_text"][0]["text"]["content"]                      
+    wins = props["Wins"]["rich_text"][0]["text"]["content"]
+    losses = props["Losses"]["rich_text"][0]["text"]["content"]
+    winper = props["Win %"]["rich_text"][0]["text"]["content"]
+    fgm = props["FGM"]["rich_text"][0]["text"]["content"]
+    fga = props["FGA"]["rich_text"][0]["text"]["content"]                      
+    fg3m = props["FG3M"]["rich_text"][0]["text"]["content"]
+    fg3a = props["FG3A"]["rich_text"][0]["text"]["content"]
+    ftm = props["FTM"]["rich_text"][0]["text"]["content"]
+    fta = props["FTA"]["rich_text"][0]["text"]["content"]
+    minutes = props["Minutes"]["rich_text"][0]["text"]["content"]                      
+    oreb = props["OREB"]["rich_text"][0]["text"]["content"]
+    dreb = props["DREB"]["rich_text"][0]["text"]["content"]
+    blka = props["BLKA"]["rich_text"][0]["text"]["content"]
+    pf = props["PF"]["rich_text"][0]["text"]["content"]
+    pfd = props["PFD"]["rich_text"][0]["text"]["content"]                      
+    fantasy_pts = props["NBA Fantasy Pts"]["rich_text"][0]["text"]["content"]
+    dd2 = props["DD2"]["rich_text"][0]["text"]["content"]
+    td3 = props["TD3"]["rich_text"][0]["text"]["content"]
     
     player_df = pd.DataFrame({"Player": player,
-                              "Position": position,
                               "Team": team,
-                              "PPG": ppg,
-                              "RPG": rpg,
-                              "APG": apg,
+                              "Age": age,
+                              "Season": season,
+                              "PTS": points,
+                              "AST": assists,
+                              "REB": rebounds,
+                              "STL": steals,
+                              "BLK": blocks,
+                              "TOV": turnovers,
                               "FG%": fgper,
                               "FT%": ftper,
-                              "3PT%": threeptper
+                              "3PT%": threeptper,
+                              "+/-": plusminus,
+                              "Games Played": games_played,
+                              "Wins": wins,
+                              "Losses": losses,
+                              "Win %": winper,
+                              "FGM": fgm,
+                              "FGA": fga,
+                              "FG3M": fg3m,
+                              "FG3A": fg3a,
+                              "FTM": ftm,
+                              "FTA": fta,
+                              "Minutes": minutes,
+                              "OREB": oreb,
+                              "DREB": dreb,
+                              "BLKA": blka,
+                              "PF": pf,
+                              "PFD": pfd,
+                              "NBA Fantasy Pts": fantasy_pts,
+                              "DD2": dd2,
+                              "TD3": td3
                              }, index=[0])
     
     notion_dataframe.append(player_df)
@@ -159,39 +290,4 @@ page_id = "77f0eddc-16e6-4522-8472-57db941fcff4"
 
 #RUN THE FUNCTION
 delete_page(page_id)
-
-
-
-#CREATING DATA IN DATABASE
-def create_page(data: dict):
-    create_url = "https://api.notion.com/v1/pages"
-    payload = {"parent": {"database_id": NOTION_ID}, "properties": data}
-    res = requests.post(create_url, headers=headers, json=payload)
-    print(res.status_code)
-    return res
-
-new_player = "Ja Morant"
-new_position = "PG"
-new_team = "Grizzlies"
-new_ppg = "27.4"
-new_rpg = "8.2"
-new_apg = "6.6"
-new_fgper = "47.5"
-new_ftper = "90.2"
-new_threeptper = "41.1"
-
-data = {
-    "Player": {"title": [{"text": {"content": new_player}}]},
-    "Position": {"rich_text": [{"text": {"content": new_position}}]},
-    "Team": {"rich_text": [{"text": {"content": new_team}}]},
-    "PPG": {"rich_text": [{"text": {"content": new_ppg}}]},
-    "RPG": {"rich_text": [{"text": {"content": new_rpg}}]},
-    "APG": {"rich_text": [{"text": {"content": new_apg}}]},
-    "FG%": {"rich_text": [{"text": {"content": new_fgper}}]},
-    "FT%": {"rich_text": [{"text": {"content": new_ftper}}]},
-    "3PT%": {"rich_text": [{"text": {"content": new_threeptper}}]}
-}
-
-#RUN THE FUNCTION
-create_page(data)
 '''
