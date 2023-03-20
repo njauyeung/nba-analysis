@@ -18,7 +18,7 @@ headers = {
     "Content-Type": "application/json",
     "Notion-Version": "2022-06-28"
             }
-
+'''
 #HEADERS TO FOOL ADAM SILVER
 nba_headers = {
     "Connection": "keep-alive",
@@ -47,26 +47,12 @@ for season_id in season_list:
 
 final_df = pd.concat(dfs, sort=False)
 st.dataframe(final_df)
-
 '''
-#DOWNLOADING ON STREAMLIT
-@st.cache
-def convert_df(df):
-    return df.to_csv().encode('utf-8')
 
-nba_data = convert_df(final_df)
-
-st.download_button(label='Download', data=nba_data, file_name='nba_data.csv', mime='text/csv')
-
-#SAVING TO CSV
-final_df.to_csv('nba_data.csv', index=False)
-
-#GET A SPECIFIC SEASON FROM THE DATAFRAME
-season_df = df.loc['season_id'] == '2013-14']
-
-#GET A SPECIFIC PLAYER ID COLUMN
-players_df = final_df[['player_id', 'player_name']]
-'''
+st.file_uploader(label="NBA Data")
+if uploaded_file is not None:
+    final_df = pd.read_csv(uploaded_file)
+    st.dataframe(final_df)
 
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
@@ -290,4 +276,22 @@ page_id = "77f0eddc-16e6-4522-8472-57db941fcff4"
 
 #RUN THE FUNCTION
 delete_page(page_id)
+'''
+
+'''
+#EXTRA FEATURES
+#DOWNLOADING ON STREAMLIT
+@st.cache
+def convert_df(df):
+    return df.to_csv().encode('utf-8')
+
+nba_data = convert_df(final_df)
+
+st.download_button(label='Download', data=nba_data, file_name='nba_data.csv', mime='text/csv')
+
+#GET A SPECIFIC SEASON FROM THE DATAFRAME
+season_df = df.loc['season_id'] == '2013-14']
+
+#GET A SPECIFIC PLAYER ID COLUMN
+players_df = final_df[['player_id', 'player_name']]
 '''
