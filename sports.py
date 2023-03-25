@@ -13,6 +13,8 @@ import json
 import streamlit as st
 from notion_key import NOTION_SECRET, NOTION_ID, AUTHORIZATION_URL, OAUTH_CLIENT_SECRET, OAUTH_CLIENT_ID
 
+######################################################################################################
+
 headers = {
     "Authorization": f"Bearer {NOTION_SECRET}",
     "Content-Type": "application/json",
@@ -48,12 +50,14 @@ for season_id in season_list:
 final_df = pd.concat(dfs, sort=False)
 st.dataframe(final_df)
 '''
+
+######################################################################################################
+
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
     payload = {"parent": {"database_id": NOTION_ID}, "properties": data}
     res = requests.post(create_url, headers=headers, json=payload)
-    print(res.status_code)
     return res
 
 uploaded_file = st.file_uploader(label="NBA Data")
@@ -135,7 +139,6 @@ if uploaded_file is not None:
         #RUN THE FUNCTION
         create_page(data)
         st.markdown(new_player)
-        time.sleep(3)
     
 if uploaded_file is None:
     pass
