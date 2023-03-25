@@ -52,7 +52,7 @@ st.dataframe(final_df)
 '''
 
 ######################################################################################################
-'''
+
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
@@ -67,39 +67,39 @@ if uploaded_file is not None:
     st.dataframe(final_df)
     
     for index, row in final_df.iterrows():
-        new_player = row['player_id']
-        new_team = row['team_abbreviation']
-        new_age = row['age']
-        new_season = row['season_id']
-        new_points = row['pts']
-        new_assists = row['ast']
-        new_rebounds = row['reb']
-        new_steals = row['stl']
-        new_blocks = row['blk']
-        new_turnovers = row['tov']
-        new_fgper = row['fg_pct']
-        new_ftper = row['ft_pct']
-        new_threeptper = row['fg3_pct']
-        new_plusminus = row['plus_minus']
-        new_games_played = row['gp']
-        new_wins = row['w']
-        new_losses = row['l']
-        new_winper = row['w_pct']
-        new_fgm = row['fgm']
-        new_fga = row['fga']
-        new_fg3m = row['fg3m']
-        new_fg3a = row['fg3a']
-        new_ftm = row['ftm']
-        new_fta = row['fta']
-        new_minutes = row['min']
-        new_oreb = row['oreb']
-        new_dreb = row['dreb']
-        new_blka = row['blka']
-        new_pf = row['pf']
-        new_pfd = row['pfd']
-        new_fantasy_pts = row['nba_fantasy_pts']
-        new_dd2 = row['dd2']
-        new_td3 = row['td3']
+        new_player = str(row['player_id'])
+        new_team = str(row['team_abbreviation'])
+        new_age = str(row['age'])
+        new_season = str(row['season_id'])
+        new_points = str(row['pts'])
+        new_assists = str(row['ast'])
+        new_rebounds = str(row['reb'])
+        new_steals = str(row['stl'])
+        new_blocks = str(row['blk'])
+        new_turnovers = str(row['tov'])
+        new_fgper = str(row['fg_pct'])
+        new_ftper = str(row['ft_pct'])
+        new_threeptper = str(row['fg3_pct'])
+        new_plusminus = str(row['plus_minus'])
+        new_games_played = str(row['gp'])
+        new_wins = str(row['w'])
+        new_losses = str(row['l'])
+        new_winper = str(row['w_pct'])
+        new_fgm = str(row['fgm'])
+        new_fga = str(row['fga'])
+        new_fg3m = str(row['fg3m'])
+        new_fg3a = str(row['fg3a'])
+        new_ftm = str(row['ftm'])
+        new_fta = str(row['fta'])
+        new_minutes = str(row['min'])
+        new_oreb = str(row['oreb'])
+        new_dreb = str(row['dreb'])
+        new_blka = str(row['blka'])
+        new_pf = str(row['pf'])
+        new_pfd = str(row['pfd'])
+        new_fantasy_pts = str(row['nba_fantasy_pts'])
+        new_dd2 = str(row['dd2'])
+        new_td3 = str(row['td3'])
 
         nba_player_data = {
             "Player": {"title": [{"text": {"content": new_player}}]},
@@ -143,7 +143,7 @@ if uploaded_file is not None:
     
 if uploaded_file is None:
     pass
-'''
+
 ######################################################################################################
 
 #GETTING DATABASE
@@ -249,10 +249,6 @@ for page in pages:
 nba_dataframe = pd.concat(notion_dataframe, sort=False)
 
 st.dataframe(nba_dataframe)
-points = nba_dataframe['PTS'].tolist()
-st.markdown(points)
-points_type = type(points[0])
-st.markdown(points_type)
 
 ######################################################################################################
 
