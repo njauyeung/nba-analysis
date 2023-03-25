@@ -52,7 +52,7 @@ st.dataframe(final_df)
 '''
 
 ######################################################################################################
-
+'''
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
@@ -139,13 +139,12 @@ if uploaded_file is not None:
 
         #RUN THE FUNCTION
         create_page(nba_player_data)
-        st.markdown(new_player)
     
 if uploaded_file is None:
     pass
 
 ######################################################################################################
-
+'''
 #GETTING DATABASE
 def get_pages(num_pages=None):
     url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
@@ -163,10 +162,6 @@ def get_pages(num_pages=None):
         response = requests.post(url, json=payload, headers=headers)
         data = response.json()
         results.extend(data["results"])
-
-    #LOOK AT FILE
-    with open('db.json', 'w', encoding='utf8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=4)
 
     return results
 
