@@ -58,6 +58,7 @@ def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
     payload = {"parent": {"database_id": NOTION_ID}, "properties": data}
     res = requests.post(create_url, headers=headers, json=payload)
+    st.markdown('completed')
     return res
 
 uploaded_file = st.file_uploader(label="NBA Data")
@@ -100,7 +101,7 @@ if uploaded_file is not None:
         new_dd2 = row['dd2']
         new_td3 = row['td3']
 
-        data = {
+        nba_player_data = {
             "Player": {"title": [{"text": {"content": new_player}}]},
             "Team": {"rich_text": [{"text": {"content": new_team}}]},
             "Age": {"rich_text": [{"text": {"content": new_age}}]},
@@ -137,7 +138,7 @@ if uploaded_file is not None:
         }
 
         #RUN THE FUNCTION
-        create_page(data: data)
+        create_page(nba_player_data)
         st.markdown(new_player)
     
 if uploaded_file is None:
