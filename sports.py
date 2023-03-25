@@ -137,7 +137,7 @@ if uploaded_file is not None:
         }
 
         #RUN THE FUNCTION
-        create_page(data)
+        create_page(data: data)
         st.markdown(new_player)
     
 if uploaded_file is None:
