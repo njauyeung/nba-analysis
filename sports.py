@@ -247,7 +247,6 @@ for page in pages:
     notion_dataframe.append(player_df)
 
 nba_dataframe = pd.concat(notion_dataframe, sort=False)
-st.markdown(type(nba_dataframe.loc['BLKA'][0]))
 
 st.dataframe(nba_dataframe)
 
