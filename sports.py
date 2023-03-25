@@ -142,7 +142,9 @@ if uploaded_file is not None:
     
 if uploaded_file is None:
     pass
-   
+
+######################################################################################################
+
 #GETTING DATABASE
 def get_pages(num_pages=None):
     url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
@@ -166,6 +168,8 @@ def get_pages(num_pages=None):
         json.dump(data, f, ensure_ascii=False, indent=4)
 
     return results
+
+######################################################################################################
 
 #READING THE DATABASE
 pages = get_pages()
@@ -249,6 +253,7 @@ nba_dataframe = pd.concat(notion_dataframe, sort=False)
 
 st.dataframe(nba_dataframe)
 
+######################################################################################################
 
 '''
 #UPDATE DATA IN THE DATABASE
