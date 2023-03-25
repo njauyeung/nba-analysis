@@ -173,13 +173,21 @@ notion_dataframe = []
 
 for page in pages:
     page_id = page["id"]
+    st.markdown(page_id)
     props = page["properties"]
+    st.markdown(props)
     player = props["Player"]["title"][0]["text"]["content"]
+    st.markdown(player)
     team = props["Team"]["rich_text"][0]["text"]["content"]
+    st.markdown(team)
     age = props["Age"]["rich_text"][0]["text"]["content"]
-    season = props["Season"]["rich_text"][0]["text"]["content"]                      
+    st.markdown(age)
+    season = props["Season"]["rich_text"][0]["text"]["content"]         
+    st.markdown(season)
     points = props["PTS"]["rich_text"][0]["text"]["content"]
+    st.markdown(points)
     assists = props["AST"]["rich_text"][0]["text"]["content"]
+    st.markdown(assists)
     rebounds = props["REB"]["rich_text"][0]["text"]["content"]
     steals = props["STL"]["rich_text"][0]["text"]["content"]                      
     blocks = props["BLK"]["rich_text"][0]["text"]["content"]
