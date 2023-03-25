@@ -52,7 +52,7 @@ st.dataframe(final_df)
 '''
 
 ######################################################################################################
-
+'''
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
@@ -143,7 +143,7 @@ if uploaded_file is not None:
     
 if uploaded_file is None:
     pass
-
+'''
 ######################################################################################################
 
 #GETTING DATABASE
@@ -247,6 +247,7 @@ for page in pages:
     notion_dataframe.append(player_df)
 
 nba_dataframe = pd.concat(notion_dataframe, sort=False)
+st.markdown(type(nba_dataframe.loc['BLKA'][0]))
 
 st.dataframe(nba_dataframe)
 
