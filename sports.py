@@ -52,7 +52,7 @@ st.dataframe(final_df)
 '''
 
 ######################################################################################################
-'''
+
 #CREATING DATA IN DATABASE
 def create_page(data: dict):
     create_url = "https://api.notion.com/v1/pages"
@@ -145,7 +145,7 @@ if uploaded_file is None:
     pass
 
 ######################################################################################################
-'''
+
 #GETTING DATABASE
 def get_pages(num_pages=None):
     url = f"https://api.notion.com/v1/databases/{NOTION_ID}/query"
