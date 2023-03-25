@@ -249,6 +249,10 @@ for page in pages:
 nba_dataframe = pd.concat(notion_dataframe, sort=False)
 
 st.dataframe(nba_dataframe)
+points = nba_dataframe['PTS']
+st.markdown(points)
+point_type = type(points[0])
+st.markdown(points_type)
 
 ######################################################################################################
 
