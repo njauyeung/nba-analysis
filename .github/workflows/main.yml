@@ -26,12 +26,4 @@ jobs:
         id: contents
         run:
           python sports.py
-          contents=$( cat nba_data.csv )
-          echo "{data}={$contents}"
-
-  job2:
-    runs-on: ubuntu-latest
-    needs: job1
-    steps:
-      - run: echo "${{needs.job1.outputs.output1}}"
           
