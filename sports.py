@@ -88,6 +88,8 @@ nba_pulled_df = pd.DataFrame().assign(Player=pulled_data_df['player_id'],
                           TD3=pulled_data_df['td3']
                          )
 
+nba_pulled_df = nba_pulled_df.astype(str)
+
 ######################################################################################################
 
 #GETTING/READING NOTION DATABASE
