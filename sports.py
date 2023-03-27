@@ -194,7 +194,7 @@ nba_dataframe = pd.concat(notion_dataframe, sort=False)
 ######################################################################################################
 
 #COMPARING NBA DATA & NOTION DATABASE FOR NEW VALUES
-merged_df = pd.merge(nba_pulled_df, nba_dataframe, how='inner')
+merged_df = pd.merge(nba_pulled_df, nba_dataframe, how='outer')
 final_df = nba_pulled_df[~nba_pulled_df.isin(merged_df)].dropna()
 
 st.markdown('Notion Database Rows')
