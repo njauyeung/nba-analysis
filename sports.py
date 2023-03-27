@@ -197,17 +197,6 @@ nba_dataframe = pd.concat(notion_dataframe, sort=False)
 concat_df = pd.concat([nba_dataframe, nba_pulled_df])
 final_df = concat_df.drop_duplicates(subset=list(nba_dataframe.columns), keep=False)
 
-st.markdown('Notion Database Rows')
-st.markdown(len(nba_dataframe.index))
-
-st.markdown('NBA Pulled Data Rows')
-st.markdown(len(nba_pulled_df.index))
-
-st.markdown('New Values Data Rows')
-st.markdown(len(final_df.index))
-
-st.dataframe(final_df)
-'''
 ######################################################################################################
 
 #CREATING NEW DATA IN NOTION DATABASE
@@ -290,7 +279,7 @@ for index, row in final_df.iterrows():
 
     #RUN THE FUNCTION
     create_page(nba_player_data)
-'''
+
 ######################################################################################################
 
 '''
