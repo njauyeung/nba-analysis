@@ -21,3 +21,5 @@ boxScores = pd.DataFrame(client.player_box_scores(day=1, month=2, year=2017))
 boxScores['Points Scored'] = boxScores.apply(points_scored, axis=1)
 
 st.dataframe(boxScores)
+boxScores_csv = boxScores.to_csv
+st.download("Download", boxScores_csv)
