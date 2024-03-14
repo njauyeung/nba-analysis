@@ -47,7 +47,8 @@ def get_playerStats(game_date):
     st.write(f"Error: {r.status_code}")
   return playerStats
 
-playerStats = get_playerStats("2020-01-01")
+start_date = datetime(2024, 3, 7).date()
+playerStats = get_playerStats(start_date)
 st.dataframe(playerStats)
 
 '''
