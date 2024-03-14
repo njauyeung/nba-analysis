@@ -94,7 +94,8 @@ league_avg_home = upload_file(avg_home)
 #FILTERING BY PLAYER
 unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
-team = st.selectbox("Team", nba_teams)
+opponent = st.selectbox("Opponent", nba_teams)
+home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
 trb_odds = st.text_input("TRB Odds")
 
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
@@ -109,10 +110,22 @@ last_three_median_min = playerStats_df['MP'][-3:].median()
 last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
 std_min = playerStats_df['MP'].std()
 stdTRB_min = playerStats_df['TRB/Min'].std()
-league_avg_away_TRB = league_avg_away['TRB'].median()
-league_avg_home_TRB = league_avg_home['TRB'].median()
-league_avg_TRB = statistics.median([league_avg_home_TRB, league_avg_away_TRB])
 
+#TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
+if home_or_away == "Home":
+        league_avg_TRB = league_avg_home['TRB'].median()
+        opponent_row = league_avg_home[league_avg_home['Team'] == opponent]
+        opponent_trb = opponent_row['TRB'].values[0]
+        opponent_adj = league_avg_home_TRB / opponent_trb
+else:
+        league_avg_TRB = league_avg_away['TRB'].median()
+        opponent_row = league_avg_away[league_avg_away['Team'] == opponent]
+        opponent_trb = opponent_row['TRB'].values[0]
+        opponent_adj = league_avg_away_TRB / opponent_trb
+
+st.write(opponent_trb)
+st.write(league_avg_TRB)
+st.write(opponent_adj)
 st.dataframe(playerStats_df)
 st.dataframe(league_avg_away)
 st.dataframe(league_avg_home)
