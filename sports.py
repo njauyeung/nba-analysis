@@ -53,6 +53,14 @@ def minutes_played(time_str):
         total_minutes = minutes + seconds / 60
         return total_minutes
 
+def foul_out_per(df, column_name):
+        filtered_df = df[df[column_name] > 6]
+        count_above_six = len(filtered_df)
+        total_rows = len(df)
+        percentage_above_six = count_above_six / total_rows * 100
+        return percentage_above_six
+        
+
 def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
@@ -76,17 +84,31 @@ def get_playerStats(game_date):
         return playerStats
 
 #UPLOADING FILES
-file_data = st.file_uploader("Import Excel Data", type="csv")
-playerStats = upload_file(file_data)
+players = st.file_uploader("Player Stats", type="csv")
+avg_away = st.file_uploader("League Averages Away", type="csv")
+avg_home = st.file_uploader("League Averages Home", type="csv")
+
+playerStats = upload_file(players)
+league_avg_away = upload_file(avg_away)
+league_avg_home = upload_file(avg_home)
 
 #FILTERING BY PLAYER
 unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
+playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
 
-#TOTAL REBOUNDS PREDICTION
-playerStats_df['REB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
+
+#TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
+foul_out_per = foul_out_per(playerStats_df, 'PF')
+median_min = playerStats_df['MP'].median()
+medianTRB_min = playerStats_df['TRB/Min'].median()
+last_three_median_min = playerStats_df['MP'][-3:].median()
+last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
+std_min = playerStats_df['MP'].std()
+stdTRB_min = playerStats_df['TRB/Min'].std()
+
 st.dataframe(playerStats_df)
 
 #START DATE & END DATE & CURRENT DATE
