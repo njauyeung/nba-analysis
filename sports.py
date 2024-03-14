@@ -43,7 +43,9 @@ def upload_file():
         st.error("Unsupported file format")
     except Exception as e:
       st.error(f"Error: {e}")
-  return playerStats_df
+    return playerStats_df
+  else:
+    pass
 
 playerStats = upload_file()
 st.dataframe(playerStats)
