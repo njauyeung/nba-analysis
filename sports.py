@@ -29,5 +29,6 @@ playerStats = get_playerStats("2017-02-01")
 st.dataframe(playerStats)
 
 #DOWNLOADING THE STATS
+st.write(type(playerStats))
 playerStats_csv = playerStats.to_csv("Player Stats")
 st.download_button("Download", playerStats_csv)
