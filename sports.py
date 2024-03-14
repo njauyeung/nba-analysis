@@ -39,7 +39,7 @@ while current_date.date() <= end_date:
   try:
     playerStats = get_playerStats(current_date)
     playerStats['Game Date'] = pd.to_datetime(game_date)
-    all_playerStats = pd.concat([all_playerStats, playerStats], ignore_index=True)
+    pd.concat([all_playerStats, playerStats], ignore_index=True)
   except:
     pass
 
