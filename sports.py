@@ -11,6 +11,7 @@ import time
 import re
 import json
 import streamlit as st
+import xlrd
 
 ######################################################################################################
 
