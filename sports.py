@@ -1,3 +1,4 @@
+from basketball_reference_web_scraper import client
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 import datetime as dt
@@ -37,30 +38,9 @@ def get_playerStats(game_date):
   game_year = game_date.year
   game_month = game_date.month
   game_day = game_date.day
-  playerStatsURL = 'https://www.basketball-reference.com/friv/dailyleaders.fcgi?month=3&day=5&year=2023'
-  response = requests.get(url=playerStatsURL, headers=headers)
-  if response.status_code ==200:
-    soup = BeautifulSoup(response.content, 'html.parser')
-    table = soup.find('table', {'class': 'sortable stats_table now_sortable', 'id': 'stats'})
-
-    #CHECK IF TABLE WAS FOUND
-    if table:
-      rows = table.find_all('tr')
-      for row in rows:
-        cells = row.find_all(['th', 'td'])
-        for cell in cells:
-          st.write(cell.text.strip())
-        st.write(response)
-    #CONVERT RESPONSE CONTENT TO JSON
-    data = response.json()
-    playerStats = pd.DataFrame(data)
-  else:
-    st.write(f"Error: {response.status_code}")
+  playerStats = client.player_box_score(day=game_day, month=game_month, year=game_year))
+  playerStats = pd.DataFrame(playerStats)
   return playerStats
-
-start_date = datetime(2024, 3, 7).date()
-playerStats = get_playerStats(start_date)
-st.dataframe(playerStats)
 
 '''
 #START DATE & END DATE & CURRENT DATE
