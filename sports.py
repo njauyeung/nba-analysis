@@ -29,6 +29,7 @@ start_date = datetime(2024, 3, 7).date()
 end_date = datetime.now().date()
 current_date = start_date
 
+st.write(start_date)
 test_df = get_playerStats(start_date)
 st.dataframe(test_df)
 
