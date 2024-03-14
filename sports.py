@@ -87,29 +87,44 @@ players = st.file_uploader("Player Stats", type="csv")
 avg_away = st.file_uploader("League Averages Away", type="csv")
 avg_home = st.file_uploader("League Averages Home", type="csv")
 
+#FILTERING BY PLAYER
 playerStats = upload_file(players)
 league_avg_away = upload_file(avg_away)
 league_avg_home = upload_file(avg_home)
-
-#FILTERING BY PLAYER
 unique_players = playerStats['Player'].unique()
+
+#INPUTS
 selected_player = st.selectbox('Select Player', unique_players)
 opponent = st.selectbox("Opponent", nba_teams)
 home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
-trb_odds = st.text_input("TRB Odds")
+trb_props = st.text_input("Player Prop Line")
 
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
 playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
 
+
+
 #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
 foul_out_per = foul_out_per(playerStats_df, 'PF')
-median_min = playerStats_df['MP'].median()
-medianTRB_min = playerStats_df['TRB/Min'].median()
+
+#MEDIAN MINUTES LAST 3 GAMES
 last_three_median_min = playerStats_df['MP'][-3:].median()
+last_three_std_min = playerStats_df['MP'][-3:].std()
+
+#MEDIAN TRB/MIN LAST 3 GAMES
 last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
+last_three_stdTRB_min = playerStats_df['TRB/Min'][-3:].std()
+
+#MEDIAN MINUTES & STD DEVIATION
+median_min = playerStats_df['MP'].median()
 std_min = playerStats_df['MP'].std()
+
+#MEDIAN TRB/MIN & STD DEVIATION
+medianTRB_min = playerStats_df['TRB/Min'].median()
 stdTRB_min = playerStats_df['TRB/Min'].std()
+
+
 
 #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
 if home_or_away == "Home":
@@ -123,12 +138,46 @@ else:
         opponent_trb = opponent_row['TRB'].values[0]
         opponent_adj = league_avg_trb / opponent_trb
 
-st.write(opponent_trb)
-st.write(league_avg_trb)
-st.write(opponent_adj)
+#MONTE CARLO SIMULATION FOR TRB
+weight_last3 = 0.64
+num_simulations = 1000
+
+#MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
+minutes_simulations = np.random.normal(loc=median_min, scale=std_min, size=num_simulations)
+
+#MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD
+trb_min_simulations = np.random.normal(loc=medianTRB_min, scale=stdTRB_min, size=num_simulations)
+
+#MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
+minutes_last3_simulations = np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations)
+
+#MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD of Last 3 Games
+trb_min_last3_simulations = np.random.normal(loc=last_three_medianTRB_min, scale=last_three_stdTRB_min, size=num_simulations)
+
+#MONTE CARLO SIMULATION - Weighted Average of Minutes & TRB/Min w/ Foul Out Per
+minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
+trb_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * trb_min_simulations + weight_last3 * trb_min_last3_simulations)
+
+#MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
+minutes_array = np.array(minutes_weighted_simulations)
+trb_min_array = np.array(trb_min_weighted_simulations)
+combined_array = minutes_array * trb_min_array
+
+#MONTE CARLO SIMULATION - Final Figures
+opponent_adj_array = opponent_adj * combined_array
+trb_median = np.median(opponent_adj_array)
+min_median = np.median(minutes_array)
+
+count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
+over_per = count_above_threshold / num_simulations
+under_per = (1 - count_above_threshold) / num_simulations
+
+st.write(f"TRB Median: {trb_median}")
+st.write(f"Min Median: {min_median}")
+st.write(f"Over %: {over_per}")
+st.write(f"Under %: {under_per}")
+st.write(opponent_adj_array)
 st.dataframe(playerStats_df)
-st.dataframe(league_avg_away)
-st.dataframe(league_avg_home)
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
