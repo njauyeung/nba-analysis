@@ -1,4 +1,5 @@
 from basketball_reference_web_scraper import client
+from nba_teams import nba_teams
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 import datetime as dt
@@ -10,6 +11,7 @@ import requests
 import time
 import re
 import json
+import statistics
 import streamlit as st
 
 ######################################################################################################
@@ -37,8 +39,7 @@ def points_scored(row):
 
 def minutes_played(time_str):
         if time_str is None:
-                return None
-                
+                return None           
         parts = time_str.split(':')
         if len(parts) == 3:
                 minutes = int(parts[0])
@@ -49,7 +50,6 @@ def minutes_played(time_str):
                 seconds = int(parts[1])
         else:
                 return None
-
         total_minutes = minutes + seconds / 60
         return total_minutes
 
@@ -60,7 +60,6 @@ def foul_out_per(df, column_name):
         percentage_above_six = count_above_six / total_rows * 100
         return percentage_above_six
         
-
 def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
@@ -108,8 +107,17 @@ last_three_median_min = playerStats_df['MP'][-3:].median()
 last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
 std_min = playerStats_df['MP'].std()
 stdTRB_min = playerStats_df['TRB/Min'].std()
+league_avg_away_TRB = league_avg_away['TRB'].median()
+league_avg_home_TRB = league_avg_home['TRB'].median()
+league_avg_TRB = statistics.median([league_avg_home_TRB, league_avg_away_TRB])
 
 st.dataframe(playerStats_df)
+st.dataframe(league_avg_away)
+st.dataframe(league_avg_home)
+
+team = st.select_box("Team", nba_teams)
+trb_odds = st.text_input("TRB Odds")
+
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
