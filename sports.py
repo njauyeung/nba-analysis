@@ -70,7 +70,8 @@ playerStats = upload_file(file_data)
 unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
-playerStats_df['Min_Played'] = playerStats_df['MP'].apply(time_to_decimal)
+st.dataframe(playerStats_df)
+playerStats_df['MP'] = playerStats_df['MP'].apply(time_to_decimal)
 st.dataframe(playerStats_df)
 
 #START DATE & END DATE & CURRENT DATE
