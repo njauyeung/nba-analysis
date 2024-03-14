@@ -37,6 +37,8 @@ def points_scored(row):
 
 def minutes_played(time_str):
         minutes, seconds = map(int, time_str.split(':'))
+        minutes = int(minutes)
+        seconds = int(seconds)
         total_minutes = minutes + seconds / 60
         return total_minutes
 
@@ -71,9 +73,6 @@ unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 st.dataframe(playerStats_df)
-st.dataframe(playerStats_df['MP'])
-st.write(type(playerStats_df['MP'].iloc[1]))
-st.write(playerStats_df['MP'].iloc[1].apply(time_to_decimal))
 playerStats_df['MP'] = playerStats_df['MP'].apply(time_to_decimal)
 st.dataframe(playerStats_df)
 
