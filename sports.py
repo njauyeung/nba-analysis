@@ -30,10 +30,12 @@ headerList =[{'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,i
 
 headers = random.choice(headerList)
 
-#EDITING PLAYER STATS
-file_data = st.file_uploader("Import Excel Data", type="csv")
+#DEFINED FUNCTIONS
 
-def upload_file():
+def points_scored(row):
+        return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
+
+def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
                 try:  
@@ -47,27 +49,30 @@ def upload_file():
         else:
                 pass
 
-playerStats = upload_file()
-st.dataframe(playerStats)
-
-'''
-#PLAYER STATS
-def points_scored(row):
-  return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
-
 def get_playerStats(game_date):
-  game_year = game_date.year
-  game_month = game_date.month
-  game_day = game_date.day
-  playerStats = client.player_box_score(day=game_day, month=game_month, year=game_year)
-  playerStats = pd.DataFrame(playerStats)
-  return playerStats
+        game_year = game_date.year
+        game_month = game_date.month
+        game_day = game_date.day
+        playerStats = client.player_box_score(day=game_day, month=game_month, year=game_year)
+        playerStats = pd.DataFrame(playerStats)
+        return playerStats
+
+#UPLOADING FILES
+file_data = st.file_uploader("Import Excel Data", type="csv")
+playerStats = upload_file(file_data)
+
+#FILTERING BY PLAYER
+unique_players = playerStats['Player'].unique()
+selected_player = st.selectbox('Select Player', unique_players)
+playerStats_df = playerStats[playerStats['Player'] == selected_player]
+st.dataframe(playerStats_df)
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
 end_date = datetime.now().date()
 current_date = start_date
 
+'''
 st.write(start_date)
 test_df = get_playerStats(start_date)
 st.dataframe(test_df)
