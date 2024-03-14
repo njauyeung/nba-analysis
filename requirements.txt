@@ -2,7 +2,5 @@ beautifulsoup4
 requests
 pandas
 numpy
-pytz==2018.9
-basketball-reference-web-scraper==4.13.1
 streamlit==1.14.0
 streamlit-option-menu
