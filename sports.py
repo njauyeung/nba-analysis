@@ -113,15 +113,15 @@ stdTRB_min = playerStats_df['TRB/Min'].std()
 
 #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
 if home_or_away == "Home":
-        league_avg_TRB = league_avg_home['TRB'].median()
+        league_avg_trb = league_avg_home['TRB'].median()
         opponent_row = league_avg_home[league_avg_home['Team'] == opponent]
         opponent_trb = opponent_row['TRB'].values[0]
-        opponent_adj = league_avg_home_TRB / opponent_trb
+        opponent_adj = league_avg_trb / opponent_trb
 else:
-        league_avg_TRB = league_avg_away['TRB'].median()
+        league_avg_trb = league_avg_away['TRB'].median()
         opponent_row = league_avg_away[league_avg_away['Team'] == opponent]
         opponent_trb = opponent_row['TRB'].values[0]
-        opponent_adj = league_avg_away_TRB / opponent_trb
+        opponent_adj = league_avg_trb / opponent_trb
 
 st.write(opponent_trb)
 st.write(league_avg_TRB)
