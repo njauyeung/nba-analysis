@@ -18,7 +18,7 @@ def points_scored(row):
   return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
 
 def get_playerStats(game_date):
-  game_year, game_month, game_day = date_string.split('-')
+  game_year, game_month, game_day = game_date.split('-')
   playerStats = pd.DataFrame(client.player_box_scores(day=game_day, month=game_month, year=game_year))
   playerStats['Points Scored'] = playerStats.apply(points_scored, axis=1)
   playerStats['Game Date'] = pd.to_datetime(game_date)
