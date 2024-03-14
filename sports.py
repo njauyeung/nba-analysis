@@ -22,4 +22,4 @@ boxScores['Points Scored'] = boxScores.apply(points_scored, axis=1)
 
 st.dataframe(boxScores)
 boxScores_csv = boxScores.to_csv
-st.download("Download", boxScores_csv)
+st.download_button("Download", boxScores_csv)
