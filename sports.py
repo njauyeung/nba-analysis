@@ -30,6 +30,10 @@ headerList =[{'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,i
 
 headers = random.choice(headerList)
 
+#EDITING PLAYER STATS
+file_data = st.file_uploader("Import Excel Data")
+
+'''
 #PLAYER STATS
 def points_scored(row):
   return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
@@ -38,11 +42,10 @@ def get_playerStats(game_date):
   game_year = game_date.year
   game_month = game_date.month
   game_day = game_date.day
-  playerStats = client.player_box_score(day=game_day, month=game_month, year=game_year))
+  playerStats = client.player_box_score(day=game_day, month=game_month, year=game_year)
   playerStats = pd.DataFrame(playerStats)
   return playerStats
 
-'''
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
 end_date = datetime.now().date()
@@ -81,3 +84,5 @@ if all_playerStats.to_csv(csv_filename, index=False) is not None:
 else:
     st.write("Error: Unable to generate CSV file")
 '''
+
+
