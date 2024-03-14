@@ -36,9 +36,20 @@ def points_scored(row):
         return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
 
 def minutes_played(time_str):
-        minutes, seconds = map(int, time_str.split(':'))
-        minutes = int(minutes)
-        seconds = int(seconds)
+        if time_str is None:
+                return None
+                
+        parts = time_str.split(':')
+        if len(parts) == 3:
+                minutes = int(parts[0])
+                seconds = int(parts[1])
+                milleseconds = int(parts[2])
+        elif len(parts) == 2:
+                minutes = int(parts[0])
+                seconds = int(parts[1])
+        else:
+                return None
+
         total_minutes = minutes + seconds / 60
         return total_minutes
 
