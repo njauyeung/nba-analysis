@@ -14,5 +14,10 @@ import streamlit as st
 ######################################################################################################
 
 #BOX SCORES
+def points_scored(row):
+  return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
+
 boxScores = pd.DataFrame(client.player_box_scores(day=1, month=2, year=2017))
+boxScores['Points Scored'] = boxScores.apply(points_scored, axis=1)
+
 st.dataframe(boxScores)
