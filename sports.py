@@ -37,13 +37,13 @@ dates = []
 all_playerStats = pd.DataFrame()
 
 #RUNNING FOR LOOP
-while current_date.date() <= end_date:
-  dates.append(current_date.date())
+while current_date <= end_date:
+  dates.append(current_date)
   current_date += timedelta(days=1)
 
   try:
     playerStats = get_playerStats(current_date)
-    playerStats['Game Date'] = pd.to_datetime(game_date)
+    playerStats['Game Date'] = current_date
     pd.concat([all_playerStats, playerStats], ignore_index=True)
   except:
     pass
