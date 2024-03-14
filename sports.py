@@ -39,7 +39,7 @@ def get_playerStats(game_date):
   game_day = game_date.day
   playerStatsURL = 'https://www.basketball-reference.com/friv/dailyleaders.fcgi?month=3&day=5&year=2023'
   r = requests.get(url=playerStatsURL, headers=headers)
-  if r.ststus_code ==200:
+  if r.status_code ==200:
     #CONVERT RESPONSE CONTENT TO JSON
     data = r.json()
     playerStats = pd.DataFrame(data)
