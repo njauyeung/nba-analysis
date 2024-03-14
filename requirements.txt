@@ -1,7 +1,6 @@
 requests
 pandas
-notion
 numpy
-tweepy
+basketball_reference_web_scraper
 streamlit==1.14.0
 streamlit-option-menu
