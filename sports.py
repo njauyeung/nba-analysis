@@ -84,7 +84,7 @@ unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 st.dataframe(playerStats_df)
-playerStats_df['MP'] = playerStats_df['MP'].apply(time_to_decimal)
+playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
 st.dataframe(playerStats_df)
 
 #START DATE & END DATE & CURRENT DATE
