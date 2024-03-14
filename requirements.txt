@@ -1,6 +1,6 @@
 requests
 pandas
 numpy
-
+basketball-reference-web-scraper==4.8.0
 streamlit==1.14.0
 streamlit-option-menu
