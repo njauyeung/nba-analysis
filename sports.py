@@ -43,6 +43,8 @@ while current_date.date() <= end_date:
   except:
     pass
 
+st.dataframe(all_playerStats)
+
 #DISPLAYING PLAYER STATS
 all_playerStats['Points Scored'] = all_playerStats.apply(points_scored, axis=1)
 st.dataframe(all_playerStats)
