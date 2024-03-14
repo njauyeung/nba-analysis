@@ -22,31 +22,34 @@ def get_playerStats(game_date):
   playerStats = pd.DataFrame(client.player_box_scores(day=game_day, month=game_month, year=game_year))
   return playerStats
 
-#FOR LOOP FOR START DATE & END DATE
-start_date = datetime(2000, 10, 31)
+#START DATE & END DATE & CURRENT DATE
+start_date = datetime(2024, 3, 7)
 end_date = datetime.now().date()
-
-#DEFINE AN EMPTY LIST TO STORE THE DATES
-dates = []
-
 current_date = start_date
+
+#DEFINE AN EMPTY LIST TO STORE THE DATES & EMPTY DATAFRAME TO STORE PLAYER STATS
+dates = []
+all_playerStats = pd.Dataframe()
+
+#RUNNING FOR LOOP
 while current_date.date() <= end_date:
   dates.append(current_date.date())
   current_date += timedelta(days=1)
 
+  try:
+    playerStats = get_playerStats(current_date)
+    playerStats['Game Date'] = pd.to_datetime(game_date)
+    all_playerStats = pd.concat([all_playerStats, playerStats], ignore_index=True)
+  except:
+    pass
+
 #DISPLAYING PLAYER STATS
-playerStats = get_playerStats("2000-10-30")
-playerStats['Points Scored'] = playerStats.apply(points_scored, axis=1)
-playerStats['Game Date'] = pd.to_datetime(game_date)
-
-
-st.dataframe(playerStats)
-
-
+all_playerStats['Points Scored'] = all_playerStats.apply(points_scored, axis=1)
+st.dataframe(all_playerStats)
 
 #DOWNLOADING THE STATS
 csv_filename = "PlayerStats.csv"
-if playerStats.to_csv(csv_filename, index=False) is not None:
+if all_playerStats.to_csv(csv_filename, index=False) is not None:
     st.download_button("Download", csv_filename)
 else:
     st.write("Error: Unable to generate CSV file")
