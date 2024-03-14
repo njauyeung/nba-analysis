@@ -38,14 +38,24 @@ def get_playerStats(game_date):
   game_month = game_date.month
   game_day = game_date.day
   playerStatsURL = 'https://www.basketball-reference.com/friv/dailyleaders.fcgi?month=3&day=5&year=2023'
-  r = requests.get(url=playerStatsURL, headers=headers)
-  if r.status_code ==200:
-    st.write(r)
+  response = requests.get(url=playerStatsURL, headers=headers)
+  if response.status_code ==200:
+    soup = BeautifulSoup(response.content, 'html.parser')
+    table = soup.find('table', {'class': 'sortable stats_table now_sortable', 'id': 'stats'})
+
+    #CHECK IF TABLE WAS FOUND
+    if table:
+      rows = table.find_all('tr')
+      for row in rows:
+        cells = row.find_all(['th', 'td'])
+        for cell in cells:
+          st.write(cell.text.strip())
+        st.write(r)
     #CONVERT RESPONSE CONTENT TO JSON
     data = r.json()
     playerStats = pd.DataFrame(data)
   else:
-    st.write(f"Error: {r.status_code}")
+    st.write(f"Error: {response.status_code}")
   return playerStats
 
 start_date = datetime(2024, 3, 7).date()
