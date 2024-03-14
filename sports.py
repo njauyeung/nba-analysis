@@ -13,13 +13,18 @@ import streamlit as st
 
 ######################################################################################################
 
-#BOX SCORES
+#PLAYER STATS
 def points_scored(row):
   return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
 
-boxScores = pd.DataFrame(client.player_box_scores(day=1, month=2, year=2017))
-boxScores['Points Scored'] = boxScores.apply(points_scored, axis=1)
+def get_playerStats(game_date):
+  game_year, game_month, game_day = date_string.split('-')
+  playerStats = pd.DataFrame(client.player_box_scores(day=game_day, month=game_month, year=game_year))
+  playerStats['Points Scored'] = playerStats.apply(points_scored, axis=1)
+  playerStats['Game Date'] = pd.to_datetime(game_date)
+  return playerStats
 
-st.dataframe(boxScores)
-boxScores_csv = boxScores.to_csv()
-st.download_button("Download", boxScores_csv)
+playerStats = get_playerStats("2017-02-01")
+st.dataframe(playerStats)
+playerStats_xlsx = playerStats.to_excel("Player Stats")
+st.download_button("Download", playerStats_xlsx)
