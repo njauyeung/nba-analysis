@@ -72,7 +72,7 @@ selected_player = st.selectbox('Select Player', unique_players)
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 st.dataframe(playerStats_df)
 st.dataframe(playerStats_df['MP'])
-st.dataframe(type(playerStats_df['MP'][1]))
+st.dataframe(type(playerStats_df['MP'].iloc[1]))
 playerStats_df['MP'] = playerStats_df['MP'].apply(time_to_decimal)
 st.dataframe(playerStats_df)
 
