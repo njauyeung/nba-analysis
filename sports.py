@@ -73,6 +73,7 @@ playerStats_df = playerStats[playerStats['Player'] == selected_player]
 st.dataframe(playerStats_df)
 st.dataframe(playerStats_df['MP'])
 st.write(type(playerStats_df['MP'].iloc[1]))
+st.write(playerStats_df['MP'].iloc[1].apply(time_to_decimal))
 playerStats_df['MP'] = playerStats_df['MP'].apply(time_to_decimal)
 st.dataframe(playerStats_df)
 
