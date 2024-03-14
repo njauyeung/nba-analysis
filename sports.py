@@ -34,18 +34,18 @@ headers = random.choice(headerList)
 file_data = st.file_uploader("Import Excel Data", type="csv")
 
 def upload_file():
-  if file_data is not None:
-    file_extension = file_data.name.split(".")[-1].lower()
-    try:  
-      if file_extension == "csv":
-        playerStats_df = pd.read_csv(file_data)
-      else:
-        st.error("Unsupported file format")
-    except Exception as e:
-      st.error(f"Error: {e}")
-    return playerStats_df
-  else:
-    pass
+        if file_data is not None:
+                file_extension = file_data.name.split(".")[-1].lower()
+                try:  
+                        if file_extension == "csv":
+                                playerStats_df = pd.read_csv(file_data)
+                        else:
+                                st.error("Unsupported file format")
+                except Exception as e:
+                        st.error(f"Error: {e}")
+                return playerStats_df
+        else:
+                pass
 
 playerStats = upload_file()
 st.dataframe(playerStats)
