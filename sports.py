@@ -24,14 +24,14 @@ def get_playerStats(game_date):
 
 #FOR LOOP FOR START DATE & END DATE
 start_date = datetime(2000, 10, 31)
-end_date = datetime.now()
+end_date = datetime.now().date()
 
 #DEFINE AN EMPTY LIST TO STORE THE DATES
 dates = []
 
 current_date = start_date
-while current_date <= end_date:
-  dates.append(current_date)
+while current_date.date() <= end_date:
+  dates.append(current_date.date())
   current_date += timedelta(days=1)
 
 st.write(dates)
