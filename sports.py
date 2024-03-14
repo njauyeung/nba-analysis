@@ -38,6 +38,7 @@ while current_date.date() <= end_date:
 
   try:
     playerStats = get_playerStats(current_date)
+    st.dataframe(playerStats)
     playerStats['Game Date'] = pd.to_datetime(game_date)
     pd.concat([all_playerStats, playerStats], ignore_index=True)
   except:
