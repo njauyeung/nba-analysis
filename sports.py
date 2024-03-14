@@ -29,7 +29,7 @@ current_date = start_date
 
 #DEFINE AN EMPTY LIST TO STORE THE DATES & EMPTY DATAFRAME TO STORE PLAYER STATS
 dates = []
-all_playerStats = pd.Dataframe()
+all_playerStats = pd.DataFrame()
 
 #RUNNING FOR LOOP
 while current_date.date() <= end_date:
