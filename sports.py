@@ -13,4 +13,6 @@ import streamlit as st
 
 ######################################################################################################
 
-
+boxScores = client.player_box_scores(day=1, month=2, year=2017)
+st.write(type(boxScores))
+st.write(boxScores)
