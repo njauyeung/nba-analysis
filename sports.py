@@ -32,6 +32,10 @@ headers = random.choice(headerList)
 
 #EDITING PLAYER STATS
 file_data = st.file_uploader("Import Excel Data")
+if file_data is not None:
+  playerStats_df = pd.read_csv(file_data)
+
+st.dataframe(playerStats_df)
 
 '''
 #PLAYER STATS
