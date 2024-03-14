@@ -50,9 +50,9 @@ def get_playerStats(game_date):
         cells = row.find_all(['th', 'td'])
         for cell in cells:
           st.write(cell.text.strip())
-        st.write(r)
+        st.write(response)
     #CONVERT RESPONSE CONTENT TO JSON
-    data = r.json()
+    data = response.json()
     playerStats = pd.DataFrame(data)
   else:
     st.write(f"Error: {response.status_code}")
