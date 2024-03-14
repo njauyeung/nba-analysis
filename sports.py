@@ -34,13 +34,15 @@ while current_date.date() <= end_date:
   dates.append(current_date.date())
   current_date += timedelta(days=1)
 
-st.write(dates)
-
 #DISPLAYING PLAYER STATS
-playerStats = get_playerStats("2017-02-01")
+playerStats = get_playerStats("2000-10-30")
 playerStats['Points Scored'] = playerStats.apply(points_scored, axis=1)
 playerStats['Game Date'] = pd.to_datetime(game_date)
+
+
 st.dataframe(playerStats)
+
+
 
 #DOWNLOADING THE STATS
 csv_filename = "PlayerStats.csv"
