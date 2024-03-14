@@ -4,4 +4,3 @@ pandas
 numpy
 streamlit==1.14.0
 streamlit-option-menu
-xlrd>=2.0.1
