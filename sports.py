@@ -94,10 +94,12 @@ league_avg_home = upload_file(avg_home)
 #FILTERING BY PLAYER
 unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
+team = st.selectbox("Team", nba_teams)
+trb_odds = st.text_input("TRB Odds")
+
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
 playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
-
 
 #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
 foul_out_per = foul_out_per(playerStats_df, 'PF')
@@ -114,10 +116,6 @@ league_avg_TRB = statistics.median([league_avg_home_TRB, league_avg_away_TRB])
 st.dataframe(playerStats_df)
 st.dataframe(league_avg_away)
 st.dataframe(league_avg_home)
-
-team = st.select_box("Team", nba_teams)
-trb_odds = st.text_input("TRB Odds")
-
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
