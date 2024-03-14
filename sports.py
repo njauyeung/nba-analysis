@@ -27,6 +27,9 @@ start_date = datetime(2024, 3, 7)
 end_date = datetime.now().date()
 current_date = start_date
 
+test_df = get_playerStats(start_date)
+st.dataframe(test_df)
+
 #DEFINE AN EMPTY LIST TO STORE THE DATES & EMPTY DATAFRAME TO STORE PLAYER STATS
 dates = []
 all_playerStats = pd.DataFrame()
@@ -38,7 +41,6 @@ while current_date.date() <= end_date:
 
   try:
     playerStats = get_playerStats(current_date)
-    st.dataframe(playerStats)
     playerStats['Game Date'] = pd.to_datetime(game_date)
     pd.concat([all_playerStats, playerStats], ignore_index=True)
   except:
