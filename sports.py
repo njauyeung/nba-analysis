@@ -23,7 +23,7 @@ def get_playerStats(game_date):
   return playerStats
 
 #START DATE & END DATE & CURRENT DATE
-start_date = datetime(2024, 3, 7).date()
+start_date = date(2024, 3, 7)
 end_date = datetime.now().date()
 current_date = start_date
 
