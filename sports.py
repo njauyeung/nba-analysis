@@ -124,7 +124,7 @@ else:
         opponent_adj = league_avg_trb / opponent_trb
 
 st.write(opponent_trb)
-st.write(league_avg_TRB)
+st.write(league_avg_trb)
 st.write(opponent_adj)
 st.dataframe(playerStats_df)
 st.dataframe(league_avg_away)
