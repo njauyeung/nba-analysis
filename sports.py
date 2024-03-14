@@ -31,11 +31,20 @@ headerList =[{'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,i
 headers = random.choice(headerList)
 
 #EDITING PLAYER STATS
-file_data = st.file_uploader("Import Excel Data")
+file_data = st.file_uploader("Import Excel Data", type=["xls", "xlsx", "csv"])
 if file_data is not None:
-  playerStats_df = pd.read_csv(file_data)
+  file_extension = file_data.name.split(".")[-1].lower()
+  try:  
+    if file_extension in ["xls", "xlsx"]:
+      playerStats_df = pd.read_excel(file_data)
+    elif file_extension == "csv":
+      playerStats_df = pd.read_csv(file_data)
+    else:
+      st.error("Unsupported file format")
+  except Exception as e:
+    st.error(f"Error: {e}")
 
-st.dataframe(playerStats_df)
+  st.dataframe(playerStats_df)
 
 '''
 #PLAYER STATS
