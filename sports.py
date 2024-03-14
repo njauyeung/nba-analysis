@@ -24,7 +24,10 @@ def get_playerStats(game_date):
   playerStats['Game Date'] = pd.to_datetime(game_date)
   return playerStats
 
+#DISPLAY
 playerStats = get_playerStats("2017-02-01")
 st.dataframe(playerStats)
-playerStats_xlsx = playerStats.to_excel("Player Stats")
-st.download_button("Download", playerStats_xlsx)
+
+#DOWNLOADING THE STATS
+playerStats_csv = playerStats.to_csv("Player Stats")
+st.download_button("Download", playerStats_csv)
