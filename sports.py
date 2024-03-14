@@ -1,3 +1,4 @@
+from basketball_reference_web_scraper import client
 from datetime import datetime, timezone
 import datetime as dt
 import pandas as pd
