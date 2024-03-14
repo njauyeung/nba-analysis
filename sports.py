@@ -83,8 +83,10 @@ playerStats = upload_file(file_data)
 unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
-st.dataframe(playerStats_df)
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
+
+#TOTAL REBOUNDS PREDICTION
+playerStats_df['REB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
 st.dataframe(playerStats_df)
 
 #START DATE & END DATE & CURRENT DATE
