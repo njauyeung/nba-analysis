@@ -36,8 +36,8 @@ def points_scored(row):
         return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
 
 def minutes_played(time_str):
-        minutes, seconds, milleseconds = map(int, time_str.split(':'))
-        total_minutes = minutes + seconds / 60 + milleseconds / 1000
+        minutes, seconds = map(int, time_str.split(':'))
+        total_minutes = minutes + seconds / 60
         return total_minutes
 
 def upload_file(file_data):
@@ -70,9 +70,8 @@ playerStats = upload_file(file_data)
 unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
-st.dataframe(playerStats_df)
-
 playerStats_df['Min_Played'] = playerStats_df['MP'].apply(time_to_decimal)
+st.dataframe(playerStats_df)
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
