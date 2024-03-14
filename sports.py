@@ -37,10 +37,17 @@ def get_playerStats(game_date):
   game_year = game_date.year
   game_month = game_date.month
   game_day = game_date.day
-  playerStats = pd.DataFrame(client.player_box_scores(day=game_day, month=game_month, year=game_year))
+  playerStatsURL = 'https://www.basketball-reference.com/friv/dailyleaders.fcgi?month=3&day=5&year=2023'
+  r = requests.get(url=playerStatsURL, headers=headers)
+  if r.ststus_code ==200:
+    #CONVERT RESPONSE CONTENT TO JSON
+    data = r.json()
+    playerStats = pd.DataFrame(data)
+  else:
+    st.write(f"Error: {r.status_code}")
   return playerStats
 
-
+st.dataframe(playerStats)
 
 '''
 #START DATE & END DATE & CURRENT DATE
