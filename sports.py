@@ -36,7 +36,7 @@ if file_data is not None:
   file_extension = file_data.name.split(".")[-1].lower()
   try:  
     if file_extension in ["xls", "xlsx"]:
-      playerStats_df = pd.read_excel(file_data)
+      playerStats_df = pd.read_excel(file_data, engine='xlrd')
     elif file_extension == "csv":
       playerStats_df = pd.read_csv(file_data)
     else:
