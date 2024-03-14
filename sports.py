@@ -13,6 +13,22 @@ import streamlit as st
 
 ######################################################################################################
 
+#HEADERS & AUTHENTICATION
+headerList =[{'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
+        'accept-encoding': 'gzip, deflate, br',
+        'accept-language': 'en-US,en;q=0.8',
+        'upgrade-insecure-requests': '1',
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36'},
+             
+          {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+              'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+              'Accept-Charset': 'ISO-8859-1,utf-8;q=0.7,*;q=0.3',
+              'Accept-Encoding': 'none',
+              'Accept-Language': 'en-US,en;q=0.8',
+              'Connection': 'keep-alive'}]
+
+headers = random.choice(headerList)
+
 #PLAYER STATS
 def points_scored(row):
   return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
@@ -24,6 +40,9 @@ def get_playerStats(game_date):
   playerStats = pd.DataFrame(client.player_box_scores(day=game_day, month=game_month, year=game_year))
   return playerStats
 
+
+
+'''
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
 end_date = datetime.now().date()
@@ -61,3 +80,4 @@ if all_playerStats.to_csv(csv_filename, index=False) is not None:
     st.download_button("Download", csv_filename)
 else:
     st.write("Error: Unable to generate CSV file")
+'''
