@@ -174,8 +174,9 @@ st.write(f"TRB Median: {trb_median}")
 st.write(f"Min Median: {min_median}")
 
 count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
+count_below_threshold = np.count_nonzero(opponent_adj_array <= trb_props)
 over_per = count_above_threshold / num_simulations
-under_per = (1 - count_above_threshold) / num_simulations
+under_per = count_below_threshold / num_simulations
 
 opponent_adj_df = pd.DataFrame(opponent_adj_array)
 
