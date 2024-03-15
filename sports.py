@@ -103,7 +103,7 @@ playerStats_df = playerStats[playerStats['Player'] == selected_player]
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
 playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
 
-
+st.dataframe(playerStats_df)
 
 #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
 foul_out_per = foul_out_per(playerStats_df, 'PF')
@@ -125,7 +125,6 @@ medianTRB_min = playerStats_df['TRB/Min'].median()
 stdTRB_min = playerStats_df['TRB/Min'].std()
 
 
-
 #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
 if home_or_away == "Home":
         league_avg_trb = league_avg_home['TRB'].median()
@@ -137,6 +136,7 @@ else:
         opponent_row = league_avg_away[league_avg_away['Team'] == opponent]
         opponent_trb = opponent_row['TRB'].values[0]
         opponent_adj = league_avg_trb / opponent_trb
+
 
 #MONTE CARLO SIMULATION FOR TRB
 weight_last3 = 0.64
@@ -176,8 +176,7 @@ st.write(f"TRB Median: {trb_median}")
 st.write(f"Min Median: {min_median}")
 st.write(f"Over %: {over_per}")
 st.write(f"Under %: {under_per}")
-st.write(opponent_adj_array)
-st.dataframe(playerStats_df)
+st.write(f"Array: {opponent_adj_array}")
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
