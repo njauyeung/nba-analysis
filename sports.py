@@ -1,4 +1,3 @@
-from basketball_reference_web_scraper import client
 from nba_teams import nba_teams
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
