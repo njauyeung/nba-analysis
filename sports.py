@@ -111,8 +111,6 @@ playerStats_df = playerStats[playerStats['Player'] == selected_player]
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
 playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
 
-st.dataframe(playerStats_df)
-
 ######################################################################################################
 
 #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
@@ -177,16 +175,12 @@ combined_array = minutes_array * trb_min_array
 opponent_adj_array = opponent_adj * combined_array
 trb_median = np.median(opponent_adj_array)
 min_median = np.median(minutes_array)
-st.write(f"TRB Median: {round(trb_median,4)}")
-st.write(f"Min Median: {round(min_median,4)}")
 
 count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
 count_below_threshold = np.count_nonzero(opponent_adj_array <= trb_props)
 over_per = count_above_threshold / num_simulations
 under_per = count_below_threshold / num_simulations
 
-st.write(f"Over %: {round(over_per*100,4)}%")
-st.write(f"Under %: {round(under_per*100,4)}%")
 
 #EXPECTED VALUE OF BETS - Converting Over Odds
 if over_line > 0:
@@ -216,8 +210,16 @@ under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
 #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
 
-st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
-st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
+with st.expander('Player Table'):
+        st.dataframe(playerStats_df)
+
+with st.expander('Results'):
+        st.write(f"TRB Median: {round(trb_median,4)}")
+        st.write(f"Min Median: {round(min_median,4)}")
+        st.write(f"Over %: {round(over_per*100,4)}%")
+        st.write(f"Under %: {round(under_per*100,4)}%")
+        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
+        st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
 
 ######################################################################################################
 
