@@ -170,7 +170,6 @@ combined_array = minutes_array * trb_min_array
 opponent_adj_array = opponent_adj * combined_array
 trb_median = np.median(opponent_adj_array)
 min_median = np.median(minutes_array)
-st.write(f"Array: {opponent_adj_array}")
 st.write(f"TRB Median: {trb_median}")
 st.write(f"Min Median: {min_median}")
 
@@ -178,8 +177,11 @@ count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
 over_per = count_above_threshold / num_simulations
 under_per = (1 - count_above_threshold) / num_simulations
 
+opponent_adj_df = pd.DataFrame(opponent_adj_array)
+
 st.write(f"Over %: {over_per}")
 st.write(f"Under %: {under_per}")
+st.dataframe(opponent_adj_df)
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
