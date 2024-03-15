@@ -180,8 +180,8 @@ under_per = count_below_threshold / num_simulations
 
 opponent_adj_df = pd.DataFrame(opponent_adj_array)
 
-st.write(f"Over %: {over_per}")
-st.write(f"Under %: {under_per}")
+st.write(f"Over %: {over_per*100}%")
+st.write(f"Under %: {under_per*100}%")
 st.dataframe(opponent_adj_df)
 
 #START DATE & END DATE & CURRENT DATE
