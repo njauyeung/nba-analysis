@@ -177,16 +177,16 @@ combined_array = minutes_array * trb_min_array
 opponent_adj_array = opponent_adj * combined_array
 trb_median = np.median(opponent_adj_array)
 min_median = np.median(minutes_array)
-st.write(f"TRB Median: {trb_median}")
-st.write(f"Min Median: {min_median}")
+st.write(f"TRB Median: {round(trb_median,4)}")
+st.write(f"Min Median: {round(min_median,4)}")
 
 count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
 count_below_threshold = np.count_nonzero(opponent_adj_array <= trb_props)
 over_per = count_above_threshold / num_simulations
 under_per = count_below_threshold / num_simulations
 
-st.write(f"Over %: {over_per*100}%")
-st.write(f"Under %: {under_per*100}%")
+st.write(f"Over %: {round(over_per*100,4)}%")
+st.write(f"Under %: {round(under_per*100,4)}%")
 
 #EXPECTED VALUE OF BETS - Converting Over Odds
 if over_line > 0:
@@ -200,10 +200,8 @@ else:
 kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
 over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
 
-st.write(f"Kelly Criterion Over: {kelly_criterion_over}")
-st.write(f"Over Expected Value ($10): {over_expected_value}")
-
-st.divider()
+st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
+st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
 
 #EXPECTED VALUE OF BETS - Converting Under Odds
 if under_line > 0:
@@ -218,8 +216,8 @@ under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
 #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
 
-st.write(f"Kelly Criterion Under: {kelly_criterion_under}")
-st.write(f"Under Expected Value ($10): {under_expected_value}")
+st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
+st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
 
 ######################################################################################################
 
