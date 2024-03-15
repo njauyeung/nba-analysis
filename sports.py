@@ -97,6 +97,7 @@ unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 opponent = st.selectbox("Opponent", nba_teams)
 home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
+num_simulations = int(st.text_input("Number of Simulations", value="1000"))
 try:
         trb_props = float(st.text_input("Player Prop Line", value="10"))
 except:
@@ -143,7 +144,6 @@ else:
 
 #MONTE CARLO SIMULATION FOR TRB
 weight_last3 = 0.64
-num_simulations = 1000
 
 #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
 minutes_simulations = np.random.normal(loc=median_min, scale=std_min, size=num_simulations)
