@@ -85,9 +85,10 @@ def get_playerStats(game_date):
 ######################################################################################################
 
 #UPLOADING FILES
-players = st.file_uploader("Player Stats", type="csv")
-avg_away = st.file_uploader("League Averages Away", type="csv")
-avg_home = st.file_uploader("League Averages Home", type="csv")
+with st.expander('Upload Files'):
+        players = st.file_uploader("Player Stats", type="csv")
+        avg_away = st.file_uploader("League Averages Away", type="csv")
+        avg_home = st.file_uploader("League Averages Home", type="csv")
 
 #FILTERING BY PLAYER
 playerStats = upload_file(players)
@@ -95,17 +96,20 @@ league_avg_away = upload_file(avg_away)
 league_avg_home = upload_file(avg_home)
 unique_players = playerStats['Player'].unique()
 
+######################################################################################################
+
 #INPUTS
-selected_player = st.selectbox('Select Player', unique_players)
-opponent = st.selectbox("Opponent", nba_teams)
-home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
-num_simulations = int(st.number_input("Number of Simulations", min_value=1000, max_value=1000000))
-over_line = int(st.number_input("Over Odds", value=100))
-under_line = int(st.number_input("Under Odds", value=100))
-try:
-        trb_props = float(st.text_input("Player Prop Line", value="10"))
-except:
-        st.error('Player Prop Inputted Invalid')
+with st.expander('Inputs'):
+        selected_player = st.selectbox('Select Player', unique_players)
+        opponent = st.selectbox("Opponent", nba_teams)
+        home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
+        num_simulations = int(st.number_input("Number of Simulations", min_value=1000, max_value=1000000))
+        over_line = int(st.number_input("Over Odds", value=100))
+        under_line = int(st.number_input("Under Odds", value=100))
+        try:
+                trb_props = float(st.text_input("Player Prop Line", value="10"))
+        except:
+                st.error('Player Prop Inputted Invalid')
 
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
@@ -222,44 +226,45 @@ with st.expander('Results'):
 
 ######################################################################################################
 
-#START DATE & END DATE & CURRENT DATE
-start_date = datetime(2024, 3, 7).date()
-end_date = datetime.now().date()
-current_date = start_date
-
-'''
-st.write(start_date)
-test_df = get_playerStats(start_date)
-st.dataframe(test_df)
-
-#DEFINE AN EMPTY LIST TO STORE THE DATES & EMPTY DATAFRAME TO STORE PLAYER STATS
-dates = []
-all_playerStats = pd.DataFrame()
-
-#RUNNING FOR LOOP
-while current_date <= end_date:
-  dates.append(current_date)
-  current_date += timedelta(days=1)
-
-  try:
-    playerStats = get_playerStats(current_date)
-    playerStats['Game Date'] = current_date
-    pd.concat([all_playerStats, playerStats], ignore_index=True)
-  except:
-    pass
-
-st.dataframe(all_playerStats)
-
-#DISPLAYING PLAYER STATS
-all_playerStats['Points Scored'] = all_playerStats.apply(points_scored, axis=1)
-st.dataframe(all_playerStats)
-
-#DOWNLOADING THE STATS
-csv_filename = "PlayerStats.csv"
-if all_playerStats.to_csv(csv_filename, index=False) is not None:
-    st.download_button("Download", csv_filename)
-else:
-    st.write("Error: Unable to generate CSV file")
-'''
+with st.expander('Extra Code'):
+        '''
+        #START DATE & END DATE & CURRENT DATE
+        start_date = datetime(2024, 3, 7).date()
+        end_date = datetime.now().date()
+        current_date = start_date
+        
+        st.write(start_date)
+        test_df = get_playerStats(start_date)
+        st.dataframe(test_df)
+        
+        #DEFINE AN EMPTY LIST TO STORE THE DATES & EMPTY DATAFRAME TO STORE PLAYER STATS
+        dates = []
+        all_playerStats = pd.DataFrame()
+        
+        #RUNNING FOR LOOP
+        while current_date <= end_date:
+          dates.append(current_date)
+          current_date += timedelta(days=1)
+        
+          try:
+            playerStats = get_playerStats(current_date)
+            playerStats['Game Date'] = current_date
+            pd.concat([all_playerStats, playerStats], ignore_index=True)
+          except:
+            pass
+        
+        st.dataframe(all_playerStats)
+        
+        #DISPLAYING PLAYER STATS
+        all_playerStats['Points Scored'] = all_playerStats.apply(points_scored, axis=1)
+        st.dataframe(all_playerStats)
+        
+        #DOWNLOADING THE STATS
+        csv_filename = "PlayerStats.csv"
+        if all_playerStats.to_csv(csv_filename, index=False) is not None:
+            st.download_button("Download", csv_filename)
+        else:
+            st.write("Error: Unable to generate CSV file")
+        '''
 
 
