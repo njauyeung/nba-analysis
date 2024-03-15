@@ -97,7 +97,10 @@ unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 opponent = st.selectbox("Opponent", nba_teams)
 home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
-trb_props = st.text_input("Player Prop Line")
+try:
+        trb_props = float(st.text_input("Player Prop Line", value="10"))
+except:
+        st.error('Player Prop Inputted Invalid')
 
 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
