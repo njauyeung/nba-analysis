@@ -100,7 +100,7 @@ unique_players = playerStats['Player'].unique()
 
 #INPUTS
 with st.expander('Inputs'):
-        num_simulations = int(st.number_input("Number of Simulations", min_value=1000, max_value=1000000))
+        num_simulations = int(st.number_input("Number of Simulations", min_value=1000000, max_value=1000000))
         selected_player = st.selectbox('Select Player', unique_players)
         opponent = st.selectbox("Opponent", nba_teams)
         home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
