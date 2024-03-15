@@ -194,9 +194,6 @@ else:
 kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
 over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
 
-st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
-st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
-
 #EXPECTED VALUE OF BETS - Converting Under Odds
 if under_line > 0:
         ul_decimal_odds = (under_line/100)+1
@@ -218,6 +215,8 @@ with st.expander('Results'):
         st.write(f"Min Median: {round(min_median,4)}")
         st.write(f"Over %: {round(over_per*100,4)}%")
         st.write(f"Under %: {round(under_per*100,4)}%")
+        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
+        st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
         st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
         st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
 
