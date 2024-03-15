@@ -32,7 +32,6 @@ headerList =[{'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,i
 headers = random.choice(headerList)
 
 #DEFINED FUNCTIONS
-
 def points_scored(row):
         return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
 
@@ -96,7 +95,7 @@ unique_players = playerStats['Player'].unique()
 selected_player = st.selectbox('Select Player', unique_players)
 opponent = st.selectbox("Opponent", nba_teams)
 home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
-num_simulations = int(st.number_input("Number of Simulations", min_value="1000", max_value="1000000"))
+num_simulations = int(st.number_input("Number of Simulations", min_value=1000, max_value=1000000))
 try:
         trb_props = float(st.text_input("Player Prop Line", value="10"))
 except:
