@@ -31,6 +31,8 @@ headerList =[{'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,i
 
 headers = random.choice(headerList)
 
+######################################################################################################
+
 #DEFINED FUNCTIONS
 def points_scored(row):
         return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
@@ -80,6 +82,8 @@ def get_playerStats(game_date):
         playerStats = pd.DataFrame(playerStats)
         return playerStats
 
+######################################################################################################
+
 #UPLOADING FILES
 players = st.file_uploader("Player Stats", type="csv")
 avg_away = st.file_uploader("League Averages Away", type="csv")
@@ -96,6 +100,8 @@ selected_player = st.selectbox('Select Player', unique_players)
 opponent = st.selectbox("Opponent", nba_teams)
 home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
 num_simulations = int(st.number_input("Number of Simulations", min_value=1000, max_value=1000000))
+over_line = int(st.number_input("Over Odds", value=100))
+under_line = int(st.number_input("Under Odds", value=100))
 try:
         trb_props = float(st.text_input("Player Prop Line", value="10"))
 except:
@@ -106,6 +112,8 @@ playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
 playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
 
 st.dataframe(playerStats_df)
+
+######################################################################################################
 
 #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
 foul_out_per = foul_out_per(playerStats_df, 'PF')
@@ -139,6 +147,7 @@ else:
         opponent_trb = opponent_row['TRB'].values[0]
         opponent_adj = league_avg_trb / opponent_trb
 
+######################################################################################################
 
 #MONTE CARLO SIMULATION FOR TRB
 weight_last3 = 0.64
@@ -179,7 +188,39 @@ under_per = count_below_threshold / num_simulations
 st.write(f"Over %: {over_per*100}%")
 st.write(f"Under %: {under_per*100}%")
 
-opponent_adj_df = pd.DataFrame(opponent_adj_array, columns=['TRB'])
+#EXPECTED VALUE OF BETS - Converting Over Odds
+if over_line > 0:
+        ol_decimal_odds = (over_line/100)+1
+elif over_line < 0:
+        ol_decimal_odds = (100/abs(over_line))+1
+else:
+        st.error('Odds Invalid')
+
+#KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
+kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
+over_expected_value = (over_per * ol_decimal_odds) - (under_per * kelly_criterion_over)
+
+st.write(f"Kelly Criterion Over: {kelly_criterion_over}")
+st.write(f"Over Expected Value: {over_expected_value}")
+
+#EXPECTED VALUE OF BETS - Converting Under Odds
+if under_line > 0:
+        ul_decimal_odds = (under_line/100)+1
+elif under_line < 0:
+        ul_decimal_odds = (100/abs(under_line))+1
+else:
+        st.error('Odds Invalid')
+
+#KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
+kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
+under_expected_value = (under_per * ul_decimal_odds * kelly_criterion_under) - (over_per * kelly_criterion_under)
+
+st.write(f"Kelly Criterion Under: {kelly_criterion_under}")
+st.write(f"Under Expected Value: {under_expected_value}")
+
+st.divider()
+
+######################################################################################################
 
 #START DATE & END DATE & CURRENT DATE
 start_date = datetime(2024, 3, 7).date()
