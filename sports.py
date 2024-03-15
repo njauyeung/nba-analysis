@@ -164,17 +164,17 @@ trb_min_array = np.array(trb_min_weighted_simulations)
 combined_array = minutes_array * trb_min_array
 
 #MONTE CARLO SIMULATION - Final Figures
-st.write(f"Array: {opponent_adj_array}")
 opponent_adj_array = opponent_adj * combined_array
 trb_median = np.median(opponent_adj_array)
 min_median = np.median(minutes_array)
+st.write(f"Array: {opponent_adj_array}")
+st.write(f"TRB Median: {trb_median}")
+st.write(f"Min Median: {min_median}")
 
 count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
 over_per = count_above_threshold / num_simulations
 under_per = (1 - count_above_threshold) / num_simulations
 
-st.write(f"TRB Median: {trb_median}")
-st.write(f"Min Median: {min_median}")
 st.write(f"Over %: {over_per}")
 st.write(f"Under %: {under_per}")
 
