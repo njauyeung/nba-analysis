@@ -178,7 +178,7 @@ count_below_threshold = np.count_nonzero(opponent_adj_array <= trb_props)
 over_per = count_above_threshold / num_simulations
 under_per = count_below_threshold / num_simulations
 
-opponent_adj_df = pd.DataFrame(opponent_adj_array)
+opponent_adj_df = pd.DataFrame(opponent_adj_array, columns=['TRB'])
 
 st.write(f"Over %: {over_per*100}%")
 st.write(f"Under %: {under_per*100}%")
