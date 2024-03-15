@@ -198,10 +198,12 @@ else:
 
 #KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
 kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
-over_expected_value = (over_per * ol_decimal_odds) - (under_per * kelly_criterion_over)
+over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
 
 st.write(f"Kelly Criterion Over: {kelly_criterion_over}")
-st.write(f"Over Expected Value: {over_expected_value}")
+st.write(f"Over Expected Value ($10): {over_expected_value}")
+
+st.divider()
 
 #EXPECTED VALUE OF BETS - Converting Under Odds
 if under_line > 0:
@@ -211,14 +213,13 @@ elif under_line < 0:
 else:
         st.error('Odds Invalid')
 
+under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
+
 #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
-under_expected_value = (under_per * ul_decimal_odds * kelly_criterion_under) - (over_per * kelly_criterion_under)
 
 st.write(f"Kelly Criterion Under: {kelly_criterion_under}")
-st.write(f"Under Expected Value: {under_expected_value}")
-
-st.divider()
+st.write(f"Under Expected Value ($10): {under_expected_value}")
 
 ######################################################################################################
 
