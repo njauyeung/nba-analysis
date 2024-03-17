@@ -95,136 +95,141 @@ with st.expander('Upload Files'):
 playerStats = upload_file(players)
 league_avg_away = upload_file(avg_away)
 league_avg_home = upload_file(avg_home)
-unique_players = playerStats['Player'].unique()
 
-######################################################################################################
+try:
+        unique_players = playerStats['Player'].unique()
+        
+        ######################################################################################################
+        
+        #INPUTS
+        with st.expander('Inputs'):
+                player_prop = st.selectbox("Player Prop", props)
+                num_simulations = int(st.number_input("Number of Simulations", min_value=1000000, max_value=1000000))
+                selected_player = st.selectbox('Select Player', unique_players)
+                opponent = st.selectbox("Opponent", nba_teams)
+                home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
+                over_line = int(st.number_input("Over Odds", value=100))
+                under_line = int(st.number_input("Under Odds", value=100))
+                try:
+                        trb_props = float(st.text_input("Player Prop Line", value="10"))
+                except:
+                        st.error('Player Prop Inputted Invalid')
+        
+        playerStats_df = playerStats[playerStats['Player'] == selected_player]
+        playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
+        playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
+        
+        ######################################################################################################
+        
+        #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
+        foul_out_per = foul_out_per(playerStats_df, 'PF')
+        
+        #MEDIAN MINUTES LAST 3 GAMES
+        last_three_median_min = playerStats_df['MP'][-3:].median()
+        last_three_std_min = playerStats_df['MP'][-3:].std()
+        
+        #MEDIAN TRB/MIN LAST 3 GAMES
+        last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
+        last_three_stdTRB_min = playerStats_df['TRB/Min'][-3:].std()
+        
+        #MEDIAN MINUTES & STD DEVIATION
+        median_min = playerStats_df['MP'].median()
+        std_min = playerStats_df['MP'].std()
+        
+        #MEDIAN TRB/MIN & STD DEVIATION
+        medianTRB_min = playerStats_df['TRB/Min'].median()
+        stdTRB_min = playerStats_df['TRB/Min'].std()
+        
+        
+        #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
+        if home_or_away == "Home":
+                league_avg_trb = league_avg_home['TRB'].median()
+                opponent_row = league_avg_home[league_avg_home['Team'] == opponent]
+                opponent_trb = opponent_row['TRB'].values[0]
+                opponent_adj = league_avg_trb / opponent_trb
+        else:
+                league_avg_trb = league_avg_away['TRB'].median()
+                opponent_row = league_avg_away[league_avg_away['Team'] == opponent]
+                opponent_trb = opponent_row['TRB'].values[0]
+                opponent_adj = league_avg_trb / opponent_trb
+        
+        ######################################################################################################
+        
+        #MONTE CARLO SIMULATION FOR TRB
+        weight_last3 = 0.64
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
+        minutes_simulations = np.random.normal(loc=median_min, scale=std_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD
+        trb_min_simulations = np.random.normal(loc=medianTRB_min, scale=stdTRB_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
+        minutes_last3_simulations = np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD of Last 3 Games
+        trb_min_last3_simulations = np.random.normal(loc=last_three_medianTRB_min, scale=last_three_stdTRB_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Weighted Average of Minutes & TRB/Min w/ Foul Out Per
+        minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
+        trb_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * trb_min_simulations + weight_last3 * trb_min_last3_simulations)
+        
+        #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
+        minutes_array = np.array(minutes_weighted_simulations)
+        trb_min_array = np.array(trb_min_weighted_simulations)
+        combined_array = minutes_array * trb_min_array
+        
+        #MONTE CARLO SIMULATION - Final Figures
+        opponent_adj_array = opponent_adj * combined_array
+        trb_median = np.median(opponent_adj_array)
+        min_median = np.median(minutes_array)
+        
+        count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
+        count_below_threshold = np.count_nonzero(opponent_adj_array <= trb_props)
+        over_per = count_above_threshold / num_simulations
+        under_per = count_below_threshold / num_simulations
+        
+        
+        #EXPECTED VALUE OF BETS - Converting Over Odds
+        if over_line > 0:
+                ol_decimal_odds = (over_line/100)+1
+        elif over_line < 0:
+                ol_decimal_odds = (100/abs(over_line))+1
+        else:
+                st.error('Odds Invalid')
+        
+        #KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
+        kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
+        over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
+        
+        #EXPECTED VALUE OF BETS - Converting Under Odds
+        if under_line > 0:
+                ul_decimal_odds = (under_line/100)+1
+        elif under_line < 0:
+                ul_decimal_odds = (100/abs(under_line))+1
+        else:
+                st.error('Odds Invalid')
+        
+        under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
+        
+        #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
+        kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
+        
+        with st.expander('Player Table'):
+                st.dataframe(playerStats_df)
+        
+        with st.expander('Results'):
+                st.write(f"TRB Median: {round(trb_median,4)}")
+                st.write(f"Min Median: {round(min_median,4)}")
+                st.write(f"Over %: {round(over_per*100,4)}%")
+                st.write(f"Under %: {round(under_per*100,4)}%")
+                st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
+                st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
+                st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
+                st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
 
-#INPUTS
-with st.expander('Inputs'):
-        player_prop = st.selectbox("Player Prop", props)
-        num_simulations = int(st.number_input("Number of Simulations", min_value=1000000, max_value=1000000))
-        selected_player = st.selectbox('Select Player', unique_players)
-        opponent = st.selectbox("Opponent", nba_teams)
-        home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
-        over_line = int(st.number_input("Over Odds", value=100))
-        under_line = int(st.number_input("Under Odds", value=100))
-        try:
-                trb_props = float(st.text_input("Player Prop Line", value="10"))
-        except:
-                st.error('Player Prop Inputted Invalid')
-
-playerStats_df = playerStats[playerStats['Player'] == selected_player]
-playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
-playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
-
-######################################################################################################
-
-#TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
-foul_out_per = foul_out_per(playerStats_df, 'PF')
-
-#MEDIAN MINUTES LAST 3 GAMES
-last_three_median_min = playerStats_df['MP'][-3:].median()
-last_three_std_min = playerStats_df['MP'][-3:].std()
-
-#MEDIAN TRB/MIN LAST 3 GAMES
-last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
-last_three_stdTRB_min = playerStats_df['TRB/Min'][-3:].std()
-
-#MEDIAN MINUTES & STD DEVIATION
-median_min = playerStats_df['MP'].median()
-std_min = playerStats_df['MP'].std()
-
-#MEDIAN TRB/MIN & STD DEVIATION
-medianTRB_min = playerStats_df['TRB/Min'].median()
-stdTRB_min = playerStats_df['TRB/Min'].std()
-
-
-#TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
-if home_or_away == "Home":
-        league_avg_trb = league_avg_home['TRB'].median()
-        opponent_row = league_avg_home[league_avg_home['Team'] == opponent]
-        opponent_trb = opponent_row['TRB'].values[0]
-        opponent_adj = league_avg_trb / opponent_trb
-else:
-        league_avg_trb = league_avg_away['TRB'].median()
-        opponent_row = league_avg_away[league_avg_away['Team'] == opponent]
-        opponent_trb = opponent_row['TRB'].values[0]
-        opponent_adj = league_avg_trb / opponent_trb
-
-######################################################################################################
-
-#MONTE CARLO SIMULATION FOR TRB
-weight_last3 = 0.64
-
-#MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
-minutes_simulations = np.random.normal(loc=median_min, scale=std_min, size=num_simulations)
-
-#MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD
-trb_min_simulations = np.random.normal(loc=medianTRB_min, scale=stdTRB_min, size=num_simulations)
-
-#MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
-minutes_last3_simulations = np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations)
-
-#MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD of Last 3 Games
-trb_min_last3_simulations = np.random.normal(loc=last_three_medianTRB_min, scale=last_three_stdTRB_min, size=num_simulations)
-
-#MONTE CARLO SIMULATION - Weighted Average of Minutes & TRB/Min w/ Foul Out Per
-minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
-trb_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * trb_min_simulations + weight_last3 * trb_min_last3_simulations)
-
-#MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
-minutes_array = np.array(minutes_weighted_simulations)
-trb_min_array = np.array(trb_min_weighted_simulations)
-combined_array = minutes_array * trb_min_array
-
-#MONTE CARLO SIMULATION - Final Figures
-opponent_adj_array = opponent_adj * combined_array
-trb_median = np.median(opponent_adj_array)
-min_median = np.median(minutes_array)
-
-count_above_threshold = np.count_nonzero(opponent_adj_array > trb_props)
-count_below_threshold = np.count_nonzero(opponent_adj_array <= trb_props)
-over_per = count_above_threshold / num_simulations
-under_per = count_below_threshold / num_simulations
-
-
-#EXPECTED VALUE OF BETS - Converting Over Odds
-if over_line > 0:
-        ol_decimal_odds = (over_line/100)+1
-elif over_line < 0:
-        ol_decimal_odds = (100/abs(over_line))+1
-else:
-        st.error('Odds Invalid')
-
-#KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
-kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
-over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
-
-#EXPECTED VALUE OF BETS - Converting Under Odds
-if under_line > 0:
-        ul_decimal_odds = (under_line/100)+1
-elif under_line < 0:
-        ul_decimal_odds = (100/abs(under_line))+1
-else:
-        st.error('Odds Invalid')
-
-under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
-
-#KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
-kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
-
-with st.expander('Player Table'):
-        st.dataframe(playerStats_df)
-
-with st.expander('Results'):
-        st.write(f"TRB Median: {round(trb_median,4)}")
-        st.write(f"Min Median: {round(min_median,4)}")
-        st.write(f"Over %: {round(over_per*100,4)}%")
-        st.write(f"Under %: {round(under_per*100,4)}%")
-        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
-        st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
-        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
-        st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
+except TypeError as e:
+        st.error(f"Upload Files: {e}")
 
 ######################################################################################################
 
