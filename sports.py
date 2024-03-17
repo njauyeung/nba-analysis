@@ -163,51 +163,58 @@ try:
         ######################################################################################################
 
         #LEAGUE AVERAGES - HOME
-        home_fg = league_avg_home['FG']
-        home_fga = league_avg_home['FGA']
-        home_fg_per = league_avg_home['FG%']
-        home_three_pt = league_avg_home['3P']
-        home_three_pta = league_avg_home['3PA']
-        home_three_pt_per = league_avg_home['3P%']
-        home_two_pt = league_avg_home['2P']
-        home_two_pta = league_avg_home['2PA']
-        home_two_pt_per = league_avg_home['2P%']
-        home_ft = league_avg_home['FT']
-        home_fta = league_avg_home['FTA']
-        home_ft_per = league_avg_home['FT%']
-        home_orb = league_avg_home['ORB']
-        home_drb = league_avg_home['DRB']
-        home_trb = league_avg_home['TRB']
-        home_ast = league_avg_home['AST']
-        home_stl = league_avg_home['STL']
-        home_blk = league_avg_home['BLK']
-        home_tov = league_avg_home['TOV']
-        home_foul = league_avg_home['PF']
-        home_pts = league_avg_home['PTS']
+        avg_home_mp = league_avg_home['MP'].median()
+        avg_home_fg = league_avg_home['FG'].median()
+        avg_ome_fga = league_avg_home['FGA'].median()
+        avg_home_fg_per = league_avg_home['FG%'].median()
+        avg_home_three_pt = league_avg_home['3P'].median()
+        avg_home_three_pta = league_avg_home['3PA'].median()
+        avg_home_three_pt_per = league_avg_home['3P%'].median()
+        avg_home_two_pt = league_avg_home['2P'].median()
+        avg_home_two_pta = league_avg_home['2PA'].median()
+        avg_home_two_pt_per = league_avg_home['2P%'].median()
+        avg_home_ft = league_avg_home['FT'].median()
+        avg_home_fta = league_avg_home['FTA'].median()
+        avg_home_ft_per = league_avg_home['FT%'].median()
+        avg_home_orb = league_avg_home['ORB'].median()
+        avg_home_drb = league_avg_home['DRB'].median()
+        avg_home_trb = league_avg_home['TRB'].median()
+        avg_home_ast = league_avg_home['AST'].median()
+        avg_home_stl = league_avg_home['STL'].median()
+        avg_home_blk = league_avg_home['BLK'].median()
+        avg_home_tov = league_avg_home['TOV'].median()
+        avg_home_foul = league_avg_home['PF'].median()
+        avg_home_pts = league_avg_home['PTS'].median()
+        avg_home_poss = league_avg_home['Possessions'].median()
 
         #LEAGUE AVERAGES - AWAY
-        away_fg = league_avg_away['FG']
-        away_fga = league_avg_away['FGA']
-        away_fg_per = league_avg_away['FG%']
-        away_three_pt = league_avg_away['3P']
-        away_three_pta = league_avg_away['3PA']
-        away_three_pt_per = league_avg_away['3P%']
-        away_two_pt = league_avg_away['2P']
-        away_two_pta = league_avg_away['2PA']
-        away_two_pt_per = league_avg_away['2P%']
-        away_ft = league_avg_away['FT']
-        away_fta = league_avg_away['FTA']
-        away_ft_per = league_avg_away['FT%']
-        away_orb = league_avg_away['ORB']
-        away_drb = league_avg_away['DRB']
-        away_trb = league_avg_away['TRB']
-        away_ast = league_avg_away['AST']
-        away_stl = league_avg_away['STL']
-        away_blk = league_avg_away['BLK']
-        away_tov = league_avg_away['TOV']
-        away_foul = league_avg_away['PF']
-        away_pts = league_avg_away['PTS']     
+        avg_away_mp = league_avg_away['MP'].median()
+        avg_away_fg = league_avg_away['FG'].median()
+        avg_away_fga = league_avg_away['FGA'].median()
+        avg_away_fg_per = league_avg_away['FG%'].median()
+        avg_away_three_pt = league_avg_away['3P'].median()
+        avg_away_three_pta = league_avg_away['3PA'].median()
+        avg_away_three_pt_per = league_avg_away['3P%'].median()
+        avg_away_two_pt = league_avg_away['2P'].median()
+        avg_away_two_pta = league_avg_away['2PA'].median()
+        avg_away_two_pt_per = league_avg_away['2P%'].median()
+        avg_away_ft = league_avg_away['FT'].median()
+        avg_away_fta = league_avg_away['FTA'].median()
+        avg_away_ft_per = league_avg_away['FT%'].median()
+        avg_away_orb = league_avg_away['ORB'].median()
+        avg_away_drb = league_avg_away['DRB'].median()
+        avg_away_trb = league_avg_away['TRB'].median()
+        avg_away_ast = league_avg_away['AST'].median()
+        avg_away_stl = league_avg_away['STL'].median()
+        avg_away_blk = league_avg_away['BLK'].median()
+        avg_away_tov = league_avg_away['TOV'].median()
+        avg_away_foul = league_avg_away['PF'].median()
+        avg_away_pts = league_avg_away['PTS'].median()     
+        avg_away_poss = league_avg_away['Possessions'].median()
 
+        #PACE - AVERAGE
+        avg_home_pace = 48*((avg_home_poss + avg_away_poss) / (2 * avg_home_mp / 5))
+        avg_away_pace = 48*((avg_away_poss + avg_home_poss) / (2 * avg_away_mp / 5))
         
         ######################################################################################################
         
