@@ -244,7 +244,7 @@ try:
                 st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
                 st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
 
-except:
+except TypeError:
         st.warning(f"Upload Files")
 
 ######################################################################################################
