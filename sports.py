@@ -219,6 +219,11 @@ try:
                 player_prop = st.selectbox("Player Prop", props)
                 num_simulations = int(st.number_input("Number of Simulations", min_value=1000000, max_value=1000000))
                 selected_player = st.selectbox('Select Player', unique_players)
+
+                playerStats_df = playerStats[playerStats['Player'] == selected_player]
+                team = playerStats_df['Tm'].iloc[-1]
+                st.write(team)
+                
                 opponent = st.selectbox("Opponent", nba_teams)
                 home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
                 over_line = int(st.number_input("Over Odds", value=100))
@@ -227,8 +232,8 @@ try:
                         trb_props = float(st.text_input("Player Prop Line", value="10"))
                 except:
                         st.error('Player Prop Inputted Invalid')
-        
-        playerStats_df = playerStats[playerStats['Player'] == selected_player]
+
+        player
         playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
         playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
         
