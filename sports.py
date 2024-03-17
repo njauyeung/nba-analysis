@@ -95,10 +95,10 @@ playerStats = upload_file(players)
 league_avg_away = upload_file(avg_away)
 league_avg_home = upload_file(avg_home)
 
+######################################################################################################
+
 try:
         unique_players = playerStats['Player'].unique()
-
-        ######################################################################################################
 
         #POSSESSIONS - HOME & AWAY
         #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
@@ -234,26 +234,41 @@ try:
                         trb_props = float(st.text_input("Player Prop Line", value="10"))
                 except:
                         st.error('Player Prop Inputted Invalid')
-
-        playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
-        playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
-        
+                                
         ######################################################################################################
         
-        #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
+        #GENERAL STATS - DEFINING VARIABLES
+        playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
         foul_out_per = foul_out_per(playerStats_df, 'PF')
         
         #MEDIAN MINUTES LAST 3 GAMES
         last_three_median_min = playerStats_df['MP'][-3:].median()
         last_three_std_min = playerStats_df['MP'][-3:].std()
+
+        #MEDIAN MINUTES & STD DEVIATION
+        median_min = playerStats_df['MP'].median()
+        std_min = playerStats_df['MP'].std()
+
+        #TEAM PACE
+        if home_or_away == 'Home':
+                team_row_home = league_avg_home[league_avg_home['Team'] == team].iloc[0]
+                opponent_row_away = league_avg_away[league_avg_away['Team'] == opponent].iloc[0]
+                team_pace = 48*((team_row_home['Possessions'] + team_row_away['Possessions']) /
+                                (2 * team_row_home['MP'] / 5))
+        elif home_or_away == 'Away':
+                team_row_away = league_avg_away[league_avg_away['Team'] == team].iloc[0]
+                opponent_row_home = league_avg_home[league_avg_home['Team'] == opponent].iloc[0]
+                team_pace = 48*((team_row_away['Possessions'] + team_row_home['Possessions']) /
+                                (2 * team_row_away['MP'] / 5))                
+
+        ######################################################################################################
+        
+        #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
+        playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']       
         
         #MEDIAN TRB/MIN LAST 3 GAMES
         last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
         last_three_stdTRB_min = playerStats_df['TRB/Min'][-3:].std()
-        
-        #MEDIAN MINUTES & STD DEVIATION
-        median_min = playerStats_df['MP'].median()
-        std_min = playerStats_df['MP'].std()
         
         #MEDIAN TRB/MIN & STD DEVIATION
         medianTRB_min = playerStats_df['TRB/Min'].median()
@@ -338,6 +353,11 @@ try:
                 st.dataframe(playerStats_df)
         
         with st.expander('Results'):
+                st.write(f"Team Pace: {round(team_pace,2)}")
+                if home_or_away == 'Home':
+                        st.write(f"League Avg Home Team Pace: {round(avg_home_pace,2)}")
+                elif home_or_away == 'Away':
+                        st.write(f"League Avg Away Team Pace: {round(avg_away_pace,2)}")                        
                 st.write(f"TRB Median: {round(trb_median,4)}")
                 st.write(f"Min Median: {round(min_median,4)}")
                 st.write(f"Over %: {round(over_per*100,4)}%")
