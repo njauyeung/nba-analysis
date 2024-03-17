@@ -223,7 +223,8 @@ try:
                 playerStats_df = playerStats[playerStats['Player'] == selected_player]
                 team_cd = playerStats_df['Tm'].iloc[-1]
                 team = nba_team_cd[team_cd]
-                st.write(f"Team: \n{team}")
+                st.write("Team:")
+                st.write(team)
                 
                 opponent = st.selectbox("Opponent:", nba_teams)
                 home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
@@ -234,7 +235,6 @@ try:
                 except:
                         st.error('Player Prop Inputted Invalid')
 
-        player
         playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
         playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']
         
