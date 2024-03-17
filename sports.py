@@ -4,7 +4,6 @@ from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 import datetime as dt
 import pandas as pd
-from nba_list import columns_list, season_list
 import numpy as np
 import random
 import requests
