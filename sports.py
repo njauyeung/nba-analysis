@@ -253,12 +253,12 @@ try:
         if home_or_away == 'Home':
                 team_row_home = league_avg_home[league_avg_home['Team'] == team].iloc[0]
                 opponent_row_away = league_avg_away[league_avg_away['Team'] == opponent].iloc[0]
-                team_pace = 48*((team_row_home['Possessions'] + team_row_away['Possessions']) /
+                team_pace = 48*((team_row_home['Possessions'] + opponent_row_away['Possessions']) /
                                 (2 * team_row_home['MP'] / 5))
         elif home_or_away == 'Away':
                 team_row_away = league_avg_away[league_avg_away['Team'] == team].iloc[0]
                 opponent_row_home = league_avg_home[league_avg_home['Team'] == opponent].iloc[0]
-                team_pace = 48*((team_row_away['Possessions'] + team_row_home['Possessions']) /
+                team_pace = 48*((team_row_away['Possessions'] + opponent_row_home['Possessions']) /
                                 (2 * team_row_away['MP'] / 5))                
 
         ######################################################################################################
