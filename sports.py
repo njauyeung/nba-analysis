@@ -105,11 +105,11 @@ try:
         #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
         #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
         league_avg_home['Possessions'] = 0.96*(league_avg_home['FGA']+league_avg_home['TOV']+
-                                                0.44*leauge_avg_home['FTA'] - league_avg_home['ORB'])
+                                                0.44*league_avg_home['FTA'] - league_avg_home['ORB'])
         
 
         league_avg_away['Possessions'] = 0.96*(league_avg_away['FGA']+league_avg_away['TOV']+
-                                        0.44*leauge_avg_away['FTA'] - league_avg_away['ORB'])
+                                        0.44*league_avg_away['FTA'] - league_avg_away['ORB'])
         st.dataframe(league_avg_away)
         st.dataframe(league_avg_home)
 
