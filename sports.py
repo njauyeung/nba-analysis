@@ -155,9 +155,6 @@ try:
         league_avg_away['TOV/Poss'] = league_avg_away['TOV'] / league_avg_away['Possessions']
         league_avg_away['PF/Poss'] = league_avg_away['PF'] / league_avg_away['Possessions']
         league_avg_away['PTS/Poss'] = league_avg_away['PTS'] / league_avg_away['Possessions']
-
-        st.dataframe(league_avg_away)
-        st.dataframe(league_avg_home)
         
         ######################################################################################################
 
