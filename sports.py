@@ -1,5 +1,5 @@
 from props import props
-from nba_teams import nba_teams
+from nba_teams import nba_teams, nba_team_cd
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 import datetime as dt
