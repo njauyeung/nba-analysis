@@ -1,7 +1,6 @@
-beautifulsoup4
 requests
-pandas
 numpy
 nba_api
+pandas
 streamlit==1.14.0
 streamlit-option-menu
