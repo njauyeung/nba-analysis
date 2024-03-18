@@ -147,6 +147,7 @@ if option == 'Data':
 
         #PLAYER DICT
         player_dict = players.get_players()
+        st.write(player_dict)
         bron = [player for player in player_dict if player['full_name'] == 'Lebron James'][0]
         bron_id = bron['id']
 
