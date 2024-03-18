@@ -151,7 +151,7 @@ if option == 'Data':
         #API REQUEST
         gamelog = leaguegamelog.LeagueGameLog(season=season, 
                                               season_type_all_star=season_type,
-                                              league_id_nullable=league_id)
+                                              league_id=league_id)
 
         gamelog_data = gamelog.get_data_frames()[0]
         st.dataframe(gamelog_data)
