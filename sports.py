@@ -497,7 +497,7 @@ try:
                 st.dataframe(playerStats_df)
 
         with st.expander('Simulation'):
-                pace_adj_df = pd.DataFrame(pace_adj_array)
+                pace_adj_df = pd.DataFrame(pace_adj_array, columns = [stat])
                 st.dataframe(pace_adj_df)
         
         with st.expander('Results'):
