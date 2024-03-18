@@ -495,6 +495,10 @@ try:
         
         with st.expander('Player Table'):
                 st.dataframe(playerStats_df)
+
+        with st.expander('Simulation'):
+                pace_adj_df = pd.DataFrame(pace_adj_array)
+                st.dataframe(pace_adj_df)
         
         with st.expander('Results'):
                 st.write(f"Team Pace: {round(team_pace,2)}")
