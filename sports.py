@@ -82,6 +82,62 @@ def get_playerStats(game_date):
         playerStats = pd.DataFrame(playerStats)
         return playerStats
 
+def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                            avg_home_pace, avg_away_pace, median_min, std_min
+                           num_simulations, last_three_median_min,
+                           last_three_std_min, foul_out_per, stat):
+        #DEFINING VARIABLES
+        playerStats_df[f'{stat}/Min'] = playerStats_df[stat]/playerStats_df['MP']       
+        
+        #MEDIAN STAT/MIN LAST 3 GAMES
+        last_three_median_stat_min = playerStats_df[f'{stat}/Min'][-3:].median()
+        last_three_std_stat_min = playerStats_df[f'{stat}/Min'][-3:].std()
+        
+        #MEDIAN STAT/MIN & STD DEVIATION
+        median_stat_min = playerStats_df[f'{stat}/Min'].median()
+        std_stat_min = playerStats_df[f'{stat}/Min'].std()
+        
+        
+        #DEFINING LEAGUE AVERAGES
+        if home_or_away == "Home":
+                pace_adj = team_pace / avg_home_pace
+        else:
+                pace_adj = team_pace / avg_away_pace
+        
+        ######################################################################################################
+        
+        #MONTE CARLO SIMULATION FOR STAT
+        weight_last3 = 0.64
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
+        minutes_simulations = np.random.normal(loc=median_min, scale=std_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD
+        stat_min_simulations = np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
+        minutes_last3_simulations = np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD of Last 3 Games
+        stat_min_last3_simulations = np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations)
+        
+        #MONTE CARLO SIMULATION - Weighted Average of Minutes & Stat/Min w/ Foul Out Per
+        minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
+        stat_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * stat_min_simulations + weight_last3 * stat_min_last3_simulations)
+        
+        #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
+        minutes_array = np.array(minutes_weighted_simulations)
+        stat_min_array = np.array(stat_min_weighted_simulations)
+        combined_array = minutes_array * stat_min_array
+        
+        #MONTE CARLO SIMULATION - Final Figures
+        pace_adj_array = pace_adj * combined_array
+        stat_median = np.median(pace_adj_array)
+        min_median = np.median(minutes_array)
+        
+        count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
+        count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
+
 ######################################################################################################
 
 #UPLOADING FILES
@@ -328,88 +384,56 @@ try:
 
         #3-POINTERS MADE
         elif player_prop == '3PM':
-                st.markdown('In Progress')
-                #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
-                playerStats_df['3PM/Min'] = playerStats_df['3PM']/playerStats_df['MP']       
+                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                           num_simulations, last_three_median_min,
+                                           last_three_std_min, foul_out_per, stat=player_prop)
                 
-                #MEDIAN TRB/MIN LAST 3 GAMES
-                last_three_median3PM_min = playerStats_df['3PM/Min'][-3:].median()
-                last_three_std3PM_min = playerStats_df['3PM/Min'][-3:].std()
-                
-                #MEDIAN TRB/MIN & STD DEVIATION
-                median3PM_min = playerStats_df['3PM/Min'].median()
-                std3PM_min = playerStats_df['3PM/Min'].std()
-                
-                
-                #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
-                if home_or_away == "Home":
-                        pace_adj = team_pace / avg_home_pace
-                else:
-                        pace_adj = team_pace / avg_away_pace
-                
-                ######################################################################################################
-                
-                #MONTE CARLO SIMULATION FOR 3PM
-                weight_last3 = 0.64
-                
-                #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
-                minutes_simulations = np.random.normal(loc=median_min, scale=std_min, size=num_simulations)
-                
-                #MONTE CARLO SIMULATION - Generating Random Samples of 3PM/Min for Normal Distribution w/ Median & StD
-                three_pt_min_simulations = np.random.normal(loc=median3PM_min, scale=std3PM_min, size=num_simulations)
-                
-                #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
-                minutes_last3_simulations = np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations)
-                
-                #MONTE CARLO SIMULATION - Generating Random Samples of 3PM/Min for Normal Distribution w/ Median & StD of Last 3 Games
-                three_pt_min_last3_simulations = np.random.normal(loc=last_three_median3PM_min, scale=last_three_std3PM_min, size=num_simulations)
-                
-                #MONTE CARLO SIMULATION - Weighted Average of Minutes & 3PM/Min w/ Foul Out Per
-                minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
-                three_pt_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * three_pt_min_simulations + weight_last3 * three_pt_min_last3_simulations)
-                
-                #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
-                minutes_array = np.array(minutes_weighted_simulations)
-                three_pt_min_array = np.array(three_pt_min_weighted_simulations)
-                combined_array = minutes_array * three_pt_min_array
-                
-                #MONTE CARLO SIMULATION - Final Figures
-                pace_adj_array = pace_adj * combined_array
-                three_pt_median = np.median(pace_adj_array)
-                min_median = np.median(minutes_array)
-                
-                count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
-                count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
 
         ######################################################################################################
 
         #TOTAL POINTS                
         elif player_prop == 'PTS':
-                st.markdown('In Progress')
+                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                           num_simulations, last_three_median_min,
+                                           last_three_std_min, foul_out_per, stat=player_prop)
                 
         ######################################################################################################
 
         #TOTAL ASSISTS                
         elif player_prop == 'AST':
-                st.markdown('In Progress')
+                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                           num_simulations, last_three_median_min,
+                                           last_three_std_min, foul_out_per, stat=player_prop)
                 
         ######################################################################################################
 
         #TOTAL STEALS                
         elif player_prop == 'STL':
-                st.markdown('In Progress')
+                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                           num_simulations, last_three_median_min,
+                                           last_three_std_min, foul_out_per, stat=player_prop)
                 
         ######################################################################################################
 
         #TOTAL BLOCKS                
         elif player_prop == 'BLK':
-                st.markdown('In Progress')
+                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                           num_simulations, last_three_median_min,
+                                           last_three_std_min, foul_out_per, stat=player_prop)
                 
         ######################################################################################################
 
         #TOTAL TURNOVERS                
         elif player_prop == 'TOV':
-                st.markdown('In Progress')
+                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                           num_simulations, last_three_median_min,
+                                           last_three_std_min, foul_out_per, stat=player_prop)
                 
 
         ######################################################################################################
