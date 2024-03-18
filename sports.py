@@ -497,8 +497,12 @@ try:
                 st.dataframe(playerStats_df)
 
         with st.expander('Simulation'):
-                pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
-                st.dataframe(pace_adj_df)
+                if player_props == 'TRB':
+                	opponent_adj_df = pd.DataFrame(opponent_adj_array, columns = [player_prop])
+                	st.dataframe(opponent_adj_df)
+                else:
+                	pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
+                	st.dataframe(pace_adj_df)
         
         with st.expander('Results'):
                 st.write(f"Team Pace: {round(team_pace,2)}")
