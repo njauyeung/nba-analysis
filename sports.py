@@ -2,6 +2,9 @@ from datetime import datetime, timedelta
 import datetime as dt
 import json
 from nba_api.stats.endpoints import leaguegamelog
+from nba_api.stats.static import players
+from nba_api.stats.endpoints import playergamelog
+from nba_api.stats.library.parameters import SeasonAll
 from nba_teams import nba_teams, nba_team_cd
 import numpy as np
 import pandas as pd
@@ -142,6 +145,16 @@ with st.sidebar:
 
 if option == 'Data':
 
+        #PLAYER DICT
+        player_dict = players.get_players()
+        bron = [player for player in player_dict if player['full_name'] == 'Lebron James'][0]
+        bron_id = bron['id']
+
+        gamelog_bron = playergamelog.PlayerGameLog(player_id = bron_id, season = '2017')
+        gamelog_bron_df = gamelog_bron.get_data_frames()[0]
+        st.dataframe(gamelog_bron_df)
+
+        
         #PARAMETERS
         season = '2021-22' #Season
         season_type = 'Regular Season' #Regular Season vs. Playoffs
