@@ -151,12 +151,13 @@ if option == 'Data':
         st.dataframe(player_df)
         kareem = [player for player in player_dict if player['full_name'] == 'Kareem Abdul-Jabbar'][0]
         kareem_id = kareem['id']
+        st.write(kareem_id)
 
         gamelog_kareem = playergamelog.PlayerGameLog(player_id = kareem_id, season = '2017')
         gamelog_kareem_df = gamelog_kareem.get_data_frames()[0]
         st.dataframe(gamelog_kareem_df)
 
-        
+        '''
         #PARAMETERS
         season = '2021-22' #Season
         season_type = 'Regular Season' #Regular Season vs. Playoffs
@@ -170,6 +171,7 @@ if option == 'Data':
 
         gamelog_data = gamelog.get_data_frames()[0]
         st.dataframe(gamelog_data)
+        '''
 
 ######################################################################################################
 ######################################################################################################
