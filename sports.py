@@ -147,13 +147,14 @@ if option == 'Data':
 
         #PLAYER DICT
         player_dict = players.get_players()
-        st.write(player_dict)
-        bron = [player for player in player_dict if player['full_name'] == 'Lebron James'][0]
-        bron_id = bron['id']
+        player_df = pd.DataFrame(player_dict)
+        st.dataframe(player_df)
+        kareem = [player for player in player_dict if player['full_name'] == 'Kareem Abdul-Jabbar'][0]
+        kareem_id = bron['id']
 
-        gamelog_bron = playergamelog.PlayerGameLog(player_id = bron_id, season = '2017')
-        gamelog_bron_df = gamelog_bron.get_data_frames()[0]
-        st.dataframe(gamelog_bron_df)
+        gamelog_kareem = playergamelog.PlayerGameLog(player_id = kareem_id, season = '2017')
+        gamelog_kareem_df = gamelog_kareem.get_data_frames()[0]
+        st.dataframe(gamelog_kareem_df)
 
         
         #PARAMETERS
