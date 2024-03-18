@@ -137,6 +137,7 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         
         count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
         count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
+        return count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
 
 ######################################################################################################
 
@@ -384,7 +385,7 @@ try:
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat='3P')
+                                           last_three_std_min, foul_out_per, stat='3P') = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
                 
 
         ######################################################################################################
@@ -394,7 +395,7 @@ try:
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop)
+                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
                 
         ######################################################################################################
 
@@ -403,7 +404,7 @@ try:
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop)
+                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
                 
         ######################################################################################################
 
@@ -412,7 +413,7 @@ try:
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop)
+                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
                 
         ######################################################################################################
 
@@ -421,7 +422,7 @@ try:
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop)
+                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
                 
         ######################################################################################################
 
@@ -430,7 +431,7 @@ try:
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop)
+                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
                 
 
         ######################################################################################################
@@ -472,9 +473,12 @@ try:
                 if home_or_away == 'Home':
                         st.write(f"League Avg Home Team Pace: {round(avg_home_pace,2)}")
                 elif home_or_away == 'Away':
-                        st.write(f"League Avg Away Team Pace: {round(avg_away_pace,2)}")                        
-                st.write(f"TRB Median: {round(trb_median,4)}")
-                st.write(f"Min Median: {round(min_median,4)}")
+                        st.write(f"League Avg Away Team Pace: {round(avg_away_pace,2)}") 
+                if player_prop == 'TRB':
+                        st.write(f"{player_prop} Median: {round(trb_median,4)}")
+                else:
+                        st.write(f"{player_prop} Median: {round(stat_median,4)}")
+                st.write(f"Minutes Median: {round(min_median,4)}")
                 st.write(f"Over %: {round(over_per*100,4)}%")
                 st.write(f"Under %: {round(under_per*100,4)}%")
                 st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
