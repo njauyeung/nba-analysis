@@ -151,6 +151,7 @@ if option == 'Data':
         st.dataframe(player_df)
         kareem = [player for player in player_dict if player['full_name'] == 'Kareem Abdul-Jabbar'][0]
         kareem_id = kareem['id']
+        st.write(kareem)
         st.write(kareem_id)
 
         gamelog_kareem = playergamelog.PlayerGameLog(player_id = kareem_id, season = '2017')
