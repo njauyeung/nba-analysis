@@ -495,14 +495,6 @@ try:
         
         with st.expander('Player Table'):
                 st.dataframe(playerStats_df)
-
-        with st.expander('Simulation'):
-                if player_prop == 'TRB':
-                	opponent_adj_df = pd.DataFrame(opponent_adj_array, columns = [player_prop])
-                	st.dataframe(opponent_adj_df)
-                else:
-                	pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
-                	st.dataframe(pace_adj_df)
         
         with st.expander('Results'):
                 st.write(f"Team Pace: {round(team_pace,2)}")
@@ -521,6 +513,14 @@ try:
                 st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
                 st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
                 st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
+
+        with st.expander('Simulation'):
+                if player_prop == 'TRB':
+                	opponent_adj_df = pd.DataFrame(opponent_adj_array, columns = [player_prop])
+                	st.dataframe(opponent_adj_df)
+                else:
+                	pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
+                	st.dataframe(pace_adj_df)
 
 except TypeError:
         st.warning(f"Please Upload Files")
