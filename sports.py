@@ -83,7 +83,7 @@ def get_playerStats(game_date):
         return playerStats
 
 def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                            avg_home_pace, avg_away_pace, median_min, std_min
+                            avg_home_pace, avg_away_pace, median_min, std_min,
                            num_simulations, last_three_median_min,
                            last_three_std_min, foul_out_per, stat):
         #DEFINING VARIABLES
@@ -385,7 +385,7 @@ try:
         #3-POINTERS MADE
         elif player_prop == '3PM':
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                            avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
                                            last_three_std_min, foul_out_per, stat=player_prop)
                 
@@ -395,7 +395,7 @@ try:
         #TOTAL POINTS                
         elif player_prop == 'PTS':
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                            avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
                                            last_three_std_min, foul_out_per, stat=player_prop)
                 
@@ -404,7 +404,7 @@ try:
         #TOTAL ASSISTS                
         elif player_prop == 'AST':
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                            avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
                                            last_three_std_min, foul_out_per, stat=player_prop)
                 
@@ -413,7 +413,7 @@ try:
         #TOTAL STEALS                
         elif player_prop == 'STL':
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                            avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
                                            last_three_std_min, foul_out_per, stat=player_prop)
                 
@@ -422,7 +422,7 @@ try:
         #TOTAL BLOCKS                
         elif player_prop == 'BLK':
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                            avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
                                            last_three_std_min, foul_out_per, stat=player_prop)
                 
