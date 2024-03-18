@@ -343,10 +343,12 @@ try:
                 
                 #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
                 if home_or_away == "Home":
+                        avg_home_pace = 48*((avg_home_poss + avg_away_poss) / (2 * avg_home_mp / 5))
                         opponent_row = league_avg_home[league_avg_home['Team'] == opponent]
                         opponent_three_pt = opponent_row['3P'].values[0]
                         pace_adj = avg_home_three_pt / opponent_three_pt
                 else:
+                        avg_away_pace = 48*((avg_away_poss + avg_home_poss) / (2 * avg_away_mp / 5))
                         opponent_row = league_avg_away[league_avg_away['Team'] == opponent]
                         opponent_three_pt = opponent_row['3P'].values[0]
                         pace_adj = avg_away_three_pt / opponent_three_pt
