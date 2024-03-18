@@ -519,4 +519,4 @@ try:
                 st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
 
 except TypeError:
-        st.warning(f"Upload Files")
+        st.warning(f"Please Upload Files")
