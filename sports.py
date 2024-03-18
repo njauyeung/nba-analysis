@@ -431,7 +431,7 @@ try:
         #TOTAL TURNOVERS                
         elif player_prop == 'TOV':
                 player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                            avg_home_pace, avg_away_pace, median_min, std_min
+                                            avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
                                            last_three_std_min, foul_out_per, stat=player_prop)
                 
