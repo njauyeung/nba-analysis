@@ -144,7 +144,8 @@ with st.sidebar:
 ######################################################################################################
 
 if option == 'Data':
-
+        
+        st.write('In Progress')
         #PLAYER DICT
         player_dict = players.get_players()
         player_df = pd.DataFrame(player_dict)
@@ -153,26 +154,6 @@ if option == 'Data':
         bron_id = bron['id']
         st.write(bron)
         st.write(bron_id)
-
-        gamelog_bron = playergamelog.PlayerGameLog(player_id = bron_id)
-        gamelog_bron_df = gamelog_bron.get_data_frames()[0]
-        st.dataframe(gamelog_bron_df)
-
-        '''
-        #PARAMETERS
-        season = '2021-22' #Season
-        season_type = 'Regular Season' #Regular Season vs. Playoffs
-        location = 'Road' #Location (Road/Home)
-        league_id = '00' #NBA
-
-        #API REQUEST
-        gamelog = leaguegamelog.LeagueGameLog(season=season, 
-                                              season_type_all_star=season_type,
-                                              league_id=league_id)
-
-        gamelog_data = gamelog.get_data_frames()[0]
-        st.dataframe(gamelog_data)
-        '''
 
 ######################################################################################################
 ######################################################################################################
