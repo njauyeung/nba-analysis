@@ -497,7 +497,7 @@ try:
                 st.dataframe(playerStats_df)
 
         with st.expander('Simulation'):
-                if player_props == 'TRB':
+                if player_prop == 'TRB':
                 	opponent_adj_df = pd.DataFrame(opponent_adj_array, columns = [player_prop])
                 	st.dataframe(opponent_adj_df)
                 else:
