@@ -1,2 +1,4 @@
 # Sports-Analysis
-This app will be used to scrape NBA data and will be used to update a Notion Database with the scraped values for additional information
+This app will be used to deploy a Monte Carlo simulation across the different statistics that an NBA player is projected to record during games. It will simulate the expected result up to a million times based on the given median minutes, standard deviation of minutes, and pace-adjusted statistics. Subsequently, the app will seek to display the team's pace compared to the league average pace, the median calculated from the simulation, and the over/under % based on an inputted player prop line; the simulation will also provide an expected value of both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
+
+This app is not intended to be used to make decisions on the projected statistics of the players, nor is it intended to be used as financial advice.
