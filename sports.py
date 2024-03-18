@@ -382,56 +382,92 @@ try:
 
         #3-POINTERS MADE
         elif player_prop == '3PM':
-                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat='3P') = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
+                                           last_three_std_min, foul_out_per, stat='3P')
+                
+                count_above_threshold = result[0]
+                count_below_threshold = result[1]
+                stat_median = result[2]
+                min_median = result[3]
+                pace_adj_array = result[4]
                 
 
         ######################################################################################################
 
         #TOTAL POINTS                
         elif player_prop == 'PTS':
-                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
+                                           last_three_std_min, foul_out_per, stat=player_prop)
+
+                count_above_threshold = result[0]
+                count_below_threshold = result[1]
+                stat_median = result[2]
+                min_median = result[3]
+                pace_adj_array = result[4]
                 
         ######################################################################################################
 
         #TOTAL ASSISTS                
         elif player_prop == 'AST':
-                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
+                                           last_three_std_min, foul_out_per, stat=player_prop)
+
+                count_above_threshold = result[0]
+                count_below_threshold = result[1]
+                stat_median = result[2]
+                min_median = result[3]
+                pace_adj_array = result[4]
                 
         ######################################################################################################
 
         #TOTAL STEALS                
         elif player_prop == 'STL':
-                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
+                                           last_three_std_min, foul_out_per, stat=player_prop)
+
+                count_above_threshold = result[0]
+                count_below_threshold = result[1]
+                stat_median = result[2]
+                min_median = result[3]
+                pace_adj_array = result[4]
                 
         ######################################################################################################
 
         #TOTAL BLOCKS                
         elif player_prop == 'BLK':
-                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
+                                           last_three_std_min, foul_out_per, stat=player_prop)
+
+                count_above_threshold = result[0]
+                count_below_threshold = result[1]
+                stat_median = result[2]
+                min_median = result[3]
+                pace_adj_array = result[4]
                 
         ######################################################################################################
 
         #TOTAL TURNOVERS                
         elif player_prop == 'TOV':
-                player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                             avg_home_pace, avg_away_pace, median_min, std_min,
                                            num_simulations, last_three_median_min,
-                                           last_three_std_min, foul_out_per, stat=player_prop) = count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
+                                           last_three_std_min, foul_out_per, stat=player_prop)
+
+                count_above_threshold = result[0]
+                count_below_threshold = result[1]
+                stat_median = result[2]
+                min_median = result[3]
+                pace_adj_array = result[4]
                 
 
         ######################################################################################################
