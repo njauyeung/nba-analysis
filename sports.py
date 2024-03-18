@@ -35,7 +35,7 @@ def minutes_played(time_str):
         total_minutes = minutes + seconds / 60
         return total_minutes
 
-@st.cache_data
+@st.cache(allow_output_mutation=True)
 def foul_out_per(df, column_name):
         filtered_df = df[df[column_name] > 6]
         count_above_six = len(filtered_df)
@@ -43,7 +43,7 @@ def foul_out_per(df, column_name):
         percentage_above_six = count_above_six / total_rows * 100
         return percentage_above_six
 
-@st.cache_data
+@st.cache(allow_output_mutation=True)
 def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
@@ -66,7 +66,7 @@ def get_playerStats(game_date):
         playerStats = pd.DataFrame(playerStats)
         return playerStats
 
-@st.cache_data
+@st.cache(allow_output_mutation=True)
 def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                             avg_home_pace, avg_away_pace, median_min, std_min,
                            num_simulations, last_three_median_min,
