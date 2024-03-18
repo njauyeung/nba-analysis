@@ -154,7 +154,7 @@ if option == 'Data':
         st.write(bron)
         st.write(bron_id)
 
-        gamelog_bron = playergamelog.PlayerGameLog(player_id = bron_id, season = '2017')
+        gamelog_bron = playergamelog.PlayerGameLog(player_id = bron_id)
         gamelog_bron_df = gamelog_bron.get_data_frames()[0]
         st.dataframe(gamelog_bron_df)
 
