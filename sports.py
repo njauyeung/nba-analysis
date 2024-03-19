@@ -1,10 +1,6 @@
 from datetime import datetime, timedelta
 import datetime as dt
 import json
-from nba_api.stats.endpoints import leaguegamelog
-from nba_api.stats.static import players
-from nba_api.stats.endpoints import playergamelog
-from nba_api.stats.library.parameters import SeasonAll
 from nba_teams import nba_teams, nba_team_cd
 import numpy as np
 import pandas as pd
@@ -125,32 +121,31 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
 
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['NBA Data', 'NCAAB Model', 'NBA Player Props'],
-        icons = ['clipboard-data', 'boxes', 'person'],
-        default_index=2)
-
-######################################################################################################
-######################################################################################################
-######################################################################################################
-
-if option == 'NBA Data':
-        
-        st.write('In Progress')
-        #PLAYER DICT
-        player_dict = players.get_players()
-        player_df = pd.DataFrame(player_dict)
-        st.dataframe(player_df)
-        bron = [player for player in player_dict if player['full_name'] == 'LeBron James'][0]
-        bron_id = bron['id']
-        st.write(bron)
-        st.write(bron_id)
+        options = ['NCAAB Model', 'NBA Player Props'],
+        icons = ['boxes', 'person'],
+        default_index=1)
 
 ######################################################################################################
 ######################################################################################################
 ######################################################################################################
 
 elif option == 'NCAAB Model':
-        st.write('In Progress')
+
+        #UPLOADING FILES
+        with st.expander('Upload Files'):
+                avg_away = st.file_uploader("NCAAB Team Stats Away", type="csv")
+                avg_home = st.file_uploader("NCAAB Team Stats Home", type="csv")
+
+        avg_stats_away = upload_file(avg_away)
+        avg_stats_home = upload_file(avg_home)        
+
+        try:
+                st.dataframe(avg_stats_home)
+                st.dataframe(avg_stats_away)
+                
+        except TypeError:
+                st.warning(f"Please Upload Files")
+
 
 ######################################################################################################
 ######################################################################################################
@@ -177,7 +172,6 @@ elif option == 'NBA Player Props':
                 avg_away = st.file_uploader("League Averages Away", type="csv")
                 avg_home = st.file_uploader("League Averages Home", type="csv")
         
-        #FILTERING BY PLAYER
         playerStats = upload_file(players)
         league_avg_away = upload_file(avg_away)
         league_avg_home = upload_file(avg_home)
