@@ -139,6 +139,7 @@ if option == 'NCAAB Model':
         avg_stats_away = upload_file(avg_away)
         avg_stats_home = upload_file(avg_home)        
 
+        ########
         #RENAME COLUMNS FOR CONSISTENCY & USE OF FUNCTIONS
         rename_dict = {
                 'GP': 'G',
@@ -164,7 +165,9 @@ if option == 'NCAAB Model':
 
         avg_stats_away = avg_stats_away.rename(columns=rename_dict, inplace=True)
         avg_stats_home = avg_stats_home.rename(columns=rename_dict, inplace=True)
-        
+
+        st.dataframe(avg_stats_home)
+        st.dataframe(avg_stats_away)
         #POSSESSIONS - HOME & AWAY
         #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
         #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
@@ -177,7 +180,7 @@ if option == 'NCAAB Model':
         
         st.dataframe(avg_stats_home)
         st.dataframe(avg_stats_away)
-
+        ########
 
 ######################################################################################################
 ######################################################################################################
