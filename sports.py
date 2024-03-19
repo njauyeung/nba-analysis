@@ -245,6 +245,8 @@ if option == 'NCAAB Model':
         avg_stats_away.rename(columns=rename_dict, inplace=True)
         avg_stats_home.rename(columns=rename_dict, inplace=True)
 
+        ######################################################################################################
+        
         #POSSESSIONS - HOME & AWAY
         #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
         #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
@@ -254,6 +256,69 @@ if option == 'NCAAB Model':
 
         avg_stats_away['Possessions'] = 0.96*(avg_stats_away['FGA']+avg_stats_away['TOV']+
                                         0.44*avg_stats_away['FTA'] - avg_stats_away['ORB'])
+
+        ######################################################################################################
+        
+        #AVERAGE STATS
+        league_avg_home = per_possession_stats(league_avg_home)
+        league_avg_away = per_possession_stats(league_avg_away)  
+
+        ######################################################################################################
+        
+        #LEAGUE AVERAGES - HOME
+        home_results = league_avg_stats_calc(avg_stats_home)
+        avg_home_mp = home_results[0]
+        avg_home_fg = home_results[1]
+        avg_home_fga = home_results[2]
+        avg_home_fg_per = home_results[3]
+        avg_home_three_pt = home_results[4]
+        avg_home_three_pta = home_results[5]
+        avg_home_three_pt_per = home_results[6]
+        avg_home_two_pt = home_results[7]
+        avg_home_two_pta = home_results[8]
+        avg_home_two_pt_per = home_results[9]
+        avg_home_ft = home_results[10]
+        avg_home_fta = home_results[11]
+        avg_home_ft_per = home_results[12]
+        avg_home_orb = home_results[13]
+        avg_home_drb = home_results[14]
+        avg_home_trb = home_results[15]
+        avg_home_ast = home_results[16]
+        avg_home_stl = home_results[17]
+        avg_home_blk = home_results[18]
+        avg_home_tov = home_results[19]
+        avg_home_foul = home_results[20]
+        avg_home_pts = home_results[21]
+        avg_home_poss = home_results[22]
+
+        #LEAGUE AVERAGES - AWAY
+        away_results = league_avg_stats_calc(avg_stats_away)
+        avg_away_mp = away_results[0]
+        avg_away_fg = away_results[1]
+        avg_away_fga = away_results[2]
+        avg_away_fg_per = away_results[3]
+        avg_away_three_pt = away_results[4]
+        avg_away_three_pta = away_results[5]
+        avg_away_three_pt_per = away_results[6]
+        avg_away_two_pt = away_results[7]
+        avg_away_two_pta = away_results[8]
+        avg_away_two_pt_per = away_results[9]
+        avg_away_ft = away_results[10]
+        avg_away_fta = away_results[11]
+        avg_away_ft_per = away_results[12]
+        avg_away_orb = away_results[13]
+        avg_away_drb = away_results[14]
+        avg_away_trb = away_results[15]
+        avg_away_ast = away_results[16]
+        avg_away_stl = away_results[17]
+        avg_away_blk = away_results[18]
+        avg_away_tov = away_results[19]
+        avg_away_foul = away_results[20]
+        avg_away_pts = away_results[21]
+        avg_away_poss = away_results[22]
+
+        ######################################################################################################
+
         
         st.dataframe(avg_stats_home)
         st.dataframe(avg_stats_away)
@@ -301,7 +366,10 @@ elif option == 'NBA Player Props':
                        
                 league_avg_away['Possessions'] = 0.96*(league_avg_away['FGA']+league_avg_away['TOV']+
                                                 0.44*league_avg_away['FTA'] - league_avg_away['ORB'])
-                                
+
+                ######################################################################################################
+                
+                #AVERAGE STATS
                 league_avg_home = per_possession_stats(league_avg_home)
                 league_avg_away = per_possession_stats(league_avg_away)                     
 
