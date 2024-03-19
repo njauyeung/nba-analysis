@@ -260,8 +260,8 @@ if option == 'NCAAB Model':
         ######################################################################################################
         
         #AVERAGE STATS
-        league_avg_home = per_possession_stats(league_avg_home)
-        league_avg_away = per_possession_stats(league_avg_away)  
+        avg_stats_home = per_possession_stats(avg_stats_home)
+        avg_stats_away = per_possession_stats(avg_stats_away)  
 
         ######################################################################################################
         
