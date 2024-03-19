@@ -1,4 +1,3 @@
-import cbbpy.mens_scraper as s
 from datetime import datetime, timedelta
 import datetime as dt
 import json
@@ -151,13 +150,7 @@ if option == 'NBA Data':
 ######################################################################################################
 
 elif option == 'NCAAB Model':
-        ncaa_dataframes = s.get_games_season(2023)
-        df_1 = ncaa_dataframes[0]
-        df_2 = ncaa_dataframes[1]
-        df_3 = ncaa_dataframes[2]
-        st.dataframe(df_1)
-        st.dataframe(df_2)
-        st.dataframe(df_3)
+        st.write('In Progress')
 
 ######################################################################################################
 ######################################################################################################
