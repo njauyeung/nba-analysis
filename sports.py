@@ -170,11 +170,29 @@ def league_avg_stats_calc(df):
         avg_foul = df['PF'].median()
         avg_pts = df['PTS'].median()
         avg_poss = df['Possessions'].median()
-        return avg_mp, avg_fg, avg_fga, avg_fg_per, avg_three_pt,
-                avg_three_pta, avg_three_pt_per, avg_two_pt, avg_two_pta,
-                avg_two_pt_per, avg_ft, avg_fta, avg_ft_per, avg_orb,
-                avg_drb, avg_trb, avg_ast, avg_stl, avg_blk, avg_tov,
-                avg_foul, avg_pts, avg_poss
+        return (avg_mp, 
+                avg_fg, 
+                avg_fga, 
+                avg_fg_per, 
+                avg_three_pt, 
+                avg_three_pta, 
+                avg_three_pt_per, 
+                avg_two_pt, 
+                avg_two_pta, 
+                avg_two_pt_per, 
+                avg_ft, 
+                avg_fta, 
+                avg_ft_per, 
+                avg_orb,
+                avg_drb, 
+                avg_trb, 
+                avg_ast, 
+                avg_stl, 
+                avg_blk, 
+                avg_tov,
+                avg_foul, 
+                avg_pts, 
+                avg_poss)
 
 ######################################################################################################
 ######################################################################################################
