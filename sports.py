@@ -128,9 +128,6 @@ def per_possession_stats(df):
         df['3P/Poss'] = df['3P'] / df['Possessions']
         df['3PA/Poss'] = df['3PA'] / df['Possessions']
         df['3P%/Poss'] = df['3P/Poss'] / df['3PA/Poss']
-        df['2P/Poss'] = df['2P'] / df['Possessions']
-        df['2PA/Poss'] = df['2PA'] / df['Possessions']
-        df['2P%/Poss'] = df['2P/Poss'] / df['2PA/Poss']
         df['FT/Poss'] = df['FT'] / df['Possessions']
         df['FTA/Poss'] = df['FTA'] / df['Possessions']
         df['FT%/Poss'] = df['FT/Poss'] / df['FTA/Poss']
@@ -154,9 +151,6 @@ def league_avg_stats_calc(df):
         avg_three_pt = df['3P'].median()
         avg_three_pta = df['3PA'].median()
         avg_three_pt_per = df['3P%'].median()
-        avg_two_pt = df['2P'].median()
-        avg_two_pta = df['2PA'].median()
-        avg_two_pt_per = df['2P%'].median()
         avg_ft = df['FT'].median()
         avg_fta = df['FTA'].median()
         avg_ft_per = df['FT%'].median()
