@@ -171,9 +171,6 @@ def league_avg_stats_calc(df):
                 avg_three_pt, 
                 avg_three_pta, 
                 avg_three_pt_per, 
-                avg_two_pt, 
-                avg_two_pta, 
-                avg_two_pt_per, 
                 avg_ft, 
                 avg_fta, 
                 avg_ft_per, 
@@ -268,22 +265,19 @@ if option == 'NCAAB Model':
         avg_home_three_pt = home_results[4]
         avg_home_three_pta = home_results[5]
         avg_home_three_pt_per = home_results[6]
-        avg_home_two_pt = home_results[7]
-        avg_home_two_pta = home_results[8]
-        avg_home_two_pt_per = home_results[9]
-        avg_home_ft = home_results[10]
-        avg_home_fta = home_results[11]
-        avg_home_ft_per = home_results[12]
-        avg_home_orb = home_results[13]
-        avg_home_drb = home_results[14]
-        avg_home_trb = home_results[15]
-        avg_home_ast = home_results[16]
-        avg_home_stl = home_results[17]
-        avg_home_blk = home_results[18]
-        avg_home_tov = home_results[19]
-        avg_home_foul = home_results[20]
-        avg_home_pts = home_results[21]
-        avg_home_poss = home_results[22]
+        avg_home_ft = home_results[7]
+        avg_home_fta = home_results[8]
+        avg_home_ft_per = home_results[9]
+        avg_home_orb = home_results[10]
+        avg_home_drb = home_results[11]
+        avg_home_trb = home_results[12]
+        avg_home_ast = home_results[13]
+        avg_home_stl = home_results[14]
+        avg_home_blk = home_results[15]
+        avg_home_tov = home_results[16]
+        avg_home_foul = home_results[17]
+        avg_home_pts = home_results[18]
+        avg_home_poss = home_results[19]
 
         #LEAGUE AVERAGES - AWAY
         away_results = league_avg_stats_calc(avg_stats_away)
@@ -294,25 +288,21 @@ if option == 'NCAAB Model':
         avg_away_three_pt = away_results[4]
         avg_away_three_pta = away_results[5]
         avg_away_three_pt_per = away_results[6]
-        avg_away_two_pt = away_results[7]
-        avg_away_two_pta = away_results[8]
-        avg_away_two_pt_per = away_results[9]
-        avg_away_ft = away_results[10]
-        avg_away_fta = away_results[11]
-        avg_away_ft_per = away_results[12]
-        avg_away_orb = away_results[13]
-        avg_away_drb = away_results[14]
-        avg_away_trb = away_results[15]
-        avg_away_ast = away_results[16]
-        avg_away_stl = away_results[17]
-        avg_away_blk = away_results[18]
-        avg_away_tov = away_results[19]
-        avg_away_foul = away_results[20]
-        avg_away_pts = away_results[21]
-        avg_away_poss = away_results[22]
+        avg_away_ft = away_results[7]
+        avg_away_fta = away_results[8]
+        avg_away_ft_per = away_results[9]
+        avg_away_orb = away_results[10]
+        avg_away_drb = away_results[11]
+        avg_away_trb = away_results[12]
+        avg_away_ast = away_results[13]
+        avg_away_stl = away_results[14]
+        avg_away_blk = away_results[15]
+        avg_away_tov = away_results[16]
+        avg_away_foul = away_results[17]
+        avg_away_pts = away_results[18]
+        avg_away_poss = away_results[19]
 
         ######################################################################################################
-
         
         st.dataframe(avg_stats_home)
         st.dataframe(avg_stats_away)
