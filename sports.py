@@ -1,3 +1,4 @@
+import cbbpy.mens_scraper as s
 from datetime import datetime, timedelta
 import datetime as dt
 import json
@@ -125,15 +126,15 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
 
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Data', 'Player Props'],
-        icons = ['clipboard-data', 'person'],
-        default_index=1)
+        options = ['NBA Data', 'NCAAB Model', 'NBA Player Props'],
+        icons = ['clipboard-data', 'boxes', 'person'],
+        default_index=2)
 
 ######################################################################################################
 ######################################################################################################
 ######################################################################################################
 
-if option == 'Data':
+if option == 'NBA Data':
         
         st.write('In Progress')
         #PLAYER DICT
@@ -149,7 +150,18 @@ if option == 'Data':
 ######################################################################################################
 ######################################################################################################
 
-elif option == 'Player Props':
+elif option == 'NCAAB Model':
+        ncaa_dataframes = s.get_games_season(season: int, info: bool = True, box: bool = True, pbp: bool = True)
+        df_1 = ncaa_dataframes[0]
+        df_2 = ncaa_dataframes[1]
+        df_3 = ncaa_dataframes[2]
+        st.dataframe(df_1)
+        st.dataframe(df_2)
+        st.dataframe(df_3)
+
+
+
+elif option == 'NBA Player Props':
 
         #README
         with st.expander('Description'):
