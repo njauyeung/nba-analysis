@@ -22,9 +22,7 @@ import time
 ######################################################################################################
 
 #DEFINED FUNCTIONS
-def points_scored(row):
-        return row['made_three_point_field_goals']*3 + (row['made_field_goals']-row['made_three_point_field_goals'])*2 + row['made_free_throws']
-
+@st.cache(allow_output_mutation=True)
 def minutes_played(time_str):
         if time_str is None:
                 return None           
@@ -63,14 +61,6 @@ def upload_file(file_data):
                 return playerStats_df
         else:
                 pass
-
-def get_playerStats(game_date):
-        game_year = game_date.year
-        game_month = game_date.month
-        game_day = game_date.day
-        playerStats = client.player_box_score(day=game_day, month=game_month, year=game_year)
-        playerStats = pd.DataFrame(playerStats)
-        return playerStats
 
 @st.cache(allow_output_mutation=True)
 def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
@@ -168,6 +158,8 @@ elif option == 'Player Props':
                 It will simulate the expected result up to a million times based on the given median minutes, standard deviation of minutes, and pace-adjusted statistics. 
                 Subsequently, the app will seek to display the team's pace compared to the league average pace, the median calculated from the simulation, and the over/under % based on an inputted player prop line. 
                 The simulation will also provide an expected value of both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
+                
+                The option will allow the ability to provide American Odds (+100, -110, etc.) or Decimal Odds (1.2, 2.2, etc.)
         
                 This app is not intended to be used to make decisions on the projected statistics of the players, nor is it intended to be used as financial advice.
                 '''
@@ -316,8 +308,16 @@ elif option == 'Player Props':
                         
                         opponent = st.selectbox("Opponent:", nba_teams)
                         home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
-                        over_line = int(st.number_input("Over Odds:", value=100))
-                        under_line = int(st.number_input("Under Odds:", value=100))
+                        
+                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+                        if odds == "American":
+                        	over_line = int(st.number_input("Over Odds:", value=100))
+                        	under_line = int(st.number_input("Under Odds:", value=100))
+                                
+                        elif odds == "Decimal":
+                        	over_line = float(st.number_input("Over Odds:", value=1.1))
+                        	under_line = float(st.number_input("Under Odds:", value=2.1))
+                        
                         try:
                                 selected_props = float(st.text_input("Player Prop Line", value="10"))
                         except:
@@ -508,24 +508,32 @@ elif option == 'Player Props':
                 under_per = count_below_threshold / num_simulations
                      
                 #EXPECTED VALUE OF BETS - Converting Over Odds
-                if over_line > 0:
-                        ol_decimal_odds = (over_line/100)+1
-                elif over_line < 0:
-                        ol_decimal_odds = (100/abs(over_line))+1
-                else:
-                        st.error('Odds Invalid')
+                if odds == "American":
+                	if over_line > 0:
+                		ol_decimal_odds = (over_line/100)+1
+                	elif over_line < 0:
+                		ol_decimal_odds = (100/abs(over_line))+1
+                	else:
+                		st.error('Odds Invalid')
+                
+                elif odds == "Decimal":
+                	ol_decimal_odds = over_line
                 
                 #KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
                 kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
                 over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
                 
                 #EXPECTED VALUE OF BETS - Converting Under Odds
-                if under_line > 0:
-                        ul_decimal_odds = (under_line/100)+1
-                elif under_line < 0:
-                        ul_decimal_odds = (100/abs(under_line))+1
-                else:
-                        st.error('Odds Invalid')
+                if odds == "American":
+                	if under_line > 0:
+                		ul_decimal_odds = (under_line/100)+1
+                	elif under_line < 0:
+                		ul_decimal_odds = (100/abs(under_line))+1
+                	else:
+                		st.error('Odds Invalid')
+                
+                elif odds == "Decimal":
+                        ul_decimal_odds = under_line
                 
                 under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
                 
