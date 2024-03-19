@@ -151,7 +151,7 @@ if option == 'NBA Data':
 ######################################################################################################
 
 elif option == 'NCAAB Model':
-        ncaa_dataframes = s.get_games_season(season: int, info: bool = True, box: bool = True, pbp: bool = True)
+        ncaa_dataframes = s.get_games_season(2023)
         df_1 = ncaa_dataframes[0]
         df_2 = ncaa_dataframes[1]
         df_3 = ncaa_dataframes[2]
@@ -159,7 +159,9 @@ elif option == 'NCAAB Model':
         st.dataframe(df_2)
         st.dataframe(df_3)
 
-
+######################################################################################################
+######################################################################################################
+######################################################################################################
 
 elif option == 'NBA Player Props':
 
