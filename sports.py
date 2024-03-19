@@ -302,8 +302,8 @@ elif option == 'NBA Player Props':
                 league_avg_away['Possessions'] = 0.96*(league_avg_away['FGA']+league_avg_away['TOV']+
                                                 0.44*league_avg_away['FTA'] - league_avg_away['ORB'])
                                 
-                league_avg_home = per_possession_stats_home(league_avg_home)
-                league_avg_away = per_possession_stats_home(league_avg_away)                     
+                league_avg_home = per_possession_stats(league_avg_home)
+                league_avg_away = per_possession_stats(league_avg_away)                     
 
                 ######################################################################################################
                
