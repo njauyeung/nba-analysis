@@ -1,4 +1,3 @@
-cbbpy
 numpy
 nba_api
 pandas
