@@ -139,48 +139,44 @@ if option == 'NCAAB Model':
         avg_stats_away = upload_file(avg_away)
         avg_stats_home = upload_file(avg_home)        
 
-        try:
-                #RENAME COLUMNS FOR CONSISTENCY & USE OF FUNCTIONS
-                rename_dict = {
-                        'GP': 'G',
-                        'MPG': 'MP',
-                        'PPG': 'PTS',
-                        'FGM': 'FG',
-                        'FGA': 'FGA',
-                        'FG%': 'FG%',
-                        '3PM': '3P',
-                        '3PA': '3PA',
-                        '3P%': '3P%',
-                        'FTM': 'FT',
-                        'FTA': 'FTA',
-                        'FT%': 'FT%',
-                        'ORB': 'ORB',
-                        'DRB': 'DRB',
-                        'RPG': 'TRB',
-                        'APG': 'AST',
-                        'SPG': 'STL',
-                        'BPG': 'BLK',
-                        'TOV': 'TOV',
-                        'PF': 'PF'}
+        #RENAME COLUMNS FOR CONSISTENCY & USE OF FUNCTIONS
+        rename_dict = {
+                'GP': 'G',
+                'MPG': 'MP',
+                'PPG': 'PTS',
+                'FGM': 'FG',
+                'FGA': 'FGA',
+                'FG%': 'FG%',
+                '3PM': '3P',
+                '3PA': '3PA',
+                '3P%': '3P%',
+                'FTM': 'FT',
+                'FTA': 'FTA',
+                'FT%': 'FT%',
+                'ORB': 'ORB',
+                'DRB': 'DRB',
+                'RPG': 'TRB',
+                'APG': 'AST',
+                'SPG': 'STL',
+                'BPG': 'BLK',
+                'TOV': 'TOV',
+                'PF': 'PF'}
 
-                avg_stats_away = avg_stats_away.rename(columns=rename_dict, inplace=True)
-                avg_stats_home = avg_stats_home.rename(columns=rename_dict, inplace=True)
-                
-                #POSSESSIONS - HOME & AWAY
-                #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
-                #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
-                avg_stats_home['Possessions'] = 0.96*(avg_stats_home['FGA']+avg_stats_home['TOV']+
-                                                        0.44*avg_stats_home['FTA'] - avg_stats_home['ORB'])
-                
+        avg_stats_away = avg_stats_away.rename(columns=rename_dict, inplace=True)
+        avg_stats_home = avg_stats_home.rename(columns=rename_dict, inplace=True)
         
-                avg_stats_away['Possessions'] = 0.96*(avg_stats_away['FGA']+avg_stats_away['TOV']+
-                                                0.44*avg_stats_away['FTA'] - avg_stats_away['ORB'])
-                
-                st.dataframe(avg_stats_home)
-                st.dataframe(avg_stats_away)
-                
-        except TypeError:
-                st.warning(f"Please Upload Files")
+        #POSSESSIONS - HOME & AWAY
+        #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
+        #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
+        avg_stats_home['Possessions'] = 0.96*(avg_stats_home['FGA']+avg_stats_home['TOV']+
+                                                0.44*avg_stats_home['FTA'] - avg_stats_home['ORB'])
+        
+
+        avg_stats_away['Possessions'] = 0.96*(avg_stats_away['FGA']+avg_stats_away['TOV']+
+                                        0.44*avg_stats_away['FTA'] - avg_stats_away['ORB'])
+        
+        st.dataframe(avg_stats_home)
+        st.dataframe(avg_stats_away)
 
 
 ######################################################################################################
