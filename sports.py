@@ -163,8 +163,8 @@ if option == 'NCAAB Model':
                 'TOV': 'TOV',
                 'PF': 'PF'}
 
-        avg_stats_away = avg_stats_away.rename(columns=rename_dict, inplace=True)
-        avg_stats_home = avg_stats_home.rename(columns=rename_dict, inplace=True)
+        avg_stats_away.rename(columns=rename_dict, inplace=True)
+        avg_stats_home.rename(columns=rename_dict, inplace=True)
 
         st.dataframe(avg_stats_home)
         st.dataframe(avg_stats_away)
