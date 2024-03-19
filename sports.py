@@ -179,7 +179,7 @@ if option == 'NCAAB Model':
                 st.dataframe(avg_stats_home)
                 st.dataframe(avg_stats_away)
                 
-        except TypeError:
+        except (TypeError, AttributeError):
                 st.warning(f"Please Upload Files")
 
 
