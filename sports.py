@@ -255,12 +255,16 @@ if option == 'NCAAB Model':
                 avg_stats_def_adj = per_possession_stats(avg_stats_def)  
 
                 #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
-                median_avg_stats_off_adj = avg_stats_off_adj.median()
-                median_off_stats_df = pd.DataFrame([median_avg_stats_off_adj], columns=avg_stats_off_adj.columns)
+                median_avg_stats_off_adj = avg_stats_off_adj.drop(columns='Team').median()
+                median_avg_stats_off_dict = median_avg_stats_off_adj.to_dict()
+                median_avg_stats_off_dict['Team'] = 'League Average'
+                median_off_stats_df = pd.DataFrame([median_avg_stats_off_dict])
 
                 #MEDIAN OF PER DEFENSIVE POSESSION STATISTICS (ADJ STATS)
                 median_avg_stats_def_adj = avg_stats_def_adj.median()
-                median_def_stats_df = pd.DataFrame([median_avg_stats_def_adj], columns=avg_stats_def_adj.columns)
+                median_avg_stats_def_dict = median_avg_stats_def_adj.to_dict()
+                median_avg_stats_def_dict['Team'] = 'League Average'
+                median_def_stats_df = pd.DataFrame([median_avg_stats_def_dict])
         
                 ######################################################################################################
                 
@@ -328,6 +332,7 @@ if option == 'NCAAB Model':
                         st.write('Home vs. Away Offensive Efficiency:')
                         st.dataframe(home_team_off_adj)
                         st.dataframe(away_team_off_adj)
+                        st.dataframe(median_off_stats_df)
                         
                         
                         #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
@@ -337,6 +342,7 @@ if option == 'NCAAB Model':
                         st.write('Home vs. Away Defensive Efficiency:')
                         st.dataframe(home_team_def_adj)
                         st.dataframe(away_team_def_adj)
+                        st.dataframe(median_def_stats_df)
                 
                 st.dataframe(avg_stats_off)
                 st.dataframe(avg_stats_def)
