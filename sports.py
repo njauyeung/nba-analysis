@@ -261,7 +261,7 @@ if option == 'NCAAB Model':
                 median_off_stats_df = pd.DataFrame([median_avg_stats_off_dict])
 
                 #MEDIAN OF PER DEFENSIVE POSESSION STATISTICS (ADJ STATS)
-                median_avg_stats_def_adj = avg_stats_def_adj.median()
+                median_avg_stats_def_adj = avg_stats_def_adj.drop(columns='Team').median()
                 median_avg_stats_def_dict = median_avg_stats_def_adj.to_dict()
                 median_avg_stats_def_dict['Team'] = 'League Average'
                 median_def_stats_df = pd.DataFrame([median_avg_stats_def_dict])
