@@ -203,11 +203,11 @@ if option == 'NCAAB Model':
 
         #UPLOADING FILES
         with st.expander('Upload Files'):
-                avg_away = st.file_uploader("NCAAB Team Stats Away", type="csv")
-                avg_home = st.file_uploader("NCAAB Team Stats Home", type="csv")
+                avg_def = st.file_uploader("NCAAB Team Stats Defensive", type="csv")
+                avg_off = st.file_uploader("NCAAB Team Stats Offensive", type="csv")
 
-        avg_stats_away = upload_file(avg_away)
-        avg_stats_home = upload_file(avg_home)        
+        avg_stats_def = upload_file(avg_def)
+        avg_stats_off = upload_file(avg_off)        
 
         try:
                 #RENAME COLUMNS FOR CONSISTENCY & USE OF FUNCTIONS
@@ -233,79 +233,115 @@ if option == 'NCAAB Model':
                         'TOV': 'TOV',
                         'PF': 'PF'}
         
-                avg_stats_away.rename(columns=rename_dict, inplace=True)
-                avg_stats_home.rename(columns=rename_dict, inplace=True)
+                avg_stats_def.rename(columns=rename_dict, inplace=True)
+                avg_stats_off.rename(columns=rename_dict, inplace=True)
         
                 ######################################################################################################
                 
-                #POSSESSIONS - HOME & AWAY
+                #POSSESSIONS - OFFENSE & DEFENCE
                 #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
                 #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
-                avg_stats_home['Possessions'] = 0.96*(avg_stats_home['FGA']+avg_stats_home['TOV']+
-                                                        0.44*avg_stats_home['FTA'] - avg_stats_home['ORB'])
+                avg_stats_off['Possessions'] = 0.96*(avg_stats_off['FGA']+avg_stats_off['TOV']+
+                                                        0.44*avg_stats_off['FTA'] - avg_stats_off['ORB'])
                 
         
-                avg_stats_away['Possessions'] = 0.96*(avg_stats_away['FGA']+avg_stats_away['TOV']+
-                                                0.44*avg_stats_away['FTA'] - avg_stats_away['ORB'])
+                avg_stats_def['Possessions'] = 0.96*(avg_stats_def['FGA']+avg_stats_def['TOV']+
+                                                0.44*avg_stats_def['FTA'] - avg_stats_def['ORB'])
         
                 ######################################################################################################
                 
-                #AVERAGE STATS
-                avg_stats_home = per_possession_stats(avg_stats_home)
-                avg_stats_away = per_possession_stats(avg_stats_away)  
+                #PER POSSESSION STATISTICS
+                avg_stats_off_adj = per_possession_stats(avg_stats_off)
+                avg_stats_def_adj = per_possession_stats(avg_stats_def)  
+
+                #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
+                median_avg_stats_off_adj = avg_stats_off_adj.median()
+                median_off_stats_df = pd.DataFrame([median_avg_stats_off_adj], columns=avg_stats_off_adj.columns)
+
+                #MEDIAN OF PER DEFENSIVE POSESSION STATISTICS (ADJ STATS)
+                median_avg_stats_def_adj = avg_stats_def_adj.median()
+                median_def_stats_df = pd.DataFrame([median_avg_stats_def_adj], columns=avg_stats_def_adj.columns)
         
                 ######################################################################################################
                 
-                #LEAGUE AVERAGES - HOME
-                home_results = league_avg_stats_calc(avg_stats_home)
-                avg_home_mp = home_results[0]
-                avg_home_fg = home_results[1]
-                avg_home_fga = home_results[2]
-                avg_home_fg_per = home_results[3]
-                avg_home_three_pt = home_results[4]
-                avg_home_three_pta = home_results[5]
-                avg_home_three_pt_per = home_results[6]
-                avg_home_ft = home_results[7]
-                avg_home_fta = home_results[8]
-                avg_home_ft_per = home_results[9]
-                avg_home_orb = home_results[10]
-                avg_home_drb = home_results[11]
-                avg_home_trb = home_results[12]
-                avg_home_ast = home_results[13]
-                avg_home_stl = home_results[14]
-                avg_home_blk = home_results[15]
-                avg_home_tov = home_results[16]
-                avg_home_foul = home_results[17]
-                avg_home_pts = home_results[18]
-                avg_home_poss = home_results[19]
+                #LEAGUE AVERAGES - OFFENSE
+                off_results = league_avg_stats_calc(avg_stats_off)
+                avg_off_mp = off_results[0]
+                avg_off_fg = off_results[1]
+                avg_off_fga = off_results[2]
+                avg_off_fg_per = off_results[3]
+                avg_off_three_pt = off_results[4]
+                avg_off_three_pta = off_results[5]
+                avg_off_three_pt_per = off_results[6]
+                avg_off_ft = off_results[7]
+                avg_off_fta = off_results[8]
+                avg_off_ft_per = off_results[9]
+                avg_off_orb = off_results[10]
+                avg_off_drb = off_results[11]
+                avg_off_trb = off_results[12]
+                avg_off_ast = off_results[13]
+                avg_off_stl = off_results[14]
+                avg_off_blk = off_results[15]
+                avg_off_tov = off_results[16]
+                avg_off_foul = off_results[17]
+                avg_off_pts = off_results[18]
+                avg_off_poss = off_results[19]
         
-                #LEAGUE AVERAGES - AWAY
-                away_results = league_avg_stats_calc(avg_stats_away)
-                avg_away_mp = away_results[0]
-                avg_away_fg = away_results[1]
-                avg_away_fga = away_results[2]
-                avg_away_fg_per = away_results[3]
-                avg_away_three_pt = away_results[4]
-                avg_away_three_pta = away_results[5]
-                avg_away_three_pt_per = away_results[6]
-                avg_away_ft = away_results[7]
-                avg_away_fta = away_results[8]
-                avg_away_ft_per = away_results[9]
-                avg_away_orb = away_results[10]
-                avg_away_drb = away_results[11]
-                avg_away_trb = away_results[12]
-                avg_away_ast = away_results[13]
-                avg_away_stl = away_results[14]
-                avg_away_blk = away_results[15]
-                avg_away_tov = away_results[16]
-                avg_away_foul = away_results[17]
-                avg_away_pts = away_results[18]
-                avg_away_poss = away_results[19]
+                #LEAGUE AVERAGES - DEFENSE
+                def_results = league_avg_stats_calc(avg_stats_def)
+                avg_def_mp = def_results[0]
+                avg_def_fg = def_results[1]
+                avg_def_fga = def_results[2]
+                avg_def_fg_per = def_results[3]
+                avg_def_three_pt = def_results[4]
+                avg_def_three_pta = def_results[5]
+                avg_def_three_pt_per = def_results[6]
+                avg_def_ft = def_results[7]
+                avg_def_fta = def_results[8]
+                avg_def_ft_per = def_results[9]
+                avg_def_orb = def_results[10]
+                avg_def_drb = def_results[11]
+                avg_def_trb = def_results[12]
+                avg_def_ast = def_results[13]
+                avg_def_stl = def_results[14]
+                avg_def_blk = def_results[15]
+                avg_def_tov = def_results[16]
+                avg_def_foul = def_results[17]
+                avg_def_pts = def_results[18]
+                avg_def_poss = def_results[19]
         
                 ######################################################################################################
+
+                #MATCHUP INPUTS
+                home_team = avg_stats_off['Team'].tolist()
+                away_team = avg_stats_away['Team'].tolist()
                 
-                st.dataframe(avg_stats_home)
-                st.dataframe(avg_stats_away)
+                with st.expander('Inputs'):
+                        home_team = st.selectbox('Home Team:', home_team)
+                        away_team = st.selectbox('Away Team:', away_team)
+
+                with st.expander('Averages'):
+                        #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
+                        home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
+                        away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]
+
+                        st.write('Home vs. Away Offensive Efficiency:')
+                        st.dataframe(home_team_off_adj)
+                        st.dataframe(away_team_off_adj)
+                        
+                        
+                        #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
+                        home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
+                        away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]
+
+                        st.write('Home vs. Away Defensive Efficiency:')
+                        st.dataframe(home_team_def_adj)
+                        st.dataframe(away_team_def_adj)
+                
+                st.dataframe(avg_stats_off)
+                st.dataframe(avg_stats_def)
+
+                
                 
         except AttributeError as e:
                  st.warning(f"Please Upload Files: {e}")               
