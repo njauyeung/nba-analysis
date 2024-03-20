@@ -1,4 +1,4 @@
--=from datetime import datetime, timedelta
+from datetime import datetime, timedelta
 import datetime as dt
 import json
 from nba_teams import nba_teams, nba_team_cd
