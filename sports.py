@@ -332,6 +332,7 @@ if option == 'NCAAB Model':
 
                         st.write('Home vs. Away Offensive Efficiency:')
                         offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
+                        offensive_efficiency = offensive_efficiency.T
                         st.dataframe(offensive_efficiency)
                                                 
                         #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
@@ -340,6 +341,7 @@ if option == 'NCAAB Model':
 
                         st.write('Home vs. Away Defensive Efficiency:')
                         defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
+                        defensive_efficiency = defensive_efficiency.T
                         st.dataframe(defensive_efficiency)                       
 
                 ######################################################################################################
@@ -356,7 +358,7 @@ if option == 'NCAAB Model':
                         away_total_points = away_diametric_off_efficiency * average_possessions
 
                         #SPREAD
-                        spread = home_total_points = away_total_points
+                        spread = home_total_points - away_total_points
 
                         st.write(f'{home_team} Diametric Offensive Efficiency: {round(home_diametric_off_efficiency,4)}')
                         st.write(f'{away_team} Diametric Offensive Efficiency: {round(away_diametric_off_efficiency,4)}')
