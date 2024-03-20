@@ -65,7 +65,7 @@ def upload_file(file_data):
 #PLAYER PROP CALCULATIONS
 @st.cache(allow_output_mutation=True)
 def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                            avg_home_pace, avg_away_pace, median_min, std_min,
+                            avg_off_pace, avg_def_pace, median_min, std_min,
                            num_simulations, last_three_median_min,
                            last_three_std_min, foul_out_per, stat):
         #DEFINING VARIABLES
@@ -82,9 +82,9 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         
         #DEFINING LEAGUE AVERAGES
         if home_or_away == "Home":
-                pace_adj = team_pace / avg_home_pace
+                pace_adj = team_pace / avg_off_pace
         else:
-                pace_adj = team_pace / avg_away_pace
+                pace_adj = team_pace / avg_def_pace
 
                                    
         #MONTE CARLO SIMULATION FOR STAT
@@ -238,7 +238,7 @@ if option == 'NCAAB Model':
         
                 ######################################################################################################
                 
-                #POSSESSIONS - OFFENSE & DEFENCE
+                #POSSESSIONS - OFFENSE & defense
                 #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
                 #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
                 avg_stats_off['Possessions'] = 0.96*(avg_stats_off['FGA']+avg_stats_off['TOV']+
@@ -395,102 +395,118 @@ elif option == 'NBA Player Props':
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 players = st.file_uploader("Player Stats", type="csv")
-                avg_away = st.file_uploader("League Averages Away", type="csv")
-                avg_home = st.file_uploader("League Averages Home", type="csv")
+                avg_def = st.file_uploader("League Averages Defense", type="csv")
+                avg_off = st.file_uploader("League Averages Offense", type="csv")
         
         playerStats = upload_file(players)
-        league_avg_away = upload_file(avg_away)
-        league_avg_home = upload_file(avg_home)
+        league_avg_def = upload_file(avg_def)
+        league_avg_off = upload_file(avg_off)
         
         ######################################################################################################
         
         try:
                 unique_players = playerStats['Player'].unique()
         
-                #POSSESSIONS - HOME & AWAY
+                #POSSESSIONS - OFFENSE & DEFENSE
                 #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
                 #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
-                league_avg_home['Possessions'] = 0.96*(league_avg_home['FGA']+league_avg_home['TOV']+
-                                                        0.44*league_avg_home['FTA'] - league_avg_home['ORB'])
+                league_avg_off['Possessions'] = 0.96*(league_avg_off['FGA']+league_avg_off['TOV']+
+                                                        0.44*league_avg_off['FTA'] - league_avg_off['ORB'])
                        
-                league_avg_away['Possessions'] = 0.96*(league_avg_away['FGA']+league_avg_away['TOV']+
-                                                0.44*league_avg_away['FTA'] - league_avg_away['ORB'])
+                league_avg_def['Possessions'] = 0.96*(league_avg_def['FGA']+league_avg_def['TOV']+
+                                                0.44*league_avg_def['FTA'] - league_avg_def['ORB'])
 
                 ######################################################################################################
                 
                 #AVERAGE STATS
-                league_avg_home = per_possession_stats(league_avg_home)
-                league_avg_away = per_possession_stats(league_avg_away)                     
+                league_avg_off = per_possession_stats(league_avg_off)
+                league_avg_def = per_possession_stats(league_avg_def)                     
 
                 ######################################################################################################
                
-                #LEAGUE AVERAGES - HOME
-                home_results = league_avg_stats_calc(league_avg_home)
-                avg_home_mp = home_results[0]
-                avg_home_fg = home_results[1]
-                avg_home_fga = home_results[2]
-                avg_home_fg_per = home_results[3]
-                avg_home_three_pt = home_results[4]
-                avg_home_three_pta = home_results[5]
-                avg_home_three_pt_per = home_results[6]
-                avg_home_ft = home_results[7]
-                avg_home_fta = home_results[8]
-                avg_home_ft_per = home_results[9]
-                avg_home_orb = home_results[10]
-                avg_home_drb = home_results[11]
-                avg_home_trb = home_results[12]
-                avg_home_ast = home_results[13]
-                avg_home_stl = home_results[14]
-                avg_home_blk = home_results[15]
-                avg_home_tov = home_results[16]
-                avg_home_foul = home_results[17]
-                avg_home_pts = home_results[18]
-                avg_home_poss = home_results[19]
+                #LEAGUE AVERAGES - OFFENSE
+                off_results = league_avg_stats_calc(league_avg_off)
+                avg_off_mp = off_results[0]
+                avg_off_fg = off_results[1]
+                avg_off_fga = off_results[2]
+                avg_off_fg_per = off_results[3]
+                avg_off_three_pt = off_results[4]
+                avg_off_three_pta = off_results[5]
+                avg_off_three_pt_per = off_results[6]
+                avg_off_ft = off_results[7]
+                avg_off_fta = off_results[8]
+                avg_off_ft_per = off_results[9]
+                avg_off_orb = off_results[10]
+                avg_off_drb = off_results[11]
+                avg_off_trb = off_results[12]
+                avg_off_ast = off_results[13]
+                avg_off_stl = off_results[14]
+                avg_off_blk = off_results[15]
+                avg_off_tov = off_results[16]
+                avg_off_foul = off_results[17]
+                avg_off_pts = off_results[18]
+                avg_off_poss = off_results[19]
                 
-                #LEAGUE AVERAGES - AWAY
-                away_results = league_avg_stats_calc(league_avg_away)
-                avg_away_mp = away_results[0]
-                avg_away_fg = away_results[1]
-                avg_away_fga = away_results[2]
-                avg_away_fg_per = away_results[3]
-                avg_away_three_pt = away_results[4]
-                avg_away_three_pta = away_results[5]
-                avg_away_three_pt_per = away_results[6]
-                avg_away_ft = away_results[7]
-                avg_away_fta = away_results[8]
-                avg_away_ft_per = away_results[9]
-                avg_away_orb = away_results[10]
-                avg_away_drb = away_results[11]
-                avg_away_trb = away_results[12]
-                avg_away_ast = away_results[13]
-                avg_away_stl = away_results[14]
-                avg_away_blk = away_results[15]
-                avg_away_tov = away_results[16]
-                avg_away_foul = away_results[17]
-                avg_away_pts = away_results[18]
-                avg_away_poss = away_results[19]
+                #LEAGUE AVERAGES - DEFENSE
+                def_results = league_avg_stats_calc(league_avg_def)
+                avg_def_mp = def_results[0]
+                avg_def_fg = def_results[1]
+                avg_def_fga = def_results[2]
+                avg_def_fg_per = def_results[3]
+                avg_def_three_pt = def_results[4]
+                avg_def_three_pta = def_results[5]
+                avg_def_three_pt_per = def_results[6]
+                avg_def_ft = def_results[7]
+                avg_def_fta = def_results[8]
+                avg_def_ft_per = def_results[9]
+                avg_def_orb = def_results[10]
+                avg_def_drb = def_results[11]
+                avg_def_trb = def_results[12]
+                avg_def_ast = def_results[13]
+                avg_def_stl = def_results[14]
+                avg_def_blk = def_results[15]
+                avg_def_tov = def_results[16]
+                avg_def_foul = def_results[17]
+                avg_def_pts = def_results[18]
+                avg_def_poss = def_results[19]
                 
                 #PACE - AVERAGE
-                avg_home_pace = 48*((avg_home_poss + avg_away_poss) / (2 * avg_home_mp / 5))
-                avg_away_pace = 48*((avg_away_poss + avg_home_poss) / (2 * avg_away_mp / 5))
+                avg_off_pace = 48*((avg_off_poss + avg_def_poss) / (2 * avg_off_mp / 5))
+                avg_def_pace = 48*((avg_def_poss + avg_off_poss) / (2 * avg_def_mp / 5))
                 
                 ######################################################################################################
                 
                 #INPUTS
                 with st.expander('Inputs'):
+                        #PLAYER PROPS SELECTION
                         player_prop = st.selectbox("Player Prop:", props)
+
+                        #NUMBER OF SIMULATIONS
                         num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+
+                        #SELECTED PLAYER & STATS DATAFRAME
                         selected_player = st.selectbox('Select Player:', unique_players)
-        
                         playerStats_df = playerStats[playerStats['Player'] == selected_player]
+                        
+                        #TEAM
                         team_cd = playerStats_df['Tm'].iloc[-1]
                         team = nba_team_cd[team_cd]
                         st.write("Team:")
                         st.write(team)
-                        
+
+                        #OPPONENT
                         opponent = st.selectbox("Opponent:", nba_teams)
+
+                        #HOME OR AWAY TEAM
                         home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
-                        
+                        if home_or_away == 'Home':
+                                home_team = team
+                                away_team = opponent
+                        elif home_or_away == 'Away':
+                                home_team = opponent
+                                away_team = team
+                                
+                        #ODDS SELECTION
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         if odds == "American":
                         	over_line = int(st.number_input("Over Odds:", value=100))
@@ -499,7 +515,8 @@ elif option == 'NBA Player Props':
                         elif odds == "Decimal":
                         	over_line = float(st.number_input("Over Odds:", value=1.1))
                         	under_line = float(st.number_input("Under Odds:", value=2.1))
-                        
+
+                        #PROP LINES
                         try:
                                 selected_props = float(st.text_input("Player Prop Line", value="10"))
                         except:
@@ -521,14 +538,14 @@ elif option == 'NBA Player Props':
         
                 #TEAM PACE - GENERIC
                 if home_or_away == 'Home':
-                        team_row_home = league_avg_home[league_avg_home['Team'] == team].iloc[0]
-                        opponent_row_away = league_avg_away[league_avg_away['Team'] == opponent].iloc[0]
+                        team_row_home = league_avg_off[league_avg_off['Team'] == home_team].iloc[0]
+                        opponent_row_away = league_avg_def[league_avg_def['Team'] == away_team].iloc[0]
                         team_pace = 48*((team_row_home['Possessions'] + opponent_row_away['Possessions']) /
                                         (2 * team_row_home['MP'] / 5))
         
                 elif home_or_away == 'Away':
-                        team_row_away = league_avg_away[league_avg_away['Team'] == team].iloc[0]
-                        opponent_row_home = league_avg_home[league_avg_home['Team'] == opponent].iloc[0]
+                        team_row_away = league_avg_def[league_avg_def['Team'] == away_team].iloc[0]
+                        opponent_row_home = league_avg_off[league_avg_off['Team'] == home_team].iloc[0]
                         team_pace = 48*((team_row_away['Possessions'] + opponent_row_home['Possessions']) /
                                         (2 * team_row_away['MP'] / 5))
                 
@@ -549,11 +566,11 @@ elif option == 'NBA Player Props':
                            
                         #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
                         if home_or_away == "Home":
-                                opponent_row = league_avg_home[league_avg_home['Team'] == opponent]
+                                opponent_row = league_avg_off[league_avg_off['Team'] == opponent]
                                 opponent_trb = opponent_row['TRB'].values[0]
                                 opponent_adj = avg_home_trb / opponent_trb
                         else:
-                                opponent_row = league_avg_away[league_avg_away['Team'] == opponent]
+                                opponent_row = league_avg_def[league_avg_def['Team'] == opponent]
                                 opponent_trb = opponent_row['TRB'].values[0]
                                 opponent_adj = avg_away_trb / opponent_trb
                         
@@ -596,7 +613,7 @@ elif option == 'NBA Player Props':
                 #3-POINTERS MADE
                 elif player_prop == '3PM':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_home_pace, avg_away_pace, median_min, std_min,
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
                                                    last_three_std_min, foul_out_per, stat='3P')
                         
@@ -612,7 +629,7 @@ elif option == 'NBA Player Props':
                 #TOTAL POINTS                
                 elif player_prop == 'PTS':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_home_pace, avg_away_pace, median_min, std_min,
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
                                                    last_three_std_min, foul_out_per, stat=player_prop)
         
@@ -627,7 +644,7 @@ elif option == 'NBA Player Props':
                 #TOTAL ASSISTS                
                 elif player_prop == 'AST':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_home_pace, avg_away_pace, median_min, std_min,
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
                                                    last_three_std_min, foul_out_per, stat=player_prop)
         
@@ -642,7 +659,7 @@ elif option == 'NBA Player Props':
                 #TOTAL STEALS                
                 elif player_prop == 'STL':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_home_pace, avg_away_pace, median_min, std_min,
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
                                                    last_three_std_min, foul_out_per, stat=player_prop)
         
@@ -657,7 +674,7 @@ elif option == 'NBA Player Props':
                 #TOTAL BLOCKS                
                 elif player_prop == 'BLK':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_home_pace, avg_away_pace, median_min, std_min,
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
                                                    last_three_std_min, foul_out_per, stat=player_prop)
         
@@ -672,7 +689,7 @@ elif option == 'NBA Player Props':
                 #TOTAL TURNOVERS                
                 elif player_prop == 'TOV':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_home_pace, avg_away_pace, median_min, std_min,
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
                                                    last_three_std_min, foul_out_per, stat=player_prop)
         
@@ -728,9 +745,9 @@ elif option == 'NBA Player Props':
                 with st.expander('Results'):
                         st.write(f"Team Pace: {round(team_pace,2)}")
                         if home_or_away == 'Home':
-                                st.write(f"League Avg Home Team Pace: {round(avg_home_pace,2)}")
+                                st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
                         elif home_or_away == 'Away':
-                                st.write(f"League Avg Away Team Pace: {round(avg_away_pace,2)}") 
+                                st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
                         if player_prop == 'TRB':
                                 st.write(f"{player_prop} Median: {round(trb_median,4)}")
                         else:
