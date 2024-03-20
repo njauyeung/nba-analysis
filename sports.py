@@ -61,7 +61,7 @@ def upload_file(file_data):
                 return playerStats_df
         else:
                 pass
-
+                                           
 #PLAYER PROP CALCULATIONS
 @st.cache(allow_output_mutation=True)
 def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
@@ -78,15 +78,13 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         #MEDIAN STAT/MIN & STD DEVIATION
         median_stat_min = playerStats_df[f'{stat}/Min'].median()
         std_stat_min = playerStats_df[f'{stat}/Min'].std()
-        
-        
+                                   
         #DEFINING LEAGUE AVERAGES
         if home_or_away == "Home":
                 pace_adj = team_pace / avg_off_pace
         else:
                 pace_adj = team_pace / avg_def_pace
-
-                                   
+                         
         #MONTE CARLO SIMULATION FOR STAT
         weight_last3 = 0.64
         
@@ -471,8 +469,8 @@ elif option == 'NBA Player Props':
                 avg_def_poss = def_results[19]
                 
                 #PACE - AVERAGE
-                avg_off_pace = 48*((avg_off_poss + avg_def_poss) / (2 * avg_off_mp / 5))
-                avg_def_pace = 48*((avg_def_poss + avg_off_poss) / (2 * avg_def_mp / 5))
+                avg_off_pace = avg_off_poss
+                avg_def_pace = avg_def_poss
                 
                 ######################################################################################################
                 
@@ -537,76 +535,28 @@ elif option == 'NBA Player Props':
                 std_min = playerStats_df['MP'].std()
         
                 #TEAM PACE - GENERIC
-                if home_or_away == 'Home':
-                        team_row_home = league_avg_off[league_avg_off['Team'] == home_team].iloc[0]
-                        opponent_row_away = league_avg_def[league_avg_def['Team'] == away_team].iloc[0]
-                        team_pace = 48*((team_row_home['Possessions'] + opponent_row_away['Possessions']) /
-                                        (2 * team_row_home['MP'] / 5))
-        
-                elif home_or_away == 'Away':
-                        team_row_away = league_avg_def[league_avg_def['Team'] == away_team].iloc[0]
-                        opponent_row_home = league_avg_off[league_avg_off['Team'] == home_team].iloc[0]
-                        team_pace = 48*((team_row_away['Possessions'] + opponent_row_home['Possessions']) /
-                                        (2 * team_row_away['MP'] / 5))
+                home_team_row_off = league_avg_off[league_avg_off['Team'] == home_team].iloc[0]
+                away_team_row_off = league_avg_off[league_avg_off['Team'] == away_team].iloc[0]
+                home_team_row_def = league_avg_def[league_avg_def['Team'] == home_team].iloc[0]
+                away_team_row_def = league_avg_def[league_avg_def['Team'] == away_team].iloc[0]
                 
+                team_pace = (home_team_row_off['Possessions'] + away_team_row_def['Possessions'])/2
+                away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
+      
                 ######################################################################################################
         
                 #TOTAL REBOUNDS
-                if player_prop == 'TRB':        
-                        #TOTAL REBOUNDS PREDICTION - DEFINING VARIABLES
-                        playerStats_df['TRB/Min'] = playerStats_df['TRB']/playerStats_df['MP']       
+                if player_prop == 'TRB':
+                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                            avg_off_pace, avg_def_pace, median_min, std_min,
+                           num_simulations, last_three_median_min,
+                           last_three_std_min, foul_out_per, stat=player_prop)
                         
-                        #MEDIAN TRB/MIN LAST 3 GAMES
-                        last_three_medianTRB_min = playerStats_df['TRB/Min'][-3:].median()
-                        last_three_stdTRB_min = playerStats_df['TRB/Min'][-3:].std()
-                        
-                        #MEDIAN TRB/MIN & STD DEVIATION
-                        medianTRB_min = playerStats_df['TRB/Min'].median()
-                        stdTRB_min = playerStats_df['TRB/Min'].std()
-                           
-                        #TOTAL REBOUNDS PREDICTION - DEFINING LEAGUE AVERAGES
-                        if home_or_away == "Home":
-                                opponent_row = league_avg_off[league_avg_off['Team'] == opponent]
-                                opponent_trb = opponent_row['TRB'].values[0]
-                                opponent_adj = avg_home_trb / opponent_trb
-                        else:
-                                opponent_row = league_avg_def[league_avg_def['Team'] == opponent]
-                                opponent_trb = opponent_row['TRB'].values[0]
-                                opponent_adj = avg_away_trb / opponent_trb
-                        
-                        ######################################################################################################
-                        
-                        #MONTE CARLO SIMULATION FOR TRB
-                        weight_last3 = 0.64
-                        
-                        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
-                        minutes_simulations = np.random.normal(loc=median_min, scale=std_min, size=num_simulations)
-                        
-                        #MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD
-                        trb_min_simulations = np.random.normal(loc=medianTRB_min, scale=stdTRB_min, size=num_simulations)
-                        
-                        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
-                        minutes_last3_simulations = np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations)
-                        
-                        #MONTE CARLO SIMULATION - Generating Random Samples of TRB/Min for Normal Distribution w/ Median & StD of Last 3 Games
-                        trb_min_last3_simulations = np.random.normal(loc=last_three_medianTRB_min, scale=last_three_stdTRB_min, size=num_simulations)
-                        
-                        #MONTE CARLO SIMULATION - Weighted Average of Minutes & TRB/Min w/ Foul Out Per
-                        minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
-                        trb_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * trb_min_simulations + weight_last3 * trb_min_last3_simulations)
-                        
-                        #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
-                        minutes_array = np.array(minutes_weighted_simulations)
-                        trb_min_array = np.array(trb_min_weighted_simulations)
-                        combined_array = minutes_array * trb_min_array
-                        
-                        #MONTE CARLO SIMULATION - Final Figures
-                        opponent_adj_array = opponent_adj * combined_array
-                        trb_median = np.median(opponent_adj_array)
-                        min_median = np.median(minutes_array)
-                        
-                        count_above_threshold = np.count_nonzero(opponent_adj_array > selected_props)
-                        count_below_threshold = np.count_nonzero(opponent_adj_array <= selected_props)
+                        count_above_threshold = result[0]
+                        count_below_threshold = result[1]
+                        stat_median = result[2]
+                        min_median = result[3]
+                        pace_adj_array = result[4]
                         
                 ######################################################################################################
         
