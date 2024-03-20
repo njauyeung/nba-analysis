@@ -333,8 +333,8 @@ if option == 'NCAAB Model':
                         st.write('Home vs. Away Offensive Efficiency:')
                         offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
                         offensive_efficiency = offensive_efficiency.T
-                        offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[0], axis=1)
-                        offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[0])
+                        offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
+                        offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
                         st.dataframe(offensive_efficiency)
                                                 
                         #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
@@ -344,8 +344,8 @@ if option == 'NCAAB Model':
                         st.write('Home vs. Away Defensive Efficiency:')
                         defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
                         defensive_efficiency = defensive_efficiency.T
-                        defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[0], axis=1)
-                        defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[0])
+                        defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
+                        defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])
                         st.dataframe(defensive_efficiency)                       
 
                 ######################################################################################################
