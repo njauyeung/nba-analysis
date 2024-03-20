@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+-=from datetime import datetime, timedelta
 import datetime as dt
 import json
 from nba_teams import nba_teams, nba_team_cd
@@ -698,10 +698,7 @@ elif option == 'NBA Player Props':
                                 st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
                         elif home_or_away == 'Away':
                                 st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
-                        if player_prop == 'TRB':
-                                st.write(f"{player_prop} Median: {round(trb_median,4)}")
-                        else:
-                                st.write(f"{player_prop} Median: {round(stat_median,4)}")
+                        st.write(f"{player_prop} Median: {round(stat_median,4)}")
                         st.write(f"Minutes Median: {round(min_median,4)}")
                         st.write(f"Over %: {round(over_per*100,4)}%")
                         st.write(f"Under %: {round(under_per*100,4)}%")
@@ -711,12 +708,8 @@ elif option == 'NBA Player Props':
                         st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
         
                 with st.expander('Simulation'):
-                        if player_prop == 'TRB':
-                                opponent_adj_df = pd.DataFrame(opponent_adj_array, columns = [player_prop])
-                                st.dataframe(opponent_adj_df)
-                        else:
-                                pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
-                                st.dataframe(pace_adj_df)
+                        pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
+                        st.dataframe(pace_adj_df)
         
         except TypeError:
                 st.warning(f"Please Upload Files")
