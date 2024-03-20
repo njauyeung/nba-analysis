@@ -317,12 +317,11 @@ if option == 'NCAAB Model':
                 ######################################################################################################
 
                 #MATCHUP INPUTS
-                home_team = avg_stats_off['Team'].tolist()
-                away_team = avg_stats_def['Team'].tolist()
+                teams = avg_stats_off['Team'].tolist()
                 
                 with st.expander('Inputs'):
-                        home_team = st.selectbox('Home Team:', home_team)
-                        away_team = st.selectbox('Away Team:', away_team)
+                        home_team = st.selectbox('Home Team:', teams)
+                        away_team = st.selectbox('Away Team:', teams)
 
                 with st.expander('Averages'):
                         #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
@@ -330,19 +329,17 @@ if option == 'NCAAB Model':
                         away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]
 
                         st.write('Home vs. Away Offensive Efficiency:')
-                        st.dataframe(home_team_off_adj)
-                        st.dataframe(away_team_off_adj)
-                        st.dataframe(median_off_stats_df)
-                        
-                        
+                        offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
+                        st.dataframe(offensive_efficiency)
+                                                
                         #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
                         home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
                         away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]
 
                         st.write('Home vs. Away Defensive Efficiency:')
-                        st.dataframe(home_team_def_adj)
-                        st.dataframe(away_team_def_adj)
-                        st.dataframe(median_def_stats_df)
+                        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
+                        st.dataframe(defensive_efficiency)                        
+
                 
                 st.dataframe(avg_stats_off)
                 st.dataframe(avg_stats_def)
