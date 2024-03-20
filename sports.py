@@ -318,7 +318,7 @@ if option == 'NCAAB Model':
 
                 #MATCHUP INPUTS
                 home_team = avg_stats_off['Team'].tolist()
-                away_team = avg_stats_away['Team'].tolist()
+                away_team = avg_stats_def['Team'].tolist()
                 
                 with st.expander('Inputs'):
                         home_team = st.selectbox('Home Team:', home_team)
