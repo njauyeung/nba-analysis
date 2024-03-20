@@ -323,7 +323,9 @@ if option == 'NCAAB Model':
                         home_team = st.selectbox('Home Team:', teams)
                         away_team = st.selectbox('Away Team:', teams)
 
-                with st.expander('Averages'):
+                ######################################################################################################
+                
+                with st.expander('Team Tables'):
                         #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
                         home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
                         away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]
@@ -338,14 +340,26 @@ if option == 'NCAAB Model':
 
                         st.write('Home vs. Away Defensive Efficiency:')
                         defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
-                        st.dataframe(defensive_efficiency)                        
+                        st.dataframe(defensive_efficiency)                       
 
-                
-                st.dataframe(avg_stats_off)
-                st.dataframe(avg_stats_def)
+                ######################################################################################################
 
-                
-                
+                with st.expander('Results'):
+                        #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY (HOME EFFICIENCY 4% HIGHER & AWAY EFFICIENCY 4% LOWER)
+                        home_diametric_off_efficiency = 1.04*home_team_off_adj['PTS/Poss'] + away_team_def_adj['PTS/Poss'] + median_off_stats_df['PTS/Poss']
+                        away_diametric_off_efficiency = 0.96*away_team_off_adj['PTS/Poss'] + home_team_def_adj['PTS/Poss'] + median_off_stats_df['PTS/Poss']
+        
+                        average_possessions = (home_team_off_adj['Possessions'] + away_team_def_adj['Possessions'] + median_off_stats_df['Possessions'])/3
+        
+                        #EXPECTED OUTCOME FROM STATISTICS
+                        home_total_points = home_diametric_off_efficiency * average_possessions
+                        away_total_points = away_diametric_off_efficiency * average_possessions
+
+                        st.write(f'{home_team} Diametric Offensive Efficiency: {home_team_diametric_off_efficiency}')
+                        st.write(f'{away_team} Diametric Offensive Efficiency: {away_team_diametric_off_efficiency}')
+                        st.write(f'{home_team} Projected Points: {home_total_points}')
+                        st.write(f'{away_team} Projected Points: {away_total_points}')
+
         except AttributeError as e:
                  st.warning(f"Please Upload Files: {e}")               
 
