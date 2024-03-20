@@ -346,10 +346,10 @@ if option == 'NCAAB Model':
 
                 with st.expander('Results'):
                         #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY (HOME EFFICIENCY 4% HIGHER & AWAY EFFICIENCY 4% LOWER)
-                        home_diametric_off_efficiency = 1.04*home_team_off_adj['PTS/Poss'] + away_team_def_adj['PTS/Poss'] + median_off_stats_df['PTS/Poss']
-                        away_diametric_off_efficiency = 0.96*away_team_off_adj['PTS/Poss'] + home_team_def_adj['PTS/Poss'] + median_off_stats_df['PTS/Poss']
+                        home_diametric_off_efficiency = 1.04*home_team_off_adj['PTS/Poss'][0] + away_team_def_adj['PTS/Poss'][0] + median_off_stats_df['PTS/Poss'][0]
+                        away_diametric_off_efficiency = 0.96*away_team_off_adj['PTS/Poss'][0] + home_team_def_adj['PTS/Poss'][0] + median_off_stats_df['PTS/Poss'][0]
         
-                        average_possessions = (home_team_off_adj['Possessions'] + away_team_def_adj['Possessions'] + median_off_stats_df['Possessions'])/3
+                        average_possessions = (home_team_off_adj['Possessions'][0] + away_team_def_adj['Possessions'][0] + median_off_stats_df['Possessions'][0])/3
         
                         #EXPECTED OUTCOME FROM STATISTICS
                         home_total_points = home_diametric_off_efficiency * average_possessions
