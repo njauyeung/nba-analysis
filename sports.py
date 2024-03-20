@@ -355,8 +355,8 @@ if option == 'NCAAB Model':
                         home_total_points = home_diametric_off_efficiency * average_possessions
                         away_total_points = away_diametric_off_efficiency * average_possessions
 
-                        st.write(f'{home_team} Diametric Offensive Efficiency: {home_team_diametric_off_efficiency}')
-                        st.write(f'{away_team} Diametric Offensive Efficiency: {away_team_diametric_off_efficiency}')
+                        st.write(f'{home_team} Diametric Offensive Efficiency: {home_diametric_off_efficiency}')
+                        st.write(f'{away_team} Diametric Offensive Efficiency: {away_diametric_off_efficiency}')
                         st.write(f'{home_team} Projected Points: {home_total_points}')
                         st.write(f'{away_team} Projected Points: {away_total_points}')
 
