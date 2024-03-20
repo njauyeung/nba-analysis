@@ -355,10 +355,10 @@ if option == 'NCAAB Model':
                         home_total_points = home_diametric_off_efficiency * average_possessions
                         away_total_points = away_diametric_off_efficiency * average_possessions
 
-                        st.write(f'{home_team} Diametric Offensive Efficiency: {home_diametric_off_efficiency}')
-                        st.write(f'{away_team} Diametric Offensive Efficiency: {away_diametric_off_efficiency}')
-                        st.write(f'{home_team} Projected Points: {home_total_points}')
-                        st.write(f'{away_team} Projected Points: {away_total_points}')
+                        st.write(f'{home_team} Diametric Offensive Efficiency: {round(home_diametric_off_efficiency,4)}')
+                        st.write(f'{away_team} Diametric Offensive Efficiency: {round(away_diametric_off_efficiency,4)}')
+                        st.write(f'{home_team} Projected Points: {round(home_total_points,0)}')
+                        st.write(f'{away_team} Projected Points: {round(away_total_points,0)}')
 
         except AttributeError as e:
                  st.warning(f"Please Upload Files: {e}")               
