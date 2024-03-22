@@ -183,6 +183,18 @@ def league_avg_stats_calc(df):
                 avg_pts, 
                 avg_poss)
 
+#STANDARD DEVIATION OF BOX SCORES - TOO MANY GAMES TO PULL
+def estimate_std_deviation(mean, total_population_size):
+        sample_data = np.random.normal(loc=mean, size=total_population_size)
+
+        #CALCULATE THE SQUARED DIFFERENCES FROM THE MEAN
+        squared_diff = np.sum((sample_data - mean)**2)
+
+        #ESTIMATE THE STANDARD DEVIATION
+        std_dev_estimate = np.sqrt(squared_diff / total_population_size)
+        
+        return std_dev_estimate
+
 ######################################################################################################
 ######################################################################################################
 ######################################################################################################
@@ -333,8 +345,8 @@ if option == 'NCAAB Model':
                 teams = avg_stats_off['Team'].tolist()
                 
                 with st.expander('Inputs'):
-                        home_team = st.selectbox('Home Team:', teams)
                         away_team = st.selectbox('Away Team:', teams)
+                        home_team = st.selectbox('Home Team:', teams)                        
 
                 ######################################################################################################
                 
@@ -363,6 +375,20 @@ if option == 'NCAAB Model':
 
                 ######################################################################################################
 
+                #ESTIMATE TEAM STANDARD DEVIATIONS
+                home_gp = offensive_efficiency.loc[offensive_efficiency['G'] == home_team, home_team].values[0]
+                st.write(home_gp)
+                
+                
+
+                away_gp = offensive_efficiency.loc[offensive_efficiency['G'] == away_team, away_team].values[0]
+                st.write(away_gp)
+
+                home_std_dev = estimate_std_deviation(mean, total_population_size)
+                away_std_dev = estimate_std_deviation(mean, total_population_size)
+
+                ######################################################################################################
+                
                 with st.expander('Results'):
                         #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY (HOME EFFICIENCY 4% HIGHER & AWAY EFFICIENCY 4% LOWER)
                         home_diametric_off_efficiency = (1.04*home_team_off_adj.iloc[0]['PTS/Poss'] - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_team_def_adj.iloc[0]['PTS/Poss'] - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss'] 
