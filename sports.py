@@ -376,7 +376,7 @@ if option == 'NCAAB Model':
                 ######################################################################################################
 
                 #ESTIMATE TEAM STANDARD DEVIATIONS
-                home_gp = offensive_efficiency.loc[offensive_efficiency['G'] == home_team, home_team].iloc[0]
+                home_gp = offensive_efficiency.loc[offensive_efficiency['G']]
                 st.write(home_gp)
                 
                 
