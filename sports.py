@@ -361,12 +361,14 @@ if option == 'NCAAB Model':
                 median_avg_stats_off_dict = median_avg_stats_off_adj.to_dict()
                 median_avg_stats_off_dict['Team'] = 'League Average'
                 median_off_stats_df = pd.DataFrame([median_avg_stats_off_dict])
+                st.dataframe(median_off_stats_df)
 
                 #MEDIAN OF PER DEFENSIVE POSESSION STATISTICS (ADJ STATS)
                 median_avg_stats_def_adj = avg_stats_def_adj.drop(columns='Team').median()
                 median_avg_stats_def_dict = median_avg_stats_def_adj.to_dict()
                 median_avg_stats_def_dict['Team'] = 'League Average'
                 median_def_stats_df = pd.DataFrame([median_avg_stats_def_dict])
+                st.dataframe(median_off_stats_df)
         
                 ######################################################################################################
                 
@@ -458,6 +460,7 @@ if option == 'NCAAB Model':
                 off_away_stats = obtain_stats(offensive_efficiency, away_team)
                 def_away_stats = obtain_stats(defensive_efficiency, away_team)
 
+                #CONVERT GAMES TO INTEGERS
                 off_home_games = int(off_home_stats[0])
                 def_home_games = int(def_home_stats[0])
                 off_away_games = int(off_away_stats[0])
@@ -577,7 +580,6 @@ if option == 'NCAAB Model':
                 away_off_std_dev_pf_poss = estimate_std_deviation(off_away_stats[35], off_away_games)
                 away_off_std_dev_pts_poss = estimate_std_deviation(off_away_stats[36], off_away_games)
 
-                
                 #ESTIMATE DEFENSIVE STANDARD DEVIATIONS - AWAY
                 away_def_std_dev_mp = estimate_std_deviation(def_away_stats[1], def_away_games)
                 away_def_std_dev_pts = estimate_std_deviation(def_away_stats[2], def_away_games)
@@ -616,6 +618,8 @@ if option == 'NCAAB Model':
                 away_def_std_dev_pf_poss = estimate_std_deviation(def_away_stats[35], def_away_games)
                 away_def_std_dev_pts_poss = estimate_std_deviation(def_away_stats[36], def_away_games)
 
+                #LEAGUE AVERAGES STANDARD DEVIATION
+                
                 
                 ######################################################################################################
                 
