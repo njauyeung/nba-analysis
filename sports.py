@@ -811,7 +811,7 @@ if option == 'NCAAB Model':
                 		st.error('Odds Invalid')
 
                 elif odds == "Decimal":
-                	home_ml_decimal_odds = home_money_line
+                        home_ml_decimal_odds = home_money_line
                         away_ml_decimal_odds = away_money_line
                         cover_spread_decimal_odds = cover_spread_line
                         not_cover_spread_decimal_odds = not_cover_spread_line
