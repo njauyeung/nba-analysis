@@ -209,7 +209,7 @@ def obtain_stats(df, team):
         fga_poss = df.loc['FGA/Poss', team]
         fg_per_poss = df.loc['FG%/Poss', team]
         three_pt_poss = df.loc['3P/Poss', team]
-        three_pta = df.loc['3PA/Poss', team]
+        three_pta_poss = df.loc['3PA/Poss', team]
         three_pt_per_poss = df.loc['3P%/Poss', team]
         ft_poss = df.loc['FT/Poss', team]
         fta_poss = df.loc['FTA/Poss', team]
