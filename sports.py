@@ -446,7 +446,7 @@ if option == 'NCAAB Model':
                                 not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.1))
 
                         #SPREAD SELECTION
-                        spread_selection = float(st.number_input("Spread Prop Line:", value=1.5)
+                        spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))
         
                 ######################################################################################################
                 
