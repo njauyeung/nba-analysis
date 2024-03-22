@@ -264,7 +264,8 @@ def obtain_stats(df, team):
 
 #STANDARD DEVIATION OF BOX SCORES - TOO MANY GAMES TO PULL
 def estimate_std_deviation(mean, total_population_size):
-        sample_data = np.random.normal(loc=mean, size=total_population_size)
+        #TAKING ONLY POSITIVE RANDOMLY GENERATED FIGURES FOR STANDARD DEVIATION
+        sample_data = np.abs(np.random.normal(loc=mean, size=total_population_size))
 
         #CALCULATE THE SQUARED DIFFERENCES FROM THE MEAN
         squared_diff = np.sum((sample_data - mean)**2)
