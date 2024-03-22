@@ -434,12 +434,19 @@ if option == 'NCAAB Model':
                         #ODDS SELECTION
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         if odds == "American":
-                        	over_line = int(st.number_input("Over Odds:", value=100))
-                        	under_line = int(st.number_input("Under Odds:", value=100))
+                        	home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
+                        	away_money_line = int(st.number_input(f"{away_team} Odds:", value=100))
+                                home_spread_line = int(st.number_input(f"{home_team} Spread Odds:", value=100))
+                                away_spread_line = int(st.number_input(f"{away_team} Spread Odds:", value=100))
                                 
                         elif odds == "Decimal":
-                        	over_line = float(st.number_input("Over Odds:", value=1.1))
-                        	under_line = float(st.number_input("Under Odds:", value=2.1))
+                        	home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
+                        	away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
+                                home_spread_line = float(st.number_input(f"{home_team} Spread Odds:", value=2.1))
+                                away_spread_line = float(st.number_input(f"{away_team} Spread Odds:", value=2.1))
+
+                        #SPREAD SELECTION
+                        spread_selection = float(st.number_input("Spread Prop Line:", value=1.5)
         
                 ######################################################################################################
                 
@@ -735,12 +742,16 @@ if option == 'NCAAB Model':
                 #AVERAGE POSSESSIONS
                 average_possessions = (home_team_off_adj.iloc[0]['Possessions'] + away_team_def_adj.iloc[0]['Possessions'] + median_off_stats_df.iloc[0]['Possessions'])/3
 
-                #EXPECTED OUTCOME FROM STATISTICS
+                #EXPECTED OUTCOME FROM STATISTICS (POINTS & SPREAD)
                 home_total_pts_array = home_diametric_off_efficiency * average_possessions
                 away_total_pts_array = away_diametric_off_efficiency * average_possessions
-
-                #SPREAD
                 spread = home_total_pts_array - away_total_pts_array
+
+                #CONVERTING TO DATAFRAME FOR EASE OF DISPLAY
+                simulation_df = pd.DataFrame({home_team: home_total_pts_array,
+                                              away_team: away_total_pts_array,
+                                              'Spread': spread
+                                             })
                 
                 #HOME VS. AWAY SIMULATED WINS
                 home_wins_count = np.sum(spread > 0)
@@ -754,27 +765,86 @@ if option == 'NCAAB Model':
                 #WIN PERCENTAGE AND AVERAGE
                 home_win_per = home_wins_count / num_simulations
                 away_win_per = away_wins_count / num_simulations
+                
+                ######################################################################################################
 
-                with st.expander('Results Test'):
-                        st.write('Home Wins Count: ', home_wins_count)
-                        st.write('Away Wins Count: ', away_wins_count)
-                        st.write('Home Score: ', average_home_pts)
-                        st.write('Away Score: ', average_away_pts)
-                        st.write('Home Win %: ', round(home_win_per,2))
-                        st.write('Away Win %: ', round(away_win_per,2))
+                if odds == "American":
+                        home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
+                        away_money_line = int(st.number_input(f"{away_team} Odds:", value=100))
+                        home_spread_line = int(st.number_input(f"{home_team} Spread Odds:", value=100))
+                        away_spread_line = int(st.number_input(f"{away_team} Spread Odds:", value=100))
+                        
+                elif odds == "Decimal":
+                        home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
+                        away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
+                        home_spread_line = float(st.number_input(f"{home_team} Spread Odds:", value=2.1))
+                        away_spread_line = float(st.number_input(f"{away_team} Spread Odds:", value=2.1))
+
+                #SPREAD SELECTION
+                spread_selection = float(st.number_input("Spread Prop Line:", value=1.5)
+                
+                #EXPECTED VALUE OF BETS - Converting Over Odds
+                if odds == "American":
+                	if home_money_line > 0:
+                		ol_decimal_odds = (over_line/100)+1
+                	elif over_line < 0:
+                		ol_decimal_odds = (100/abs(over_line))+1
+                	else:
+                		st.error('Odds Invalid')
+                
+                elif odds == "Decimal":
+                	ol_decimal_odds = over_line
+
+                #EXPECTED VALUE (EV) CALCULATIONS
+                over_per = count_above_threshold / num_simulations
+                under_per = count_below_threshold / num_simulations
+                
+                #KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
+                kelly_criterion_over = ((ol_decimal_odds * home_win_per - away_win_per) / ol_decimal_odds)/4
+                over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
+
+                ######################################################################################################
+                
+                #EXPECTED VALUE OF BETS - Converting Under Odds
+                if odds == "American":
+                	if under_line > 0:
+                		ul_decimal_odds = (under_line/100)+1
+                	elif under_line < 0:
+                		ul_decimal_odds = (100/abs(under_line))+1
+                	else:
+                		st.error('Odds Invalid')
+                
+                elif odds == "Decimal":
+                        ul_decimal_odds = under_line
+                
+                #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
+                kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
+                under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
                 
                 ######################################################################################################
                 
                 with st.expander('Results'):
-
-                        home_diametric_off_efficiency = (1.04*home_team_off_adj.iloc[0]['PTS/Poss'] - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_team_def_adj.iloc[0]['PTS/Poss'] - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss'] 
-                        away_diametric_off_efficiency = (0.96*away_team_off_adj.iloc[0]['PTS/Poss'] - median_off_stats_df.iloc[0]['PTS/Poss']) + (home_team_def_adj.iloc[0]['PTS/Poss'] - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
-
+                        #HOME TEAM STATS
+                        st.subheader(f'{home_team} Stats')
                         st.write(f'{home_team} Diametric Offensive Efficiency: {round(home_diametric_off_efficiency,4)}')
-                        st.write(f'{away_team} Diametric Offensive Efficiency: {round(away_diametric_off_efficiency,4)}')
-                        st.write(f'{home_team} Projected Points: {round(home_total_points,2)}')
-                        st.write(f'{away_team} Projected Points: {round(away_total_points,2)}')
-                        st.write(f'Spread: {spread}')
+                        st.write(f'{home_team} Wins Count: {home_wins_count}')
+                        st.write(f'{home_team} Win %: {round(home_win_per*100,4)}%')                        
+
+                        #AWAY TEAM STATS
+                        st.subheader(f'{away_team} Stats')    
+                        st.write(f'{away_team} Diametric Offensive Efficiency: {round(away_diametric_off_efficiency,4)}')                       
+                        st.write(f'{away_team} Wins Count: {away_wins_count}')  
+                        st.write(f'{away_team} Win %: {round(away_win_per*100,4)}%')                            
+                       
+                        #AVERAGE SPREAD
+                        st.subheader('Average Stats')
+                        st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
+                        st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
+                        st.write(f'Average Spread: {round(average_spread,2)}')
+
+                with st.expander('Simulation'):
+                        st.write('Spread Simulation')
+                        st.dataframe(simulation_df)
 
         except AttributeError as e:
                  st.warning(f"Please Upload Files")               
