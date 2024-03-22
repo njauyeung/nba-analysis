@@ -376,12 +376,12 @@ if option == 'NCAAB Model':
                 ######################################################################################################
 
                 #ESTIMATE TEAM STANDARD DEVIATIONS
-                home_gp = offensive_efficiency.loc[offensive_efficiency['G'] == home_team, home_team].values[0]
+                home_gp = offensive_efficiency.loc[offensive_efficiency['G'] == home_team, home_team].iloc[0]
                 st.write(home_gp)
                 
                 
 
-                away_gp = offensive_efficiency.loc[offensive_efficiency['G'] == away_team, away_team].values[0]
+                away_gp = offensive_efficiency.loc[offensive_efficiency['G'] == away_team, away_team].iloc[0]
                 st.write(away_gp)
 
                 home_std_dev = estimate_std_deviation(mean, total_population_size)
