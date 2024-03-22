@@ -728,10 +728,10 @@ if option == 'Teams Model':
                 ######################################################################################################
 
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
-                home_off_pts_simulations = np.abs(np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
-                home_def_pts_simulations = np.abs(np.random.normal(loc=def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations))
-                away_off_pts_simulations = np.abs(np.random.normal(loc=off_away_stats[36], scale=away_off_std_dev_pts_poss, size=num_simulations))
-                away_def_pts_simulations = np.abs(np.random.normal(loc=def_away_stats[36], scale=away_def_std_dev_pts_poss, size=num_simulations))
+                home_off_pts_simulations = np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations)
+                home_def_pts_simulations = np.random.normal(loc=def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations)
+                away_off_pts_simulations = np.random.normal(loc=off_away_stats[36], scale=away_off_std_dev_pts_poss, size=num_simulations)
+                away_def_pts_simulations = np.random.normal(loc=def_away_stats[36], scale=away_def_std_dev_pts_poss, size=num_simulations)
 
                 #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
                 home_off_array = np.array(home_off_pts_simulations)
