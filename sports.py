@@ -290,6 +290,9 @@ with st.sidebar:
 
 if option == 'Teams Model':
 
+        #TITLE
+        st.subheader('Teams Model')
+        
         #README
         with st.expander('Description'):
                 '''
@@ -307,8 +310,8 @@ if option == 'Teams Model':
         
         #UPLOADING FILES
         with st.expander('Upload Files'):
-                avg_def = st.file_uploader("NCAAB Team Stats Defensive", type="csv")
-                avg_off = st.file_uploader("NCAAB Team Stats Offensive", type="csv")
+                avg_def = st.file_uploader("Team Stats - Defensive", type="csv")
+                avg_off = st.file_uploader("Team Stats - Offensive", type="csv")
 
         avg_stats_def = upload_file(avg_def)
         avg_stats_off = upload_file(avg_off)        
@@ -885,6 +888,9 @@ if option == 'Teams Model':
 
 elif option == 'NBA Player Props':
 
+        #TITLE
+        st.subheader('NBA Player Props')
+        
         #README
         with st.expander('Description'):
                 '''
