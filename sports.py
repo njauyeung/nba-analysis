@@ -436,14 +436,14 @@ if option == 'NCAAB Model':
                         if odds == "American":
                         	home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
                         	away_money_line = int(st.number_input(f"{away_team} Odds:", value=100))
-                                home_spread_line = int(st.number_input(f"{home_team} Spread Odds:", value=100))
-                                away_spread_line = int(st.number_input(f"{away_team} Spread Odds:", value=100))
+                                cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=100))
+                                not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=100))
                                 
                         elif odds == "Decimal":
                         	home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
                         	away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
-                                home_spread_line = float(st.number_input(f"{home_team} Spread Odds:", value=2.1))
-                                away_spread_line = float(st.number_input(f"{away_team} Spread Odds:", value=2.1))
+                                cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=2.1))
+                                not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.1))
 
                         #SPREAD SELECTION
                         spread_selection = float(st.number_input("Spread Prop Line:", value=1.5)
@@ -762,64 +762,73 @@ if option == 'NCAAB Model':
                 average_home_pts = np.mean(home_total_pts_array)
                 average_away_pts = np.mean(away_total_pts_array)
 
-                #WIN PERCENTAGE AND AVERAGE
+                #MONEYLINE WIN PERCENTAGE
                 home_win_per = home_wins_count / num_simulations
                 away_win_per = away_wins_count / num_simulations
+
+                #SPREAD COVERAGE COUNT
+                spread_covered_count = np.sum(spread > spread_selection)
+                spread_not_covered_count = np.sum(spread < spread_selection)
+
+                #SPREAD COVERAGE PERCENTAGE                
+                spread_covered_per = spread_covered_count / num_simulations
+                spread_not_covered_per = spread_not_covered_count / num_simulations
                 
                 ######################################################################################################
-
-                if odds == "American":
-                        home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
-                        away_money_line = int(st.number_input(f"{away_team} Odds:", value=100))
-                        home_spread_line = int(st.number_input(f"{home_team} Spread Odds:", value=100))
-                        away_spread_line = int(st.number_input(f"{away_team} Spread Odds:", value=100))
-                        
-                elif odds == "Decimal":
-                        home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
-                        away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
-                        home_spread_line = float(st.number_input(f"{home_team} Spread Odds:", value=2.1))
-                        away_spread_line = float(st.number_input(f"{away_team} Spread Odds:", value=2.1))
-
-                #SPREAD SELECTION
-                spread_selection = float(st.number_input("Spread Prop Line:", value=1.5)
                 
                 #EXPECTED VALUE OF BETS - Converting Over Odds
                 if odds == "American":
+                        #HOME MONEY LINE
                 	if home_money_line > 0:
-                		ol_decimal_odds = (over_line/100)+1
-                	elif over_line < 0:
-                		ol_decimal_odds = (100/abs(over_line))+1
+                		home_ml_decimal_odds = (home_money_line/100)+1
+                	elif home_money_line < 0:
+                		home_ml_decimal_odds = (100/abs(home_money_line))+1
                 	else:
                 		st.error('Odds Invalid')
-                
-                elif odds == "Decimal":
-                	ol_decimal_odds = over_line
 
-                #EXPECTED VALUE (EV) CALCULATIONS
-                over_per = count_above_threshold / num_simulations
-                under_per = count_below_threshold / num_simulations
-                
-                #KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
-                kelly_criterion_over = ((ol_decimal_odds * home_win_per - away_win_per) / ol_decimal_odds)/4
-                over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
-
-                ######################################################################################################
-                
-                #EXPECTED VALUE OF BETS - Converting Under Odds
-                if odds == "American":
-                	if under_line > 0:
-                		ul_decimal_odds = (under_line/100)+1
-                	elif under_line < 0:
-                		ul_decimal_odds = (100/abs(under_line))+1
+                        #AWAY MONEY LINE
+                	if away_money_line > 0:
+                		away_ml_decimal_odds = (away_money_line/100)+1
+                	elif away_money_line < 0:
+                		away_ml_decimal_odds = (100/abs(away_money_line))+1
                 	else:
                 		st.error('Odds Invalid')
-                
+
+                        #HOME SPREAD LINE
+                	if cover_spread_line > 0:
+                		cover_spread_decimal_odds = (cover_spread_line/100)+1
+                	elif cover_spread_line < 0:
+                		cover_spread_decimal_odds = (100/abs(cover_spread_line))+1
+                	else:
+                		st.error('Odds Invalid')
+
+                        #AWAY SPREAD LINE
+                	if not_cover_spread_line > 0:
+                		not_cover_spread_decimal_odds = (not_cover_spread_line/100)+1
+                	elif not_cover_spread_line < 0:
+                		not_cover_spread_decimal_odds = (100/abs(not_cover_spread_line))+1
+                	else:
+                		st.error('Odds Invalid')
+
                 elif odds == "Decimal":
-                        ul_decimal_odds = under_line
+                	home_ml_decimal_odds = home_money_line
+                        away_ml_decimal_odds = away_money_line
+                        cover_spread_decimal_odds = cover_spread_line
+                        not_cover_spread_decimal_odds = not_cover_spread_line
                 
-                #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
-                kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
-                under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
+                #EXPECTED VALUE MONEYLINE
+                home_expected_value = (home_win_per * home_ml_decimal_odds * 10) - (away_win_per * 10)
+                away_expected_value = (away_win_per * away_ml_decimal_odds * 10) - (home_win_per * 10)
+
+                #EXPECTED VALUE SPREAD
+                spread_covered_expected_value = (spread_covered_per * cover_spread_decimal_odds * 10) - (not_cover_spread_decimal_odds * 10)
+                spread_not_covered_expected_value = (spread_not_covered_per * not_cover_spread_decimal_odds * 10) - (cover_spread_decimal_odds * 10)
+
+                #KELLY CRITERION - Divided by 4 For Optimal Betting Size
+                home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)/4
+                away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)/4
+                cover_spread_kelly = ((cover_spread_decimal_odds * spread_covered_per - spread_not_covered_per) / cover_spread_decimal_odds)/4
+                not_cover_spread_kelly = ((not_cover_spread_decimal_odds * spread_not_covered_per - spread_covered_per) / not_cover_spread_decimal_odds)/4
                 
                 ######################################################################################################
                 
@@ -841,6 +850,19 @@ if option == 'NCAAB Model':
                         st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
                         st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
                         st.write(f'Average Spread: {round(average_spread,2)}')
+
+                        #EXPECTED VALUE CALCULATION
+                        st.subheader('Expected Values')
+                        st.write(f'{home_team} Money Line EV: {round(home_expected_value, 2)}')
+                        st.write(f'{away_team} Money Line EV: {round(away_expected_value, 2)}')
+                        st.write(f'Cover Spread EV: {round(spread_covered_expected_value, 2)}')
+                        st.write(f'Not Cover Spread EV: {round(spread_not_covered_expected_value, 2)}')
+
+                        st.subheader('Kelly Criterion')
+                        st.write(f'{home_team} Kelly Criterion: {round(home_team_kelly, 2)}')
+                        st.write(f'{away_team} Kelly Criterion: {round(away_team_kelly, 2)}')
+                        st.write(f'Cover Spread Kelly Criterion: {round(cover_spread_kelly, 2)}')
+                        st.write(f'Not Cover Spread Kelly Criterion: {round(not_cover_spread_kelly, 2)}')
 
                 with st.expander('Simulation'):
                         st.write('Spread Simulation')
