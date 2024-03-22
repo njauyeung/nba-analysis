@@ -867,10 +867,10 @@ if option == 'NCAAB Model':
                         st.markdown('-'*80)                      
 
                         st.subheader('Kelly Criterion')
-                        st.write(f'{home_team} Kelly Criterion: {round(home_team_kelly, 2)}')
-                        st.write(f'{away_team} Kelly Criterion: {round(away_team_kelly, 2)}')
-                        st.write(f'Cover Spread Kelly Criterion: {round(cover_spread_kelly, 2)}')
-                        st.write(f'Not Cover Spread Kelly Criterion: {round(not_cover_spread_kelly, 2)}')
+                        st.write(f'{home_team} Kelly Criterion: {round(home_team_kelly*100, 2)}%')
+                        st.write(f'{away_team} Kelly Criterion: {round(away_team_kelly*100, 2)}%')
+                        st.write(f'Cover Spread Kelly Criterion: {round(cover_spread_kelly*100, 2)}%')
+                        st.write(f'Not Cover Spread Kelly Criterion: {round(not_cover_spread_kelly*100, 2)}%')
 
                 with st.expander('Simulation'):
                         st.write('Spread Simulation')
