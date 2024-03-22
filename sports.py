@@ -434,14 +434,14 @@ if option == 'NCAAB Model':
                         #ODDS SELECTION
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         if odds == "American":
-                        	home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
-                        	away_money_line = int(st.number_input(f"{away_team} Odds:", value=100))
+                                home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
+                                away_money_line = int(st.number_input(f"{away_team} Odds:", value=100))
                                 cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=100))
                                 not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=100))
-                                
+
                         elif odds == "Decimal":
-                        	home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
-                        	away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
+                                home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
+                                away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
                                 cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=2.1))
                                 not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.1))
 
