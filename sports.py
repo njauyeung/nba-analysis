@@ -841,26 +841,30 @@ if option == 'NCAAB Model':
                         st.subheader(f'{home_team} Stats')
                         st.write(f'{home_team} Diametric Offensive Efficiency: {round(average_home_diametric_off_efficiency,4)}')
                         st.write(f'{home_team} Wins Count: {home_wins_count}')
-                        st.write(f'{home_team} Win %: {round(home_win_per*100,4)}%')                        
+                        st.write(f'{home_team} Win %: {round(home_win_per*100,4)}%')    
+                        st.divider()
 
                         #AWAY TEAM STATS
                         st.subheader(f'{away_team} Stats')    
                         st.write(f'{away_team} Diametric Offensive Efficiency: {round(average_away_diametric_off_efficiency,4)}')                       
                         st.write(f'{away_team} Wins Count: {away_wins_count}')  
                         st.write(f'{away_team} Win %: {round(away_win_per*100,4)}%')                            
-                       
+                        st.divider()
+                        
                         #AVERAGE SPREAD
                         st.subheader('Average Stats')
                         st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
                         st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
                         st.write(f'Average Spread: {round(average_spread,2)}')
-
+                        st.divider()
+                        
                         #EXPECTED VALUE CALCULATION
                         st.subheader('Expected Values')
-                        st.write(f'{home_team} Money Line EV: {round(home_expected_value, 2)}')
-                        st.write(f'{away_team} Money Line EV: {round(away_expected_value, 2)}')
-                        st.write(f'Cover Spread EV: {round(spread_covered_expected_value, 2)}')
-                        st.write(f'Not Cover Spread EV: {round(spread_not_covered_expected_value, 2)}')
+                        st.write(f'{home_team} Money Line EV (Per $10): {round(home_expected_value, 2)}')
+                        st.write(f'{away_team} Money Line EV (Per $10): {round(away_expected_value, 2)}')
+                        st.write(f'Cover Spread EV (Per $10): {round(spread_covered_expected_value, 2)}')
+                        st.write(f'Not Cover Spread EV (Per $10): {round(spread_not_covered_expected_value, 2)}')
+                         st.divider()                      
 
                         st.subheader('Kelly Criterion')
                         st.write(f'{home_team} Kelly Criterion: {round(home_team_kelly, 2)}')
