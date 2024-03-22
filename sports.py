@@ -424,9 +424,23 @@ if option == 'NCAAB Model':
                 teams = avg_stats_off['Team'].tolist()
                 
                 with st.expander('Inputs'):
-                        away_team = st.selectbox('Away Team:', teams)
-                        home_team = st.selectbox('Home Team:', teams)                        
+                        #NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
 
+                        #TEAMS
+                        away_team = st.selectbox('Away Team:', teams)
+                        home_team = st.selectbox('Home Team:', teams)                     
+
+                        #ODDS SELECTION
+                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+                        if odds == "American":
+                        	over_line = int(st.number_input("Over Odds:", value=100))
+                        	under_line = int(st.number_input("Under Odds:", value=100))
+                                
+                        elif odds == "Decimal":
+                        	over_line = float(st.number_input("Over Odds:", value=1.1))
+                        	under_line = float(st.number_input("Under Odds:", value=2.1))
+        
                 ######################################################################################################
                 
                 with st.expander('Team Tables'):
@@ -700,22 +714,61 @@ if option == 'NCAAB Model':
                 league_def_std_dev_pf_poss = avg_stats_def_adj['PF/Poss'].std()                  
                 league_def_std_dev_pts_poss = avg_stats_def_adj['PTS/Poss'].std()
 
+                ######################################################################################################
+
+                #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
+                home_off_pts_simulations = np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations)
+                home_def_pts_simulations = np.random.normal(loc=def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations)
+                away_off_pts_simulations = np.random.normal(loc=off_away_stats[36], scale=away_off_std_dev_pts_poss, size=num_simulations)
+                away_def_pts_simulations = np.random.normal(loc=def_away_stats[36], scale=away_def_std_dev_pts_poss, size=num_simulations)
+
+                #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
+                home_off_array = np.array(home_off_pts_simulations)
+                home_def_array = np.array(home_def_pts_simulations)
+                away_off_array = np.array(away_off_pts_simulations)
+                away_def_array = np.array(away_def_pts_simulations)
+                
+                #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY (HOME EFFICIENCY 4% HIGHER & AWAY EFFICIENCY 4% LOWER)
+                home_diametric_off_efficiency = (1.04*home_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
+                away_diametric_off_efficiency = (0.96*away_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (home_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
+
+                #AVERAGE POSSESSIONS
+                average_possessions = (home_team_off_adj.iloc[0]['Possessions'] + away_team_def_adj.iloc[0]['Possessions'] + median_off_stats_df.iloc[0]['Possessions'])/3
+
+                #EXPECTED OUTCOME FROM STATISTICS
+                home_total_pts_array = home_diametric_off_efficiency * average_possessions
+                away_total_pts_array = away_diametric_off_efficiency * average_possessions
+
+                #SPREAD
+                spread = home_total_pts_array - away_total_pts_array
+                
+                #HOME VS. AWAY SIMULATED WINS
+                home_wins_count = np.sum(spread > 0)
+                away_wins_count = np.sum(spread < 0)
+
+                #AVERAGES OF THE SIMULATION
+                average_spread = np.mean(home_total_pts_array - away_total_pts_array)
+                average_home_pts = np.mean(home_total_pts_array)
+                average_away_pts = np.mean(away_total_pts_array)
+
+                #WIN PERCENTAGE AND AVERAGE
+                home_win_per = home_wins_count / num_simulations
+                away_win_per = away_wins_count / num_simulations
+
+                with st.expander('Results Test'):
+                        st.write('Home Wins Count: ', home_wins_count)
+                        st.write('Away Wins Count: ', away_wins_count)
+                        st.write('Home Score: ', average_home_pts)
+                        st.write('Away Score: ', average_away_pts)
+                        st.write('Home Win %: ', round(home_win_per,2))
+                        st.write('Away Win %: ', round(away_win_per,2))
                 
                 ######################################################################################################
                 
                 with st.expander('Results'):
-                        #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY (HOME EFFICIENCY 4% HIGHER & AWAY EFFICIENCY 4% LOWER)
+
                         home_diametric_off_efficiency = (1.04*home_team_off_adj.iloc[0]['PTS/Poss'] - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_team_def_adj.iloc[0]['PTS/Poss'] - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss'] 
                         away_diametric_off_efficiency = (0.96*away_team_off_adj.iloc[0]['PTS/Poss'] - median_off_stats_df.iloc[0]['PTS/Poss']) + (home_team_def_adj.iloc[0]['PTS/Poss'] - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
-        
-                        average_possessions = (home_team_off_adj.iloc[0]['Possessions'] + away_team_def_adj.iloc[0]['Possessions'] + median_off_stats_df.iloc[0]['Possessions'])/3
-        
-                        #EXPECTED OUTCOME FROM STATISTICS
-                        home_total_points = home_diametric_off_efficiency * average_possessions
-                        away_total_points = away_diametric_off_efficiency * average_possessions
-
-                        #SPREAD
-                        spread = home_total_points - away_total_points
 
                         st.write(f'{home_team} Diametric Offensive Efficiency: {round(home_diametric_off_efficiency,4)}')
                         st.write(f'{away_team} Diametric Offensive Efficiency: {round(away_diametric_off_efficiency,4)}')
