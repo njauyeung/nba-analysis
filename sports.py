@@ -429,21 +429,25 @@ if option == 'NCAAB Model':
 
                         #TEAMS
                         away_team = st.selectbox('Away Team:', teams)
-                        home_team = st.selectbox('Home Team:', teams)                     
+                        home_team = st.selectbox('Home Team:', teams)     
+                        if away_team == home_team:
+                                st.warning('Matchup Unavailable')
+                        else:
+                                pass
 
                         #ODDS SELECTION
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         if odds == "American":
                                 home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
-                                away_money_line = int(st.number_input(f"{away_team} Odds:", value=100))
-                                cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=100))
-                                not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=100))
+                                away_money_line = int(st.number_input(f"{away_team} Odds:", value=-200))
+                                cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=-100))
+                                not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=-200))
 
                         elif odds == "Decimal":
                                 home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
                                 away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
-                                cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=2.1))
-                                not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.1))
+                                cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=1.2))
+                                not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.2))
 
                         #SPREAD SELECTION
                         spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))
