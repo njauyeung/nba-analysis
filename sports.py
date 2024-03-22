@@ -355,20 +355,20 @@ if option == 'NCAAB Model':
                 #PER POSSESSION STATISTICS
                 avg_stats_off_adj = per_possession_stats(avg_stats_off)
                 avg_stats_def_adj = per_possession_stats(avg_stats_def)  
+                st.dataframe(avg_stats_def_adj)
+                st.dataframe(avg_stats_off_adj)
 
                 #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
                 median_avg_stats_off_adj = avg_stats_off_adj.drop(columns='Team').median()
                 median_avg_stats_off_dict = median_avg_stats_off_adj.to_dict()
                 median_avg_stats_off_dict['Team'] = 'League Average'
                 median_off_stats_df = pd.DataFrame([median_avg_stats_off_dict])
-                st.dataframe(median_off_stats_df)
 
                 #MEDIAN OF PER DEFENSIVE POSESSION STATISTICS (ADJ STATS)
                 median_avg_stats_def_adj = avg_stats_def_adj.drop(columns='Team').median()
                 median_avg_stats_def_dict = median_avg_stats_def_adj.to_dict()
                 median_avg_stats_def_dict['Team'] = 'League Average'
                 median_def_stats_df = pd.DataFrame([median_avg_stats_def_dict])
-                st.dataframe(median_off_stats_df)
         
                 ######################################################################################################
                 
