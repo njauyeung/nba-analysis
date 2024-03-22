@@ -280,7 +280,7 @@ def estimate_std_deviation(mean, total_population_size):
 
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['NCAAB Model', 'NBA Player Props'],
+        options = ['Teams Model', 'NBA Player Props'],
         icons = ['boxes', 'person'],
         default_index=1)
 
@@ -288,7 +288,7 @@ with st.sidebar:
 ######################################################################################################
 ######################################################################################################
 
-if option == 'NCAAB Model':
+if option == 'Teams Model':
 
         #README
         with st.expander('Description'):
