@@ -183,6 +183,83 @@ def league_avg_stats_calc(df):
                 avg_pts, 
                 avg_poss)
 
+#OBTAIN STATISTICS FROM DATAFRAME
+def obtain_stats(df, team):
+        gp = df.loc['G', team]
+        mp = df.loc['MP', team]
+        pts = df.loc['PTS', team]
+        fg = df.loc['FG', team]
+        fga = df.loc['FGA', team]
+        fg_per = df.loc['FG%', team]
+        three_pt = df.loc['3P', team]
+        three_pta = df.loc['3PA', team]
+        three_pt_per = df.loc['3P%', team]
+        ft = df.loc['FT', team]
+        fta = df.loc['FTA', team]
+        ft_per = df.loc['FT%', team]
+        orb = df.loc['ORB', team]
+        drb = df.loc['DRB', team]
+        trb = df.loc['TRB', team]
+        ast = df.loc['AST', team]
+        stl = df.loc['STL', team]
+        blk = df.loc['BLK', team]
+        tov = df.loc['TOV', team]
+        possessions = df.loc['Possessions', team]
+        fg_poss = df.loc['FG/Poss', team]
+        fga_poss = df.loc['FGA/Poss', team]
+        fg_per_poss = df.loc['FG%/Poss', team]
+        three_pt_poss = df.loc['3P/Poss', team]
+        three_pta = df.loc['3PA/Poss', team]
+        three_pt_per_poss = df.loc['3P%/Poss', team]
+        ft_poss = df.loc['FT/Poss', team]
+        fta_poss = df.loc['FTA/Poss', team]
+        ft_per_poss = df.loc['FT/Poss', team]
+        orb_poss = df.loc['ORB/Poss', team]
+        drb_poss = df.loc['DRB/Poss', team]
+        trb_poss = df.loc['TRB/Poss', team]
+        ast_poss = df.loc['AST/Poss', team]
+        stl_poss = df.loc['STL/Poss', team]
+        tov_poss = df.loc['TOV/Poss', team]
+        pf_poss = df.loc['PF/Poss', team]
+        pts_poss = df.loc['PTS/Poss', team]
+        return (gp,
+                mp,
+                pts,
+                fg,
+                fga,
+                fg_per,
+                three_pt,
+                three_pta,
+                three_pt_per,
+                ft,
+                fta,
+                ft_per,
+                orb,
+                drb,
+                trb,
+                ast,
+                stl,
+                blk,
+                tov,
+                possessions,
+                fg_poss,
+                fga_poss,
+                fg_per_poss,
+                three_pt_poss,
+                three_pta_poss,
+                three_pt_per_poss,
+                ft_poss,
+                fta_poss,
+                ft_per_poss,
+                orb_poss,
+                drb_poss,
+                trb_poss,
+                ast_poss,
+                stl_poss,
+                tov_poss,
+                pf_poss,
+                pts_poss)        
+
 #STANDARD DEVIATION OF BOX SCORES - TOO MANY GAMES TO PULL
 def estimate_std_deviation(mean, total_population_size):
         sample_data = np.random.normal(loc=mean, size=total_population_size)
@@ -375,18 +452,166 @@ if option == 'NCAAB Model':
 
                 ######################################################################################################
 
-                #ESTIMATE TEAM STANDARD DEVIATIONS
-                home_gp = offensive_efficiency.loc['G', home_team]
-                st.write(home_gp)
+                #OBTAIN TOTAL VARIABLES AND STORE - HOME
+                off_home_stats = obtain_stats(offensive_efficiency, home_team)
+                def_home_stats = obtain_stats(defensive_efficiency, home_team)
+                off_away_stats = obtain_stats(offensive_efficiency, away_team)
+                def_away_stats = obtain_stats(defensive_efficiency, away_team)
+
+                #ESTIMATE OFFENSIVE STANDARD DEVIATIONS - HOME
+                home_off_std_dev_mp = estimate_std_deviation(off_home_stats[1], off_home_stats[0])
+                home_off_std_dev_pts = estimate_std_deviation(off_home_stats[2], off_home_stats[0])
+                home_off_std_dev_fg = estimate_std_deviation(off_home_stats[3], off_home_stats[0])
+                home_off_std_dev_fga = estimate_std_deviation(off_home_stats[4], off_home_stats[0])
+                home_off_std_dev_fg_per = estimate_std_deviation(off_home_stats[5], off_home_stats[0])
+                home_off_std_dev_three_pt = estimate_std_deviation(off_home_stats[6], off_home_stats[0])
+                home_off_std_dev_three_pta = estimate_std_deviation(off_home_stats[7], off_home_stats[0])
+                home_off_std_dev_three_pt_per = estimate_std_deviation(off_home_stats[8], off_home_stats[0])
+                home_off_std_dev_ft = estimate_std_deviation(off_home_stats[9], off_home_stats[0])
+                home_off_std_dev_fta = estimate_std_deviation(off_home_stats[10], off_home_stats[0])
+                home_off_std_dev_ft_per = estimate_std_deviation(off_home_stats[11], off_home_stats[0])
+                home_off_std_dev_orb = estimate_std_deviation(off_home_stats[12], off_home_stats[0])
+                home_off_std_dev_drb = estimate_std_deviation(off_home_stats[13], off_home_stats[0])
+                home_off_std_dev_trb = estimate_std_deviation(off_home_stats[14], off_home_stats[0])
+                home_off_std_dev_ast = estimate_std_deviation(off_home_stats[15], off_home_stats[0])
+                home_off_std_dev_stl = estimate_std_deviation(off_home_stats[16], off_home_stats[0])
+                home_off_std_dev_blk = estimate_std_deviation(off_home_stats[17], off_home_stats[0])
+                home_off_std_dev_tov = estimate_std_deviation(off_home_stats[18], off_home_stats[0])
+                home_off_std_dev_possessions = estimate_std_deviation(off_home_stats[19], off_home_stats[0])
+                home_off_std_dev_fg_poss = estimate_std_deviation(off_home_stats[20], off_home_stats[0])
+                home_off_std_dev_fga_poss = estimate_std_deviation(off_home_stats[21], off_home_stats[0])
+                home_off_std_dev_fg_per_poss = estimate_std_deviation(off_home_stats[22], off_home_stats[0])
+                home_off_std_dev_three_pt_poss = estimate_std_deviation(off_home_stats[23], off_home_stats[0])
+                home_off_std_dev_three_pta_poss = estimate_std_deviation(off_home_stats[24], off_home_stats[0])
+                home_off_std_dev_three_pt_per_poss = estimate_std_deviation(off_home_stats[25], off_home_stats[0])
+                home_off_std_dev_ft_poss = estimate_std_deviation(off_home_stats[26], off_home_stats[0])
+                home_off_std_dev_fta_poss = estimate_std_deviation(off_home_stats[27], off_home_stats[0])
+                home_off_std_dev_ft_per_poss = estimate_std_deviation(off_home_stats[28], off_home_stats[0])
+                home_off_std_dev_orb_poss = estimate_std_deviation(off_home_stats[29], off_home_stats[0])
+                home_off_std_dev_drb_poss = estimate_std_deviation(off_home_stats[30], off_home_stats[0])
+                home_off_std_dev_trb_poss = estimate_std_deviation(off_home_stats[31], off_home_stats[0])
+                home_off_std_dev_ast_poss = estimate_std_deviation(off_home_stats[32], off_home_stats[0])
+                home_off_std_dev_stl_poss = estimate_std_deviation(off_home_stats[33], off_home_stats[0])
+                home_off_std_dev_tov_poss = estimate_std_deviation(off_home_stats[34], off_home_stats[0])
+                home_off_std_dev_pf_poss = estimate_std_deviation(off_home_stats[35], off_home_stats[0])
+                home_off_std_dev_pts_poss = estimate_std_deviation(off_home_stats[36], off_home_stats[0])
+
+                #ESTIMATE DEFENSIVE STANDARD DEVIATIONS - HOME
+                home_def_std_dev_mp = estimate_std_deviation(def_home_stats[1], def_home_stats[0])
+                home_def_std_dev_pts = estimate_std_deviation(def_home_stats[2], def_home_stats[0])
+                home_def_std_dev_fg = estimate_std_deviation(def_home_stats[3], def_home_stats[0])
+                home_def_std_dev_fga = estimate_std_deviation(def_home_stats[4], def_home_stats[0])
+                home_def_std_dev_fg_per = estimate_std_deviation(def_home_stats[5], def_home_stats[0])
+                home_def_std_dev_three_pt = estimate_std_deviation(def_home_stats[6], def_home_stats[0])
+                home_def_std_dev_three_pta = estimate_std_deviation(def_home_stats[7], def_home_stats[0])
+                home_def_std_dev_three_pt_per = estimate_std_deviation(def_home_stats[8], def_home_stats[0])
+                home_def_std_dev_ft = estimate_std_deviation(def_home_stats[9], def_home_stats[0])
+                home_def_std_dev_fta = estimate_std_deviation(def_home_stats[10], def_home_stats[0])
+                home_def_std_dev_ft_per = estimate_std_deviation(def_home_stats[11], def_home_stats[0])
+                home_def_std_dev_orb = estimate_std_deviation(def_home_stats[12], def_home_stats[0])
+                home_def_std_dev_drb = estimate_std_deviation(def_home_stats[13], def_home_stats[0])
+                home_def_std_dev_trb = estimate_std_deviation(def_home_stats[14], def_home_stats[0])
+                home_def_std_dev_ast = estimate_std_deviation(def_home_stats[15], def_home_stats[0])
+                home_def_std_dev_stl = estimate_std_deviation(def_home_stats[16], def_home_stats[0])
+                home_def_std_dev_blk = estimate_std_deviation(def_home_stats[17], def_home_stats[0])
+                home_def_std_dev_tov = estimate_std_deviation(def_home_stats[18], def_home_stats[0])
+                home_def_std_dev_possessions = estimate_std_deviation(def_home_stats[19], def_home_stats[0])
+                home_def_std_dev_fg_poss = estimate_std_deviation(def_home_stats[20], def_home_stats[0])
+                home_def_std_dev_fga_poss = estimate_std_deviation(def_home_stats[21], def_home_stats[0])
+                home_def_std_dev_fg_per_poss = estimate_std_deviation(def_home_stats[22], def_home_stats[0])
+                home_def_std_dev_three_pt_poss = estimate_std_deviation(def_home_stats[23], def_home_stats[0])
+                home_def_std_dev_three_pta_poss = estimate_std_deviation(def_home_stats[24], def_home_stats[0])
+                home_def_std_dev_three_pt_per_poss = estimate_std_deviation(def_home_stats[25], def_home_stats[0])
+                home_def_std_dev_ft_poss = estimate_std_deviation(def_home_stats[26], def_home_stats[0])
+                home_def_std_dev_fta_poss = estimate_std_deviation(def_home_stats[27], def_home_stats[0])
+                home_def_std_dev_ft_per_poss = estimate_std_deviation(def_home_stats[28], def_home_stats[0])
+                home_def_std_dev_orb_poss = estimate_std_deviation(def_home_stats[29], def_home_stats[0])
+                home_def_std_dev_drb_poss = estimate_std_deviation(def_home_stats[30], def_home_stats[0])
+                home_def_std_dev_trb_poss = estimate_std_deviation(def_home_stats[31], def_home_stats[0])
+                home_def_std_dev_ast_poss = estimate_std_deviation(def_home_stats[32], def_home_stats[0])
+                home_def_std_dev_stl_poss = estimate_std_deviation(def_home_stats[33], def_home_stats[0])
+                home_def_std_dev_tov_poss = estimate_std_deviation(def_home_stats[34], def_home_stats[0])
+                home_def_std_dev_pf_poss = estimate_std_deviation(def_home_stats[35], def_home_stats[0])
+                home_def_std_dev_pts_poss = estimate_std_deviation(def_home_stats[36], def_home_stats[0])
                 
+                #ESTIMATE OFFENSIVE STANDARD DEVIATIONS - AWAY
+                away_off_std_dev_mp = estimate_std_deviation(off_away_stats[1], off_away_stats[0])
+                away_off_std_dev_pts = estimate_std_deviation(off_away_stats[2], off_away_stats[0])
+                away_off_std_dev_fg = estimate_std_deviation(off_away_stats[3], off_away_stats[0])
+                away_off_std_dev_fga = estimate_std_deviation(off_away_stats[4], off_away_stats[0])
+                away_off_std_dev_fg_per = estimate_std_deviation(off_away_stats[5], off_away_stats[0])
+                away_off_std_dev_three_pt = estimate_std_deviation(off_away_stats[6], off_away_stats[0])
+                away_off_std_dev_three_pta = estimate_std_deviation(off_away_stats[7], off_away_stats[0])
+                away_off_std_dev_three_pt_per = estimate_std_deviation(off_away_stats[8], off_away_stats[0])
+                away_off_std_dev_ft = estimate_std_deviation(off_away_stats[9], off_away_stats[0])
+                away_off_std_dev_fta = estimate_std_deviation(off_away_stats[10], off_away_stats[0])
+                away_off_std_dev_ft_per = estimate_std_deviation(off_away_stats[11], off_away_stats[0])
+                away_off_std_dev_orb = estimate_std_deviation(off_away_stats[12], off_away_stats[0])
+                away_off_std_dev_drb = estimate_std_deviation(off_away_stats[13], off_away_stats[0])
+                away_off_std_dev_trb = estimate_std_deviation(off_away_stats[14], off_away_stats[0])
+                away_off_std_dev_ast = estimate_std_deviation(off_away_stats[15], off_away_stats[0])
+                away_off_std_dev_stl = estimate_std_deviation(off_away_stats[16], off_away_stats[0])
+                away_off_std_dev_blk = estimate_std_deviation(off_away_stats[17], off_away_stats[0])
+                away_off_std_dev_tov = estimate_std_deviation(off_away_stats[18], off_away_stats[0])
+                away_off_std_dev_possessions = estimate_std_deviation(off_away_stats[19], off_away_stats[0])
+                away_off_std_dev_fg_poss = estimate_std_deviation(off_away_stats[20], off_away_stats[0])
+                away_off_std_dev_fga_poss = estimate_std_deviation(off_away_stats[21], off_away_stats[0])
+                away_off_std_dev_fg_per_poss = estimate_std_deviation(off_away_stats[22], off_away_stats[0])
+                away_off_std_dev_three_pt_poss = estimate_std_deviation(off_away_stats[23], off_away_stats[0])
+                away_off_std_dev_three_pta_poss = estimate_std_deviation(off_away_stats[24], off_away_stats[0])
+                away_off_std_dev_three_pt_per_poss = estimate_std_deviation(off_away_stats[25], off_away_stats[0])
+                away_off_std_dev_ft_poss = estimate_std_deviation(off_away_stats[26], off_away_stats[0])
+                away_off_std_dev_fta_poss = estimate_std_deviation(off_away_stats[27], off_away_stats[0])
+                away_off_std_dev_ft_per_poss = estimate_std_deviation(off_away_stats[28], off_away_stats[0])
+                away_off_std_dev_orb_poss = estimate_std_deviation(off_away_stats[29], off_away_stats[0])
+                away_off_std_dev_drb_poss = estimate_std_deviation(off_away_stats[30], off_away_stats[0])
+                away_off_std_dev_trb_poss = estimate_std_deviation(off_away_stats[31], off_away_stats[0])
+                away_off_std_dev_ast_poss = estimate_std_deviation(off_away_stats[32], off_away_stats[0])
+                away_off_std_dev_stl_poss = estimate_std_deviation(off_away_stats[33], off_away_stats[0])
+                away_off_std_dev_tov_poss = estimate_std_deviation(off_away_stats[34], off_away_stats[0])
+                away_off_std_dev_pf_poss = estimate_std_deviation(off_away_stats[35], off_away_stats[0])
+                away_off_std_dev_pts_poss = estimate_std_deviation(off_away_stats[36], off_away_stats[0])
+
                 
+                #ESTIMATE DEFENSIVE STANDARD DEVIATIONS - AWAY
+                away_def_std_dev_mp = estimate_std_deviation(def_away_stats[1], def_away_stats[0])
+                away_def_std_dev_pts = estimate_std_deviation(def_away_stats[2], def_away_stats[0])
+                away_def_std_dev_fg = estimate_std_deviation(def_away_stats[3], def_away_stats[0])
+                away_def_std_dev_fga = estimate_std_deviation(def_away_stats[4], def_away_stats[0])
+                away_def_std_dev_fg_per = estimate_std_deviation(def_away_stats[5], def_away_stats[0])
+                away_def_std_dev_three_pt = estimate_std_deviation(def_away_stats[6], def_away_stats[0])
+                away_def_std_dev_three_pta = estimate_std_deviation(def_away_stats[7], def_away_stats[0])
+                away_def_std_dev_three_pt_per = estimate_std_deviation(def_away_stats[8], def_away_stats[0])
+                away_def_std_dev_ft = estimate_std_deviation(def_away_stats[9], def_away_stats[0])
+                away_def_std_dev_fta = estimate_std_deviation(def_away_stats[10], def_away_stats[0])
+                away_def_std_dev_ft_per = estimate_std_deviation(def_away_stats[11], def_away_stats[0])
+                away_def_std_dev_orb = estimate_std_deviation(def_away_stats[12], def_away_stats[0])
+                away_def_std_dev_drb = estimate_std_deviation(def_away_stats[13], def_away_stats[0])
+                away_def_std_dev_trb = estimate_std_deviation(def_away_stats[14], def_away_stats[0])
+                away_def_std_dev_ast = estimate_std_deviation(def_away_stats[15], def_away_stats[0])
+                away_def_std_dev_stl = estimate_std_deviation(def_away_stats[16], def_away_stats[0])
+                away_def_std_dev_blk = estimate_std_deviation(def_away_stats[17], def_away_stats[0])
+                away_def_std_dev_tov = estimate_std_deviation(def_away_stats[18], def_away_stats[0])
+                away_def_std_dev_possessions = estimate_std_deviation(def_away_stats[19], def_away_stats[0])
+                away_def_std_dev_fg_poss = estimate_std_deviation(def_away_stats[20], def_away_stats[0])
+                away_def_std_dev_fga_poss = estimate_std_deviation(def_away_stats[21], def_away_stats[0])
+                away_def_std_dev_fg_per_poss = estimate_std_deviation(def_away_stats[22], def_away_stats[0])
+                away_def_std_dev_three_pt_poss = estimate_std_deviation(def_away_stats[23], def_away_stats[0])
+                away_def_std_dev_three_pta_poss = estimate_std_deviation(def_away_stats[24], def_away_stats[0])
+                away_def_std_dev_three_pt_per_poss = estimate_std_deviation(def_away_stats[25], def_away_stats[0])
+                away_def_std_dev_ft_poss = estimate_std_deviation(def_away_stats[26], def_away_stats[0])
+                away_def_std_dev_fta_poss = estimate_std_deviation(def_away_stats[27], def_away_stats[0])
+                away_def_std_dev_ft_per_poss = estimate_std_deviation(def_away_stats[28], def_away_stats[0])
+                away_def_std_dev_orb_poss = estimate_std_deviation(def_away_stats[29], def_away_stats[0])
+                away_def_std_dev_drb_poss = estimate_std_deviation(def_away_stats[30], def_away_stats[0])
+                away_def_std_dev_trb_poss = estimate_std_deviation(def_away_stats[31], def_away_stats[0])
+                away_def_std_dev_ast_poss = estimate_std_deviation(def_away_stats[32], def_away_stats[0])
+                away_def_std_dev_stl_poss = estimate_std_deviation(def_away_stats[33], def_away_stats[0])
+                away_def_std_dev_tov_poss = estimate_std_deviation(def_away_stats[34], def_away_stats[0])
+                away_def_std_dev_pf_poss = estimate_std_deviation(def_away_stats[35], def_away_stats[0])
+                away_def_std_dev_pts_poss = estimate_std_deviation(def_away_stats[36], def_away_stats[0])
 
-                away_gp = offensive_efficiency.loc['G', away_team]
-                st.write(away_gp)
-
-                home_std_dev = estimate_std_deviation(mean, total_population_size)
-                away_std_dev = estimate_std_deviation(mean, total_population_size)
-
+                
                 ######################################################################################################
                 
                 with st.expander('Results'):
