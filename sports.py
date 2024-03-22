@@ -293,7 +293,7 @@ if option == 'Teams Model':
         #README
         with st.expander('Description'):
                 '''
-                This app will be used to deploy a Monte Carlo simulation across box scores and spread that a matchup of NCAAB teams are projected to record. 
+                This app will be used to deploy a Monte Carlo simulation across box scores and spread that a matchup of basketball teams are projected to record. 
                 It will simulate the expected result up to a million times based on the given a median of points, standard deviation of points, and pace-adjusted statistics. 
                 Subsequently, the app will seek to display the team's pace compared to the league average pace, the median calculated from the simulation, and the simulated spread lines. 
                 The simulation will also provide an expected value of both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
