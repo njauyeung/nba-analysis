@@ -219,6 +219,7 @@ def obtain_stats(df, team):
         trb_poss = df.loc['TRB/Poss', team]
         ast_poss = df.loc['AST/Poss', team]
         stl_poss = df.loc['STL/Poss', team]
+        blk_poss = df.loc['BLK/Poss', team]
         tov_poss = df.loc['TOV/Poss', team]
         pf_poss = df.loc['PF/Poss', team]
         pts_poss = df.loc['PTS/Poss', team]
@@ -258,7 +259,8 @@ def obtain_stats(df, team):
                 stl_poss,
                 tov_poss,
                 pf_poss,
-                pts_poss)        
+                pts_poss,
+                blk_poss)        
 
 #STANDARD DEVIATION OF BOX SCORES - TOO MANY GAMES TO PULL
 def estimate_std_deviation(mean, total_population_size):
@@ -355,8 +357,6 @@ if option == 'NCAAB Model':
                 #PER POSSESSION STATISTICS
                 avg_stats_off_adj = per_possession_stats(avg_stats_off)
                 avg_stats_def_adj = per_possession_stats(avg_stats_def)  
-                st.dataframe(avg_stats_def_adj)
-                st.dataframe(avg_stats_off_adj)
 
                 #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
                 median_avg_stats_off_adj = avg_stats_off_adj.drop(columns='Team').median()
@@ -503,6 +503,7 @@ if option == 'NCAAB Model':
                 home_off_std_dev_tov_poss = estimate_std_deviation(off_home_stats[34], off_home_games)
                 home_off_std_dev_pf_poss = estimate_std_deviation(off_home_stats[35], off_home_games)
                 home_off_std_dev_pts_poss = estimate_std_deviation(off_home_stats[36], off_home_games)
+                home_off_std_dev_blk_poss = estimate_std_deviation(off_home_stats[37], off_home_games)                
 
                 #ESTIMATE DEFENSIVE STANDARD DEVIATIONS - HOME
                 home_def_std_dev_mp = estimate_std_deviation(def_home_stats[1], def_home_games)
@@ -541,6 +542,7 @@ if option == 'NCAAB Model':
                 home_def_std_dev_tov_poss = estimate_std_deviation(def_home_stats[34], def_home_games)
                 home_def_std_dev_pf_poss = estimate_std_deviation(def_home_stats[35], def_home_games)
                 home_def_std_dev_pts_poss = estimate_std_deviation(def_home_stats[36], def_home_games)
+                home_def_std_dev_blk_poss = estimate_std_deviation(def_home_stats[37], def_home_games)                
                 
                 #ESTIMATE OFFENSIVE STANDARD DEVIATIONS - AWAY
                 away_off_std_dev_mp = estimate_std_deviation(off_away_stats[1], off_away_games)
@@ -579,6 +581,7 @@ if option == 'NCAAB Model':
                 away_off_std_dev_tov_poss = estimate_std_deviation(off_away_stats[34], off_away_games)
                 away_off_std_dev_pf_poss = estimate_std_deviation(off_away_stats[35], off_away_games)
                 away_off_std_dev_pts_poss = estimate_std_deviation(off_away_stats[36], off_away_games)
+                away_off_std_dev_blk_poss = estimate_std_deviation(off_away_stats[37], off_away_games)                
 
                 #ESTIMATE DEFENSIVE STANDARD DEVIATIONS - AWAY
                 away_def_std_dev_mp = estimate_std_deviation(def_away_stats[1], def_away_games)
@@ -617,9 +620,86 @@ if option == 'NCAAB Model':
                 away_def_std_dev_tov_poss = estimate_std_deviation(def_away_stats[34], def_away_games)
                 away_def_std_dev_pf_poss = estimate_std_deviation(def_away_stats[35], def_away_games)
                 away_def_std_dev_pts_poss = estimate_std_deviation(def_away_stats[36], def_away_games)
+                away_def_std_dev_blk_poss = estimate_std_deviation(def_away_stats[37], def_away_games)                
 
-                #LEAGUE AVERAGES STANDARD DEVIATION
-                
+                #LEAGUE AVERAGES OFFENSIVE STANDARD DEVIATION
+                league_off_std_dev_mp = avg_stats_off_adj['MP'].std()
+                league_off_std_dev_pts = avg_stats_off_adj['PTS'].std()
+                league_off_std_dev_fg = avg_stats_off_adj['FG'].std()
+                league_off_std_dev_fga = avg_stats_off_adj['FGA'].std()
+                league_off_std_dev_fg_per = avg_stats_off_adj['FG%'].std()
+                league_off_std_dev_three_pt = avg_stats_off_adj['3P'].std()
+                league_off_std_dev_three_pta = avg_stats_off_adj['3PA'].std()
+                league_off_std_dev_three_pt_per = avg_stats_off_adj['3P%'].std()
+                league_off_std_dev_ft = avg_stats_off_adj['FT'].std()
+                league_off_std_dev_fta = avg_stats_off_adj['FTA'].std()
+                league_off_std_dev_ft_per = avg_stats_off_adj['FT%'].std()
+                league_off_std_dev_orb = avg_stats_off_adj['ORB'].std()
+                league_off_std_dev_drb = avg_stats_off_adj['DRB'].std()
+                league_off_std_dev_trb = avg_stats_off_adj['TRB'].std()
+                league_off_std_dev_ast = avg_stats_off_adj['AST'].std()
+                league_off_std_dev_stl = avg_stats_off_adj['STL'].std()                
+                league_off_std_dev_blk = avg_stats_off_adj['BLK'].std()
+                league_off_std_dev_tov = avg_stats_off_adj['TOV'].std()
+                league_off_std_dev_possessions = avg_stats_off_adj['Possessions'].std()
+                league_off_std_dev_fg_poss = avg_stats_off_adj['FG/Poss'].std()
+                league_off_std_dev_fga_poss = avg_stats_off_adj['FGA/Poss'].std()
+                league_off_std_dev_fg_per_poss = avg_stats_off_adj['FG%/Poss'].std()
+                league_off_std_dev_three_pt_poss = avg_stats_off_adj['3P/Poss'].std()
+                league_off_std_dev_three_pta_poss = avg_stats_off_adj['3PA/Poss'].std()
+                league_off_std_dev_three_pt_per_poss = avg_stats_off_adj['3P%/Poss'].std()
+                league_off_std_dev_ft_poss = avg_stats_off_adj['FT/Poss'].std()
+                league_off_std_dev_fta_poss = avg_stats_off_adj['FTA/Poss'].std()
+                league_off_std_dev_ft_per_poss = avg_stats_off_adj['FT%/Poss'].std()
+                league_off_std_dev_orb_poss = avg_stats_off_adj['ORB/Poss'].std()
+                league_off_std_dev_drb_poss = avg_stats_off_adj['DRB/Poss'].std()
+                league_off_std_dev_trb_poss = avg_stats_off_adj['DRB_poss'].std()
+                league_off_std_dev_ast_poss = avg_stats_off_adj['AST/Poss'].std()
+                league_off_std_dev_stl_poss = avg_stats_off_adj['STL/Poss'].std()                
+                league_off_std_dev_blk_poss = avg_stats_off_adj['BLK/Poss'].std()  
+                league_off_std_dev_tov_poss = avg_stats_off_adj['TOV/Poss'].std()  
+                league_off_std_dev_pf_poss = avg_stats_off_adj['PF/Poss'].std()                  
+                league_off_std_dev_pts_poss = avg_stats_off_adj['PTS/Poss'].std()               
+
+                #LEAGUE AVERAGES DEFENSIVE STANDARD DEVIATION
+                league_def_std_dev_mp = avg_stats_def_adj['MP'].std()
+                league_def_std_dev_pts = avg_stats_def_adj['PTS'].std()
+                league_def_std_dev_fg = avg_stats_def_adj['FG'].std()
+                league_def_std_dev_fga = avg_stats_def_adj['FGA'].std()
+                league_def_std_dev_fg_per = avg_stats_def_adj['FG%'].std()
+                league_def_std_dev_three_pt = avg_stats_def_adj['3P'].std()
+                league_def_std_dev_three_pta = avg_stats_def_adj['3PA'].std()
+                league_def_std_dev_three_pt_per = avg_stats_def_adj['3P%'].std()
+                league_def_std_dev_ft = avg_stats_def_adj['FT'].std()
+                league_def_std_dev_fta = avg_stats_def_adj['FTA'].std()
+                league_def_std_dev_ft_per = avg_stats_def_adj['FT%'].std()
+                league_def_std_dev_orb = avg_stats_def_adj['ORB'].std()
+                league_def_std_dev_drb = avg_stats_def_adj['DRB'].std()
+                league_def_std_dev_trb = avg_stats_def_adj['TRB'].std()
+                league_def_std_dev_ast = avg_stats_def_adj['AST'].std()
+                league_def_std_dev_stl = avg_stats_def_adj['STL'].std()                
+                league_def_std_dev_blk = avg_stats_def_adj['BLK'].std()
+                league_def_std_dev_tov = avg_stats_def_adj['TOV'].std()
+                league_def_std_dev_possessions = avg_stats_def_adj['Possessions'].std()
+                league_def_std_dev_fg_poss = avg_stats_def_adj['FG/Poss'].std()
+                league_def_std_dev_fga_poss = avg_stats_def_adj['FGA/Poss'].std()
+                league_def_std_dev_fg_per_poss = avg_stats_def_adj['FG%/Poss'].std()
+                league_def_std_dev_three_pt_poss = avg_stats_def_adj['3P/Poss'].std()
+                league_def_std_dev_three_pta_poss = avg_stats_def_adj['3PA/Poss'].std()
+                league_def_std_dev_three_pt_per_poss = avg_stats_def_adj['3P%/Poss'].std()
+                league_def_std_dev_ft_poss = avg_stats_def_adj['FT/Poss'].std()
+                league_def_std_dev_fta_poss = avg_stats_def_adj['FTA/Poss'].std()
+                league_def_std_dev_ft_per_poss = avg_stats_def_adj['FT%/Poss'].std()
+                league_def_std_dev_orb_poss = avg_stats_def_adj['ORB/Poss'].std()
+                league_def_std_dev_drb_poss = avg_stats_def_adj['DRB/Poss'].std()
+                league_def_std_dev_trb_poss = avg_stats_def_adj['DRB_poss'].std()
+                league_def_std_dev_ast_poss = avg_stats_def_adj['AST/Poss'].std()
+                league_def_std_dev_stl_poss = avg_stats_def_adj['STL/Poss'].std()                
+                league_def_std_dev_blk_poss = avg_stats_def_adj['BLK/Poss'].std()  
+                league_def_std_dev_tov_poss = avg_stats_def_adj['TOV/Poss'].std()  
+                league_def_std_dev_pf_poss = avg_stats_def_adj['PF/Poss'].std()                  
+                league_def_std_dev_pts_poss = avg_stats_def_adj['PTS/Poss'].std()
+
                 
                 ######################################################################################################
                 
