@@ -434,14 +434,14 @@ if option == 'NCAAB Model':
                         #ODDS SELECTION
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         if odds == "American":
-                                home_money_line = int(st.number_input(f"{home_team} Odds:", value=100))
-                                away_money_line = int(st.number_input(f"{away_team} Odds:", value=-200))
+                                home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
+                                away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
                                 cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=-100))
                                 not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=-200))
 
                         elif odds == "Decimal":
-                                home_money_line = float(st.number_input(f"{home_team} Odds:", value=1.1))
-                                away_money_line = float(st.number_input(f"{away_team} Odds:", value=2.1))
+                                home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
+                                away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
                                 cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=1.2))
                                 not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.2))
 
@@ -739,6 +739,10 @@ if option == 'NCAAB Model':
                 home_diametric_off_efficiency = (1.04*home_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
                 away_diametric_off_efficiency = (0.96*away_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (home_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
 
+                #AVERAGE DIAMETRIC OFFENSIVE EFFICIENCY
+                average_home_diametric_off_efficiency = np.mean(home_diametric_off_efficiency)
+                average_away_diametric_off_efficiency = np.mean(away_diametric_off_efficiency)              
+                
                 #AVERAGE POSSESSIONS
                 average_possessions = (home_team_off_adj.iloc[0]['Possessions'] + away_team_def_adj.iloc[0]['Possessions'] + median_off_stats_df.iloc[0]['Possessions'])/3
 
@@ -835,13 +839,13 @@ if option == 'NCAAB Model':
                 with st.expander('Results'):
                         #HOME TEAM STATS
                         st.subheader(f'{home_team} Stats')
-                        st.write(f'{home_team} Diametric Offensive Efficiency: {round(home_diametric_off_efficiency,4)}')
+                        st.write(f'{home_team} Diametric Offensive Efficiency: {round(average_home_diametric_off_efficiency,4)}')
                         st.write(f'{home_team} Wins Count: {home_wins_count}')
                         st.write(f'{home_team} Win %: {round(home_win_per*100,4)}%')                        
 
                         #AWAY TEAM STATS
                         st.subheader(f'{away_team} Stats')    
-                        st.write(f'{away_team} Diametric Offensive Efficiency: {round(away_diametric_off_efficiency,4)}')                       
+                        st.write(f'{away_team} Diametric Offensive Efficiency: {round(average_away_diametric_off_efficiency,4)}')                       
                         st.write(f'{away_team} Wins Count: {away_wins_count}')  
                         st.write(f'{away_team} Win %: {round(away_win_per*100,4)}%')                            
                        
