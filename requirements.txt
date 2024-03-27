@@ -2,5 +2,5 @@ numpy
 nba_api
 pandas
 requests
-streamlit==1.14.0
+streamlit
 streamlit-option-menu
