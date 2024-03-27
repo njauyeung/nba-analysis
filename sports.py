@@ -20,7 +20,6 @@ import time
 #DEFINED FUNCTIONS
 
 #MINUTES PLAYED CALCULATION
-@st.cache(allow_output_mutation=True)
 def minutes_played(time_str):
         if time_str is None:
                 return None           
@@ -38,7 +37,6 @@ def minutes_played(time_str):
         return total_minutes
 
 #FOUL OUT PERCENTAGE CALCULATION
-@st.cache(allow_output_mutation=True)
 def foul_out_per(df, column_name):
         filtered_df = df[df[column_name] > 6]
         count_above_six = len(filtered_df)
@@ -47,7 +45,6 @@ def foul_out_per(df, column_name):
         return percentage_above_six
 
 #UPLOAD FILE FUNCTION
-@st.cache(allow_output_mutation=True)
 def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
@@ -63,7 +60,6 @@ def upload_file(file_data):
                 pass
                                            
 #PLAYER PROP CALCULATIONS
-@st.cache(allow_output_mutation=True)
 def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                             avg_off_pace, avg_def_pace, median_min, std_min,
                            num_simulations, last_three_median_min,
