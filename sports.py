@@ -69,8 +69,8 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         playerStats_df[f'{stat}/Min'] = playerStats_df[stat]/playerStats_df['MP']       
         
         #MEDIAN STAT/MIN LAST 3 GAMES
-        last_three_median_stat_min = playerStats_df[f'{stat}/Min'][-3:].median()
-        last_three_std_stat_min = playerStats_df[f'{stat}/Min'][-3:].std()
+        last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
+        last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
         
         #MEDIAN STAT/MIN & STD DEVIATION
         median_stat_min = playerStats_df[f'{stat}/Min'].median()
