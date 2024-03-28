@@ -4,3 +4,4 @@ pandas
 requests
 streamlit
 streamlit-option-menu
+unidecode
