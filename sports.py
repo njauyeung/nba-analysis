@@ -1057,25 +1057,8 @@ elif option == 'NBA Player Props':
       
                 ######################################################################################################
         
-                #TOTAL REBOUNDS
-                if player_prop == 'TRB':
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                            avg_off_pace, avg_def_pace, median_min, std_min,
-                           num_simulations, last_three_median_min,
-                           last_three_std_min, foul_out_per, stat=player_prop)
-                        
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]
-
-                
-                ######################################################################################################
-        
-                #3-POINTERS MADE
-                elif player_prop == '3PM':
+                #PLAYER PROP PASSED AS A VARIABLE (3PM EXCEPTION)
+                if player_prop == '3PM':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                                     avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
@@ -1086,92 +1069,23 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
-                        player_stats = result[5]                        
-                        
-        
-                ######################################################################################################
-        
-                #TOTAL POINTS                
-                elif player_prop == 'PTS':
+                        player_stats = result[5]   
+
+                else:
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                                     avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
                                                    last_three_std_min, foul_out_per, stat=player_prop)
-        
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]                        
                         
-                ######################################################################################################
-        
-                #TOTAL ASSISTS                
-                elif player_prop == 'AST':
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, stat=player_prop)
-        
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]                        
-                        
-                ######################################################################################################
-        
-                #TOTAL STEALS                
-                elif player_prop == 'STL':
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, stat=player_prop)
-        
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]                        
-                        
-                ######################################################################################################
-        
-                #TOTAL BLOCKS                
-                elif player_prop == 'BLK':
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, stat=player_prop)
-        
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]       
-                        
-                        
-                ######################################################################################################
-        
-                #TOTAL TURNOVERS                
-                elif player_prop == 'TOV':
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, stat=player_prop)
-        
                         count_above_threshold = result[0]
                         count_below_threshold = result[1]
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
                         player_stats = result[5]                       
-                        
-        
-                ######################################################################################################
+                                             
+                ######################################################################################################                        
+
         
                 #EXPECTED VALUE (EV) CALCULATIONS
                 over_per = count_above_threshold / num_simulations
