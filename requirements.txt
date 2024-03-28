@@ -1,5 +1,4 @@
 numpy
-nba_api
 pandas
 requests
 streamlit
