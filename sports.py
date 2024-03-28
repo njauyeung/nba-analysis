@@ -66,7 +66,7 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
                            num_simulations, last_three_median_min,
                            last_three_std_min, foul_out_per, stat):
         #DEFINING VARIABLES
-        playerStats_df[f'{stat}/Min'] = playerStats_df[stat]/playerStats_df['MP']       
+        playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
         
         #MEDIAN STAT/MIN LAST 3 GAMES
         last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
