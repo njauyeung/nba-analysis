@@ -50,13 +50,13 @@ def upload_file(file_data):
                 file_extension = file_data.name.split(".")[-1].lower()
                 try:  
                         if file_extension == "csv":
-                                playerStats_df = pd.read_csv(file_data, encoding='latin1')
+                                csv_file = pd.read_csv(file_data, encoding='latin1')
 
                         else:
                                 st.error("Unsupported file format")
                 except Exception as e:
                         st.error(f"Error: {e}")
-                return playerStats_df
+                return csv_file
         else:
                 pass
                                            
@@ -113,7 +113,7 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         
         count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
         count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
-        return count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array
+        return count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array, playerStats_df
 
 #PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
 def per_possession_stats(df):
@@ -1069,7 +1069,9 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
-                        
+                        player_stats = result[5]
+
+                
                 ######################################################################################################
         
                 #3-POINTERS MADE
@@ -1084,6 +1086,7 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
+                        player_stats = result[5]                        
                         
         
                 ######################################################################################################
@@ -1100,6 +1103,7 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
+                        player_stats = result[5]                        
                         
                 ######################################################################################################
         
@@ -1115,6 +1119,7 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
+                        player_stats = result[5]                        
                         
                 ######################################################################################################
         
@@ -1130,6 +1135,7 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
+                        player_stats = result[5]                        
                         
                 ######################################################################################################
         
@@ -1145,6 +1151,8 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
+                        player_stats = result[5]       
+                        
                         
                 ######################################################################################################
         
@@ -1160,6 +1168,7 @@ elif option == 'NBA Player Props':
                         stat_median = result[2]
                         min_median = result[3]
                         pace_adj_array = result[4]
+                        player_stats = result[5]                       
                         
         
                 ######################################################################################################
@@ -1202,7 +1211,7 @@ elif option == 'NBA Player Props':
                 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
                 
                 with st.expander('Player Table'):
-                        st.dataframe(playerStats_df)
+                        st.dataframe(player_stats)
                 
                 with st.expander('Results'):
                         st.write(f"Team Pace: {round(team_pace,2)}")
