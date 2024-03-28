@@ -12,7 +12,6 @@ import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
 import time
-from unidecode import unidecode
 
 ######################################################################################################
 ######################################################################################################
@@ -51,15 +50,8 @@ def upload_file(file_data):
                 file_extension = file_data.name.split(".")[-1].lower()
                 try:  
                         if file_extension == "csv":
-                                playerStats_df = pd.read_csv(file_data)
+                                playerStats_df = pd.read_csv(file_data, encoding='latin1')
 
-                                #REMOVE ACCENTS FROM COLUMN NAMES
-                                playerStats_df.columns = [unidecode(col) for col in playerStats_df.columns]
-
-                                #REMOVE ACCENTS FROM DATA
-                                for col in playerStats_df.columns:
-                                        if playerStats_df[col].dtype == 'object':
-                                                playerStats_df[col] = playerStats_df[col].apply(lambda x: unidecode(str(x)))
                         else:
                                 st.error("Unsupported file format")
                 except Exception as e:
