@@ -50,7 +50,7 @@ def upload_file(file_data):
                 file_extension = file_data.name.split(".")[-1].lower()
                 try:  
                         if file_extension == "csv":
-                                playerStats_df = pd.read_csv(file_data)
+                                playerStats_df = pd.read_csv(file_data, encoding='latin1')
                         else:
                                 st.error("Unsupported file format")
                 except Exception as e:
