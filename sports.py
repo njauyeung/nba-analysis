@@ -622,6 +622,9 @@ if option == 'Teams Model':
 ######################################################################################################
 ######################################################################################################
 ######################################################################################################
+######################################################################################################
+######################################################################################################
+######################################################################################################
 
 elif option == 'NBA Player Props':
 
@@ -671,9 +674,6 @@ elif option == 'NBA Player Props':
                 #AVERAGE STATS
                 league_avg_off = per_possession_stats(league_avg_off)
                 league_avg_def = per_possession_stats(league_avg_def)     
-
-                st.dataframe(league_avg_off)
-                st.dataframe(league_avg_def)
 
                 ######################################################################################################
                
@@ -788,7 +788,7 @@ elif option == 'NBA Player Props':
                 #MEDIAN MINUTES & STD DEVIATION
                 median_min = playerStats_df['MP'].median()
                 std_min = playerStats_df['MP'].std()
-        
+                
                 #TEAM PACE - GENERIC
                 home_team_row_off = league_avg_off[league_avg_off['Team'] == home_team].iloc[0]
                 away_team_row_off = league_avg_off[league_avg_off['Team'] == away_team].iloc[0]
