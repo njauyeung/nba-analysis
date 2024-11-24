@@ -1135,12 +1135,10 @@ elif option == 'NBA Player Props':
                         player_stats = result[5]                       
                                              
                 ######################################################################################################                        
-
         
                 #EXPECTED VALUE (EV) CALCULATIONS
-                else:
-                        over_per = count_above_threshold / num_simulations
-                        under_per = count_below_threshold / num_simulations
+                over_per = count_above_threshold / num_simulations
+                under_per = count_below_threshold / num_simulations
                      
                 #EXPECTED VALUE OF BETS - Converting Over Odds
                 if odds == "American":
