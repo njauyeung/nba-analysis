@@ -809,18 +809,39 @@ elif option == 'NBA Player Props':
                         player_stats = result[5]   
 
                 elif player_prop == 'STL/BLK':
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                        #STEALS
+                        stl_result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                                     avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, stat='3P')
+                                                   last_three_std_min, foul_out_per, stat='STL')
                         
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]
+                        stl_count_above_threshold = stl_result[0]
+                        stl_count_below_threshold = stl_result[1]
+                        stl_stat_median = stl_result[2]
+                        stl_min_median = stl_result[3]
+                        stl_pace_adj_array = stl_result[4]
+                        stl_player_stats = stl_result[5]
 
+                        #BLOCKS
+                        blk_result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
+                                                   num_simulations, last_three_median_min,
+                                                   last_three_std_min, foul_out_per, stat='STL')
+                        
+                        blk_count_above_threshold = blk_result[0]
+                        blk_count_below_threshold = blk_result[1]
+                        blk_stat_median = blk_result[2]
+                        blk_min_median = blk_result[3]
+                        blk_pace_adj_array = blk_result[4]
+                        blk_player_stats = blk_result[5]
+
+                        count_above_threshold = stl_count_above_threshold + blk_count_above_threshold
+                        count_below_threshold = stl_count_below_threshold + blk_count_below_threshold
+                        stat_median = stl_stat_median + blk_stat_median
+                        min_median = stl_min_median + blk_min_median
+                        pace_adj_array = stl_pace_adj_array + blk_pace_adj_array
+                        player_stats = stl_player_stats + blk_player_stats
+                
                 else:
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                                     avg_off_pace, avg_def_pace, median_min, std_min,
