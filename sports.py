@@ -627,7 +627,7 @@ elif option == 'NBA Player Props':
         st.subheader('NBA Player Props')
         
         #README
-        with st.expander('Description'):
+        st.markdown(
                 '''
                 This app will be used to deploy a Monte Carlo simulation across the different statistics that an NBA player is projected to record during games. 
                 It will simulate the expected result up to a million times based on the given median minutes, standard deviation of minutes, and pace-adjusted statistics. 
@@ -638,6 +638,7 @@ elif option == 'NBA Player Props':
         
                 This app is not intended to be used to make decisions on the projected statistics of the players, nor is it intended to be used as financial advice.
                 '''
+                )
         
         #UPLOADING FILES
         with st.expander('Upload Files'):
