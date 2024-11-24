@@ -1,6 +1,18 @@
-import streamlit as st
+from datetime import datetime, timedelta
+import datetime as dt
+import json
+from nba_teams import *
+import numpy as np
 import pandas as pd
-import math
+from props import props
+import random
+import re
+import requests
+import statistics
+import streamlit as st
+import time
+
+######################################################################################################
 
 #DEFINED FUNCTIONS
 #MINUTES PLAYED CALCULATION
@@ -19,6 +31,8 @@ def minutes_played(time_str):
                 return None
         total_minutes = minutes + seconds / 60
         return total_minutes
+
+######################################################################################################
 
 #FOUL OUT PERCENTAGE CALCULATION
 def foul_out_per(df, column_name):
@@ -43,7 +57,9 @@ def upload_file(file_data):
                 return csv_file
         else:
                 pass
-                                           
+
+######################################################################################################
+
 #PLAYER PROP CALCULATIONS
 def player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                             avg_off_pace, avg_def_pace, median_min, std_min,
@@ -99,6 +115,8 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
         return count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array, playerStats_df
 
+######################################################################################################
+
 #PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
 def per_possession_stats(df):
         df['FG/Poss'] = df['FG'] / df['Possessions']
@@ -120,6 +138,8 @@ def per_possession_stats(df):
         df['PF/Poss'] = df['PF'] / df['Possessions']
         df['PTS/Poss'] = df['PTS'] / df['Possessions']
         return df
+
+######################################################################################################
 
 #LEAGUE AVERAGE STATS FUNCTION
 def league_avg_stats_calc(df):
@@ -163,6 +183,8 @@ def league_avg_stats_calc(df):
                 avg_foul, 
                 avg_pts, 
                 avg_poss)
+
+######################################################################################################
 
 #OBTAIN STATISTICS FROM DATAFRAME
 def obtain_stats(df, team):
@@ -242,6 +264,8 @@ def obtain_stats(df, team):
                 pf_poss,
                 pts_poss,
                 blk_poss)        
+
+######################################################################################################
 
 #STANDARD DEVIATION OF BOX SCORES - TOO MANY GAMES TO PULL
 def estimate_std_deviation(mean, total_population_size):
