@@ -1114,8 +1114,8 @@ elif option == 'NBA Player Props':
                         blk_pace_adj_array = blk_result[4]
                         blk_player_stats = blk_result[5]
 
-                        count_above_threshold = (stl_count_above_threshold + blk_count_above_threshold)/2
-                        count_below_threshold = (stl_count_below_threshold + blk_count_below_threshold)/2
+                        count_above_threshold = (stl_count_above_threshold + blk_count_above_threshold)
+                        count_below_threshold = (stl_count_below_threshold + blk_count_below_threshold)
                         stat_median = statistics.median([stl_stat_median, blk_stat_median])
                         min_median = statistics.median([stl_min_median, blk_min_median])
                         pace_adj_array = stl_pace_adj_array + blk_pace_adj_array
