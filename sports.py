@@ -620,6 +620,8 @@ if option == 'Teams Model':
                  st.warning(f"Please Upload Files")               
 
 ######################################################################################################
+######################################################################################################
+######################################################################################################
 
 elif option == 'NBA Player Props':
 
@@ -668,7 +670,10 @@ elif option == 'NBA Player Props':
                 
                 #AVERAGE STATS
                 league_avg_off = per_possession_stats(league_avg_off)
-                league_avg_def = per_possession_stats(league_avg_def)                     
+                league_avg_def = per_possession_stats(league_avg_def)     
+
+                st.dataframe(league_avg_off)
+                st.dataframe(league_avg_def)
 
                 ######################################################################################################
                
