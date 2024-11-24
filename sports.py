@@ -5,7 +5,7 @@ from nba_teams import *
 from functions import *
 import numpy as np
 import pandas as pd
-from props import props
+from props import *
 import random
 import re
 import requests
@@ -807,6 +807,19 @@ elif option == 'NBA Player Props':
                         min_median = result[3]
                         pace_adj_array = result[4]
                         player_stats = result[5]   
+
+                elif player_prop == 'STL/BLK':
+                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
+                                                    avg_off_pace, avg_def_pace, median_min, std_min,
+                                                   num_simulations, last_three_median_min,
+                                                   last_three_std_min, foul_out_per, stat='3P')
+                        
+                        count_above_threshold = result[0]
+                        count_below_threshold = result[1]
+                        stat_median = result[2]
+                        min_median = result[3]
+                        pace_adj_array = result[4]
+                        player_stats = result[5]
 
                 else:
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
