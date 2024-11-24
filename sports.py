@@ -1116,8 +1116,8 @@ elif option == 'NBA Player Props':
 
                         count_above_threshold = (stl_count_above_threshold + blk_count_above_threshold)
                         count_below_threshold = (stl_count_below_threshold + blk_count_below_threshold)
-                        stat_median = statistics.median([stl_stat_median, blk_stat_median])
-                        min_median = statistics.median([stl_min_median, blk_min_median])
+                        stat_median = (stl_stat_median + blk_stat_median)/2
+                        min_median = (stl_min_median + blk_min_median)/2
                         pace_adj_array = stl_pace_adj_array + blk_pace_adj_array
                         player_stats = stl_player_stats + blk_player_stats
                 
@@ -1138,10 +1138,6 @@ elif option == 'NBA Player Props':
 
         
                 #EXPECTED VALUE (EV) CALCULATIONS
-                if player_prop == 'STL/BLK':
-                        over_per = count_above_threshold / num_simulations*2
-                        under_per = count_below_threshold / num_simulations*2
-                        
                 else:
                         over_per = count_above_threshold / num_simulations
                         under_per = count_below_threshold / num_simulations
