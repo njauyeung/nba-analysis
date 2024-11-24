@@ -42,6 +42,8 @@ def foul_out_per(df, column_name):
         percentage_above_six = count_above_six / total_rows * 100
         return percentage_above_six
 
+######################################################################################################
+
 #UPLOAD FILE FUNCTION
 def upload_file(file_data):
         if file_data is not None:
