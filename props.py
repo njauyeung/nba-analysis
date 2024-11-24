@@ -4,4 +4,6 @@ props = ['TRB',
          'AST',
          'STL',
          'BLK',
-         'TOV']
+         'TOV',
+         'STL/BLK'
+        ]
