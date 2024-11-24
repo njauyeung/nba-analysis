@@ -30,7 +30,7 @@ if option == 'Teams Model':
         st.subheader('Teams Model')
         
         #README
-        with st.expander('Description'):
+        st.markdown(
                 '''
                 This app will be used to deploy a Monte Carlo simulation across box scores and spread that a matchup of basketball teams are projected to record. 
                 It will simulate the expected result up to a million times based on the given a median of points, standard deviation of points, and pace-adjusted statistics. 
@@ -41,6 +41,7 @@ if option == 'Teams Model':
         
                 This app is not intended to be used to make decisions on the projected statistics of the teams, nor is it intended to be used as financial advice.
                 '''
+                )
 
         ######################################################################################################
         
