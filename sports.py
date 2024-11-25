@@ -70,9 +70,15 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
                             avg_off_pace, avg_def_pace, median_min, std_min,
                            num_simulations, last_three_median_min,
                            last_three_std_min, foul_out_per, stat):
-        #DEFINING VARIABLES
-        playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
-        
+
+        if stat == 'STL/BLK':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
+                                   
+        else:                     
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
+                
         #MEDIAN STAT/MIN LAST 3 GAMES
         last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
         last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
@@ -1086,40 +1092,6 @@ elif option == 'NBA Player Props':
                         min_median = result[3]
                         pace_adj_array = result[4]
                         player_stats = result[5]   
-
-                elif player_prop == 'STL/BLK':
-                        #STEALS
-                        stl_result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, stat='STL')
-                        
-                        stl_count_above_threshold = stl_result[0]
-                        stl_count_below_threshold = stl_result[1]
-                        stl_stat_median = stl_result[2]
-                        stl_min_median = stl_result[3]
-                        stl_pace_adj_array = stl_result[4]
-                        stl_player_stats = stl_result[5]
-
-                        #BLOCKS
-                        blk_result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, stat='STL')
-                        
-                        blk_count_above_threshold = blk_result[0]
-                        blk_count_below_threshold = blk_result[1]
-                        blk_stat_median = blk_result[2]
-                        blk_min_median = blk_result[3]
-                        blk_pace_adj_array = blk_result[4]
-                        blk_player_stats = blk_result[5]
-
-                        count_above_threshold = (stl_count_above_threshold + blk_count_above_threshold)
-                        count_below_threshold = (stl_count_below_threshold + blk_count_below_threshold)
-                        stat_median = (stl_stat_median + blk_stat_median)/2
-                        min_median = (stl_min_median + blk_min_median)/2
-                        pace_adj_array = stl_pace_adj_array + blk_pace_adj_array
-                        player_stats = stl_player_stats + blk_player_stats
                 
                 else:
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
