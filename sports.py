@@ -71,7 +71,7 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
                            num_simulations, last_three_median_min,
                            last_three_std_min, foul_out_per, stat):
 
-        if stat == 'STL/BLK':
+        if stat == 'STL_BLK':
                 #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
                                    
