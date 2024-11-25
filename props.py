@@ -5,5 +5,5 @@ props = ['TRB',
          'STL',
          'BLK',
          'TOV',
-         'STL/BLK'
+         'STL_BLK'
         ]
