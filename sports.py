@@ -1028,6 +1028,9 @@ elif option == 'NBA Player Props':
 
                         #COLUMN 1 OF DATA
                         with col1:
+                                #ODDS TYPE
+                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+                                
                                 #SELECTED PLAYER
                                 selected_player = st.selectbox('Select Player:', unique_players)
                                 playerStats_df = playerStats[playerStats['Player'] == selected_player]
@@ -1037,12 +1040,12 @@ elif option == 'NBA Player Props':
 
                                 #OPPONENT
                                 opponent = st.selectbox("Opponent:", nba_teams)
-
-                                #ODDS TYPE
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         
                         #COLUMN 2 OF DATA
                         with col2:   
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                
                                 #TEAM
                                 team_cd = playerStats_df['Tm'].iloc[-1]
                                 team = nba_team_cd[team_cd]
@@ -1063,11 +1066,6 @@ elif option == 'NBA Player Props':
                                 elif home_or_away == 'Away':
                                         home_team = opponent
                                         away_team = team
-                        
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-                        
-
                         
                         #ODDS SELECTION
                         if odds == "American":
