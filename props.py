@@ -5,5 +5,8 @@ props = ['TRB',
          'STL',
          'BLK',
          'TOV',
-         'STL_BLK'
+         'STL_BLK',
+         'PTS_AST_TRB',
+         'PTS_AST',
+         'AST_TRB'
         ]
