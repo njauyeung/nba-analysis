@@ -1099,7 +1099,7 @@ elif option == 'NBA Player Props':
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
                                                     avg_off_pace, avg_def_pace, median_min, std_min,
                                                    num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, , selected_props=selected_props,
+                                                   last_three_std_min, foul_out_per, selected_props=selected_props,
                                                    stat=player_prop)
                         
                         count_above_threshold = result[0]
