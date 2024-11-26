@@ -460,54 +460,57 @@ if option == 'Teams Model':
                 teams = avg_stats_off['Team'].tolist()
                 
                 with st.expander('Inputs'):
-                        #NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                        col1, col2 = st.columns(2)
 
-                        #TEAMS
-                        away_team = st.selectbox('Away Team:', teams, index=1)
-                        home_team = st.selectbox('Home Team:', teams)     
+                        with col1:
+                                #ODDS SELECTION
+                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
+                                
+                                #HOME TEAM
+                                home_team = st.selectbox('Home Team:', teams)                         
 
-                        #ODDS SELECTION
-                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+
+                        with col2:
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                
+                                #AWAY TEAM
+                                away_team = st.selectbox('Away Team:', teams, index=1)
+                        
+ 
+
+
                         if odds == "American":
-                                home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
-                                away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
+                                with col1:
+                                        home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
+
+                                with col2:
+                                        away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
+
+                                #SPREAD SELECTION
+                                spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))  
+
+                                with col1:
                                 cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=-100))
+
+                                with col2:
                                 not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=-200))
 
                         elif odds == "Decimal":
-                                home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
-                                away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
-                                cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=1.2))
-                                not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.2))
+                                with col1:
+                                        home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
 
-                        #SPREAD SELECTION
-                        spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))
-        
-                ######################################################################################################
-                
-                with st.expander('Team Tables'):
-                        #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
-                        home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
-                        away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]
+                                with col2:
+                                        away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
 
-                        st.write('Home vs. Away Offensive Efficiency:')
-                        offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
-                        offensive_efficiency = offensive_efficiency.T
-                        offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
-                        offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
-                        st.dataframe(offensive_efficiency)
-                                                
-                        #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
-                        home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
-                        away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]
+                                #SPREAD SELECTION
+                                spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))  
 
-                        st.write('Home vs. Away Defensive Efficiency:')
-                        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
-                        defensive_efficiency = defensive_efficiency.T
-                        defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
-                        defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])
-                        st.dataframe(defensive_efficiency)      
+                                with col1:
+                                        cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=1.2))
+
+                                with col2:
+                                        not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.2))
 
                 ######################################################################################################
 
@@ -919,6 +922,33 @@ if option == 'Teams Model':
                         st.write(f'Cover Spread Kelly Criterion: {round(cover_spread_kelly*100, 2)}%')
                         st.write(f'Not Cover Spread Kelly Criterion: {round(not_cover_spread_kelly*100, 2)}%')
 
+                ######################################################################################################
+                
+                with st.expander('Team Tables'):
+                        #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
+                        home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
+                        away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]
+
+                        st.write('Home vs. Away Offensive Efficiency:')
+                        offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
+                        offensive_efficiency = offensive_efficiency.T
+                        offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
+                        offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
+                        st.dataframe(offensive_efficiency)
+                                                
+                        #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
+                        home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
+                        away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]
+
+                        st.write('Home vs. Away Defensive Efficiency:')
+                        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
+                        defensive_efficiency = defensive_efficiency.T
+                        defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
+                        defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])
+                        st.dataframe(defensive_efficiency)    
+
+                ######################################################################################################
+                
                 with st.expander('Simulation'):
                         st.write('Spread Simulation')
                         st.dataframe(simulation_df)
