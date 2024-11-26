@@ -490,7 +490,7 @@ if option == 'Teams Model':
                                         not_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
                                         
                                 #SPREAD SELECTION
-                                spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))  
+                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
 
                         elif odds == "Decimal":
                                 with col1:
@@ -502,7 +502,7 @@ if option == 'Teams Model':
                                         not_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
                                         
                                 #SPREAD SELECTION
-                                spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))  
+                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
 
                 ######################################################################################################
                 
