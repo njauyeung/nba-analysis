@@ -858,36 +858,47 @@ if option == 'Teams Model':
                 ######################################################################################################
                 
                 with st.expander('Results'):
+                        st.markdown('**Expected Values**')                        
+                        #EXPECTED VALUE CALCULATION
+                        home_colour = "green" if home_expected_value >= 10 else "red"
+                        away_colour = "green" if under_expected_value >= 10 else "red"
+                        cover_spread_colour = "green" if spread_covered_expected_value >= 10 else "red"
+                        not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 10 else "red"                        
+
+                        #MARKDOWN EFFICIENCIES
+                        st.markdown(f'{home_team} Money Line EV (Per $10): <span style="color:{home_colour};">{round(home_expected_value, 2)}</span>', 
+                                    unsafe_allow_html=True)
+                        st.markdown(f'{away_team} Money Line EV (Per $10): <span style="color:{away_colour};">{round(away_expected_value, 2)}</span>', 
+                                    unsafe_allow_html=True)
+                        st.markdown(f'Cover Spread EV (Per $10): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 2)}</span>', 
+                                    unsafe_allow_html=True)                        
+                        st.markdown(f'Not Cover Spread EV (Per $10): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 2)}</span>', 
+                                    unsafe_allow_html=True)                            
+                        st.divider()  
+                        
                         #HOME TEAM STATS
-                        st.subheader(f'{home_team} Stats')
+                        st.markdown(f'**{home_team} Stats**')
                         st.write(f'{home_team} Diametric Offensive Efficiency: {round(average_home_diametric_off_efficiency,4)}')
                         st.write(f'{home_team} Wins Count: {home_wins_count}')
                         st.write(f'{home_team} Win %: {round(home_win_per*100,4)}%')    
-                        st.markdown('-'*80)   
+                        st.divider() 
 
                         #AWAY TEAM STATS
-                        st.subheader(f'{away_team} Stats')    
+                        st.markdown(f'**{away_team} Stats**')    
                         st.write(f'{away_team} Diametric Offensive Efficiency: {round(average_away_diametric_off_efficiency,4)}')                       
                         st.write(f'{away_team} Wins Count: {away_wins_count}')  
                         st.write(f'{away_team} Win %: {round(away_win_per*100,4)}%')                            
-                        st.markdown('-'*80)    
+                        st.divider()   
                         
                         #AVERAGE SPREAD
-                        st.subheader('Average Stats')
+                        st.markdown('**Average Stats**')
                         st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
                         st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
                         st.write(f'Average Spread: {round(average_spread,2)}')
-                        st.markdown('-'*80)     
+                        st.divider()     
                         
-                        #EXPECTED VALUE CALCULATION
-                        st.subheader('Expected Values')
-                        st.write(f'{home_team} Money Line EV (Per $10): {round(home_expected_value, 2)}')
-                        st.write(f'{away_team} Money Line EV (Per $10): {round(away_expected_value, 2)}')
-                        st.write(f'Cover Spread EV (Per $10): {round(spread_covered_expected_value, 2)}')
-                        st.write(f'Not Cover Spread EV (Per $10): {round(spread_not_covered_expected_value, 2)}')
-                        st.markdown('-'*80)                      
-
-                        st.subheader('Kelly Criterion')
+                        #KELLY CRITERION
+                        st.markdown('**Kelly Criterion**')
                         st.write(f'{home_team} Kelly Criterion: {round(home_team_kelly*100, 2)}%')
                         st.write(f'{away_team} Kelly Criterion: {round(away_team_kelly*100, 2)}%')
                         st.write(f'Cover Spread Kelly Criterion: {round(cover_spread_kelly*100, 2)}%')
@@ -1153,31 +1164,7 @@ elif option == 'NBA Player Props':
                         st.dataframe(player_stats)
                 
                 with st.expander('Results'):
-                        st.subheader('Pace')
-                        st.write(f"Team Pace: {round(team_pace,2)}")
-                        if home_or_away == 'Home':
-                                st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
-                        elif home_or_away == 'Away':
-                                st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
-
-                        st.divider()
-
-                        st.subheader('Kelly Criterion')
-                        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
-                        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
-                        st.divider()
-
-                        st.subheader('Median Player Props & Minutes')
-                        st.write(f"{player_prop} Median: {round(stat_median,4)}")
-                        st.write(f"Minutes Median: {round(min_median,4)}")
-                        st.divider()
-
-                        st.subheader('Over/Under %')
-                        st.write(f"Over %: {round(over_per*100,4)}%")
-                        st.write(f"Under %: {round(under_per*100,4)}%")
-                        st.divider()
-
-                        st.subheader('EV')
+                        st.markdown('**EV**')
                         #CONDITIONAL FORMATTING FOR THE COLOURS
                         over_colour = "green" if over_expected_value >= 10 else "red"
                         under_colour = "green" if under_expected_value >= 10 else "red"
@@ -1187,6 +1174,30 @@ elif option == 'NBA Player Props':
                                     unsafe_allow_html=True)
                         st.markdown(f'Under Expected Value ($10): <span style="color:{under_colour};">{round(under_expected_value,4)}</span>', 
                                     unsafe_allow_html=True)
+                        
+                        st.divider()
+                        
+                        st.markdown('**Over/Under %**')
+                        st.write(f"Over %: {round(over_per*100,4)}%")
+                        st.write(f"Under %: {round(under_per*100,4)}%")
+                        st.divider()        
+                        
+                        st.markdown('**Median Player Props & Minutes**')
+                        st.write(f"{player_prop} Median: {round(stat_median,4)}")
+                        st.write(f"Minutes Median: {round(min_median,4)}")
+                        st.divider()  
+                        
+                        st.markdown('**Kelly Criterion**')
+                        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
+                        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
+                        st.divider()
+                        
+                        st.markdown('**Pace**')
+                        st.write(f"Team Pace: {round(team_pace,2)}")
+                        if home_or_away == 'Home':
+                                st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
+                        elif home_or_away == 'Away':
+                                st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
         
                 with st.expander('Simulation'):
                         pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
