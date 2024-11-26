@@ -1032,15 +1032,26 @@ elif option == 'NBA Player Props':
                                 selected_player = st.selectbox('Select Player:', unique_players)
                                 playerStats_df = playerStats[playerStats['Player'] == selected_player]
 
+                                #PLAYER PROPS SELECTION
+                                player_prop = st.selectbox("Player Prop:", props)
+
+                                #OPPONENT
+                                opponent = st.selectbox("Opponent:", nba_teams)
+                        
+                        #COLUMN 2 OF DATA
+                        with col2:   
                                 #TEAM
                                 team_cd = playerStats_df['Tm'].iloc[-1]
                                 team = nba_team_cd[team_cd]
                                 st.write("Team:")
-                                st.write(team)
-                                
-                                #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox("Player Prop:", props)
-                                
+                                st.write(team)      
+
+                                #PROP LINES
+                                try:
+                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
+                                except:
+                                        st.error('Player Prop Inputted Invalid')
+
                                 #HOME OR AWAY TEAM
                                 home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
                                 if home_or_away == 'Home':
@@ -1050,21 +1061,8 @@ elif option == 'NBA Player Props':
                                         home_team = opponent
                                         away_team = team
                         
-                        #COLUMN 2 OF DATA
-                        with col2:   
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-
-                                #PROP LINES
-                                try:
-                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
-                                except:
-                                        st.error('Player Prop Inputted Invalid')
-
-                                #OPPONENT
-                                opponent = st.selectbox("Opponent:", nba_teams)
-                        
-
+                        #NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
                         
                         #ODDS TYPE
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
