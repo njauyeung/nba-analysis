@@ -1182,10 +1182,11 @@ elif option == 'NBA Player Props':
                         over_colour = "green" if over_expected_value >= 10 else "red"
                         under_colour = "green" if under_expected_value >= 10 else "red"
 
-                        st.markdown(f'<p style="color:{over_colour};">Over Expected Value ($10): {round(over_expected_value,4)}</p>', unsafe_allow_html=True)
-                        st.markdown(f'<p style="color:{under_colour};">Under Expected Value ($10): {round(under_expected_value,4)}</p>', unsafe_allow_html=True)
-                        st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
-                        st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
+                        #MARKDOWN OF THE COLOURS
+                        st.markdown(f'Over Expected Value ($10): <span style="color:{over_color};">{round(over_expected_value,4)}</span>', 
+                                    unsafe_allow_html=True)
+                        st.markdown(f'Under Expected Value ($10): <span style="color:{under_color};">{round(under_expected_value,4)}</span>', 
+                                    unsafe_allow_html=True)
         
                 with st.expander('Simulation'):
                         pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
