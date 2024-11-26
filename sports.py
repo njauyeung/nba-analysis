@@ -1158,13 +1158,22 @@ elif option == 'NBA Player Props':
                                 st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
                         elif home_or_away == 'Away':
                                 st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
+
+                        st.divider()
+
+                        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
+                        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
+                        st.divider()
+
                         st.write(f"{player_prop} Median: {round(stat_median,4)}")
                         st.write(f"Minutes Median: {round(min_median,4)}")
+                        st.divider()
+                        
                         st.write(f"Over %: {round(over_per*100,4)}%")
                         st.write(f"Under %: {round(under_per*100,4)}%")
-                        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
+                        st.divider()
+                        
                         st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
-                        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
                         st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
         
                 with st.expander('Simulation'):
