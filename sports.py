@@ -1153,6 +1153,7 @@ elif option == 'NBA Player Props':
                         st.dataframe(player_stats)
                 
                 with st.expander('Results'):
+                        st.subheader('Pace')
                         st.write(f"Team Pace: {round(team_pace,2)}")
                         if home_or_away == 'Home':
                                 st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
@@ -1161,18 +1162,28 @@ elif option == 'NBA Player Props':
 
                         st.divider()
 
+                        st.subheader('Kelly Criterion')
                         st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
                         st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
                         st.divider()
 
+                        st.subheader('Median Player Props & Minutes')
                         st.write(f"{player_prop} Median: {round(stat_median,4)}")
                         st.write(f"Minutes Median: {round(min_median,4)}")
                         st.divider()
-                        
+
+                        st.subheader('Over/Under %')
                         st.write(f"Over %: {round(over_per*100,4)}%")
                         st.write(f"Under %: {round(under_per*100,4)}%")
                         st.divider()
-                        
+
+                        st.subheader('EV')
+                        #CONDITIONAL FORMATTING FOR THE COLOURS
+                        over_colour = "green" if over_expected_value >= 10 else "red"
+                        under_colour = "green" if under_expected_value >= 10 else "red"
+
+                        st.markdown(f'<p style="color:{over_color};">Over Expected Value ($10): {round(over_expected_value,4)}</p>', unsafe_allow_html=True)
+                        st.markdown(f'<p style="color:{under_color};">Under Expected Value ($10): {round(under_expected_value,4)}</p>', unsafe_allow_html=True)
                         st.write(f"Over Expected Value ($10): {round(over_expected_value,4)}")
                         st.write(f"Under Expected Value ($10): {round(under_expected_value,4)}")
         
