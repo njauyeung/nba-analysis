@@ -72,7 +72,21 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
                            last_three_std_min, foul_out_per, selected_props,
                             stat):
 
-        if stat == 'STL_BLK':
+        if stat == 'PTS_AST_TRB':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']                                    
+
+
+        elif stat == 'PTS_AST':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
+
+
+        elif stat == 'AST_TRB':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
+                                    
+        elif stat == 'STL_BLK':
                 #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
                                    
