@@ -1023,33 +1023,40 @@ elif option == 'NBA Player Props':
                 
                 #INPUTS
                 with st.expander('Inputs'):
-                        #PLAYER PROPS SELECTION
-                        player_prop = st.selectbox("Player Prop:", props)
+                        #ADDING COLUMNS
+                        col1, col2 = st.columns(2)
 
-                        #NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                        #COLUMN 1 OF DATA
+                        with col1:
+                                #SELECTED PLAYER
+                                selected_player = st.selectbox('Select Player:', unique_players)
+                                playerStats_df = playerStats[playerStats['Player'] == selected_player]
 
-                        #SELECTED PLAYER & STATS DATAFRAME
-                        selected_player = st.selectbox('Select Player:', unique_players)
-                        playerStats_df = playerStats[playerStats['Player'] == selected_player]
+                                #PLAYER PROPS SELECTION
+                                player_prop = st.selectbox("Player Prop:", props)
+                                
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
                         
-                        #TEAM
-                        team_cd = playerStats_df['Tm'].iloc[-1]
-                        team = nba_team_cd[team_cd]
-                        st.write("Team:")
-                        st.write(team)
-
-                        #OPPONENT
-                        opponent = st.selectbox("Opponent:", nba_teams)
-
-                        #HOME OR AWAY TEAM
-                        home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
-                        if home_or_away == 'Home':
-                                home_team = team
-                                away_team = opponent
-                        elif home_or_away == 'Away':
-                                home_team = opponent
-                                away_team = team
+                        #COLUMN 2 OF DATA
+                        with col2:                     
+                                #TEAM
+                                team_cd = playerStats_df['Tm'].iloc[-1]
+                                team = nba_team_cd[team_cd]
+                                st.write("Team:")
+                                st.write(team)
+        
+                                #OPPONENT
+                                opponent = st.selectbox("Opponent:", nba_teams)
+        
+                                #HOME OR AWAY TEAM
+                                home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
+                                if home_or_away == 'Home':
+                                        home_team = team
+                                        away_team = opponent
+                                elif home_or_away == 'Away':
+                                        home_team = opponent
+                                        away_team = team
                                 
                         #ODDS SELECTION
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
