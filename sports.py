@@ -1183,9 +1183,9 @@ elif option == 'NBA Player Props':
                         under_colour = "green" if under_expected_value >= 10 else "red"
 
                         #MARKDOWN OF THE COLOURS
-                        st.markdown(f'Over Expected Value ($10): <span style="color:{over_color};">{round(over_expected_value,4)}</span>', 
+                        st.markdown(f'Over Expected Value ($10): <span style="color:{over_colour};">{round(over_expected_value,4)}</span>', 
                                     unsafe_allow_html=True)
-                        st.markdown(f'Under Expected Value ($10): <span style="color:{under_color};">{round(under_expected_value,4)}</span>', 
+                        st.markdown(f'Under Expected Value ($10): <span style="color:{under_colour};">{round(under_expected_value,4)}</span>', 
                                     unsafe_allow_html=True)
         
                 with st.expander('Simulation'):
