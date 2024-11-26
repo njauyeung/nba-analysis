@@ -1160,9 +1160,6 @@ elif option == 'NBA Player Props':
                 #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
                 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
                 
-                with st.expander('Player Table'):
-                        st.dataframe(player_stats)
-                
                 with st.expander('Results'):
                         st.markdown('**EV**')
                         #CONDITIONAL FORMATTING FOR THE COLOURS
@@ -1198,7 +1195,10 @@ elif option == 'NBA Player Props':
                                 st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
                         elif home_or_away == 'Away':
                                 st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
-        
+                 
+                with st.expander('Player Table'):
+                        st.dataframe(player_stats)
+                        
                 with st.expander('Simulation'):
                         pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
                         st.dataframe(pace_adj_df)                                
