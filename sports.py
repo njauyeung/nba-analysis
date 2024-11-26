@@ -1022,7 +1022,7 @@ elif option == 'NBA Player Props':
                 ######################################################################################################
                 
                 #INPUTS
-                with st.expander('Inputs'):
+                with st.expander('Inputs'):                       
                         #ADDING COLUMNS
                         col1, col2 = st.columns(2)
 
@@ -1034,37 +1034,7 @@ elif option == 'NBA Player Props':
 
                                 #PLAYER PROPS SELECTION
                                 player_prop = st.selectbox("Player Prop:", props)
-
-                                #PROP LINES
-                                try:
-                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
-                                except:
-                                        st.error('Player Prop Inputted Invalid')
                                 
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-                        
-                        #COLUMN 2 OF DATA
-                        with col2:   
-                                #ODDS SELECTION
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
-                                if odds == "American":
-                                        over_line = int(st.number_input("Over Odds:", value=100))
-                                        under_line = int(st.number_input("Under Odds:", value=100))
-                                        
-                                elif odds == "Decimal":
-                                        over_line = float(st.number_input("Over Odds:", value=1.1))
-                                        under_line = float(st.number_input("Under Odds:", value=2.1))
-                                
-                                #TEAM
-                                team_cd = playerStats_df['Tm'].iloc[-1]
-                                team = nba_team_cd[team_cd]
-                                st.write("Team:")
-                                st.write(team)
-        
-                                #OPPONENT
-                                opponent = st.selectbox("Opponent:", nba_teams)
-        
                                 #HOME OR AWAY TEAM
                                 home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
                                 if home_or_away == 'Home':
@@ -1073,10 +1043,39 @@ elif option == 'NBA Player Props':
                                 elif home_or_away == 'Away':
                                         home_team = opponent
                                         away_team = team
+                        
+                        #COLUMN 2 OF DATA
+                        with col2:   
+                                #TEAM
+                                team_cd = playerStats_df['Tm'].iloc[-1]
+                                team = nba_team_cd[team_cd]
+                                st.write("Team:")
+                                st.write(team)
+
+                                #PROP LINES
+                                try:
+                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
+                                except:
+                                        st.error('Player Prop Inputted Invalid')
+
+                                #OPPONENT
+                                opponent = st.selectbox("Opponent:", nba_teams)
+                        
+                        #NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                        
+                        #ODDS TYPE
+                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+                        
+                        #ODDS SELECTION
+                        if odds == "American":
+                                over_line = int(st.number_input("Over Odds:", value=100))
+                                under_line = int(st.number_input("Under Odds:", value=100))
                                 
-
-
-
+                        elif odds == "Decimal":
+                                over_line = float(st.number_input("Over Odds:", value=1.1))
+                                under_line = float(st.number_input("Under Odds:", value=2.1))
+                        
                                         
                 ######################################################################################################
                 
