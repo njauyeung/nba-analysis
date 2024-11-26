@@ -483,34 +483,26 @@ if option == 'Teams Model':
                         if odds == "American":
                                 with col1:
                                         home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
-
+                                        cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=-100))
+                                        
                                 with col2:
                                         away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
-
+                                        not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=-200))
+                                        
                                 #SPREAD SELECTION
                                 spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))  
-
-                                with col1:
-                                        cover_spread_line = int(st.number_input(f"Cover Spread Odds:", value=-100))
-
-                                with col2:
-                                        not_cover_spread_line = int(st.number_input(f"Not Cover Spread Odds:", value=-200))
 
                         elif odds == "Decimal":
                                 with col1:
                                         home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
-
+                                        cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=1.2))
+                                        
                                 with col2:
                                         away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
-
+                                        not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.2))
+                                        
                                 #SPREAD SELECTION
                                 spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))  
-
-                                with col1:
-                                        cover_spread_line = float(st.number_input(f"Cover Spread Odds:", value=1.2))
-
-                                with col2:
-                                        not_cover_spread_line = float(st.number_input(f"Not Cover Spread Odds:", value=2.2))
 
                 ######################################################################################################
 
