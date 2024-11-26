@@ -1037,6 +1037,9 @@ elif option == 'NBA Player Props':
 
                                 #OPPONENT
                                 opponent = st.selectbox("Opponent:", nba_teams)
+
+                                #ODDS TYPE
+                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         
                         #COLUMN 2 OF DATA
                         with col2:   
@@ -1061,20 +1064,23 @@ elif option == 'NBA Player Props':
                                         home_team = opponent
                                         away_team = team
                         
-                        #NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
                         
-                        #ODDS TYPE
-                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+
                         
                         #ODDS SELECTION
                         if odds == "American":
-                                over_line = int(st.number_input("Over Odds:", value=100))
-                                under_line = int(st.number_input("Under Odds:", value=100))
+                                with col1:
+                                        over_line = int(st.number_input("Over Odds:", value=100))
+                                with col2:
+                                        under_line = int(st.number_input("Under Odds:", value=100))
                                 
                         elif odds == "Decimal":
-                                over_line = float(st.number_input("Over Odds:", value=1.1))
-                                under_line = float(st.number_input("Under Odds:", value=2.1))
+                                with col1:
+                                        over_line = float(st.number_input("Over Odds:", value=1.1))
+                                with col2:
+                                        under_line = float(st.number_input("Under Odds:", value=2.1))
                         
                                         
                 ######################################################################################################
