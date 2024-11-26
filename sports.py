@@ -505,6 +505,26 @@ if option == 'Teams Model':
                                 spread_selection = float(st.number_input("Spread Prop Line:", value=1.5))  
 
                 ######################################################################################################
+                
+                #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
+                home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
+                away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]                
+                
+                offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
+                offensive_efficiency = offensive_efficiency.T
+                offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
+                offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
+
+                #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
+                home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
+                away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]          
+
+                defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
+                defensive_efficiency = defensive_efficiency.T
+                defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
+                defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])                    
+                        
+                ######################################################################################################
 
                 #OBTAIN TOTAL VARIABLES AND STORE - HOME
                 off_home_stats = obtain_stats(offensive_efficiency, home_team)
@@ -917,28 +937,12 @@ if option == 'Teams Model':
                 ######################################################################################################
                 
                 with st.expander('Team Tables'):
-                        #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
-                        home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
-                        away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]
-
                         st.write('Home vs. Away Offensive Efficiency:')
-                        offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
-                        offensive_efficiency = offensive_efficiency.T
-                        offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
-                        offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
                         st.dataframe(offensive_efficiency)
-                                                
-                        #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
-                        home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
-                        away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]
 
                         st.write('Home vs. Away Defensive Efficiency:')
-                        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
-                        defensive_efficiency = defensive_efficiency.T
-                        defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
-                        defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])
-                        st.dataframe(defensive_efficiency)    
-
+                        st.dataframe(defensive_efficiency)
+                
                 ######################################################################################################
                 
                 with st.expander('Simulation'):
