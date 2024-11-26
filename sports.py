@@ -125,6 +125,7 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         
         count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
         count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
+                                    
         return count_above_threshold, count_below_threshold, stat_median, min_median, pace_adj_array, playerStats_df
 
 ######################################################################################################
@@ -1112,8 +1113,8 @@ elif option == 'NBA Player Props':
                 ######################################################################################################                        
         
                 #EXPECTED VALUE (EV) CALCULATIONS
-                over_per = count_above_threshold / (2 * num_simulations)
-                under_per = count_below_threshold / (2 * num_simulations)
+                over_per = count_above_threshold / num_simulations
+                under_per = count_below_threshold / num_simulations
                      
                 #EXPECTED VALUE OF BETS - Converting Over Odds
                 if odds == "American":
