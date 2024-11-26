@@ -861,7 +861,7 @@ if option == 'Teams Model':
                         st.markdown('**Expected Values**')                        
                         #EXPECTED VALUE CALCULATION
                         home_colour = "green" if home_expected_value >= 10 else "red"
-                        away_colour = "green" if under_expected_value >= 10 else "red"
+                        away_colour = "green" if away_expected_value >= 10 else "red"
                         cover_spread_colour = "green" if spread_covered_expected_value >= 10 else "red"
                         not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 10 else "red"                        
 
