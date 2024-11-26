@@ -311,7 +311,8 @@ if option == 'Teams Model':
         st.subheader('Teams Model')
         
         #README
-        st.markdown(
+        with st.expander('Description'):
+                st.markdown(
                 '''
                 This app will be used to deploy a Monte Carlo simulation across box scores and spread that a matchup of basketball teams are projected to record. 
                 It will simulate the expected result up to a million times based on the given a median of points, standard deviation of points, and pace-adjusted statistics. 
@@ -924,7 +925,8 @@ elif option == 'NBA Player Props':
         st.subheader('NBA Player Props')
         
         #README
-        st.markdown(
+        with st.expander('Description'):
+                st.markdown(
                 '''
                 This app will be used to deploy a Monte Carlo simulation across the different statistics that an NBA player is projected to record during games. 
                 It will simulate the expected result up to a million times based on the given median minutes, standard deviation of minutes, and pace-adjusted statistics. 
