@@ -892,7 +892,7 @@ if option == 'Teams Model':
                 ######################################################################################################
                 
                 with st.expander('Results'):
-                        st.markdown('**Expected Values**')                        
+                        st.markdown('**EV**')                        
                         #EXPECTED VALUE CALCULATION
                         home_colour = "green" if home_expected_value >= 0 else "red"
                         away_colour = "green" if away_expected_value >= 0 else "red"
