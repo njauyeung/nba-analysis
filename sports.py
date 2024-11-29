@@ -892,7 +892,7 @@ if option == 'Teams Model':
                 ######################################################################################################
                 
                 with st.expander('Results'):
-                        st.markdown('**EV**')                        
+                        st.markdown('**EV: Higher is Better**')                        
                         #EXPECTED VALUE CALCULATION
                         home_colour = "green" if home_expected_value >= 0 else "red"
                         away_colour = "green" if away_expected_value >= 0 else "red"
@@ -1221,7 +1221,7 @@ elif option == 'NBA Player Props':
                 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
                 
                 with st.expander('Results'):
-                        st.markdown('**EV**')
+                        st.markdown('**EV: Higher is Better**')
                         #CONDITIONAL FORMATTING FOR THE COLOURS
                         over_colour = "green" if over_expected_value >= 0 else "red"
                         under_colour = "green" if under_expected_value >= 0 else "red"
