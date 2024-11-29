@@ -894,10 +894,10 @@ if option == 'Teams Model':
                 with st.expander('Results'):
                         st.markdown('**Expected Values**')                        
                         #EXPECTED VALUE CALCULATION
-                        home_colour = "green" if home_expected_value >= 10 else "red"
-                        away_colour = "green" if away_expected_value >= 10 else "red"
-                        cover_spread_colour = "green" if spread_covered_expected_value >= 10 else "red"
-                        not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 10 else "red"                        
+                        home_colour = "green" if home_expected_value >= 0 else "red"
+                        away_colour = "green" if away_expected_value >= 0 else "red"
+                        cover_spread_colour = "green" if spread_covered_expected_value >= 0 else "red"
+                        not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 0 else "red"                        
 
                         #MARKDOWN EFFICIENCIES
                         st.markdown(f'{home_team} Money Line EV (Per $10): <span style="color:{home_colour};">{round(home_expected_value, 2)}</span>', 
@@ -1223,8 +1223,8 @@ elif option == 'NBA Player Props':
                 with st.expander('Results'):
                         st.markdown('**EV**')
                         #CONDITIONAL FORMATTING FOR THE COLOURS
-                        over_colour = "green" if over_expected_value >= 10 else "red"
-                        under_colour = "green" if under_expected_value >= 10 else "red"
+                        over_colour = "green" if over_expected_value >= 0 else "red"
+                        under_colour = "green" if under_expected_value >= 0 else "red"
 
                         #MARKDOWN OF THE COLOURS
                         st.markdown(f'Over Expected Value ($10): <span style="color:{over_colour};">{round(over_expected_value,4)}</span>', 
