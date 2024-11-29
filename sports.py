@@ -85,6 +85,10 @@ def player_prop_calculation(playerStats_df, home_or_away, team_pace,
         elif stat == 'AST_TRB':
                 #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
+
+        elif stat == 'PTS_TRB':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
                                     
         elif stat == 'STL_BLK':
                 #DEFINING VARIABLES
