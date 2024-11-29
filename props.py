@@ -9,4 +9,5 @@ props = ['TRB',
          'PTS_AST_TRB',
          'PTS_AST',
          'AST_TRB'
+         'PTS_TRB'
         ]
