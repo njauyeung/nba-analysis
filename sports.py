@@ -487,7 +487,7 @@ if option == 'Teams Model':
 
                         with col2:
                                 #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=3000000, value=3000000))
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
                                 
                                 #AWAY TEAM
                                 away_team = st.selectbox('Away Team:', teams, index=1)
@@ -1130,7 +1130,7 @@ elif option == 'NBA Player Props':
                         #COLUMN 2 OF DATA
                         with col2:   
                                 #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=3000000, value=3000000))
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
                                 
                                 #TEAM
                                 team_cd = playerStats_df['Tm'].iloc[-1]
