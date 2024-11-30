@@ -312,13 +312,10 @@ def obtain_stats(df,
 def estimate_std_deviation(mean, 
                            total_population_size):
         #TAKING RANDOMLY GENERATED FIGURES FOR STANDARD DEVIATION
-        sample_data = np.random.normal(loc=mean, size=total_population_size)
+        sample_data = np.random.normal(loc=mean, scale=1, size=total_population_size)
 
-        #CALCULATE THE SQUARED DIFFERENCES FROM THE MEAN
-        squared_diff = np.sum((sample_data - mean)**2)
-
-        #ESTIMATE THE STANDARD DEVIATION
-        std_dev_estimate = np.sqrt(squared_diff / total_population_size)
+        #CALCULATE THE STANDARD DEVIATION
+        std_dev_estimate = np.std(sample_data, ddof=0)
         
         return std_dev_estimate
 
