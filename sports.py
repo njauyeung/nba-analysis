@@ -1194,7 +1194,13 @@ elif option == 'NBA Player Props':
                 home_off_std_dev_pts_poss = estimate_std_deviation(off_home_stats[36], off_home_games)
                 away_off_std_dev_pts_poss = estimate_std_deviation(off_away_stats[36], off_away_games)    
                 home_def_std_dev_pts_poss = estimate_std_deviation(def_home_stats[36], def_home_games)
-                away_def_std_dev_pts_poss = estimate_std_deviation(def_away_stats[36], def_away_games)                
+                away_def_std_dev_pts_poss = estimate_std_deviation(def_away_stats[36], def_away_games)
+
+                #PREVENT INVALID STANDARD DEVIATIONS
+                home_off_std_dev_pts_poss = max(home_off_std_dev_pts_poss, 0.01)
+                away_off_std_dev_pts_poss = max(away_off_std_dev_pts_poss, 0.01) 
+                home_def_std_dev_pts_poss = max(home_def_std_dev_pts_poss, 0.01)
+                away_def_std_dev_pts_poss = max(away_def_std_dev_pts_poss, 0.01)          
 
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
                 home_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
