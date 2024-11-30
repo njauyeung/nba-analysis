@@ -1183,7 +1183,17 @@ elif option == 'NBA Player Props':
                 def_home_stats = obtain_stats(defensive_efficiency, home_team)
                 off_away_stats = obtain_stats(offensive_efficiency, away_team)
                 def_away_stats = obtain_stats(defensive_efficiency, away_team)
-                
+
+                #CONVERT GAMES TO INTEGERS
+                off_home_games = int(off_home_stats[0])
+                def_home_games = int(def_home_stats[0])
+                off_away_games = int(off_away_stats[0])
+                def_away_games = int(def_away_stats[0])
+
+                #ESTIMATE OFFENSIVE STANDARD DEVIATIONS - HOME & AWAY
+                home_off_std_dev_pts_poss = estimate_std_deviation(off_home_stats[36], off_home_games)
+                away_off_std_dev_pts_poss = estimate_std_deviation(off_away_stats[36], off_away_games)                
+
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
                 home_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
                 home_def_pts_simulations = np.maximum(0, np.random.normal(loc=def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations))
