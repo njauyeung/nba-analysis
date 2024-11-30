@@ -999,10 +999,15 @@ elif option == 'NBA Player Props':
                 players = st.file_uploader("Player Stats", type="csv")
                 avg_def = st.file_uploader("League Averages Defense", type="csv")
                 avg_off = st.file_uploader("League Averages Offense", type="csv")
-        
+
+        #PLAYER STATS FOR CALCULATION
         playerStats = upload_file(players)
         avg_def = upload_file(avg_def)
         avg_off = upload_file(avg_off)
+
+        #TEAM STATS FOR POINTS
+        avg_stats_def = avg_def
+        avg_stats_off = avg_off
         
         ######################################################################################################
         
@@ -1138,10 +1143,65 @@ elif option == 'NBA Player Props':
                                         under_line = float(st.number_input("Under Odds:", value=2.1))
 
                 ######################################################################################################
-
-
                 
-                                        
+                #PER POSSESSION STATISTICS
+                avg_stats_off_adj = per_possession_stats(avg_stats_off)
+                avg_stats_def_adj = per_possession_stats(avg_stats_def)  
+                
+                #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
+                home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
+                away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]                
+                
+                offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_off_stats_df], ignore_index=True)
+                offensive_efficiency = offensive_efficiency.T
+                offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
+                offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
+
+                #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
+                home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
+                away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]          
+
+                defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_def_stats_df], ignore_index=True)
+                defensive_efficiency = defensive_efficiency.T
+                defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
+                defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])        
+                
+                #OBTAIN TOTAL VARIABLES AND STORE - HOME
+                off_home_stats = obtain_stats(offensive_efficiency, home_team)
+                def_home_stats = obtain_stats(defensive_efficiency, home_team)
+                off_away_stats = obtain_stats(offensive_efficiency, away_team)
+                def_away_stats = obtain_stats(defensive_efficiency, away_team)
+                
+                #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
+                home_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
+                home_def_pts_simulations = np.maximum(0, np.random.normal(loc=def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations))
+                away_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_away_stats[36], scale=away_off_std_dev_pts_poss, size=num_simulations))
+                away_def_pts_simulations = np.maximum(0, np.random.normal(loc=def_away_stats[36], scale=away_def_std_dev_pts_poss, size=num_simulations))
+
+                #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
+                home_off_array = np.array(home_off_pts_simulations)
+                home_def_array = np.array(home_def_pts_simulations)
+                away_off_array = np.array(away_off_pts_simulations)
+                away_def_array = np.array(away_def_pts_simulations)
+                
+                #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY (HOME EFFICIENCY 4% HIGHER & AWAY EFFICIENCY 4% LOWER)
+                home_diametric_off_efficiency = (1.04*home_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
+                away_diametric_off_efficiency = (0.96*away_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (home_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
+
+                #AVERAGE DIAMETRIC OFFENSIVE EFFICIENCY
+                average_home_diametric_off_efficiency = np.mean(home_diametric_off_efficiency)
+                average_away_diametric_off_efficiency = np.mean(away_diametric_off_efficiency)              
+                
+                #AVERAGE POSSESSIONS
+                average_possessions = (home_team_off_adj.iloc[0]['Possessions'] + away_team_def_adj.iloc[0]['Possessions'] + median_off_stats_df.iloc[0]['Possessions'])/3
+
+                #EXPECTED OUTCOME FROM STATISTICS (POINTS & SPREAD)
+                home_total_pts_array = home_diametric_off_efficiency * average_possessions
+                away_total_pts_array = away_diametric_off_efficiency * average_possessions
+
+                st.write(home_total_pts_array)
+                st.write(away_total_pts_array)
+                
                 ######################################################################################################
                 
                 #GENERAL STATS - DEFINING VARIABLES
