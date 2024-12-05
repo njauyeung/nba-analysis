@@ -12,7 +12,7 @@ replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
                     'Kristaps Porzi??is': 'Kristaps Porzingis',
                     'JD Davison': 'J.D. Davison',
                     'Xavier Tillman': 'Xavier Tillman, Sr.',
-                    'Michael Porter': 'Michael Porter, Jr',
+                    'Michael Porter': 'Michael Porter, Jr.',
                     'PJ Hall': 'P.J. Hall',
                     'PJ Dozier': 'P.J. Dozier',
                     'Terrence Shannon': 'Terrence Shannon, Jr.'
