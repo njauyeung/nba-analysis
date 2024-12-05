@@ -336,18 +336,33 @@ if option == 'Test':
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 injury_report = st.file_uploader("Injury Report", type="csv")
-                roster = st.file_uploader("Roster", type="csv")
+                players = st.file_uploader("Players", type="csv")
 
         injury_report = upload_file(injury_report)
-        roster = upload_file(roster)
-
-        #ROSTER EXTRACTION
-        st.dataframe(injury_report)
-        st.dataframe(roster)
+        players = upload_file(players)
 
         #INPUTS
         with st.expander('Inputs'):
-                team = st.selectbox("Select Team:", nba_teams)
+                home_team = st.selectbox("Home Team:", nba_teams)
+                away_team = st.selectbox("Away Team:", nba_teams)
+
+        #HOME TEAM ROSTERS
+        home_roster = players[players['Current Team'] == home_team]
+        away_roster = players[players['Current Team'] == away_team]
+        home_injury_report = injury_report[injury_report['Team'] == home_team]
+        away_injury_report = injury_report[injury_report['Team'] == away_team]
+        
+        #ROSTER EXTRACTION
+        with st.expander('Test Dataframes')
+                st.dataframe(injury_report)
+                st.dataframe(players)
+                st.dataframe(home_roster)
+                st.dataframe(away_roster)
+                st.markdown(f'Injury Report Date Column Type: {injury_report['Date'].dtype}')
+                st.dataframe(home_injury_report)
+                st.dataframe(away_injury_report)                
+
+
 
 ######################################################################################################
 ######################################################################################################
