@@ -1088,7 +1088,7 @@ elif option == 'NBA Player Props':
         ######################################################################################################
         
         try:
-                playerStats = replace_names(playerStats, 'Player', replace_dict)
+                playerStats = replace_names(playerStats, 'Player', replacement_dict)
                 unique_players = playerStats['Player'].unique()
         
                 #POSSESSIONS - OFFENSE & DEFENSE
