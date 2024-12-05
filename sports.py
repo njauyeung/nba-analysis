@@ -346,16 +346,19 @@ if option == 'Test':
                 home_team = st.selectbox("Home Team:", nba_teams)
                 away_team = st.selectbox("Away Team:", nba_teams)
 
+        #TEST DATAFRAMES
+        with st.expander('Data'):
+                st.dataframe(injury_report)
+                st.dataframe(players)
+        
         #HOME TEAM ROSTERS
         home_roster = players[players['Current Team'] == home_team]
         away_roster = players[players['Current Team'] == away_team]
         home_injury_report = injury_report[injury_report['Team'] == home_team]
         away_injury_report = injury_report[injury_report['Team'] == away_team]
         
-        #ROSTER EXTRACTION
+        #TEST DATAFRAMES
         with st.expander('Test Dataframes'):
-                st.dataframe(injury_report)
-                st.dataframe(players)
                 st.dataframe(home_roster)
                 st.dataframe(away_roster)
                 st.markdown(f'Injury Report Date Column Type: {injury_report['Date'].dtype}')
