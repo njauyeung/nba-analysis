@@ -10,5 +10,6 @@ replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
                     'Jonas Valan?i?nas': 'Jonas Valanciunas',
                     'Bogdan Bogdanovi?': 'Bogdan Bogdanovic',
                     'Kristaps Porzi??is': 'Kristaps Porzingis',
-                    'JD Davison': 'J.D. Davison'
+                    'JD Davison': 'J.D. Davison',
+                    'Xavier Tillman': 'Xavier Tillman, Sr.'
                     }
