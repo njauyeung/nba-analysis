@@ -34,5 +34,6 @@ replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
                     'Nate Williams': 'Nate Williams, Jr.',
                     'Kevin Porter': 'Kevin Porter, Jr.',
                     'PJ Tucker': 'P.J. Tucker',
-                    '
                     }
+
+names_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
