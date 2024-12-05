@@ -1089,6 +1089,7 @@ elif option == 'NBA Player Props':
         
         try:
                 playerStats['Player'] = playerStats['Player'].apply(remove_accents)
+                st.dataframe(playerStats)
                 unique_players = playerStats['Player'].unique()
         
                 #POSSESSIONS - OFFENSE & DEFENSE
