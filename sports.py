@@ -1326,11 +1326,15 @@ elif option == 'NBA Player Props':
                 #MERGE AVG STATS TO ROSTERS
                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
                 away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-        
+      
                 #RANK STATISTICS
                 for stat in relevant_stats:
                         home_roster_injuries[f'{stat}_Rank'] = home_roster_injuries[stat].rank(ascending=False)
                         away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
+
+                #CLEAN UP DATAFRAMES
+                home_roster_injuries.drop(columns=['Current Team'], inplace=True)
+                away_roster_injuries.drop(columns=['Current Team'], inplace=True)                
 
                 ######################################################################################################  
                 
@@ -1371,7 +1375,11 @@ elif option == 'NBA Player Props':
                                 st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
 
                 with st.expander('Injury Report'):
+                        st.markdown('**Player Team**')
                         st.dataframe(home_roster_injuries)
+                        st.divider()
+
+                        st.markdwon('**Opponent Team**')
                         st.dataframe(away_roster_injuries)
                 
                 with st.expander('Player Table'):
