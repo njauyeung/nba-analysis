@@ -1088,6 +1088,7 @@ elif option == 'NBA Player Props':
         ######################################################################################################
         
         try:
+                players_roster = replace_names(players_roster, 'Current Team', names_replacement_dict)
                 playerStats = replace_names(playerStats, 'Player', replacement_dict)
                 unique_players = playerStats['Player'].unique()
         
