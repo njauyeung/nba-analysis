@@ -21,7 +21,7 @@ from unidecode import unidecode
 #DEFINED FUNCTIONS
 #REMOVE ACCENTS FROM STRINGS
 def remove_accents(input_str):
-        remove unidecode(input_str)
+        return unidecode(input_str)
 
 ######################################################################################################
 
