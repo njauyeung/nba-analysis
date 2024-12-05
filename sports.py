@@ -1379,7 +1379,7 @@ elif option == 'NBA Player Props':
                         st.dataframe(home_roster_injuries)
                         st.divider()
 
-                        st.markdwon('**Opponent Team**')
+                        st.markdown('**Opponent Team**')
                         st.dataframe(away_roster_injuries)
                 
                 with st.expander('Player Table'):
