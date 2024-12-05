@@ -356,27 +356,34 @@ if option == 'Test':
         
         #HOME TEAM - ROSTERS AND INJURY REPORT
         home_roster = players[players['Current Team'] == home_team]
-        
         home_injury_report = injury_report[injury_report['Team'] == home_team]
         home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-
         home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
 
         #HOME TEAM - ROSTERS AND INJURY REPORT
         away_roster = players[players['Current Team'] == away_team]
-
         away_injury_report = injury_report[injury_report['Team'] == away_team]
         away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
+        away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
 
-        away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')        
+        #CALCULATE AVERAGE STATS FOR EACH PLAYER
+        relevant_columns = ['Player', 'MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+        stats_to_avg = player_data[relevant_columns]
+        avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
+
+        #MERGE AVG STATS TO ROSTERS
+        home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
+        away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
+
+        #RANK STATISTICS
+        for stat in relevant_stats:
+                home_roster_injuries[f'{stat}_Rank'] = home_roster_injuries[stat].rank(ascending=False)
+                away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
         
         #TEST DATAFRAMES
         with st.expander('Test Dataframes'):
-                st.dataframe(home_roster)
-                st.dataframe(away_roster)
                 st.markdown(f'Injury Report Date Column Type: {injury_report['Date'].dtype}')
-                st.dataframe(home_injury_report)
-                st.dataframe(away_injury_report) 
                 st.dataframe(home_roster_injuries)
                 st.dataframe(away_roster_injuries)
 
