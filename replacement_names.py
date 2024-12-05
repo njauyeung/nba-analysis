@@ -1,4 +1,4 @@
-replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
+names_replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
                     'Dario ari?': 'Dario Saric',
                     'Luka Don?i?': 'Luka Doncic',
                     'Nikola Joki?': 'Nikola Jokic',
@@ -36,4 +36,4 @@ replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
                     'PJ Tucker': 'P.J. Tucker',
                     }
 
-names_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
+roster_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
