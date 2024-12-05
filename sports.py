@@ -1068,10 +1068,10 @@ elif option == 'NBA Player Props':
         
         #UPLOADING FILES
         with st.expander('Upload Files'):
+                injury_report = st.file_uploader('Injury Report', type='csv')                
                 avg_def = st.file_uploader("League Averages Defense", type="csv")
                 avg_off = st.file_uploader("League Averages Offense", type="csv")
                 players = st.file_uploader("NBA Player Stats", type="csv")                
-                injury_report = st.file_uploader('Injury Report', type='csv')
                 players_roster = st.file_uploader('Players', type='csv')
 
         #PLAYER STATS FOR CALCULATION
