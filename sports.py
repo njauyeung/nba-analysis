@@ -370,7 +370,7 @@ if option == 'Test':
         relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
         relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
         stats_to_avg = player_data[relevant_columns]
-        stats_to_avg['MP'] = player_stats['MP'].apply(minutes_played)        
+        stats_to_avg['MP'] = player_data['MP'].apply(minutes_played)        
         avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
 
         #MERGE AVG STATS TO ROSTERS
