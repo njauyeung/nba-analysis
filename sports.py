@@ -335,27 +335,40 @@ with st.sidebar:
 if option == 'Test':
         #UPLOADING FILES
         with st.expander('Upload Files'):
-                injury_report = st.file_uploader("Injury Report", type="csv")
-                players = st.file_uploader("Players", type="csv")
+                injury_report = st.file_uploader('Injury Report', type='csv')
+                players = st.file_uploader('Players', type='csv')
+                player_data = st.file_uploader('Player Data', type='csv')
 
         injury_report = upload_file(injury_report)
         players = upload_file(players)
+        player_data = upload_file(player_data)
 
         #INPUTS
         with st.expander('Inputs'):
-                home_team = st.selectbox("Home Team:", nba_teams)
-                away_team = st.selectbox("Away Team:", nba_teams)
+                home_team = st.selectbox('Home Team:', nba_teams)
+                away_team = st.selectbox('Away Team:', nba_teams)
 
         #TEST DATAFRAMES
         with st.expander('Data'):
                 st.dataframe(injury_report)
                 st.dataframe(players)
+                st.dataframe(player_data)
         
-        #HOME TEAM ROSTERS
+        #HOME TEAM - ROSTERS AND INJURY REPORT
         home_roster = players[players['Current Team'] == home_team]
-        away_roster = players[players['Current Team'] == away_team]
+        
         home_injury_report = injury_report[injury_report['Team'] == home_team]
+        home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
+
+        home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
+
+        #HOME TEAM - ROSTERS AND INJURY REPORT
+        away_roster = players[players['Current Team'] == away_team]
+
         away_injury_report = injury_report[injury_report['Team'] == away_team]
+        away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
+
+        away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')        
         
         #TEST DATAFRAMES
         with st.expander('Test Dataframes'):
@@ -363,7 +376,9 @@ if option == 'Test':
                 st.dataframe(away_roster)
                 st.markdown(f'Injury Report Date Column Type: {injury_report['Date'].dtype}')
                 st.dataframe(home_injury_report)
-                st.dataframe(away_injury_report)                
+                st.dataframe(away_injury_report) 
+                st.dataframe(home_roster_injuries)
+                st.dataframe(away_roster_injuries)
 
 
 
