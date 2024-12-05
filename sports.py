@@ -353,7 +353,7 @@ if option == 'Test':
         away_injury_report = injury_report[injury_report['Team'] == away_team]
         
         #ROSTER EXTRACTION
-        with st.expander('Test Dataframes')
+        with st.expander('Test Dataframes'):
                 st.dataframe(injury_report)
                 st.dataframe(players)
                 st.dataframe(home_roster)
