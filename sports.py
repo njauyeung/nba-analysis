@@ -336,32 +336,32 @@ if option == 'Test':
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 injury_report = st.file_uploader('Injury Report', type='csv')
-                players = st.file_uploader('Players', type='csv')
-                player_data = st.file_uploader('Player Data', type='csv')
+                players_roster = st.file_uploader('Players', type='csv')
+                playerStats = st.file_uploader('Player Data', type='csv')
 
         injury_report = upload_file(injury_report)
-        players = upload_file(players)
-        player_data = upload_file(player_data)
+        players_roster = upload_file(players_roster)
+        playerStats = upload_file(playerStats)
 
-        #INPUTS
+        #####################INPUTS
         with st.expander('Inputs'):
                 home_team = st.selectbox('Home Team:', nba_teams)
                 away_team = st.selectbox('Away Team:', nba_teams)
 
-        #TEST DATAFRAMES
+        ####################TEST DATAFRAMES
         with st.expander('Data'):
                 st.dataframe(injury_report)
-                st.dataframe(players)
-                st.dataframe(player_data)
+                st.dataframe(players_roster)
+                st.dataframe(playerStats)
         
         #HOME TEAM - ROSTERS AND INJURY REPORT
-        home_roster = players[players['Current Team'] == home_team]
+        home_roster = players_roster[players_roster['Current Team'] == home_team]
         home_injury_report = injury_report[injury_report['Team'] == home_team]
         home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
         home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
 
         #HOME TEAM - ROSTERS AND INJURY REPORT
-        away_roster = players[players['Current Team'] == away_team]
+        away_roster = players_roster[players_roster['Current Team'] == away_team]
         away_injury_report = injury_report[injury_report['Team'] == away_team]
         away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
         away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
@@ -369,8 +369,8 @@ if option == 'Test':
         #CALCULATE AVERAGE STATS FOR EACH PLAYER
         relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
         relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
-        stats_to_avg = player_data[relevant_columns]
-        stats_to_avg['MP'] = player_data['MP'].apply(minutes_played)        
+        stats_to_avg = playerStats[relevant_columns]
+        stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
         avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
 
         #MERGE AVG STATS TO ROSTERS
@@ -383,12 +383,9 @@ if option == 'Test':
                 away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
         
         #TEST DATAFRAMES
-        with st.expander('Test Dataframes'):
-                st.markdown(f'Injury Report Date Column Type: {injury_report['Date'].dtype}')
+        with st.expander('Injury Report'):
                 st.dataframe(home_roster_injuries)
                 st.dataframe(away_roster_injuries)
-
-
 
 ######################################################################################################
 ######################################################################################################
@@ -1065,12 +1062,16 @@ elif option == 'NBA Player Props':
                 players = st.file_uploader("Player Stats", type="csv")
                 avg_def = st.file_uploader("League Averages Defense", type="csv")
                 avg_off = st.file_uploader("League Averages Offense", type="csv")
+                injury_report = st.file_uploader('Injury Report', type='csv')
+                players_roster = st.file_uploader('Players', type='csv')
 
         #PLAYER STATS FOR CALCULATION
         playerStats = upload_file(players)
         avg_def = upload_file(avg_def)
         avg_off = upload_file(avg_off)
-
+        injury_report = upload_file(injury_report)
+        players_roster = upload_file(players_roster)
+        
         #TEAM STATS FOR POINTS
         avg_stats_def = avg_def
         avg_stats_off = avg_off    
@@ -1263,7 +1264,7 @@ elif option == 'NBA Player Props':
                         player_stats = result[5]                       
                                              
                 ######################################################################################################                        
-        
+                
                 #EXPECTED VALUE (EV) CALCULATIONS
                 over_per = count_above_threshold / num_simulations
                 under_per = count_below_threshold / num_simulations
@@ -1300,6 +1301,38 @@ elif option == 'NBA Player Props':
                 
                 #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
                 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
+
+                ######################################################################################################  
+                
+                #HOME TEAM - ROSTERS AND INJURY REPORT
+                home_roster = players_roster[players_roster['Current Team'] == home_team]
+                home_injury_report = injury_report[injury_report['Team'] == home_team]
+                home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
+                home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
+        
+                #HOME TEAM - ROSTERS AND INJURY REPORT
+                away_roster = players_roster[players_roster['Current Team'] == away_team]
+                away_injury_report = injury_report[injury_report['Team'] == away_team]
+                away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
+                away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
+        
+                #CALCULATE AVERAGE STATS FOR EACH PLAYER
+                relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+                relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+                stats_to_avg = playerStats[relevant_columns]
+                stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
+                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
+        
+                #MERGE AVG STATS TO ROSTERS
+                home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
+                away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
+        
+                #RANK STATISTICS
+                for stat in relevant_stats:
+                        home_roster_injuries[f'{stat}_Rank'] = home_roster_injuries[stat].rank(ascending=False)
+                        away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
+
+                ######################################################################################################  
                 
                 with st.expander('Results'):
                         st.markdown('**EV: Higher is Better**')
@@ -1336,7 +1369,11 @@ elif option == 'NBA Player Props':
                                 st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
                         elif home_or_away == 'Away':
                                 st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
-                 
+
+                with st.expander('Injury Report'):
+                        st.dataframe(home_roster_injuries)
+                        st.dataframe(away_roster_injuries)
+                
                 with st.expander('Player Table'):
                         st.dataframe(player_stats)
                         
