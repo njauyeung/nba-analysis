@@ -7,6 +7,7 @@ import pandas as pd
 from props import *
 import random
 import re
+from replacements_letter import *
 import requests
 import statistics
 import streamlit as st
