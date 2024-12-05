@@ -21,11 +21,10 @@ from unidecode import unidecode
 
 #DEFINED FUNCTIONS
 #REMOVE ACCENTS FROM STRINGS
-def remove_accents(input_str):
-        for accented_char, plain_char in replacement_dict.items():
-                input_str = input_str.replace(accented_char, plain_char)
-        return input_str
-
+def replace_names(df, column_name, replace_dict):
+        df[column_name] = df[column_name].replace(replace_dict)
+        return df
+        
 ######################################################################################################
 
 #MINUTES PLAYED CALCULATION
@@ -1089,7 +1088,7 @@ elif option == 'NBA Player Props':
         ######################################################################################################
         
         try:
-                playerStats['Player'] = playerStats['Player'].apply(remove_accents)
+                playerStats = replace_names(playerStats, 'Player', replace_dict)
                 unique_players = playerStats['Player'].unique()
         
                 #POSSESSIONS - OFFENSE & DEFENSE
