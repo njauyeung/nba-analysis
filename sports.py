@@ -12,12 +12,21 @@ import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
 import time
+import unicodedata
 
 ######################################################################################################
 ######################################################################################################
 ######################################################################################################
 
 #DEFINED FUNCTIONS
+#REMOVE ACCENTS FROM STRINGS
+def remove_accents(input_str):
+        #NORMALIZE STRING TO NFKD FORM AND FILTER OUT NON-ASCII CHARACTERS
+        nfkd_form = unicodedata.normalize('NFKD', input_str)
+        return ''.join([char for char in nfkd_form if not unicodedata.combining(char)])
+
+######################################################################################################
+
 #MINUTES PLAYED CALCULATION
 def minutes_played(time_str):
         if time_str is None:
@@ -1079,6 +1088,7 @@ elif option == 'NBA Player Props':
         ######################################################################################################
         
         try:
+                playerStats['Player'] = playerStats['Player'].apply(remove_accents)
                 unique_players = playerStats['Player'].unique()
         
                 #POSSESSIONS - OFFENSE & DEFENSE
