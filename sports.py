@@ -332,7 +332,7 @@ with st.sidebar:
 
 ######################################################################################################
 
-if option == 'Test":
+if option == 'Test':
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 injury_report = st.file_uploader("Injury Report", type="csv")
@@ -342,7 +342,8 @@ if option == 'Test":
         roster = upload_file(roster)
 
         #ROSTER EXTRACTION
-        
+        st.dataframe(injury_report)
+        st.dataframe(roster)
 
 ######################################################################################################
 
