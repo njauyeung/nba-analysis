@@ -21,7 +21,9 @@ from unidecode import unidecode
 #DEFINED FUNCTIONS
 #REMOVE ACCENTS FROM STRINGS
 def remove_accents(input_str):
-        return unidecode(input_str)
+        for accented_char, plain_char in replacement_dict.items():
+                input_str = input_str.replace(accented_char, plain_char)
+        return input_str
 
 ######################################################################################################
 
