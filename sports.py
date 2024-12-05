@@ -346,8 +346,8 @@ if option == 'Test':
         st.dataframe(roster)
 
         #INPUTS
-        with st.expander('Inputs')
-                team = st.selectbox("Select Team:", nba_team)
+        with st.expander('Inputs'):
+                team = st.selectbox("Select Team:", nba_teams)
 
 ######################################################################################################
 ######################################################################################################
