@@ -1,4 +1,8 @@
-replacement_dict = {
-
-
-}
+replacement_dict = {'ņ': 'n',
+                    'ģ': 'g',
+                    'Č': 'C',
+                    'č': 'c',
+                    'Š': 'S',
+                    'ć': 'c',
+                    'ū': 'u'
+                    }
