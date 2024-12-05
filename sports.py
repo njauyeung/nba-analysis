@@ -325,9 +325,24 @@ def estimate_std_deviation(mean,
 
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Teams Model', 'NBA Player Props'],
-        icons = ['boxes', 'person'],
-        default_index=1)
+        options = ['Test', 'Teams Model', 'NBA Player Props'],
+        icons = ['database-fill-gear', 'boxes', 'person'],
+        default_index=2)
+
+
+######################################################################################################
+
+if option == 'Test":
+        #UPLOADING FILES
+        with st.expander('Upload Files'):
+                injury_report = st.file_uploader("Injury Report", type="csv")
+                roster = st.file_uploader("Roster", type="csv")
+
+        injury_report = upload_file(injury_report)
+        roster = upload_file(roster)
+
+        #ROSTER EXTRACTION
+        
 
 ######################################################################################################
 
