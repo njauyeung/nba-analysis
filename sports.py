@@ -426,9 +426,11 @@ if option == 'Teams Model':
         with st.expander('Upload Files'):
                 avg_def = st.file_uploader("Team Stats - Defensive", type="csv")
                 avg_off = st.file_uploader("Team Stats - Offensive", type="csv")
+                box_scores = st.file_uploader("Box Scores", type="csv")
 
         avg_stats_def = upload_file(avg_def)
-        avg_stats_off = upload_file(avg_off)        
+        avg_stats_off = upload_file(avg_off)
+        box_scores = upload_file(box_scores)
 
         try:
                 #RENAME COLUMNS FOR CONSISTENCY & USE OF FUNCTIONS
@@ -1071,11 +1073,13 @@ elif option == 'NBA Player Props':
                 injury_report = st.file_uploader('Injury Report', type='csv')                
                 avg_def = st.file_uploader("League Averages Defense", type="csv")
                 avg_off = st.file_uploader("League Averages Offense", type="csv")
-                players = st.file_uploader("NBA Player Stats", type="csv")                
+                box_scores = st.file_uploader("NBA Box Scores", type="csv")
+                playerStats = st.file_uploader("NBA Player Stats", type="csv")                
                 players_roster = st.file_uploader('Players', type='csv')
 
         #PLAYER STATS FOR CALCULATION
-        playerStats = upload_file(players)
+        playerStats = upload_file(playerStats)
+        box_scores = upload_file(box_scores)
         avg_def = upload_file(avg_def)
         avg_off = upload_file(avg_off)
         injury_report = upload_file(injury_report)
