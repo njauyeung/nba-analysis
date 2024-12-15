@@ -347,7 +347,7 @@ if option == 'Test':
                 injury_report = st.file_uploader('Injury Report', type='csv')
                 players_roster = st.file_uploader('Players', type='csv')
                 playerStats = st.file_uploader('Player Data', type='csv')
-                test= = st.file_uploader('Test .zip File', type='zip')
+                test = st.file_uploader('Test .zip File', type='zip')
 
         injury_report = upload_file(injury_report)
         players_roster = upload_file(players_roster)
