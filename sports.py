@@ -95,7 +95,6 @@ def upload_file(file_data):
                         st.error(f"An error occurred: {e}")
         
         else:
-                st.warning("No file uploaded.")
                 return None
 
 ######################################################################################################
