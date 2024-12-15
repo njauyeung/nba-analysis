@@ -1570,5 +1570,5 @@ elif option == 'NBA Player Props':
                         pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
                         st.dataframe(pace_adj_df)                                
         
-        except TypeError:
+        except TypeError, NameError:
                 st.warning(f"Please Upload Files")
