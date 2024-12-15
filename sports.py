@@ -406,22 +406,37 @@ with st.sidebar:
 if option == 'Test':
         #UPLOADING FILES
         with st.expander('Upload Files'):
-                injury_report = st.file_uploader('Injury Report', type='csv')
-                players_roster = st.file_uploader('Players', type='csv')
-                playerStats = st.file_uploader('Player Data', type='csv')
-                test = st.file_uploader('Test .zip File', type='zip')
+                upload_format = st.toggle(label='Upload Individual .CSV')
+                if upload_format:
+                        injury_report = st.file_uploader('Injury Report', type='csv')                
+                        avg_def = st.file_uploader("League Averages Defense", type="csv")
+                        avg_off = st.file_uploader("League Averages Offense", type="csv")
+                        box_scores = st.file_uploader("NBA Box Scores", type="csv")
+                        playerStats = st.file_uploader("NBA Player Stats", type="csv")                
+                        players_roster = st.file_uploader('Players', type='csv')
 
-        if test:
-                #EXTRACTING THE CSV FROM THE ZIP FOLDER
-                test_result = upload_file(test)
-                file_names = list(test_result.keys())
-                
-                #ACCESS DATAFRAME BY POSITION
-                df1 = test_result[file_names[0]]
-        
-        injury_report = upload_file(injury_report)
-        players_roster = upload_file(players_roster)
-        playerStats = upload_file(playerStats)
+                        #PLAYER STATS FOR CALCULATION
+                        injury_report = upload_file(injury_report)
+                        avg_def = upload_file(avg_def)
+                        avg_off = upload_file(avg_off)
+                        box_scores = upload_file(box_scores)                        
+                        playerStats = upload_file(playerStats)
+                        players_roster = upload_file(players_roster)
+
+                else:
+                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
+                        if stats_zip:
+                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
+                                stats_zip_files = upload_file(stats_zip)
+                                stats_zip_file_names = list(stats_zip_files.keys())
+                                
+                                #ACCESS DATAFRAME BY POSITION
+                                injury_report = stats_zip_files[stats_zip_file_names[0]]
+                                avg_def = stats_zip_files[stats_zip_file_names[1]]
+                                avg_off = stats_zip_files[stats_zip_file_names[2]]
+                                box_scores = stats_zip_files[stats_zip_file_names[3]]                   
+                                playerStats = stats_zip_files[stats_zip_file_names[4]]
+                                players_roster = stats_zip_files[stats_zip_file_names[5]]      
 
         #####################INPUTS
         with st.expander('Inputs'):
@@ -650,7 +665,6 @@ if option == 'Teams Model':
                                 
                                 #HOME TEAM
                                 home_team = st.selectbox('Home Team:', teams)                         
-
 
                         with col2:
                                 #NUMBER OF SIMULATIONS
