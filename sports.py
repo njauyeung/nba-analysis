@@ -411,18 +411,14 @@ if option == 'Test':
                 playerStats = st.file_uploader('Player Data', type='csv')
                 test = st.file_uploader('Test .zip File', type='zip')
 
-
-
         if test:
                 test_result = upload_file(test)
-                if test_result:
-                        if isinstance(test_result, dict):
-                                for file_name, df in test_result.items():
-                                        st.write(f"Contents of {file_name}")
-                                        st.dataframe(df)
-                        else:
-                                st.write("Uploaded CSV file:")
-                                st.dataframe(result)
+
+                file_names = list(test_result.keys())
+
+                #ACCESS DATAFRAME BY POSITION
+                df1 = result[file_names[0]]
+                st.dataframe(df1)
         
         injury_report = upload_file(injury_report)
         players_roster = upload_file(players_roster)
