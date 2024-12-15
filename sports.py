@@ -560,8 +560,6 @@ if option == 'Teams Model':
                                 #AWAY TEAM
                                 away_team = st.selectbox('Away Team:', teams, index=1)
                         
- 
-
 
                         if odds == "American":
                                 with col1:
