@@ -412,13 +412,12 @@ if option == 'Test':
                 test = st.file_uploader('Test .zip File', type='zip')
 
         if test:
+                #EXTRACTING THE CSV FROM THE ZIP FOLDER
                 test_result = upload_file(test)
-
                 file_names = list(test_result.keys())
-
+                
                 #ACCESS DATAFRAME BY POSITION
                 df1 = test_result[file_names[0]]
-                st.dataframe(df1)
         
         injury_report = upload_file(injury_report)
         players_roster = upload_file(players_roster)
@@ -1219,20 +1218,38 @@ elif option == 'NBA Player Props':
         
         #UPLOADING FILES
         with st.expander('Upload Files'):
-                injury_report = st.file_uploader('Injury Report', type='csv')                
-                avg_def = st.file_uploader("League Averages Defense", type="csv")
-                avg_off = st.file_uploader("League Averages Offense", type="csv")
-                box_scores = st.file_uploader("NBA Box Scores", type="csv")
-                playerStats = st.file_uploader("NBA Player Stats", type="csv")                
-                players_roster = st.file_uploader('Players', type='csv')
+                upload_format = st.toggle(label='Upload Individual .CSV')
+                if upload_format:
+                        injury_report = st.file_uploader('Injury Report', type='csv')                
+                        avg_def = st.file_uploader("League Averages Defense", type="csv")
+                        avg_off = st.file_uploader("League Averages Offense", type="csv")
+                        box_scores = st.file_uploader("NBA Box Scores", type="csv")
+                        playerStats = st.file_uploader("NBA Player Stats", type="csv")                
+                        players_roster = st.file_uploader('Players', type='csv')
 
-        #PLAYER STATS FOR CALCULATION
-        playerStats = upload_file(playerStats)
-        box_scores = upload_file(box_scores)
-        avg_def = upload_file(avg_def)
-        avg_off = upload_file(avg_off)
-        injury_report = upload_file(injury_report)
-        players_roster = upload_file(players_roster)
+                        #PLAYER STATS FOR CALCULATION
+                        injury_report = upload_file(injury_report)
+                        avg_def = upload_file(avg_def)
+                        avg_off = upload_file(avg_off)
+                        box_scores = upload_file(box_scores)                        
+                        playerStats = upload_file(playerStats)
+                        players_roster = upload_file(players_roster)
+
+                else:
+                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
+                        if stats_zip:
+                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
+                                stats_zip_files = upload_file(stats_zip)
+                                stats_zip_file_names = list(stats_zip_files.keys())
+                                
+                                #ACCESS DATAFRAME BY POSITION
+                                injury_report = stats_zip_files[stats_zip_file_names[0]]
+                                avg_def = stats_zip_files[stats_zip_file_names[1]]
+                                avg_off = stats_zip_files[stats_zip_file_names[2]]
+                                box_scores = stats_zip_files[stats_zip_file_names[3]]                   
+                                playerStats = stats_zip_files[stats_zip_file_names[4]]
+                                players_roster = stats_zip_files[stats_zip_file_names[5]]       
+
         
         #TEAM STATS FOR POINTS
         avg_stats_def = avg_def
