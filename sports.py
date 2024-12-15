@@ -1250,14 +1250,14 @@ elif option == 'NBA Player Props':
                                 playerStats = stats_zip_files[stats_zip_file_names[4]]
                                 players_roster = stats_zip_files[stats_zip_file_names[5]]       
 
-        
-        #TEAM STATS FOR POINTS
-        avg_stats_def = avg_def
-        avg_stats_off = avg_off    
 
         ######################################################################################################
         
         try:
+                #TEAM STATS FOR POINTS
+                avg_stats_def = avg_def
+                avg_stats_off = avg_off  
+                
                 players_roster = replace_names(players_roster, 'Current Team', roster_replacement_dict)
                 playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
                 unique_players = playerStats['Player'].unique()
