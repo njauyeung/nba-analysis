@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 import datetime as dt
+from io import BytesIO
 import json
 from nba_teams import *
 import numpy as np
@@ -14,6 +15,7 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 import time
 from unidecode import unidecode
+import zipfile
 
 ######################################################################################################
 ######################################################################################################
@@ -61,17 +63,40 @@ def foul_out_per(df,
 def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
+
+                #FOR CSV FILES
                 try:  
+                        #CSV FILES
                         if file_extension == "csv":
                                 csv_file = pd.read_csv(file_data, encoding='latin1')
+                                return csv_file
+
+                        #ZIP FILES
+                        elif file_extension == "zip":
+                                with zipfile.Zipfile(BytesIO(file_data.read())) as zip_fie:
+                                        csv_files = [f for f in zip_file.namelist() if f.endswith('.csv')]
+
+                                        if not csv_files:
+                                                st.error("ZIP file does not contain CSV files.")
+
+                                        #RETURN DICTIONARY OF DATAFRAMES FOR EACH CSV FILE
+                                        csv_dataframes = {}
+                                        for csv_file in csv_files:
+                                                with zip_file.open(csv_file) as file:
+                                                        df = pd.read_csv(file, encoding='latin1')
+                                                        csv_dataframes[csv_file] = df
+                                        return csv_dataframes               
 
                         else:
-                                st.error("Unsupported file format")
+                                st.error("Unsupported file format. Please upload a CSV or ZIP file")
+                                return None
+                                
                 except Exception as e:
-                        st.error(f"Error: {e}")
-                return csv_file
+                        st.error(f"An error occurred: {e}")
+        
         else:
-                pass
+                st.warning("No file uploaded.")
+                return None
 
 ######################################################################################################
 
