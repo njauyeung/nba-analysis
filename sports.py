@@ -417,7 +417,7 @@ if option == 'Test':
                 file_names = list(test_result.keys())
 
                 #ACCESS DATAFRAME BY POSITION
-                df1 = result[file_names[0]]
+                df1 = test_result[file_names[0]]
                 st.dataframe(df1)
         
         injury_report = upload_file(injury_report)
