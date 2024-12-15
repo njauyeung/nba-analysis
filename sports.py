@@ -72,7 +72,7 @@ def upload_file(file_data):
 
                         #ZIP FILES
                         elif file_extension == "zip":
-                                with zipfile.ZipFile(BytesIO(file_data.read())) as zip_fie:
+                                with zipfile.ZipFile(BytesIO(file_data.read())) as zip_file:
                                         csv_files = [f for f in zip_file.namelist() if f.endswith('.csv')]
 
                                         if not csv_files:
