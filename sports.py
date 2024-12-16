@@ -200,7 +200,7 @@ def player_prop_calculation(playerStats_df,
 
 #PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
 def per_possession_stats(df):
-        columns_to_create{
+        columns_to_create = {
                 'FG/Poss': ['FG', 'Possessions'],
                 'FGA/Poss': ['FGA', 'Possessions'],
                 'FG%/Poss': ['FG/Poss', 'FGA/Poss'],
