@@ -228,9 +228,6 @@ def per_possession_stats(df):
                 try:
                         #ENSURE THE NECESSARY COLUMNS EXIST IN THE DATAFRAME
                         df[new_col] = df[numerator_cols] / df[denominator_cols]
-                        st.dataframe(df[numerator_cols])
-                        st.dataframe(df[denominator_cols])
-                        st.dataframe(df[new_col])
                 except KeyError:
                         #SKIP CALCULATION IF REQUIRED COLUMNS ARE MISSING
                         pass
