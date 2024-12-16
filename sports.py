@@ -356,7 +356,7 @@ def calculate_std_deviation(team_df, stat_column):
 ######################################################################################################
 
 #STANDARD DEVIATION FOR MuLTIPLE STATS
-def calculate_all_std_deviation(team_df, stat_column, prefix):
+def calculate_all_std_deviations(team_df, stat_column, prefix):
         std_devs = {}
         for i, stat in enumerate(team_df[5:], start=5):
                 stat_name = f'{prefix}_std_dev_{stat}'
@@ -746,7 +746,7 @@ if option == 'Teams Model':
 
                 ######################################################################################################
               
-                #HOME & AWAY TEAM OFFENSIVE EFFICIENCY - COMPARISON
+                #HOME & AWAY TEAM MEAN OFFENSIVE EFFICIENCY - COMPARISON
                 home_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == home_team]
                 away_team_off_adj = avg_stats_off_adj[avg_stats_off_adj['Team'] == away_team]                
                 
@@ -755,7 +755,7 @@ if option == 'Teams Model':
                 offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
                 offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
 
-                #HOME & AWAY TEAM DEFENSIVE EFFICIENCY - COMPARISON
+                #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON
                 home_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == home_team]
                 away_team_def_adj = avg_stats_def_adj[avg_stats_def_adj['Team'] == away_team]          
 
@@ -766,7 +766,7 @@ if option == 'Teams Model':
                         
                 ######################################################################################################
 
-                #OBTAIN TOTAL VARIABLES AND STORE - HOME - CHECK
+                #OBTAIN MEAN STATS FOR HOME & AWAY DEF & OFF
                 avg_off_home_stats = obtain_stats(offensive_efficiency, home_team)
                 avg_def_home_stats = obtain_stats(defensive_efficiency, home_team)
                 avg_off_away_stats = obtain_stats(offensive_efficiency, away_team)
