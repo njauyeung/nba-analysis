@@ -781,7 +781,7 @@ if option == 'Teams Model':
 
                 #AVERAGE HOME & AWAY DEF & OFF PTS/POSS
                 avg_off_home_pts_poss = avg_off_home_stats[36]
-                avg_def_home_pts_poss = avg_def_home_stats]36]
+                avg_def_home_pts_poss = avg_def_home_stats[36]
                 avg_off_away_pts_poss = avg_off_away_stats[36]
                 avg_def_away_pts_poss = avg_def_away_stats[36]
                 
