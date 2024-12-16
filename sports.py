@@ -1020,7 +1020,7 @@ if option == 'Teams Model':
                         st.write('Spread Simulation')
                         st.dataframe(simulation_df)
 
-        except (AttributeError, NameError):
+        except AttributeError:
                  st.warning(f"Please Upload Files")               
 
 
