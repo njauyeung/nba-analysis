@@ -220,7 +220,7 @@ def per_possession_stats(df):
                 'PF/Poss': ['PF', 'Possessions'],
                 'PTS/Poss': ['PTS', 'Possessions'],
                 'Tm_PTS/Poss': ['Tm_PTS', 'Possessions'],
-                'Opp_PTS/Poss': ['Opp_PTS', 'Possession']
+                'Opp_PTS/Poss': ['Opp_PTS', 'Possessions']
                 }
 
         #ITERATE OVER THE DICTIONARY TO COMPUTER PER-POSSESSION STATS
