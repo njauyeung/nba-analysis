@@ -624,8 +624,8 @@ if option == 'Teams Model':
                         'TOV': 'TOV',
                         'PF': 'PF'}
         
-                avg_stats_def.rename(columns=rename_dict, inplace=True)
-                avg_stats_off.rename(columns=rename_dict, inplace=True)
+                avg_def.rename(columns=rename_dict, inplace=True)
+                avg_off.rename(columns=rename_dict, inplace=True)
                 
                 ######################################################################################################
                 
