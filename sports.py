@@ -767,15 +767,15 @@ if option == 'Teams Model':
                 ######################################################################################################
 
                 #OBTAIN TOTAL VARIABLES AND STORE - HOME - CHECK
-                off_home_stats = obtain_stats(offensive_efficiency, home_team)
-                def_home_stats = obtain_stats(defensive_efficiency, home_team)
-                off_away_stats = obtain_stats(offensive_efficiency, away_team)
-                def_away_stats = obtain_stats(defensive_efficiency, away_team)
+                avg_off_home_stats = obtain_stats(offensive_efficiency, home_team)
+                avg_def_home_stats = obtain_stats(defensive_efficiency, home_team)
+                avg_off_away_stats = obtain_stats(offensive_efficiency, away_team)
+                avg_def_away_stats = obtain_stats(defensive_efficiency, away_team)
 
-                st.dataframe(off_home_stats)
-                st.dataframe(def_home_stats)
-                st.dataframe(off_away_stats)
-                st.dataframe(def_away_stats)
+                st.write(off_home_stats[36])
+                st.write(def_home_stats[36])
+                st.write(off_away_stats[36])
+                st.write(def_away_stats[36])
                 
                 #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME/AWAY/LEAGUE AVG
                 off_gamelog_excluded_columns = ['Date', '@', 'Opp', 'W/L', 'Opp_PTS',
