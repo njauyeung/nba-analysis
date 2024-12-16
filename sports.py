@@ -772,6 +772,7 @@ if option == 'Teams Model':
                 avg_off_away_stats = obtain_stats(offensive_efficiency, away_team)
                 avg_def_away_stats = obtain_stats(defensive_efficiency, away_team)
 
+                st.dataframe(avg_off_home_stats)
                 st.write(avg_off_home_stats[36])
                 st.write(avg_def_home_stats[36])
                 st.write(avg_off_away_stats[36])
