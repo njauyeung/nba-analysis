@@ -770,6 +770,11 @@ if option == 'Teams Model':
                 off_away_stats = obtain_avg_stats(offensive_efficiency, away_team)
                 def_away_stats = obtain_avg_stats(defensive_efficiency, away_team)
 
+                st.dataframe(off_home_stats)
+                st.dataframe(def_home_stats)
+                st.dataframe(off_away_stats)
+                st.dataframe(def_away_stats)
+
                 #CONVERT GAMES TO INTEGERS
                 off_home_games = int(off_home_stats[0])
                 def_home_games = int(def_home_stats[0])
@@ -843,10 +848,10 @@ if option == 'Teams Model':
                 ######################################################################################################
 
                 #PREVENT INVALID STANDARD DEVIATIONS
-                home_off_std_dev_pts_poss = max(home_off_std_devs['home_off_std_dev_Tm_PTS'], 0.01]
-                away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_Tm_PTS'], 0.01]
-                home_def_std_dev_pts_poss = max(home_def_std_devs['home_def_std_dev_Opp_PTS'], 0.01]
-                away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS'], 0.01] 
+                home_off_std_dev_pts_poss = max(home_off_std_devs['home_off_std_dev_Tm_PTS'], 0.01)
+                away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_Tm_PTS'], 0.01)
+                home_def_std_dev_pts_poss = max(home_def_std_devs['home_def_std_dev_Opp_PTS'], 0.01)
+                away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS'], 0.01)
                 
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
                 home_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
