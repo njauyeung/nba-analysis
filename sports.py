@@ -601,31 +601,21 @@ if option == 'Teams Model':
                                 gamelog = stats_zip_files[stats_zip_file_names[6]] 
 
         try:
-                #RENAME COLUMNS FOR CONSISTENCY & USE OF FUNCTIONS
-                rename_dict = {
-                        'GP': 'G',
-                        'MPG': 'MP',
-                        'PPG': 'PTS',
-                        'FGM': 'FG',
-                        'FGA': 'FGA',
-                        'FG%': 'FG%',
-                        '3PM': '3P',
-                        '3PA': '3PA',
-                        '3P%': '3P%',
-                        'FTM': 'FT',
-                        'FTA': 'FTA',
-                        'FT%': 'FT%',
-                        'ORB': 'ORB',
-                        'DRB': 'DRB',
-                        'RPG': 'TRB',
-                        'APG': 'AST',
-                        'SPG': 'STL',
-                        'BPG': 'BLK',
-                        'TOV': 'TOV',
-                        'PF': 'PF'}
-        
-                avg_def.rename(columns=rename_dict, inplace=True)
-                avg_off.rename(columns=rename_dict, inplace=True)
+                #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
+                home_team_cd = get_key_by_value(nba_team_cd, home_team)
+                away_team_cd = get_key_by_value(nba_team_cd, away_team)
+                
+                home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
+                away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
+                
+                #RENAME COLUMNS IN AVERAGE AWAY AND HOME STATS AND GANELOGS
+                avg_stats_def = avg_def
+                avg_stats_off = avg_off  
+                
+                avg_stats_def.rename(columns=rename_dict, inplace=True)
+                avg_stats_off.rename(columns=rename_dict, inplace=True)
+                home_team_gamelog.rename(columns=rename_dict, inplace=True)
+                away_team_gamelog.rename(columns=rename_dict, inplace=True)
                 
                 ######################################################################################################
                 
@@ -790,13 +780,6 @@ if option == 'Teams Model':
                 st.dataframe(def_home_stats)
                 st.dataframe(off_away_stats)
                 st.dataframe(def_away_stats)
-
-                #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
-                home_team_cd = get_key_by_value(nba_team_cd, home_team)
-                away_team_cd = get_key_by_value(nba_team_cd, away_team)
-                
-                home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
-                away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
                 
                 #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME
                 home_off_std_dev_mp = calculate_std_deviation(off_home_stats[1], off_home_games)
