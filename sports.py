@@ -599,8 +599,53 @@ if option == 'Teams Model':
                                 playerStats = stats_zip_files[stats_zip_file_names[4]]
                                 players_roster = stats_zip_files[stats_zip_file_names[5]]      
                                 gamelog = stats_zip_files[stats_zip_file_names[6]] 
-
+                                
+                ######################################################################################################
+        
         try:
+                #INPUTS
+                teams = avg_stats_off['Team'].tolist()
+                
+                with st.expander('Inputs'):
+                        col1, col2 = st.columns(2)
+                        with col1:
+                                #ODDS SELECTION
+                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
+                                
+                                #HOME TEAM
+                                home_team = st.selectbox('Home Team:', teams)                         
+
+                        with col2:
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                
+                                #AWAY TEAM
+                                away_team = st.selectbox('Away Team:', teams, index=1)
+                        
+                        if odds == "American":
+                                with col1:
+                                        home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
+                                        cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
+                                        
+                                with col2:
+                                        away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
+                                        not_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
+                                        
+                                #SPREAD SELECTION
+                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
+
+                        elif odds == "Decimal":
+                                with col1:
+                                        home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
+                                        cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
+                                        
+                                with col2:
+                                        away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
+                                        not_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
+                                        
+                                #SPREAD SELECTION
+                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
+                
                 #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
                 home_team_cd = get_key_by_value(nba_team_cd, home_team)
                 away_team_cd = get_key_by_value(nba_team_cd, away_team)
@@ -694,53 +739,6 @@ if option == 'Teams Model':
                 avg_def_foul = def_results[17]
                 avg_def_pts = def_results[18]
                 avg_def_poss = def_results[19]
-        
-                ######################################################################################################
-
-                #MATCHUP INPUTS
-                teams = avg_stats_off['Team'].tolist()
-                
-                with st.expander('Inputs'):
-                        col1, col2 = st.columns(2)
-
-                        with col1:
-                                #ODDS SELECTION
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
-                                
-                                #HOME TEAM
-                                home_team = st.selectbox('Home Team:', teams)                         
-
-                        with col2:
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-                                
-                                #AWAY TEAM
-                                away_team = st.selectbox('Away Team:', teams, index=1)
-                        
-
-                        if odds == "American":
-                                with col1:
-                                        home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
-                                        cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
-                                        
-                                with col2:
-                                        away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
-                                        not_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
-                                        
-                                #SPREAD SELECTION
-                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
-
-                        elif odds == "Decimal":
-                                with col1:
-                                        home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
-                                        cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
-                                        
-                                with col2:
-                                        away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
-                                        not_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
-                                        
-                                #SPREAD SELECTION
-                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
 
                 ######################################################################################################
               
