@@ -668,21 +668,28 @@ if option == 'Teams Model':
                 
                 ######################################################################################################
                 
-                #POSSESSIONS - OFFENSE & defense
+                #POSSESSIONS - OFFENSE & DEFENSE
                 #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
                 #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
                 avg_stats_off['Possessions'] = 0.96*(avg_stats_off['FGA']+avg_stats_off['TOV']+
-                                                        0.44*avg_stats_off['FTA'] - avg_stats_off['ORB'])
+                                                0.44*avg_stats_off['FTA'] - avg_stats_off['ORB'])
                 
-        
                 avg_stats_def['Possessions'] = 0.96*(avg_stats_def['FGA']+avg_stats_def['TOV']+
                                                 0.44*avg_stats_def['FTA'] - avg_stats_def['ORB'])
+
+                home_team_gamelog['Possessions'] = 0.96*(home_team_gamelog['FGA']+home_team_gamelog['TOV']+
+                                                0.44*home_team_gamelog['FTA'] - home_team_gamelog['ORB'])
+
+                away_team_gamelog['Possessions'] = 0.96*(away_team_gamelog['FGA']+away_team_gamelog['TOV']+
+                                                0.44*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
         
                 ######################################################################################################
                 
                 #PER POSSESSION STATISTICS
                 avg_stats_off_adj = per_possession_stats(avg_stats_off)
                 avg_stats_def_adj = per_possession_stats(avg_stats_def)  
+                home_team_gamelog_adj = per_possession_stats(home_team_gamelog)
+                away_team_gamelog_adj = per_possession_stats(away_team_gamelog)
 
                 #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
                 median_avg_stats_off_adj = avg_stats_off_adj.drop(columns='Team').median()
@@ -772,12 +779,11 @@ if option == 'Teams Model':
                 avg_off_away_stats = obtain_stats(offensive_efficiency, away_team)
                 avg_def_away_stats = obtain_stats(defensive_efficiency, away_team)
 
-                st.dataframe(defensive_efficiency)
-                st.dataframe(offensive_efficiency)
-                st.write(avg_off_home_stats[36])
-                st.write(avg_def_home_stats[36])
-                st.write(avg_off_away_stats[36])
-                st.write(avg_def_away_stats[36])
+                #AVERAGE HOME & AWAY DEF & OFF PTS/POSS
+                avg_off_home_pts_poss = avg_off_home_stats[36]
+                avg_def_home_pts_poss = avg_def_home_stats]36]
+                avg_off_away_pts_poss = avg_off_away_stats[36]
+                avg_def_away_pts_poss = avg_def_away_stats[36]
                 
                 #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME/AWAY/LEAGUE AVG
                 off_gamelog_excluded_columns = ['Date', '@', 'Opp', 'W/L', 'Opp_PTS',
@@ -801,46 +807,42 @@ if option == 'Teams Model':
                 league_avg_excluded_columns = ['Rk', 'Team', 'G', 'MP']
 
                 #HOME GAMELOG COLUMNS FOR CALCULATION
-                home_off_gamelog_columns = [col for col in home_team_gamelog.columns if col not in off_gamelog_excluded_columns]
-                home_def_gamelog_columns = [col for col in home_team_gamelog.columns if col not in def_gamelog_excluded_columns]
+                home_off_gamelog_adj_columns = [col for col in home_team_gamelog_adj.columns if col not in off_gamelog_excluded_columns]
+                home_def_gamelog_adj_columns = [col for col in home_team_gamelog_adj.columns if col not in def_gamelog_excluded_columns]
 
                 #AWAY GAMELOG COLUMNS FOR CALCULATION
-                away_off_gamelog_columns = [col for col in away_team_gamelog.columns if col not in off_gamelog_excluded_columns]
-                away_def_gamelog_columns = [col for col in away_team_gamelog.columns if col not in def_gamelog_excluded_columns]
+                away_off_gamelog_adj_columns = [col for col in away_team_gamelog_adj.columns if col not in off_gamelog_excluded_columns]
+                away_def_gamelog_adj_columns = [col for col in away_team_gamelog_adj.columns if col not in def_gamelog_excluded_columns]
 
                 #LEAGUE AVERAGE COLUMNS FOR CALCULATION
                 league_avg_off_columns = [col for col in avg_stats_off_adj.columns if col not in league_avg_excluded_columns]
                 league_avg_def_columns = [col for col in avg_stats_def_adj.columns if col not in league_avg_excluded_columns]
                 
                 #CALCUATION OF STANDARD DEVIATION FOR HOME DEF AND OFF STATS
-                home_off_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog, stat_column = home_off_gamelog_columns, prefix = 'home_off')
-                home_def_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog, stat_column = home_def_gamelog_columns, prefix = 'home_def')
+                home_off_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog_adj, stat_column = home_off_gamelog_adj_columns, prefix = 'home_off')
+                home_def_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog_adj, stat_column = home_def_gamelog_adj_columns, prefix = 'home_def')
 
                 #CALCUATION OF STANDARD DEVIATION FOR AWAY DEF AND OFF STATS                                                                 
-                away_off_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog, stat_column = away_off_gamelog_columns, prefix = 'away_off')
-                away_def_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog, stat_column = away_def_gamelog_columns, prefix = 'away_def')   
+                away_off_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog_adj, stat_column = away_off_gamelog_adj_columns, prefix = 'away_off')
+                away_def_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog_adj, stat_column = away_def_gamelog_adj_columns, prefix = 'away_def')   
 
                 #CALCULATION OF LEAGUE AVERAGE HOME AND DEF STATS
                 league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_off_adj, stat_column = league_avg_off_columns, prefix = 'league_avg_off')
                 league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_def_adj, stat_column = league_avg_def_columns, prefix = 'league_avg_def')
- 
-
-
-
                 
                 ######################################################################################################
 
                 #PREVENT INVALID STANDARD DEVIATIONS
-                home_off_std_dev_pts_poss = max(home_off_std_devs['home_off_std_dev_Tm_PTS'], 0.01)
-                away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_Tm_PTS'], 0.01)
-                home_def_std_dev_pts_poss = max(home_def_std_devs['home_def_std_dev_Opp_PTS'], 0.01)
-                away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS'], 0.01)
+                home_off_std_dev_pts_poss = max(home_off_std_devs['home_off_std_dev_Tm_PTS/Poss'], 0.01)
+                away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_Tm_PTS/Poss'], 0.01)
+                home_def_std_dev_pts_poss = max(home_def_std_devs['home_def_std_dev_Opp_PTS/Poss'], 0.01)
+                away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS/Poss'], 0.01)
                 
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
-                home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
-                home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations))
-                away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_stats[36], scale=away_off_std_dev_pts_poss, size=num_simulations))
-                away_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_away_stats[36], scale=away_def_std_dev_pts_poss, size=num_simulations))
+                home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_pts_poss, scale=home_off_std_dev_pts_poss, size=num_simulations))
+                home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_pts_poss, scale=home_def_std_dev_pts_poss, size=num_simulations))
+                away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_pts_poss, scale=away_off_std_dev_pts_poss, size=num_simulations))
+                away_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_away_pts_poss, scale=away_def_std_dev_pts_poss, size=num_simulations))
 
                 #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
                 home_off_array = np.array(home_off_pts_simulations)
