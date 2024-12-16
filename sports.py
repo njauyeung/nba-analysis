@@ -268,7 +268,7 @@ def league_avg_stats_calc(df):
 ######################################################################################################
 
 #OBTAIN STATISTICS FROM DATAFRAME
-def obtain_avg_stats(df, team):
+def obtain_stats(df, team):
         gp = df.loc['G', team]
         mp = df.loc['MP', team]
         pts = df.loc['PTS', team]
@@ -352,6 +352,8 @@ def obtain_avg_stats(df, team):
 def calculate_std_deviation(team_df, stat_column):
         std_dev = team_df[stat_column].std(ddof=0)
         return std_dev
+
+######################################################################################################
 
 #STANDARD DEVIATION FOR MuLTIPLE STATS
 def calculate_all_std_deviation(team_df, stat_column, prefix):
@@ -765,21 +767,15 @@ if option == 'Teams Model':
                 ######################################################################################################
 
                 #OBTAIN TOTAL VARIABLES AND STORE - HOME - CHECK
-                off_home_stats = obtain_avg_stats(offensive_efficiency, home_team)
-                def_home_stats = obtain_avg_stats(defensive_efficiency, home_team)
-                off_away_stats = obtain_avg_stats(offensive_efficiency, away_team)
-                def_away_stats = obtain_avg_stats(defensive_efficiency, away_team)
+                off_home_stats = obtain_stats(offensive_efficiency, home_team)
+                def_home_stats = obtain_stats(defensive_efficiency, home_team)
+                off_away_stats = obtain_stats(offensive_efficiency, away_team)
+                def_away_stats = obtain_stats(defensive_efficiency, away_team)
 
                 st.dataframe(off_home_stats)
                 st.dataframe(def_home_stats)
                 st.dataframe(off_away_stats)
                 st.dataframe(def_away_stats)
-
-                #CONVERT GAMES TO INTEGERS
-                off_home_games = int(off_home_stats[0])
-                def_home_games = int(def_home_stats[0])
-                off_away_games = int(off_away_stats[0])
-                def_away_games = int(def_away_stats[0])
                 
                 #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME/AWAY/LEAGUE AVG
                 off_gamelog_excluded_columns = ['Date', '@', 'Opp', 'W/L', 'Opp_PTS',
@@ -825,22 +821,7 @@ if option == 'Teams Model':
                 #CALCULATION OF LEAGUE AVERAGE HOME AND DEF STATS
                 league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_off_adj, stat_column = league_avg_off_columns, prefix = 'league_avg_off')
                 league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_def_adj, stat_column = league_avg_def_columns, prefix = 'league_avg_def')
-
-
-
-
-                
-                #ESTIMATE STANDARD DEVIATIONS - HOME - TO REMOVE
-                home_def_std_dev_pts = calculate_std_deviation(def_home_stats[2], def_home_games)
-                home_off_std_dev_pts = calculate_std_deviation(off_home_stats[2], off_home_games)             
-                
-                #ESTIMATE STANDARD DEVIATIONS - AWAY - TO REMOVE
-                away_off_std_dev_pts = calculate_std_deviation(off_away_stats[2], off_away_games)
-                away_def_std_dev_pts = calculate_std_deviation(def_away_stats[2], def_away_games)
-            
-
-
-
+ 
 
 
 
@@ -1296,6 +1277,9 @@ elif option == 'NBA Player Props':
                                 with col1:
                                         over_line = float(st.number_input("Over Odds:", value=1.1))
                                         under_line = float(st.number_input("Under Odds:", value=2.1))
+
+                        if len(playerStats_df) < 15:
+                                st.warning('Warning: Player has played < 15 games. Model accuracy may be limited.')
                 
                 ######################################################################################################
                 
