@@ -200,24 +200,41 @@ def player_prop_calculation(playerStats_df,
 
 #PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
 def per_possession_stats(df):
-        df['FG/Poss'] = df['FG'] / df['Possessions']
-        df['FGA/Poss'] = df['FGA'] / df['Possessions']
-        df['FG%/Poss'] = df['FG/Poss'] / df['FGA/Poss']
-        df['3P/Poss'] = df['3P'] / df['Possessions']
-        df['3PA/Poss'] = df['3PA'] / df['Possessions']
-        df['3P%/Poss'] = df['3P/Poss'] / df['3PA/Poss']
-        df['FT/Poss'] = df['FT'] / df['Possessions']
-        df['FTA/Poss'] = df['FTA'] / df['Possessions']
-        df['FT%/Poss'] = df['FT/Poss'] / df['FTA/Poss']
-        df['ORB/Poss'] = df['ORB'] / df['Possessions']
-        df['DRB/Poss'] = df['DRB'] / df['Possessions']
-        df['TRB/Poss'] = df['TRB'] / df['Possessions']
-        df['AST/Poss'] = df['AST'] / df['Possessions']
-        df['STL/Poss'] = df['STL'] / df['Possessions']
-        df['BLK/Poss'] = df['BLK'] / df['Possessions']
-        df['TOV/Poss'] = df['TOV'] / df['Possessions']
-        df['PF/Poss'] = df['PF'] / df['Possessions']
-        df['PTS/Poss'] = df['PTS'] / df['Possessions']
+        columns_to_create{
+                'FG/Poss': ['FG', 'Possessions'],
+                'FGA/Poss': ['FGA', 'Possessions'],
+                'FG%/Poss': ['FG/Poss', 'FGA/Poss'],
+                '3P/Poss': ['3P', 'Possessions'],
+                '3PA/Poss': ['3PA', 'Possessions'],
+                '3P%/Poss': ['3P/Poss', '3PA/Poss'],
+                'FT/Poss': ['FT', 'Possessions'],
+                'FTA/Poss': ['FTA', 'Possessions'],
+                'FT%/Poss': ['FT/Poss', 'FTA/Poss'],
+                'ORB/Poss': ['ORB', 'Possessions'],
+                'DRB/Poss': ['DRB', 'Possessions'],
+                'TRB/Poss': ['TRB', 'Possessions'],
+                'AST/Poss': ['AST', 'Possessions'],
+                'STL/Poss': ['STL', 'Possessions'],
+                'BLK/Poss': ['BLK', 'Possessions'],
+                'TOV/Poss': ['TOV', 'Possessions'],
+                'PF/Poss': ['PF', 'Possessions'],
+                'PTS/Poss': ['PTS', 'Possessions'],
+                'Tm_PTS/Poss': ['Tm_PTS', 'Possessions'],
+                'Opp_PTS/Poss': ['Opp_PTS', 'Possession']
+                }
+
+        #ITERATE OVER THE DICTIONARY TO COMPUTER PER-POSSESSION STATS
+        for new_col, (numerator_cols, denominator_cols) in columns_to_create.items():
+                try:
+                        #ENSURE THE NECESSARY COLUMNS EXIST IN THE DATAFRAME
+                        df[new_col] = df[numerator_cols].sum(axis=1) / df[denominator_cols].sum(axis=1)
+                except KeyError:
+                        #SKIP CALCULATION IF REQUIRED COLUMNS ARE MISSING
+                        pass
+                except ZeroDivisionError:
+                        #SET TO 0 OR HANDLE DIVISION BY 0
+                        df[new_col] = 0
+                        
         return df
 
 ######################################################################################################
