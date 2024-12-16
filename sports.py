@@ -358,7 +358,7 @@ def calculate_all_std_deviation(team_df, stat_column, prefix):
         std_devs = {}
         for i, stat in enumerate(team_df[5:], start=5):
                 stat_name = f'{prefix}_std_dev_{stat}'
-                std_devs[stat_name] = calculate_std_deviation[team_df[i], stat_column)
+                std_devs[stat_name] = calculate_std_deviation(team_df[i], stat_column)
         return std_devs
 
 
