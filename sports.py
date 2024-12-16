@@ -268,8 +268,7 @@ def league_avg_stats_calc(df):
 ######################################################################################################
 
 #OBTAIN STATISTICS FROM DATAFRAME
-def obtain_stats(df, 
-                 team):
+def obtain_avg_stats(df, team):
         gp = df.loc['G', team]
         mp = df.loc['MP', team]
         pts = df.loc['PTS', team]
@@ -349,16 +348,18 @@ def obtain_stats(df,
 
 ######################################################################################################
 
-#STANDARD DEVIATION OF BOX SCORES - TOO MANY GAMES TO PULL
-def calculate_std_deviation(mean, 
-                           total_population_size):
-        #TAKING RANDOMLY GENERATED FIGURES FOR STANDARD DEVIATION
-        sample_data = np.random.normal(loc=mean, scale=1, size=total_population_size)
+#STANDARD DEVIATION OF GAMELOGS
+def calculate_std_deviation(team_df, stat_column):
+        std_dev = team_df[stat_column].std(ddof=0)
+        return std_dev
 
-        #CALCULATE THE STANDARD DEVIATION
-        std_dev_estimate = np.std(sample_data, ddof=0)
-        
-        return std_dev_estimate
+#STANDARD DEVIATION FOR MuLTIPLE STATS
+def calculate_all_std_deviation(team_df, stat_column, prefix):
+        std_devs = {}
+        for i, stat in enumerate(team_df[5:], start=5):
+                stat_name = f'{prefix}_std_dev_{stat}'
+                std_devs[stat_name] = calculate_std_deviation[team_df[i], stat_column)
+        return std_devs
 
 
 ######################################################################################################
@@ -764,263 +765,88 @@ if option == 'Teams Model':
                 ######################################################################################################
 
                 #OBTAIN TOTAL VARIABLES AND STORE - HOME
-                off_home_stats = obtain_stats(offensive_efficiency, home_team)
-                def_home_stats = obtain_stats(defensive_efficiency, home_team)
-                off_away_stats = obtain_stats(offensive_efficiency, away_team)
-                def_away_stats = obtain_stats(defensive_efficiency, away_team)
+                off_home_stats = obtain_avg_stats(offensive_efficiency, home_team)
+                def_home_stats = obtain_avg_stats(defensive_efficiency, home_team)
+                off_away_stats = obtain_avg_stats(offensive_efficiency, away_team)
+                def_away_stats = obtain_avg_stats(defensive_efficiency, away_team)
 
                 #CONVERT GAMES TO INTEGERS
                 off_home_games = int(off_home_stats[0])
                 def_home_games = int(def_home_stats[0])
                 off_away_games = int(off_away_stats[0])
                 def_away_games = int(def_away_stats[0])
-
-                st.dataframe(off_home_stats)
-                st.dataframe(def_home_stats)
-                st.dataframe(off_away_stats)
-                st.dataframe(def_away_stats)
                 
-                #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME
-                home_off_std_dev_mp = calculate_std_deviation(off_home_stats[1], off_home_games)
-                home_off_std_dev_pts = calculate_std_deviation(off_home_stats[2], off_home_games)
-                home_off_std_dev_fg = calculate_std_deviation(off_home_stats[3], off_home_games)
-                home_off_std_dev_fga = calculate_std_deviation(off_home_stats[4], off_home_games)
-                home_off_std_dev_fg_per = calculate_std_deviation(off_home_stats[5], off_home_games)
-                home_off_std_dev_three_pt = calculate_std_deviation(off_home_stats[6], off_home_games)
-                home_off_std_dev_three_pta = calculate_std_deviation(off_home_stats[7], off_home_games)
-                home_off_std_dev_three_pt_per = calculate_std_deviation(off_home_stats[8], off_home_games)
-                home_off_std_dev_ft = calculate_std_deviation(off_home_stats[9], off_home_games)
-                home_off_std_dev_fta = calculate_std_deviation(off_home_stats[10], off_home_games)
-                home_off_std_dev_ft_per = calculate_std_deviation(off_home_stats[11], off_home_games)
-                home_off_std_dev_orb = calculate_std_deviation(off_home_stats[12], off_home_games)
-                home_off_std_dev_drb = calculate_std_deviation(off_home_stats[13], off_home_games)
-                home_off_std_dev_trb = calculate_std_deviation(off_home_stats[14], off_home_games)
-                home_off_std_dev_ast = calculate_std_deviation(off_home_stats[15], off_home_games)
-                home_off_std_dev_stl = calculate_std_deviation(off_home_stats[16], off_home_games)
-                home_off_std_dev_blk = calculate_std_deviation(off_home_stats[17], off_home_games)
-                home_off_std_dev_tov = calculate_std_deviation(off_home_stats[18], off_home_games)
-                home_off_std_dev_possessions = calculate_std_deviation(off_home_stats[19], off_home_games)
-                home_off_std_dev_fg_poss = calculate_std_deviation(off_home_stats[20], off_home_games)
-                home_off_std_dev_fga_poss = calculate_std_deviation(off_home_stats[21], off_home_games)
-                home_off_std_dev_fg_per_poss = calculate_std_deviation(off_home_stats[22], off_home_games)
-                home_off_std_dev_three_pt_poss = calculate_std_deviation(off_home_stats[23], off_home_games)
-                home_off_std_dev_three_pta_poss = calculate_std_deviation(off_home_stats[24], off_home_games)
-                home_off_std_dev_three_pt_per_poss = calculate_std_deviation(off_home_stats[25], off_home_games)
-                home_off_std_dev_ft_poss = calculate_std_deviation(off_home_stats[26], off_home_games)
-                home_off_std_dev_fta_poss = calculate_std_deviation(off_home_stats[27], off_home_games)
-                home_off_std_dev_ft_per_poss = calculate_std_deviation(off_home_stats[28], off_home_games)
-                home_off_std_dev_orb_poss = calculate_std_deviation(off_home_stats[29], off_home_games)
-                home_off_std_dev_drb_poss = calculate_std_deviation(off_home_stats[30], off_home_games)
-                home_off_std_dev_trb_poss = calculate_std_deviation(off_home_stats[31], off_home_games)
-                home_off_std_dev_ast_poss = calculate_std_deviation(off_home_stats[32], off_home_games)
-                home_off_std_dev_stl_poss = calculate_std_deviation(off_home_stats[33], off_home_games)
-                home_off_std_dev_tov_poss = calculate_std_deviation(off_home_stats[34], off_home_games)
-                home_off_std_dev_pf_poss = calculate_std_deviation(off_home_stats[35], off_home_games)
-                home_off_std_dev_pts_poss = calculate_std_deviation(off_home_stats[36], off_home_games)
-                home_off_std_dev_blk_poss = calculate_std_deviation(off_home_stats[37], off_home_games)                
+                #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME/AWAY/LEAGUE AVG
+                off_gamelog_excluded_columns = ['Date', '@', 'Opp', 'W/L', 'Opp_PTS',
+                                                'Opp_FG', 'Opp_FGA', 'Opp_FG%',
+                                                'Opp_3PM', 'Opp_3PA', 'Opp_3P%',
+                                                'Opp_FT', 'Opp_FTA', 'Opp_FT%',
+                                                'Opp_ORB', 'Opp_TRB', 'Opp_STL',
+                                                'Opp_AST', 'Opp_STL', 'Opp_BLK',
+                                                'Opp_TOV', 'Opp_PF', 'Tm'
+                                                ]
 
-                #ESTIMATE DEFENSIVE STANDARD DEVIATIONS - HOME
-                home_def_std_dev_mp = calculate_std_deviation(def_home_stats[1], def_home_games)
+                def_gamelog_excluded_columns = ['Date', '@', 'Opp', 'W/L', 'Tm_PTS',
+                                                'FG', 'FGA', 'FG%',
+                                                '3PM', '3PA', '3P%',
+                                                'FT', 'FTA', 'FT%',
+                                                'ORB', 'TRB', 'STL',
+                                                'AST', 'STL', 'BLK',
+                                                'TOV', 'PF', 'Tm'
+                                                ]
+
+                league_avg_excluded_columns = ['Rk', 'Team', 'G', 'MP']
+
+                #HOME GAMELOG COLUMNS FOR CALCULATION
+                home_off_gamelog_columns = [col for col in home_team_gamelog.columns if col not in off_gamelog_excluded_columns]
+                home_def_gamelog_columns = [col for col in home_team_gamelog.columns if col not in def_gamelog_excluded_columns]
+
+                #AWAY GAMELOG COLUMNS FOR CALCULATION
+                away_off_gamelog_columns = [col for col in away_team_gamelog.columns if col not in off_gamelog_excluded_columns]
+                away_def_gamelog_columns = [col for col in away_team_gamelog.columns if col not in def_gamelog_excluded_columns]
+
+                #LEAGUE AVERAGE COLUMNS FOR CALCULATION
+                league_avg_off_columns = [col for col in avg_stats_off_adj.columns if col not in league_avg_excluded_columns]
+                league_avg_def_columns = [col for col in avg_stats_def_adj.columns if col not in league_avg_excluded_columns]
+                
+                #CALCUATION OF STANDARD DEVIATION FOR HOME DEF AND OFF STATS
+                home_off_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog, stat_column = home_off_gamelog_columns, prefix = 'home_off')
+                home_def_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog, stat_column = home_def_gamelog_columns, prefix = 'home_def')
+
+                #CALCUATION OF STANDARD DEVIATION FOR AWAY DEF AND OFF STATS                                                                 
+                away_off_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog, stat_column = away_off_gamelog_columns, prefix = 'away_off')
+                away_def_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog, stat_column = away_def_gamelog_columns, prefix = 'away_def')   
+
+                #CALCULATION OF LEAGUE AVERAGE HOME AND DEF STATS
+                league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_off_adj, stat_column = league_avg_off_columns, prefix = 'league_avg_off')
+                league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_def_adj, stat_column = league_avg_def_columns, prefix = 'league_avg_def')
+
+
+
+
+                
+                #ESTIMATE STANDARD DEVIATIONS - HOME - TO REMOVE
                 home_def_std_dev_pts = calculate_std_deviation(def_home_stats[2], def_home_games)
-                home_def_std_dev_fg = calculate_std_deviation(def_home_stats[3], def_home_games)
-                home_def_std_dev_fga = calculate_std_deviation(def_home_stats[4], def_home_games)
-                home_def_std_dev_fg_per = calculate_std_deviation(def_home_stats[5], def_home_games)
-                home_def_std_dev_three_pt = calculate_std_deviation(def_home_stats[6], def_home_games)
-                home_def_std_dev_three_pta = calculate_std_deviation(def_home_stats[7], def_home_games)
-                home_def_std_dev_three_pt_per = calculate_std_deviation(def_home_stats[8], def_home_games)
-                home_def_std_dev_ft = calculate_std_deviation(def_home_stats[9], def_home_games)
-                home_def_std_dev_fta = calculate_std_deviation(def_home_stats[10], def_home_games)
-                home_def_std_dev_ft_per = calculate_std_deviation(def_home_stats[11], def_home_games)
-                home_def_std_dev_orb = calculate_std_deviation(def_home_stats[12], def_home_games)
-                home_def_std_dev_drb = calculate_std_deviation(def_home_stats[13], def_home_games)
-                home_def_std_dev_trb = calculate_std_deviation(def_home_stats[14], def_home_games)
-                home_def_std_dev_ast = calculate_std_deviation(def_home_stats[15], def_home_games)
-                home_def_std_dev_stl = calculate_std_deviation(def_home_stats[16], def_home_games)
-                home_def_std_dev_blk = calculate_std_deviation(def_home_stats[17], def_home_games)
-                home_def_std_dev_tov = calculate_std_deviation(def_home_stats[18], def_home_games)
-                home_def_std_dev_possessions = calculate_std_deviation(def_home_stats[19], def_home_games)
-                home_def_std_dev_fg_poss = calculate_std_deviation(def_home_stats[20], def_home_games)
-                home_def_std_dev_fga_poss = calculate_std_deviation(def_home_stats[21], def_home_games)
-                home_def_std_dev_fg_per_poss = calculate_std_deviation(def_home_stats[22], def_home_games)
-                home_def_std_dev_three_pt_poss = calculate_std_deviation(def_home_stats[23], def_home_games)
-                home_def_std_dev_three_pta_poss = calculate_std_deviation(def_home_stats[24], def_home_games)
-                home_def_std_dev_three_pt_per_poss = calculate_std_deviation(def_home_stats[25], def_home_games)
-                home_def_std_dev_ft_poss = calculate_std_deviation(def_home_stats[26], def_home_games)
-                home_def_std_dev_fta_poss = calculate_std_deviation(def_home_stats[27], def_home_games)
-                home_def_std_dev_ft_per_poss = calculate_std_deviation(def_home_stats[28], def_home_games)
-                home_def_std_dev_orb_poss = calculate_std_deviation(def_home_stats[29], def_home_games)
-                home_def_std_dev_drb_poss = calculate_std_deviation(def_home_stats[30], def_home_games)
-                home_def_std_dev_trb_poss = calculate_std_deviation(def_home_stats[31], def_home_games)
-                home_def_std_dev_ast_poss = calculate_std_deviation(def_home_stats[32], def_home_games)
-                home_def_std_dev_stl_poss = calculate_std_deviation(def_home_stats[33], def_home_games)
-                home_def_std_dev_tov_poss = calculate_std_deviation(def_home_stats[34], def_home_games)
-                home_def_std_dev_pf_poss = calculate_std_deviation(def_home_stats[35], def_home_games)
-                home_def_std_dev_pts_poss = calculate_std_deviation(def_home_stats[36], def_home_games)
-                home_def_std_dev_blk_poss = calculate_std_deviation(def_home_stats[37], def_home_games)                
+                home_off_std_dev_pts = calculate_std_deviation(off_home_stats[2], off_home_games)             
                 
-                #ESTIMATE OFFENSIVE STANDARD DEVIATIONS - AWAY
-                away_off_std_dev_mp = calculate_std_deviation(off_away_stats[1], off_away_games)
+                #ESTIMATE STANDARD DEVIATIONS - AWAY - TO REMOVE
                 away_off_std_dev_pts = calculate_std_deviation(off_away_stats[2], off_away_games)
-                away_off_std_dev_fg = calculate_std_deviation(off_away_stats[3], off_away_games)
-                away_off_std_dev_fga = calculate_std_deviation(off_away_stats[4], off_away_games)
-                away_off_std_dev_fg_per = calculate_std_deviation(off_away_stats[5], off_away_games)
-                away_off_std_dev_three_pt = calculate_std_deviation(off_away_stats[6], off_away_games)
-                away_off_std_dev_three_pta = calculate_std_deviation(off_away_stats[7], off_away_games)
-                away_off_std_dev_three_pt_per = calculate_std_deviation(off_away_stats[8], off_away_games)
-                away_off_std_dev_ft = calculate_std_deviation(off_away_stats[9], off_away_games)
-                away_off_std_dev_fta = calculate_std_deviation(off_away_stats[10], off_away_games)
-                away_off_std_dev_ft_per = calculate_std_deviation(off_away_stats[11], off_away_games)
-                away_off_std_dev_orb = calculate_std_deviation(off_away_stats[12], off_away_games)
-                away_off_std_dev_drb = calculate_std_deviation(off_away_stats[13], off_away_games)
-                away_off_std_dev_trb = calculate_std_deviation(off_away_stats[14], off_away_games)
-                away_off_std_dev_ast = calculate_std_deviation(off_away_stats[15], off_away_games)
-                away_off_std_dev_stl = calculate_std_deviation(off_away_stats[16], off_away_games)
-                away_off_std_dev_blk = calculate_std_deviation(off_away_stats[17], off_away_games)
-                away_off_std_dev_tov = calculate_std_deviation(off_away_stats[18], off_away_games)
-                away_off_std_dev_possessions = calculate_std_deviation(off_away_stats[19], off_away_games)
-                away_off_std_dev_fg_poss = calculate_std_deviation(off_away_stats[20], off_away_games)
-                away_off_std_dev_fga_poss = calculate_std_deviation(off_away_stats[21], off_away_games)
-                away_off_std_dev_fg_per_poss = calculate_std_deviation(off_away_stats[22], off_away_games)
-                away_off_std_dev_three_pt_poss = calculate_std_deviation(off_away_stats[23], off_away_games)
-                away_off_std_dev_three_pta_poss = calculate_std_deviation(off_away_stats[24], off_away_games)
-                away_off_std_dev_three_pt_per_poss = calculate_std_deviation(off_away_stats[25], off_away_games)
-                away_off_std_dev_ft_poss = calculate_std_deviation(off_away_stats[26], off_away_games)
-                away_off_std_dev_fta_poss = calculate_std_deviation(off_away_stats[27], off_away_games)
-                away_off_std_dev_ft_per_poss = calculate_std_deviation(off_away_stats[28], off_away_games)
-                away_off_std_dev_orb_poss = calculate_std_deviation(off_away_stats[29], off_away_games)
-                away_off_std_dev_drb_poss = calculate_std_deviation(off_away_stats[30], off_away_games)
-                away_off_std_dev_trb_poss = calculate_std_deviation(off_away_stats[31], off_away_games)
-                away_off_std_dev_ast_poss = calculate_std_deviation(off_away_stats[32], off_away_games)
-                away_off_std_dev_stl_poss = calculate_std_deviation(off_away_stats[33], off_away_games)
-                away_off_std_dev_tov_poss = calculate_std_deviation(off_away_stats[34], off_away_games)
-                away_off_std_dev_pf_poss = calculate_std_deviation(off_away_stats[35], off_away_games)
-                away_off_std_dev_pts_poss = calculate_std_deviation(off_away_stats[36], off_away_games)
-                away_off_std_dev_blk_poss = calculate_std_deviation(off_away_stats[37], off_away_games)                
-
-                #ESTIMATE DEFENSIVE STANDARD DEVIATIONS - AWAY
-                away_def_std_dev_mp = calculate_std_deviation(def_away_stats[1], def_away_games)
                 away_def_std_dev_pts = calculate_std_deviation(def_away_stats[2], def_away_games)
-                away_def_std_dev_fg = calculate_std_deviation(def_away_stats[3], def_away_games)
-                away_def_std_dev_fga = calculate_std_deviation(def_away_stats[4], def_away_games)
-                away_def_std_dev_fg_per = calculate_std_deviation(def_away_stats[5], def_away_games)
-                away_def_std_dev_three_pt = calculate_std_deviation(def_away_stats[6], def_away_games)
-                away_def_std_dev_three_pta = calculate_std_deviation(def_away_stats[7], def_away_games)
-                away_def_std_dev_three_pt_per = calculate_std_deviation(def_away_stats[8], def_away_games)
-                away_def_std_dev_ft = calculate_std_deviation(def_away_stats[9], def_away_games)
-                away_def_std_dev_fta = calculate_std_deviation(def_away_stats[10], def_away_games)
-                away_def_std_dev_ft_per = calculate_std_deviation(def_away_stats[11], def_away_games)
-                away_def_std_dev_orb = calculate_std_deviation(def_away_stats[12], def_away_games)
-                away_def_std_dev_drb = calculate_std_deviation(def_away_stats[13], def_away_games)
-                away_def_std_dev_trb = calculate_std_deviation(def_away_stats[14], def_away_games)
-                away_def_std_dev_ast = calculate_std_deviation(def_away_stats[15], def_away_games)
-                away_def_std_dev_stl = calculate_std_deviation(def_away_stats[16], def_away_games)
-                away_def_std_dev_blk = calculate_std_deviation(def_away_stats[17], def_away_games)
-                away_def_std_dev_tov = calculate_std_deviation(def_away_stats[18], def_away_games)
-                away_def_std_dev_possessions = calculate_std_deviation(def_away_stats[19], def_away_games)
-                away_def_std_dev_fg_poss = calculate_std_deviation(def_away_stats[20], def_away_games)
-                away_def_std_dev_fga_poss = calculate_std_deviation(def_away_stats[21], def_away_games)
-                away_def_std_dev_fg_per_poss = calculate_std_deviation(def_away_stats[22], def_away_games)
-                away_def_std_dev_three_pt_poss = calculate_std_deviation(def_away_stats[23], def_away_games)
-                away_def_std_dev_three_pta_poss = calculate_std_deviation(def_away_stats[24], def_away_games)
-                away_def_std_dev_three_pt_per_poss = calculate_std_deviation(def_away_stats[25], def_away_games)
-                away_def_std_dev_ft_poss = calculate_std_deviation(def_away_stats[26], def_away_games)
-                away_def_std_dev_fta_poss = calculate_std_deviation(def_away_stats[27], def_away_games)
-                away_def_std_dev_ft_per_poss = calculate_std_deviation(def_away_stats[28], def_away_games)
-                away_def_std_dev_orb_poss = calculate_std_deviation(def_away_stats[29], def_away_games)
-                away_def_std_dev_drb_poss = calculate_std_deviation(def_away_stats[30], def_away_games)
-                away_def_std_dev_trb_poss = calculate_std_deviation(def_away_stats[31], def_away_games)
-                away_def_std_dev_ast_poss = calculate_std_deviation(def_away_stats[32], def_away_games)
-                away_def_std_dev_stl_poss = calculate_std_deviation(def_away_stats[33], def_away_games)
-                away_def_std_dev_tov_poss = calculate_std_deviation(def_away_stats[34], def_away_games)
-                away_def_std_dev_pf_poss = calculate_std_deviation(def_away_stats[35], def_away_games)
-                away_def_std_dev_pts_poss = calculate_std_deviation(def_away_stats[36], def_away_games)
-                away_def_std_dev_blk_poss = calculate_std_deviation(def_away_stats[37], def_away_games)                
+            
 
-                #LEAGUE AVERAGES OFFENSIVE STANDARD DEVIATION
-                league_off_std_dev_mp = avg_stats_off_adj['MP'].std()
-                league_off_std_dev_pts = avg_stats_off_adj['PTS'].std()
-                league_off_std_dev_fg = avg_stats_off_adj['FG'].std()
-                league_off_std_dev_fga = avg_stats_off_adj['FGA'].std()
-                league_off_std_dev_fg_per = avg_stats_off_adj['FG%'].std()
-                league_off_std_dev_three_pt = avg_stats_off_adj['3P'].std()
-                league_off_std_dev_three_pta = avg_stats_off_adj['3PA'].std()
-                league_off_std_dev_three_pt_per = avg_stats_off_adj['3P%'].std()
-                league_off_std_dev_ft = avg_stats_off_adj['FT'].std()
-                league_off_std_dev_fta = avg_stats_off_adj['FTA'].std()
-                league_off_std_dev_ft_per = avg_stats_off_adj['FT%'].std()
-                league_off_std_dev_orb = avg_stats_off_adj['ORB'].std()
-                league_off_std_dev_drb = avg_stats_off_adj['DRB'].std()
-                league_off_std_dev_trb = avg_stats_off_adj['TRB'].std()
-                league_off_std_dev_ast = avg_stats_off_adj['AST'].std()
-                league_off_std_dev_stl = avg_stats_off_adj['STL'].std()                
-                league_off_std_dev_blk = avg_stats_off_adj['BLK'].std()
-                league_off_std_dev_tov = avg_stats_off_adj['TOV'].std()
-                league_off_std_dev_possessions = avg_stats_off_adj['Possessions'].std()
-                league_off_std_dev_fg_poss = avg_stats_off_adj['FG/Poss'].std()
-                league_off_std_dev_fga_poss = avg_stats_off_adj['FGA/Poss'].std()
-                league_off_std_dev_fg_per_poss = avg_stats_off_adj['FG%/Poss'].std()
-                league_off_std_dev_three_pt_poss = avg_stats_off_adj['3P/Poss'].std()
-                league_off_std_dev_three_pta_poss = avg_stats_off_adj['3PA/Poss'].std()
-                league_off_std_dev_three_pt_per_poss = avg_stats_off_adj['3P%/Poss'].std()
-                league_off_std_dev_ft_poss = avg_stats_off_adj['FT/Poss'].std()
-                league_off_std_dev_fta_poss = avg_stats_off_adj['FTA/Poss'].std()
-                league_off_std_dev_ft_per_poss = avg_stats_off_adj['FT%/Poss'].std()
-                league_off_std_dev_orb_poss = avg_stats_off_adj['ORB/Poss'].std()
-                league_off_std_dev_drb_poss = avg_stats_off_adj['DRB/Poss'].std()
-                league_off_std_dev_trb_poss = avg_stats_off_adj['TRB/Poss'].std()
-                league_off_std_dev_ast_poss = avg_stats_off_adj['AST/Poss'].std()
-                league_off_std_dev_stl_poss = avg_stats_off_adj['STL/Poss'].std()                
-                league_off_std_dev_blk_poss = avg_stats_off_adj['BLK/Poss'].std()  
-                league_off_std_dev_tov_poss = avg_stats_off_adj['TOV/Poss'].std()  
-                league_off_std_dev_pf_poss = avg_stats_off_adj['PF/Poss'].std()                  
-                league_off_std_dev_pts_poss = avg_stats_off_adj['PTS/Poss'].std()               
 
-                #LEAGUE AVERAGES DEFENSIVE STANDARD DEVIATION
-                league_def_std_dev_mp = avg_stats_def_adj['MP'].std()
-                league_def_std_dev_pts = avg_stats_def_adj['PTS'].std()
-                league_def_std_dev_fg = avg_stats_def_adj['FG'].std()
-                league_def_std_dev_fga = avg_stats_def_adj['FGA'].std()
-                league_def_std_dev_fg_per = avg_stats_def_adj['FG%'].std()
-                league_def_std_dev_three_pt = avg_stats_def_adj['3P'].std()
-                league_def_std_dev_three_pta = avg_stats_def_adj['3PA'].std()
-                league_def_std_dev_three_pt_per = avg_stats_def_adj['3P%'].std()
-                league_def_std_dev_ft = avg_stats_def_adj['FT'].std()
-                league_def_std_dev_fta = avg_stats_def_adj['FTA'].std()
-                league_def_std_dev_ft_per = avg_stats_def_adj['FT%'].std()
-                league_def_std_dev_orb = avg_stats_def_adj['ORB'].std()
-                league_def_std_dev_drb = avg_stats_def_adj['DRB'].std()
-                league_def_std_dev_trb = avg_stats_def_adj['TRB'].std()
-                league_def_std_dev_ast = avg_stats_def_adj['AST'].std()
-                league_def_std_dev_stl = avg_stats_def_adj['STL'].std()                
-                league_def_std_dev_blk = avg_stats_def_adj['BLK'].std()
-                league_def_std_dev_tov = avg_stats_def_adj['TOV'].std()
-                league_def_std_dev_possessions = avg_stats_def_adj['Possessions'].std()
-                league_def_std_dev_fg_poss = avg_stats_def_adj['FG/Poss'].std()
-                league_def_std_dev_fga_poss = avg_stats_def_adj['FGA/Poss'].std()
-                league_def_std_dev_fg_per_poss = avg_stats_def_adj['FG%/Poss'].std()
-                league_def_std_dev_three_pt_poss = avg_stats_def_adj['3P/Poss'].std()
-                league_def_std_dev_three_pta_poss = avg_stats_def_adj['3PA/Poss'].std()
-                league_def_std_dev_three_pt_per_poss = avg_stats_def_adj['3P%/Poss'].std()
-                league_def_std_dev_ft_poss = avg_stats_def_adj['FT/Poss'].std()
-                league_def_std_dev_fta_poss = avg_stats_def_adj['FTA/Poss'].std()
-                league_def_std_dev_ft_per_poss = avg_stats_def_adj['FT%/Poss'].std()
-                league_def_std_dev_orb_poss = avg_stats_def_adj['ORB/Poss'].std()
-                league_def_std_dev_drb_poss = avg_stats_def_adj['DRB/Poss'].std()
-                league_def_std_dev_trb_poss = avg_stats_def_adj['TRB/Poss'].std()
-                league_def_std_dev_ast_poss = avg_stats_def_adj['AST/Poss'].std()
-                league_def_std_dev_stl_poss = avg_stats_def_adj['STL/Poss'].std()                
-                league_def_std_dev_blk_poss = avg_stats_def_adj['BLK/Poss'].std()  
-                league_def_std_dev_tov_poss = avg_stats_def_adj['TOV/Poss'].std()  
-                league_def_std_dev_pf_poss = avg_stats_def_adj['PF/Poss'].std()                  
-                league_def_std_dev_pts_poss = avg_stats_def_adj['PTS/Poss'].std()
 
+
+
+
+                
                 ######################################################################################################
 
                 #PREVENT INVALID STANDARD DEVIATIONS
-                home_off_std_dev_pts_poss = max(home_off_std_dev_pts_poss, 0.01)
-                away_off_std_dev_pts_poss = max(away_off_std_dev_pts_poss, 0.01) 
-                home_def_std_dev_pts_poss = max(home_def_std_dev_pts_poss, 0.01)
-                away_def_std_dev_pts_poss = max(away_def_std_dev_pts_poss, 0.01)  
+                home_off_std_dev_pts_poss = max(home_off_std_devs['home_off_std_dev_Tm_PTS'], 0.01]
+                away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_Tm_PTS'], 0.01]
+                home_def_std_dev_pts_poss = max(home_def_std_devs['home_def_std_dev_Opp_PTS'], 0.01]
+                away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS'], 0.01] 
                 
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
                 home_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
