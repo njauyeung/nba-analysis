@@ -604,6 +604,8 @@ if option == 'Teams Model':
         
         try:
                 #INPUTS
+                avg_stats_def = avg_def
+                avg_stats_off = avg_off                
                 teams = avg_stats_off['Team'].tolist()
                 
                 with st.expander('Inputs'):
@@ -645,6 +647,8 @@ if option == 'Teams Model':
                                         
                                 #SPREAD SELECTION
                                 spread_selection = float(st.number_input("Points Spread:", value=1.5))  
+
+                ######################################################################################################
                 
                 #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
                 home_team_cd = get_key_by_value(nba_team_cd, home_team)
@@ -654,9 +658,6 @@ if option == 'Teams Model':
                 away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
                 
                 #RENAME COLUMNS IN AVERAGE AWAY AND HOME STATS AND GANELOGS
-                avg_stats_def = avg_def
-                avg_stats_off = avg_off  
-                
                 avg_stats_def.rename(columns=rename_dict, inplace=True)
                 avg_stats_off.rename(columns=rename_dict, inplace=True)
                 home_team_gamelog.rename(columns=rename_dict, inplace=True)
