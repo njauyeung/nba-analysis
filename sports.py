@@ -227,7 +227,7 @@ def per_possession_stats(df):
         for new_col, (numerator_cols, denominator_cols) in columns_to_create.items():
                 try:
                         #ENSURE THE NECESSARY COLUMNS EXIST IN THE DATAFRAME
-                        df[new_col] = df[numerator_cols].sum(axis=1) / df[denominator_cols].sum(axis=1)
+                        df[new_col] = df[numerator_cols] / df[denominator_cols]
                 except KeyError:
                         #SKIP CALCULATION IF REQUIRED COLUMNS ARE MISSING
                         pass
