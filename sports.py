@@ -483,6 +483,10 @@ if option == 'Test':
         for stat in relevant_stats:
                 home_roster_injuries[f'{stat}_Rank'] = home_roster_injuries[stat].rank(ascending=False)
                 away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
+
+        #TEST DATAFRAMES - STORE REPORT
+        home_team_gamelog = gamelog[gamelog['Tm'] == home_team]
+        away_team_gamelog = gamelog[gamelog['Tm'] == away_team]
         
         #TEST DATAFRAMES
         with st.expander('Injury Report'):
