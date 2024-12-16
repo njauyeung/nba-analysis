@@ -373,11 +373,23 @@ def calculate_std_deviation(team_df, stat_column):
 ######################################################################################################
 
 #STANDARD DEVIATION FOR MuLTIPLE STATS
-def calculate_all_std_deviations(team_df, stat_column, prefix):
+def calculate_all_std_deviations(team_df, stat_column, prefix, exclude_cols = None):
         std_devs = {}
-        for i, stat in enumerate(team_df[5:], start=5):
-                stat_name = f'{prefix}_std_dev_{stat}'
-                std_devs[stat_name] = calculate_std_deviation(team_df[i], stat_column)
+
+        if exclude_cols is None:
+                exclude_cols = set()
+
+        #LOOP THROUGH COLUMNS
+        for stat in team_df.columns:
+                if stat in exclude_cols:
+                        continue
+
+                try:
+                        stat_name = f'{prefix}_std_dev_{stat}'
+                        std_devs[stat_name] = calculate_std_deviation(team_df, stat)
+                except:
+                        pass
+        
         return std_devs
 
 
