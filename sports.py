@@ -786,6 +786,11 @@ if option == 'Teams Model':
                 off_away_games = int(off_away_stats[0])
                 def_away_games = int(def_away_stats[0])
 
+                st.dataframe(off_home_stats)
+                st.dataframe(def_home_stats)
+                st.dataframe(off_away_stats)
+                st.dataframe(def_away_stats)
+
                 #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
                 home_team_cd = get_key_by_value(nba_team_cd, home_team)
                 away_team_cd = get_key_by_value(nba_team_cd, away_team)
