@@ -701,6 +701,8 @@ if option == 'Teams Model':
                                                 0.44*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
         
                 ######################################################################################################
+
+                st.dataframe(avg_stats_off)
                 
                 #PER POSSESSION STATISTICS
                 avg_stats_off_adj = per_possession_stats(avg_stats_off)
