@@ -772,10 +772,10 @@ if option == 'Teams Model':
                 avg_off_away_stats = obtain_stats(offensive_efficiency, away_team)
                 avg_def_away_stats = obtain_stats(defensive_efficiency, away_team)
 
-                st.write(off_home_stats[36])
-                st.write(def_home_stats[36])
-                st.write(off_away_stats[36])
-                st.write(def_away_stats[36])
+                st.write(avg_off_home_stats[36])
+                st.write(avg_def_home_stats[36])
+                st.write(avg_off_away_stats[36])
+                st.write(avg_def_away_stats[36])
                 
                 #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME/AWAY/LEAGUE AVG
                 off_gamelog_excluded_columns = ['Date', '@', 'Opp', 'W/L', 'Opp_PTS',
@@ -835,10 +835,10 @@ if option == 'Teams Model':
                 away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS'], 0.01)
                 
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
-                home_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
-                home_def_pts_simulations = np.maximum(0, np.random.normal(loc=def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations))
-                away_off_pts_simulations = np.maximum(0, np.random.normal(loc=off_away_stats[36], scale=away_off_std_dev_pts_poss, size=num_simulations))
-                away_def_pts_simulations = np.maximum(0, np.random.normal(loc=def_away_stats[36], scale=away_def_std_dev_pts_poss, size=num_simulations))
+                home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_stats[36], scale=home_off_std_dev_pts_poss, size=num_simulations))
+                home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_stats[36], scale=home_def_std_dev_pts_poss, size=num_simulations))
+                away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_stats[36], scale=away_off_std_dev_pts_poss, size=num_simulations))
+                away_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_away_stats[36], scale=away_def_std_dev_pts_poss, size=num_simulations))
 
                 #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
                 home_off_array = np.array(home_off_pts_simulations)
