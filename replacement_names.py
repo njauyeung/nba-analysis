@@ -1,27 +1,29 @@
+rename_dict = {
+        'GP': 'G',
+        'MPG': 'MP',
+        'PPG': 'PTS',
+        'FGM': 'FG',
+        'FGA': 'FGA',
+        'FG%': 'FG%',
+        '3PM': '3P',
+        '3PA': '3PA',
+        '3P%': '3P%',
+        'FTM': 'FT',
+        'FTA': 'FTA',
+        'FT%': 'FT%',
+        'ORB': 'ORB',
+        'DRB': 'DRB',
+        'RPG': 'TRB',
+        'APG': 'AST',
+        'SPG': 'STL',
+        'BPG': 'BLK',
+        'TOV': 'TOV',
+        'PF': 'PF',
+        'Opp_3P': 'Opp_3PM'
+        }
+
 roster_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
-                rename_dict = {
-                        'GP': 'G',
-                        'MPG': 'MP',
-                        'PPG': 'PTS',
-                        'FGM': 'FG',
-                        'FGA': 'FGA',
-                        'FG%': 'FG%',
-                        '3PM': '3P',
-                        '3PA': '3PA',
-                        '3P%': '3P%',
-                        'FTM': 'FT',
-                        'FTA': 'FTA',
-                        'FT%': 'FT%',
-                        'ORB': 'ORB',
-                        'DRB': 'DRB',
-                        'RPG': 'TRB',
-                        'APG': 'AST',
-                        'SPG': 'STL',
-                        'BPG': 'BLK',
-                        'TOV': 'TOV',
-                        'PF': 'PF',
-                        'Opp_3P': 'Opp_3PM'
-                        }
+
 names_replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
                     'Dario ari?': 'Dario Saric',
                     'Luka Don?i?': 'Luka Doncic',
