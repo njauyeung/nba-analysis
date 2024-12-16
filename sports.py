@@ -487,6 +487,10 @@ if option == 'Test':
         #TEST DATAFRAMES - STORE REPORT
         home_team_gamelog = gamelog[gamelog['Tm'] == home_team]
         away_team_gamelog = gamelog[gamelog['Tm'] == away_team]
+
+        with st.expander('Gamelogs')
+                st.dataframe(home_team_gamelog)
+                st.dataframe(away_team_gamelog)
         
         #TEST DATAFRAMES
         with st.expander('Injury Report'):
