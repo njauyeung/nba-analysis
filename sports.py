@@ -414,6 +414,7 @@ if option == 'Test':
                         box_scores = st.file_uploader("NBA Box Scores", type="csv")
                         playerStats = st.file_uploader("NBA Player Stats", type="csv")                
                         players_roster = st.file_uploader('Players', type='csv')
+                        gamelog = st.file_uploader('NBA Gamelog', type='csv')
 
                         #PLAYER STATS FOR CALCULATION
                         injury_report = upload_file(injury_report)
@@ -422,6 +423,7 @@ if option == 'Test':
                         box_scores = upload_file(box_scores)                        
                         playerStats = upload_file(playerStats)
                         players_roster = upload_file(players_roster)
+                        gamelog = upload_file(gamelog)
 
                 else:
                         stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
@@ -437,7 +439,8 @@ if option == 'Test':
                                 box_scores = stats_zip_files[stats_zip_file_names[3]]                   
                                 playerStats = stats_zip_files[stats_zip_file_names[4]]
                                 players_roster = stats_zip_files[stats_zip_file_names[5]]      
-
+                                gamelog = stats_zip_files[stats_zip_file_names[6]] 
+        
         #####################INPUTS
         with st.expander('Inputs'):
                 home_team = st.selectbox('Home Team:', nba_teams)
@@ -1240,6 +1243,7 @@ elif option == 'NBA Player Props':
                         box_scores = st.file_uploader("NBA Box Scores", type="csv")
                         playerStats = st.file_uploader("NBA Player Stats", type="csv")                
                         players_roster = st.file_uploader('Players', type='csv')
+                        gamelog = st.file_uploader('NBA Gamelog', type='csv')
 
                         #PLAYER STATS FOR CALCULATION
                         injury_report = upload_file(injury_report)
@@ -1248,6 +1252,7 @@ elif option == 'NBA Player Props':
                         box_scores = upload_file(box_scores)                        
                         playerStats = upload_file(playerStats)
                         players_roster = upload_file(players_roster)
+                        gamelog = upload_file(gamelog)
 
                 else:
                         stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
@@ -1262,7 +1267,8 @@ elif option == 'NBA Player Props':
                                 avg_off = stats_zip_files[stats_zip_file_names[2]]
                                 box_scores = stats_zip_files[stats_zip_file_names[3]]                   
                                 playerStats = stats_zip_files[stats_zip_file_names[4]]
-                                players_roster = stats_zip_files[stats_zip_file_names[5]]       
+                                players_roster = stats_zip_files[stats_zip_file_names[5]]
+                                gamelog = stats_zip_files[stats_zip_file_names[6]]
 
 
         ######################################################################################################
