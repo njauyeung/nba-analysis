@@ -488,7 +488,7 @@ if option == 'Test':
         home_team_gamelog = gamelog[gamelog['Tm'] == home_team]
         away_team_gamelog = gamelog[gamelog['Tm'] == away_team]
 
-        with st.expander('Gamelogs')
+        with st.expander('Gamelogs'):
                 st.dataframe(home_team_gamelog)
                 st.dataframe(away_team_gamelog)
         
