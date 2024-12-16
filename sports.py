@@ -764,7 +764,7 @@ if option == 'Teams Model':
                         
                 ######################################################################################################
 
-                #OBTAIN TOTAL VARIABLES AND STORE - HOME
+                #OBTAIN TOTAL VARIABLES AND STORE - HOME - CHECK
                 off_home_stats = obtain_avg_stats(offensive_efficiency, home_team)
                 def_home_stats = obtain_avg_stats(defensive_efficiency, home_team)
                 off_away_stats = obtain_avg_stats(offensive_efficiency, away_team)
