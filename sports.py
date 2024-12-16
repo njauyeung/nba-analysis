@@ -626,16 +626,6 @@ if option == 'Teams Model':
         
                 avg_stats_def.rename(columns=rename_dict, inplace=True)
                 avg_stats_off.rename(columns=rename_dict, inplace=True)
-
-
-        #TEST DATAFRAMES - STORE REPORT
-        home_team_cd = get_key_by_value(nba_team_cd, home_team)
-        away_team_cd = get_key_by_value(nba_team_cd, away_team)
-        
-        home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
-        away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
-
-
                 
                 ######################################################################################################
                 
@@ -796,7 +786,14 @@ if option == 'Teams Model':
                 off_away_games = int(off_away_stats[0])
                 def_away_games = int(def_away_stats[0])
 
-                #ESTIMATE OFFENSIVE STANDARD DEVIATIONS - HOME
+                #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
+                home_team_cd = get_key_by_value(nba_team_cd, home_team)
+                away_team_cd = get_key_by_value(nba_team_cd, away_team)
+                
+                home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
+                away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
+                
+                #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME
                 home_off_std_dev_mp = calculate_std_deviation(off_home_stats[1], off_home_games)
                 home_off_std_dev_pts = calculate_std_deviation(off_home_stats[2], off_home_games)
                 home_off_std_dev_fg = calculate_std_deviation(off_home_stats[3], off_home_games)
