@@ -25,7 +25,16 @@ import zipfile
 def replace_names(df, column_name, replace_dict):
         df[column_name] = df[column_name].replace(replace_dict)
         return df
-        
+
+######################################################################################################
+
+#OBTAIN KEY BY VALUE
+def get_key_by_value(d, value):
+        for key, value in d.items():
+                if val == value:
+                        return key
+        return None
+
 ######################################################################################################
 
 #MINUTES PLAYED CALCULATION
@@ -485,8 +494,11 @@ if option == 'Test':
                 away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
 
         #TEST DATAFRAMES - STORE REPORT
-        home_team_gamelog = gamelog[gamelog['Tm'] == home_team]
-        away_team_gamelog = gamelog[gamelog['Tm'] == away_team]
+        home_team_cd = get_key_by_value(nba_team_cd, home_team)
+        away_team_cd = get_key_by_value(nba_team_cd, away_team)
+        
+        home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
+        away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
 
         with st.expander('Gamelogs'):
                 st.dataframe(home_team_gamelog)
