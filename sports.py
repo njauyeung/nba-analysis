@@ -1396,6 +1396,8 @@ elif option == 'NBA Player Props':
                 ######################################################################################################
                
                 #LEAGUE AVERAGES - OFFENSE & DEFENSE
+                st.write(avg_off)
+                st.write(avg_def)
                 st.write(avg_league_off_stats_dict)
                 st.write(avg_league_def_stats_dict)
                 
