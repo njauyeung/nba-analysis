@@ -399,7 +399,7 @@ def map_league_avg_stats(results):
         keys = [#AGGREGATE STATISTICS
                 "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per", 
                 "ft", "fta", "ft_per", "orb", "drb", "trb", "ast", "stl", "blk", 
-                "tov", "foul", "pts", "poss"
+                "tov", "foul", "pts", "poss",
 
                 #PER POSSESSION STATISTICS
                 "fg/poss", "fga/poss", "fg_per/poss", "three_pt/poss", "three_pta/poss", 
