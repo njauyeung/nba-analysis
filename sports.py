@@ -203,7 +203,7 @@ def player_prop_calculation(playerStats_df,
                         'stat_median': stat_median,
                         'min_median': min_median,
                         'pace_adj_array': pace_adj_array,
-                        'playerStats_df': playerStats_df,                
+                        'player_stats': playerStats_df,                
                         }
 
         return result_dict
