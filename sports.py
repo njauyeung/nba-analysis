@@ -392,8 +392,25 @@ def calculate_all_std_deviations(team_df, stat_column, prefix, exclude_cols = No
         
         return std_devs
 
-
 ######################################################################################################
+
+#HELPER FUNCTION TO MAP LEAGUE AVERAGE STATS TO DICTIONARY
+def map_league_avg_stats(results):
+        keys = [
+                "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per", 
+                "ft", "fta", "ft_per", "orb", "drb", "trb", "ast", "stl", "blk", 
+                "tov", "foul", "pts", "poss"
+                ]
+        #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
+        
+        return dict(zip(keys, results))
+
+
+
+
+
+
+
 
 
 
@@ -598,6 +615,8 @@ if option == 'Teams Model':
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 upload_format = st.toggle(label='Upload Individual .CSV')
+
+                #CSV UPLOAD FORMAT
                 if upload_format:
                         injury_report = st.file_uploader('Injury Report', type='csv')                
                         avg_def = st.file_uploader("League Averages Defense", type="csv")
@@ -607,39 +626,39 @@ if option == 'Teams Model':
                         players_roster = st.file_uploader('Players', type='csv')
                         gamelog = st.file_uploader('NBA Gamelog', type='csv')
 
-                        #PLAYER STATS FOR CALCULATION
+                        #READ FILE
                         injury_report = upload_file(injury_report)
-                        avg_def = upload_file(avg_def)
-                        avg_off = upload_file(avg_off)
+                        avg_stats_def = upload_file(avg_def)
+                        avg_stats_off = upload_file(avg_off)
                         box_scores = upload_file(box_scores)                        
                         playerStats = upload_file(playerStats)
                         players_roster = upload_file(players_roster)
                         gamelog = upload_file(gamelog)
 
                 else:
+                        #ZIP UPLOAD FORMAT
                         stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
                         if stats_zip:
                                 #EXTRACTING THE CSV FROM THE ZIP FOLDER
                                 stats_zip_files = upload_file(stats_zip)
                                 stats_zip_file_names = list(stats_zip_files.keys())
                                 
-                                #ACCESS DATAFRAME BY POSITION
+                                #READ CSV FROM ZIP FILE
                                 injury_report = stats_zip_files[stats_zip_file_names[0]]
-                                avg_def = stats_zip_files[stats_zip_file_names[1]]
-                                avg_off = stats_zip_files[stats_zip_file_names[2]]
+                                avg_stats_def = stats_zip_files[stats_zip_file_names[1]]
+                                avg_stats_off = stats_zip_files[stats_zip_file_names[2]]
                                 box_scores = stats_zip_files[stats_zip_file_names[3]]                   
                                 playerStats = stats_zip_files[stats_zip_file_names[4]]
                                 players_roster = stats_zip_files[stats_zip_file_names[5]]      
                                 gamelog = stats_zip_files[stats_zip_file_names[6]] 
-                                
-                ######################################################################################################
-        
-        try:
-                #INPUTS
-                avg_stats_def = avg_def
-                avg_stats_off = avg_off                
+
+                #EXTRACTING TEAMS
                 teams = avg_stats_off['Team'].tolist()
-                
+                                
+        ######################################################################################################
+
+        try: 
+                #INPUTS   
                 with st.expander('Inputs'):
                         col1, col2 = st.columns(2)
                         with col1:
@@ -648,7 +667,7 @@ if option == 'Teams Model':
                                 
                                 #HOME TEAM
                                 home_team = st.selectbox('Home Team:', teams)                         
-
+        
                         with col2:
                                 #NUMBER OF SIMULATIONS
                                 num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
@@ -667,7 +686,7 @@ if option == 'Teams Model':
                                         
                                 #SPREAD SELECTION
                                 spread_selection = float(st.number_input("Points Spread:", value=1.5))  
-
+        
                         elif odds == "Decimal":
                                 with col1:
                                         home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
@@ -680,7 +699,14 @@ if option == 'Teams Model':
                                 #SPREAD SELECTION
                                 spread_selection = float(st.number_input("Points Spread:", value=1.5))  
 
+
+                
                 ######################################################################################################
+
+                def scores_simulation(
+                        
+                                        ):
+                        pass
                 
                 #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
                 home_team_cd = get_key_by_value(nba_team_cd, home_team)
@@ -736,49 +762,11 @@ if option == 'Teams Model':
                 
                 #LEAGUE AVERAGES - OFFENSE
                 off_results = league_avg_stats_calc(avg_stats_off)
-                avg_off_mp = off_results[0]
-                avg_off_fg = off_results[1]
-                avg_off_fga = off_results[2]
-                avg_off_fg_per = off_results[3]
-                avg_off_three_pt = off_results[4]
-                avg_off_three_pta = off_results[5]
-                avg_off_three_pt_per = off_results[6]
-                avg_off_ft = off_results[7]
-                avg_off_fta = off_results[8]
-                avg_off_ft_per = off_results[9]
-                avg_off_orb = off_results[10]
-                avg_off_drb = off_results[11]
-                avg_off_trb = off_results[12]
-                avg_off_ast = off_results[13]
-                avg_off_stl = off_results[14]
-                avg_off_blk = off_results[15]
-                avg_off_tov = off_results[16]
-                avg_off_foul = off_results[17]
-                avg_off_pts = off_results[18]
-                avg_off_poss = off_results[19]
+                avg_off_stats_dict = map_league_avg_stats(off_results)
         
                 #LEAGUE AVERAGES - DEFENSE
                 def_results = league_avg_stats_calc(avg_stats_def)
-                avg_def_mp = def_results[0]
-                avg_def_fg = def_results[1]
-                avg_def_fga = def_results[2]
-                avg_def_fg_per = def_results[3]
-                avg_def_three_pt = def_results[4]
-                avg_def_three_pta = def_results[5]
-                avg_def_three_pt_per = def_results[6]
-                avg_def_ft = def_results[7]
-                avg_def_fta = def_results[8]
-                avg_def_ft_per = def_results[9]
-                avg_def_orb = def_results[10]
-                avg_def_drb = def_results[11]
-                avg_def_trb = def_results[12]
-                avg_def_ast = def_results[13]
-                avg_def_stl = def_results[14]
-                avg_def_blk = def_results[15]
-                avg_def_tov = def_results[16]
-                avg_def_foul = def_results[17]
-                avg_def_pts = def_results[18]
-                avg_def_poss = def_results[19]
+                avg_def_stats_dict = map_league_avg_stats(def_results)
 
                 ######################################################################################################
               
@@ -989,14 +977,10 @@ if option == 'Teams Model':
                         not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 0 else "red"                        
 
                         #MARKDOWN EFFICIENCIES
-                        st.markdown(f'{home_team} Money Line EV (Bet +ve Values): <span style="color:{home_colour};">{round(home_expected_value, 2)}</span>', 
-                                    unsafe_allow_html=True)
-                        st.markdown(f'{away_team} Money Line EV (Bet +ve Values): <span style="color:{away_colour};">{round(away_expected_value, 2)}</span>', 
-                                    unsafe_allow_html=True)
-                        st.markdown(f'Cover Spread EV (Bet +ve Values): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 2)}</span>', 
-                                    unsafe_allow_html=True)                        
-                        st.markdown(f'Not Cover Spread EV (Bet +ve Values): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 2)}</span>', 
-                                    unsafe_allow_html=True)                            
+                        st.markdown(f'{home_team} Money Line EV (Bet +ve Values): <span style="color:{home_colour};">{round(home_expected_value, 2)}</span>', unsafe_allow_html=True)
+                        st.markdown(f'{away_team} Money Line EV (Bet +ve Values): <span style="color:{away_colour};">{round(away_expected_value, 2)}</span>', unsafe_allow_html=True)
+                        st.markdown(f'Cover Spread EV (Bet +ve Values): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 2)}</span>', unsafe_allow_html=True)                        
+                        st.markdown(f'Not Cover Spread EV (Bet +ve Values): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 2)}</span>', unsafe_allow_html=True)                            
                         st.divider()  
                         
                         #HOME TEAM STATS
