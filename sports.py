@@ -442,8 +442,8 @@ def scores_simulation(#UPLOAD FILES
         ######################################################################################################
 
         #POSSESSIONS - OFFENSE & DEFENSE
-        #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
-        #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
+        #96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
+        #44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
         avg_stats_off['Possessions'] = 0.96*(avg_stats_off['FGA']+avg_stats_off['TOV']+
                                         0.44*avg_stats_off['FTA'] - avg_stats_off['ORB'])
         
@@ -479,11 +479,11 @@ def scores_simulation(#UPLOAD FILES
         ######################################################################################################
         
         #LEAGUE AVERAGES - OFFENSE
-        off_results = league_avg_stats_calc(avg_stats_off)
+        off_results = league_avg_stats_calc(avg_stats_off_adj)
         avg_league_off_stats_dict = map_league_avg_stats(off_results)
 
         #LEAGUE AVERAGES - DEFENSE
-        def_results = league_avg_stats_calc(avg_stats_def)
+        def_results = league_avg_stats_calc(avg_stats_def_adj)
         avg_league_def_stats_dict = map_league_avg_stats(def_results)
 
         ######################################################################################################
@@ -843,7 +843,7 @@ if option == 'Test':
 if option == 'Teams Model':
 
         #TITLE
-        st.subheader('Teams Model')
+        st.subheader(option)
         
         #README
         with st.expander('Description'):
@@ -1146,6 +1146,33 @@ if option == 'Teams Model':
         except AttributeError:
                  st.warning(f"Please Upload Files")               
 
+######################################################################################################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1177,37 +1204,10 @@ if option == 'Teams Model':
 
 ######################################################################################################
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 elif option == 'NBA Player Props':
 
         #TITLE
-        st.subheader('NBA Player Props')
+        st.subheader(option)
         
         #README
         with st.expander('Description'):
@@ -1223,6 +1223,8 @@ elif option == 'NBA Player Props':
                 This app is not intended to be used to make decisions on the projected statistics of the players, nor is it intended to be used as financial advice.
                 '''
                 )
+
+        ######################################################################################################
         
         #UPLOADING FILES
         with st.expander('Upload Files'):
@@ -1261,33 +1263,147 @@ elif option == 'NBA Player Props':
                                 players_roster = stats_zip_files[stats_zip_file_names[5]]
                                 gamelog = stats_zip_files[stats_zip_file_names[6]]
 
-
-        ######################################################################################################
-        
         try:
                 #TEAM STATS FOR POINTS                
                 players_roster = replace_names(players_roster, 'Current Team', roster_replacement_dict)
                 playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
                 unique_players = playerStats['Player'].unique()
-        
-                #POSSESSIONS - OFFENSE & DEFENSE
-                #96% is for Tips Out of Bounds by Defensive Players w/o Offensive Rebound
-                #44% is for Not All FT's Making Up Possessions Like AND-1's, Technical Fouls, and >2 FT's per Possession
-                avg_off['Possessions'] = 0.96*(avg_off['FGA']+avg_off['TOV']+
-                                                        0.44*avg_off['FTA'] - avg_off['ORB'])
-                       
-                avg_def['Possessions'] = 0.96*(avg_def['FGA']+avg_def['TOV']+
-                                                0.44*avg_def['FTA'] - avg_def['ORB'])
-
-                ######################################################################################################
                 
-                #AVERAGE STATS
-                avg_off = per_possession_stats(avg_off)
-                avg_def = per_possession_stats(avg_def)     
+                ######################################################################################################
+
+                #INPUTS
+                with st.expander('Inputs'): 
+                        #COLUMNS
+                        col1, col2 = st.columns(2)
+        
+                        with col1:
+                                #ODDS TYPE
+                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+                                
+                                #PLAYER PROPS SELECTION
+                                player_prop = st.selectbox("Player Prop:", props)
+                                
+                                #SELECTED PLAYER
+                                selected_player = st.selectbox('Select Player:', unique_players)
+                                playerStats_df = playerStats[playerStats['Player'] == selected_player]
+        
+                                #PROP LINES
+                                try:
+                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
+                                except:
+                                        st.error('Player Prop Inputted Invalid')
+        
+                        with col2:   
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+        
+                                #OPPONENT
+                                opponent = st.selectbox("Opponent:", nba_teams)
+        
+                                #TEAM
+                                team_cd = playerStats_df['Tm'].iloc[-1]
+                                team = nba_team_cd[team_cd]
+                                st.write("Team:")
+                                st.write(team) 
+                                
+                                #HOME OR AWAY TEAM
+                                home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
+                                if home_or_away == 'Home':
+                                        home_team = team
+                                        away_team = opponent
+                                elif home_or_away == 'Away':
+                                        home_team = opponent
+                                        away_team = team
+                        
+                        #ODDS SELECTION
+                        if odds == "American":
+                                with col1:
+                                        over_line = int(st.number_input("Over Odds:", value=100))
+                                        under_line = int(st.number_input("Under Odds:", value=100))
+                                
+                        elif odds == "Decimal":
+                                with col1:
+                                        over_line = float(st.number_input("Over Odds:", value=1.1))
+                                        under_line = float(st.number_input("Under Odds:", value=2.1))
+        
+                        if len(playerStats_df) < 15:
+                                st.warning('Warning: Player has played < 15 games. Model accuracy may be limited.')
+        
+                ######################################################################################################        
+                        
+                #RUNNING THE SCORES SIMULATION FUNCTION AND 
+                scores_simulation_dict = scores_simulation(#UPLOAD FILES
+                                                                injury_report=injury_report, 
+                                                                avg_stats_def=avg_def,
+                                                                avg_stats_off=avg_off,
+                                                                box_scores=box_scores,                       
+                                                                playerStats=playerStats,
+                                                                players_roster=players_roster,
+                                                                gamelog=gamelog,
+                        
+                                                                #INPUTS
+                                                                num_simulations=num_simulations,
+                                                                home_team=home_team,
+                                                                away_team=away_team,
+                        
+                                                                #ADDITIONAL LIST INPUTS
+                                                                nba_team_cd=nba_team_cd
+                                                                )
+
+                #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
+                avg_off = scores_simulation_dict['avg_stats_off_adj']
+                avg_def = scores_simulation_dict['avg_stats_def_adj']
+                
+                #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
+                home_team_gamelog_adj = scores_simulation_dict['home_team_gamelog_adj']
+                away_team_gamelog_adj = scores_simulation_dict['away_team_gamelog_adj']
+
+                #OFFENSIVE & DEFENSIVE EFFICIENCY
+                offensive_efficiency = scores_simulation_dict['offensive_efficiency']
+                defensive_efficiency = scores_simulation_dict['defensive_efficiency']
+
+                #HOME WINS AND AWAY WINS COUNT FROM TOTAL NUMBER OF SIMULATIONS
+                home_wins_count = scores_simulation_dict['home_wins_count']
+                away_wins_count = scores_simulation_dict['away_wins_count']
+
+                #HOME TOTAL POINTS ARRAY ACROSS SIMULATIONS AND AWAY TOTAL POINTS ARRAY ACROSS SIMULATIONS
+                home_total_pts_array = scores_simulation_dict['home_total_pts_array']
+                away_total_pts_array = scores_simulation_dict['away_total_pts_array']
+
+                #SIMULATION DATAFRAME
+                simulation_df = scores_simulation_dict['simulation_df']
+
+                #SPREAD AND AVERAGE SPREAD OF SCORES
+                spread = scores_simulation_dict['spread']
+                average_spread = scores_simulation_dict['average_spread']
+                
+                #HOME WINS AND AWAY WINS
+                home_wins_count = scores_simulation_dict['home_wins_count']
+                away_wins_count = scores_simulation_dict['away_wins_count']
+        
+                #AVERAGE HOME AND AWAY POINTS
+                average_home_pts = scores_simulation_dict['average_home_pts']
+                average_away_pts = scores_simulation_dict['average_away_pts']
+
+                #AVERAGE HOME AND AWAY DIAMETRIC OFFENSIVE EFFICIENCY
+                average_home_diametric_off_efficiency = scores_simulation_dict['average_home_diametric_off_efficiency']
+                average_away_diametric_off_efficiency = scores_simulation_dict['average_away_diametric_off_efficiency']
+
+                #LEAGUE AVERAGE STATS
+                avg_league_off_stats_dict = scores_simulation_dict['avg_league_off_stats_dict']
+                avg_league_def_stats_dict = scores_simulation_dict['avg_league_def_stats_dict'] 
 
                 ######################################################################################################
                
-                #LEAGUE AVERAGES - OFFENSE
+                #LEAGUE AVERAGES - OFFENSE & DEFENSE
+                st.write(avg_league_off_stats_dict)
+                st.write(avg_league_def_stats_dict)
+                
+                #LEAGUE AVERAGES - PACE
+                avg_off_pace = avg_league_off_stats_dict['']['']
+                avg_def_pace = avg_league_def_stats_dict['']['']
+                              
+                
                 off_results = league_avg_stats_calc(avg_off)
                 avg_off_mp = off_results[0]
                 avg_off_fg = off_results[1]
@@ -1337,69 +1453,7 @@ elif option == 'NBA Player Props':
                 avg_off_pace = avg_off_poss
                 avg_def_pace = avg_def_poss
                 
-                ######################################################################################################
-                
-                #INPUTS
-                with st.expander('Inputs'):                       
-                        #ADDING COLUMNS
-                        col1, col2 = st.columns(2)
 
-                        #COLUMN 1 OF DATA
-                        with col1:
-                                #ODDS TYPE
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
-                                
-                                #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox("Player Prop:", props)
-                                
-                                #SELECTED PLAYER
-                                selected_player = st.selectbox('Select Player:', unique_players)
-                                playerStats_df = playerStats[playerStats['Player'] == selected_player]
-
-                                #PROP LINES
-                                try:
-                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
-                                except:
-                                        st.error('Player Prop Inputted Invalid')
-
-
-                        
-                        #COLUMN 2 OF DATA
-                        with col2:   
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-
-                                #TEAM
-                                team_cd = playerStats_df['Tm'].iloc[-1]
-                                team = nba_team_cd[team_cd]
-                                st.write("Team:")
-                                st.write(team)   
-
-                                #OPPONENT
-                                opponent = st.selectbox("Opponent:", nba_teams)
-                                
-                                #HOME OR AWAY TEAM
-                                home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
-                                if home_or_away == 'Home':
-                                        home_team = team
-                                        away_team = opponent
-                                elif home_or_away == 'Away':
-                                        home_team = opponent
-                                        away_team = team
-                        
-                        #ODDS SELECTION
-                        if odds == "American":
-                                with col1:
-                                        over_line = int(st.number_input("Over Odds:", value=100))
-                                        under_line = int(st.number_input("Under Odds:", value=100))
-                                
-                        elif odds == "Decimal":
-                                with col1:
-                                        over_line = float(st.number_input("Over Odds:", value=1.1))
-                                        under_line = float(st.number_input("Under Odds:", value=2.1))
-
-                        if len(playerStats_df) < 15:
-                                st.warning('Warning: Player has played < 15 games. Model accuracy may be limited.')
                 
                 ######################################################################################################
                 
