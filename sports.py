@@ -396,10 +396,15 @@ def calculate_all_std_deviations(team_df, stat_column, prefix, exclude_cols = No
 
 #HELPER FUNCTION TO MAP LEAGUE AVERAGE STATS TO DICTIONARY
 def map_league_avg_stats(results):
-        keys = [
+        keys = [#AGGREGATE STATISTICS
                 "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per", 
                 "ft", "fta", "ft_per", "orb", "drb", "trb", "ast", "stl", "blk", 
                 "tov", "foul", "pts", "poss"
+
+                #PER POSSESSION STATISTICS
+                "fg/poss", "fga/poss", "fg_per/poss", "three_pt/poss", "three_pta/poss", 
+                "three_pt_per/poss", "ft/poss", "fta/poss", "ft_per/poss", "orb/poss", "drb/poss", 
+                "trb/poss", "ast/poss", "stl/poss", "blk/poss", "tov/poss", "foul/poss", "pts/poss"                
                 ]
         #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
         
