@@ -1000,7 +1000,7 @@ if option == 'Teams Model':
                                                                 avg_stats_off=avg_stats_off,
                                                                 box_scores=box_scores,                       
                                                                 playerStats=playerStats,
-                                                                players_roster=player_roster,
+                                                                players_roster=players_roster,
                                                                 gamelog=gamelog,
                         
                                                                 #INPUTS
