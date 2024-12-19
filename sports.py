@@ -636,6 +636,8 @@ def scores_simulation(#UPLOAD FILES
                         'defensive_efficiency': defensive_efficiency,
                         'home_total_pts_array': home_total_pts_array,
                         'away_total_pts_array': away_total_pts_array,
+                        'average_home_diametric_off_efficiency': average_home_diametric_off_efficiency,
+                        'average_away_diametric_off_efficiency': average_away_diametric_off_efficiency,
                         'spread': spread,
                         'simulation_df': simulation_df,
                         'home_wins_count': home_wins_count,
@@ -1034,6 +1036,9 @@ if option == 'Teams Model':
                 average_spread = scores_simulation_dict['average_spread']
                 average_home_pts = scores_simulation_dict['average_home_pts']
                 average_away_pts = scores_simulation_dict['average_away_pts']
+
+                average_home_diametric_off_efficiency = scores_simulation_dict['average_home_diametric_off_efficiency']
+                average_away_diametric_off_efficiency = scores_simulation_dict['average_away_diametric_off_efficiency']
                 
                 ######################################################################################################
                 
