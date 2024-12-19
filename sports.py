@@ -1516,12 +1516,12 @@ elif option == 'NBA Player Props':
                                                    last_three_std_min, foul_out_per, selected_props=selected_props, 
                                                    stat='3P')
                         
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]   
+                        count_above_threshold = result['count_above_threshold']
+                        count_below_threshold = result['count_below_threshold']
+                        stat_median = result['stat_median']
+                        min_median = result['min_median']
+                        pace_adj_array = result['pace_adj_array']
+                        player_stats = result['player_stats']   
                 
                 else:
                         result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
@@ -1530,12 +1530,12 @@ elif option == 'NBA Player Props':
                                                    last_three_std_min, foul_out_per, selected_props=selected_props,
                                                    stat=player_prop)
                         
-                        count_above_threshold = result[0]
-                        count_below_threshold = result[1]
-                        stat_median = result[2]
-                        min_median = result[3]
-                        pace_adj_array = result[4]
-                        player_stats = result[5]                       
+                        count_above_threshold = result['count_above_threshold']
+                        count_below_threshold = result['count_below_threshold']
+                        stat_median = result['stat_median']
+                        min_median = result['min_median']
+                        pace_adj_array = result['pace_adj_array']
+                        player_stats = result['player_stats']                        
                 
                 ######################################################################################################
                 #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATIONS
