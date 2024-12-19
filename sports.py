@@ -406,8 +406,8 @@ def map_league_avg_stats(results):
                 "three_pt_per/poss", "ft/poss", "fta/poss", "ft_per/poss", "orb/poss", "drb/poss", 
                 "trb/poss", "ast/poss", "stl/poss", "blk/poss", "tov/poss", "foul/poss", "pts/poss"                
                 ]
-        #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
         
+        #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
         return dict(zip(keys, results))
 
 ######################################################################################################
@@ -1406,9 +1406,7 @@ elif option == 'NBA Player Props':
                 st.write(avg_league_off_stats_dict)
                 st.write(avg_league_def_stats_dict)
                 
-                #LEAGUE AVERAGES - PACE
-                avg_off_pace = avg_league_off_stats_dict['']['']
-                avg_def_pace = avg_league_def_stats_dict['']['']
+
                               
                 
                 off_results = league_avg_stats_calc(avg_off)
@@ -1459,7 +1457,9 @@ elif option == 'NBA Player Props':
                 #PACE - AVERAGE
                 avg_off_pace = avg_off_poss
                 avg_def_pace = avg_def_poss
-                
+
+                st.write(avg_off_pace)
+                st.write(avg_def_pace)
 
                 
                 ######################################################################################################
