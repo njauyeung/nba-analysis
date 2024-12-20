@@ -729,7 +729,7 @@ def player_prop_calculation(playerStats_df,
         ######################################################################################################
                                     
         #CONDITION - PACE x ADJUSTED MINUTES x SIMULATED STAT/MIN    
-        pace_adj_array = pace_adj * game_simulation_array[0] * game_simulation[1]
+        pace_adj_array = pace_adj * game_simulation_array[0] * game_simulation_array[1]
 
         #MEDIAN CALCULATIONS
         stat_median = np.median(pace_adj_array)
