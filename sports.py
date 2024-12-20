@@ -11,6 +11,7 @@ import random
 import re
 from replacement_names import *
 import requests
+from scipy.stats import zscore
 import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
@@ -322,6 +323,14 @@ def map_league_avg_stats(results):
 
 ######################################################################################################
 
+def calculate_zscores(df, columns):
+    #APPLY ZSCORES TO SPECIFIC COLUMNS
+    df[columns] = df[columns].apply(zscore)
+    
+    #FILTER OUT OUTLIERS
+    df = df[(df[columns].abs() < 3).all(axis=1)]
+    return df
+
 #SIMuLATION FUNCTION TO SIMULATE THE AVERAGE BOX SCORES BASED ON OFFENSIVE DIAMETRIC EFFICIENCIES
 def scores_simulation(#UPLOAD FILES
                         injury_report, 
@@ -378,6 +387,10 @@ def scores_simulation(#UPLOAD FILES
         avg_stats_def_adj = per_possession_stats(avg_stats_def)  
         home_team_gamelog_adj = per_possession_stats(home_team_gamelog)
         away_team_gamelog_adj = per_possession_stats(away_team_gamelog)
+
+        #REMOVING OUTLIERS FROM THE DATA
+        home_team_gamelog_adj = calculate_zscores(df=home_team_gamelog_adj, columns=stats_columns)
+        away_team_gamelog_adj = calculate_zscores(df=away_team_gamelog_adj, columns=stats_columns)        
 
         #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
         median_avg_stats_off_adj = avg_stats_off_adj.drop(columns='Team').median()
