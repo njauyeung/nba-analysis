@@ -108,108 +108,6 @@ def upload_file(file_data):
 
 ######################################################################################################
 
-#PLAYER PROP CALCULATIONS
-def player_prop_calculation(playerStats_df, 
-                            home_or_away, 
-                            team_pace, 
-                            avg_off_pace, 
-                            avg_def_pace, 
-                            median_min, 
-                            std_min,
-                            num_simulations, 
-                            last_three_median_min,
-                            last_three_std_min, 
-                            foul_out_per, 
-                            selected_props,
-                            stat):
-
-        #COMBO VARIABLES
-        if stat == 'PTS_AST_TRB':
-                #DEFINING VARIABLES
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']                                    
-
-        elif stat == 'PTS_AST':
-                #DEFINING VARIABLES
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
-
-
-        elif stat == 'AST_TRB':
-                #DEFINING VARIABLES
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
-
-        elif stat == 'PTS_TRB':
-                #DEFINING VARIABLES
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
-                                    
-        elif stat == 'STL_BLK':
-                #DEFINING VARIABLES
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
-                                   
-        else:                     
-                #DEFINING VARIABLES
-                playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
-                
-        #MEDIAN STAT/MIN LAST 3 GAMES
-        last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
-        last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
-        
-        #MEDIAN STAT/MIN & STD DEVIATION
-        median_stat_min = playerStats_df[f'{stat}/Min'].median()
-        std_stat_min = playerStats_df[f'{stat}/Min'].std()
-                                   
-        #DEFINING LEAGUE AVERAGES
-        if home_or_away == "Home":
-                pace_adj = team_pace / avg_off_pace
-        else:
-                pace_adj = team_pace / avg_def_pace
-                         
-        #MONTE CARLO SIMULATION FOR STAT
-        weight_last3 = 0.64
-        
-        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
-        minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
-        
-        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD
-        stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
-        
-        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
-        minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations))
-        
-        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD of Last 3 Games
-        stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
-        
-        #MONTE CARLO SIMULATION - Weighted Average of Minutes & Stat/Min w/ Foul Out Per
-        minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
-        stat_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * stat_min_simulations + weight_last3 * stat_min_last3_simulations)
-        
-        #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
-        minutes_array = np.array(minutes_weighted_simulations)
-        stat_min_array = np.array(stat_min_weighted_simulations)
-        combined_array = minutes_array * stat_min_array
-        
-        #MONTE CARLO SIMULATION - Final Figures
-        pace_adj_array = pace_adj * combined_array
-        stat_median = np.median(pace_adj_array)
-        min_median = np.median(minutes_array)
-
-        #COUNT ABOVE THRESHOLD
-        count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
-        count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
-
-        #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
-        result_dict = {
-                        'count_above_threshold': count_above_threshold,
-                        'count_below_threshold': count_below_threshold,
-                        'stat_median': stat_median,
-                        'min_median': min_median,
-                        'pace_adj_array': pace_adj_array,
-                        'player_stats': playerStats_df,                
-                        }
-
-        return result_dict
-
-######################################################################################################
-
 #PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
 def per_possession_stats(df):
         columns_to_create = {
@@ -662,6 +560,198 @@ def scores_simulation(#UPLOAD FILES
                         'average_spread': average_spread,
                         'average_home_pts': average_home_pts,
                         'average_away_pts': average_away_pts
+                        }
+
+        return result_dict
+
+######################################################################################################
+
+#PLAYER PROP CALCULATIONS
+def player_prop_calculation(playerStats_df, 
+                            home_total_pts_array,
+                            away_total_pts_array,
+                            home_or_away, 
+                            team_pace, 
+                            avg_off_pace, 
+                            avg_def_pace, 
+                            median_min, 
+                            std_min,
+                            num_simulations, 
+                            last_three_median_min,
+                            last_three_std_min, 
+                            foul_out_per, 
+                            selected_props,
+                            box_scores,
+                            stat):
+
+        #COMBO VARIABLES
+        if stat == 'PTS_AST_TRB':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']                                    
+
+        elif stat == 'PTS_AST':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
+
+
+        elif stat == 'AST_TRB':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
+
+        elif stat == 'PTS_TRB':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
+                                    
+        elif stat == 'STL_BLK':
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
+                                   
+        else:                     
+                #DEFINING VARIABLES
+                playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
+                
+        #MEDIAN STAT/MIN LAST 3 GAMES
+        last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
+        last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
+        
+        #MEDIAN STAT/MIN & STD DEVIATION
+        median_stat_min = playerStats_df[f'{stat}/Min'].median()
+        std_stat_min = playerStats_df[f'{stat}/Min'].std()
+                                   
+        #DEFINING LEAGUE AVERAGES
+        if home_or_away == "Home":
+                pace_adj = team_pace / avg_off_pace
+        else:
+                pace_adj = team_pace / avg_def_pace
+                         
+        #MONTE CARLO SIMULATION FOR STAT
+        weight_last3 = 0.64
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
+        minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD
+        stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
+        minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations))
+        
+        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD of Last 3 Games
+        stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
+        
+        #MONTE CARLO SIMULATION - Weighted Average of Minutes & Stat/Min w/ Foul Out Per
+        minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
+        stat_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * stat_min_simulations + weight_last3 * stat_min_last3_simulations)
+        
+        #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
+        minutes_array = np.array(minutes_weighted_simulations)
+        stat_min_array = np.array(stat_min_weighted_simulations)
+        game_simulation_array = np.array([minutes_array, stat_min_array, home_total_pts_array, away_total_pts_array])
+
+        ######################################################################################################
+        #CRITERIA #1 - BLOWOUTS OF TEAMS REDUCING MINUTES
+        ######################################################################################################
+
+        #CONDITION - PTS DIFFERENCE > 20
+        pts_difference = np.abs(game_simulation_array[2] - game_simulation_array[3])
+
+        #PTS CONDITIONS
+        pts_conditions = {
+                            20: pts_difference > 20,
+                           }
+        
+        #MINUTE RANGES AS TUPLES (MIN, MAX)
+        min_ranges = [
+                    (35, float('inf')),  # >= 35
+                    (34, 35),  # 34 <= min < 35
+                    (33, 34),  # 33 <= min < 34
+                    (32, 33),  # 32 <= min < 33
+                    (31, 32),  # 31 <= min < 32
+                    (30, 31),  # 30 <= min < 31
+                    (29, 30),  # 29 <= min < 30
+                    (28, 29),  # 28 <= min < 29
+                    (27, 28),  # 27 <= min < 28
+                    (20, 27),  # 20 <= min < 27
+                    (19, 20),  # 19 <= min < 20
+                    (18, 19),  # 18 <= min < 19
+                    (17, 18),  # 17 <= min < 18
+                    (16, 17),  # 16 <= min < 17
+                    (15, 16),  # 15 <= min < 16
+                    (14, 15),  # 14 <= min < 15
+                    (13, 14),  # 13 <= min < 14
+                    (12, 13),  # 12 <= min < 13
+                    (11, 12),  # 11 <= min < 12
+                    (10, 11),  # 10 <= min < 11
+                    (0, 10)    # < 10
+                        ]
+        
+        #ADJUSTMENTS FOR EACH MINUTE RANGE
+        min_adj = {
+                    35: -6,
+                    34: -5.5,
+                    33: -5,
+                    32: -4.5,
+                    31: -4,
+                    30: -3.5,
+                    29: -3,
+                    28: -2.5,
+                    27: -2,
+                    20: 0,
+                    19: 2,
+                    18: 2.5,
+                    17: 3,
+                    16: 3.5,
+                    15: 4,
+                    14: 4.5,
+                    13: 5,
+                    12: 5.5,
+                    11: 6,
+                    10: 6.5,
+                    0: 7
+                }
+        
+        #APPLY CONDITIONS DYNAMICALLY
+        for pts_diff, pts_condition in pts_conditions.items():
+                for min_val, max_val in min_ranges:
+                        #CONDITION MIN
+                        min_condition = (game_simulation_array[0] >= min_val) & (game_simulation_array[0] < max_val)
+
+                        #COMBINE THE ADJUSTMENTS FOR BOTH THE POINT AND MIN
+                        combined_condition = pts_condition & min_condition
+
+                        #DEFINING THE ADJUSTMENT +/- ON CONDITION
+                        adjustment = min_adj[min_val]
+                        
+                        #APPLYING THE ADJUSTMENT TO MINUTES ARRAY OF GAME SIMULATION ARRAY
+                        game_simulation_array[0][combined_condition] += adjustment
+
+        ######################################################################################################                                    
+        #CRITERIA #2 - PACE ADJUSTED STATISTICS
+        ######################################################################################################
+                                    
+        #CONDITION - PACE x ADJUSTED MINUTES x SIMULATED STAT/MIN    
+        pace_adj_array = pace_adj * game_simulation_array[0] * game_simulation[1]
+
+        #MEDIAN CALCULATIONS
+        stat_median = np.median(pace_adj_array)
+        min_median = np.median(game_simultaion_array[0])
+
+        #COUNT ABOVE THRESHOLD
+        count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
+        count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
+
+        #COMBINING FINAL SIMULATION ARRAY
+        final_game_simulation_array = np.concatenate((pace_adj_array, game_simulation_array), axis=1)
+                                    
+        #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
+        result_dict = {
+                        'count_above_threshold': count_above_threshold,
+                        'count_below_threshold': count_below_threshold,
+                        'stat_median': stat_median,
+                        'min_median': min_median,
+                        'pace_adj_array': pace_adj_array,
+                        'final_game_simulation_array': final_game_simulation_array,
+                        'player_stats': playerStats_df,                
                         }
 
         return result_dict
@@ -1507,33 +1597,54 @@ elif option == 'NBA Player Props':
                 ######################################################################################################
                 #PLAYER PROP - CALCULATION
                 ###################################################################################################### 
-        
+
                 #PLAYER PROP PASSED AS A VARIABLE (3PM EXCEPTION)
                 if player_prop == '3PM':
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, selected_props=selected_props, 
-                                                   stat='3P')
+                        result = player_prop_calculation(playerStats_df=playerStats_df, 
+                                                         home_total_pts_array=home_total_pts_array,
+                                                         away_tota_pts_array=away_total_pts_array,
+                                                         home_or_away=home_or_away, 
+                                                         team_pace=team_pace, 
+                                                         avg_off_pace=avg_off_pace, 
+                                                         avg_def_pace=avg_def_pace, 
+                                                         median_min=median_min, 
+                                                         std_min=std_min,
+                                                         num_simulations=num_simulations, 
+                                                         last_three_median_min=last_three_median_min,
+                                                         last_three_std_min=last_three_std_min, 
+                                                         foul_out_per=foul_out_per, 
+                                                         selected_props=selected_props, 
+                                                         stat='3P')
                         
                         count_above_threshold = result['count_above_threshold']
                         count_below_threshold = result['count_below_threshold']
                         stat_median = result['stat_median']
                         min_median = result['min_median']
-                        pace_adj_array = result['pace_adj_array']
+                        game_simulation_array = result['game_simulation_array']
                         player_stats = result['player_stats']   
                 
                 else:
-                        result = player_prop_calculation(playerStats_df, home_or_away, team_pace, 
-                                                    avg_off_pace, avg_def_pace, median_min, std_min,
-                                                   num_simulations, last_three_median_min,
-                                                   last_three_std_min, foul_out_per, selected_props=selected_props,
-                                                   stat=player_prop)
+                        result = player_prop_calculation(playerStats_df=playerStats_df, 
+                                                         home_total_pts_array=home_total_pts_array,
+                                                         away_tota_pts_array=away_total_pts_array,                                                         
+                                                         home_or_away=home_or_away, 
+                                                         team_pace=team_pace, 
+                                                         avg_off_pace=avg_off_pace, 
+                                                         avg_def_pace=avg_def_pace, 
+                                                         median_min=median_min, 
+                                                         std_min=std_min,
+                                                         num_simulations=num_simulations, 
+                                                         last_three_median_min=last_three_median_min,
+                                                         last_three_std_min=last_three_std_min, 
+                                                         foul_out_per=foul_out_per, 
+                                                         selected_props=selected_props, 
+                                                         stat=player_prop)
                         
                         count_above_threshold = result['count_above_threshold']
                         count_below_threshold = result['count_below_threshold']
                         stat_median = result['stat_median']
                         min_median = result['min_median']
+                        final_game_simulation_array = result['final_game_simulation_array']
                         pace_adj_array = result['pace_adj_array']
                         player_stats = result['player_stats']                        
                 
@@ -1630,8 +1741,8 @@ elif option == 'NBA Player Props':
                         st.dataframe(player_stats)
                         
                 with st.expander('Simulation'):
-                        pace_adj_df = pd.DataFrame(pace_adj_array, columns = [player_prop])
-                        st.dataframe(pace_adj_df)                                
+                        final_adj_stats_df = pd.DataFrame(final_game_simulation_array, columns=[f'{player_prop} Adj', player_prop, 'Min', 'Home Pts', 'Away Pts'])
+                        st.dataframe(final_adj_stats_df)                                
         
         except (TypeError, NameError):
                 st.warning(f"Please Upload Files")
