@@ -1626,7 +1626,7 @@ elif option == 'NBA Player Props':
                 else:
                         result = player_prop_calculation(playerStats_df=playerStats_df, 
                                                          home_total_pts_array=home_total_pts_array,
-                                                         away_tota_pts_array=away_total_pts_array,                                                         
+                                                         away_total_pts_array=away_total_pts_array,                                                         
                                                          home_or_away=home_or_away, 
                                                          team_pace=team_pace, 
                                                          avg_off_pace=avg_off_pace, 
