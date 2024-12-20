@@ -668,7 +668,7 @@ def player_prop_calculation(playerStats_df,
         #CRITERIA #1 - BLOWOUTS OF TEAMS REDUCING MINUTES
         ######################################################################################################
 
-        #CONDITION - PTS DIFFERENCE > 20
+        #CONDITION - PTS DIFFERENCE > 25
         pts_difference = np.abs(game_simulation_array[:, 2] - game_simulation_array[:, 3])
 
         #PTS CONDITIONS
