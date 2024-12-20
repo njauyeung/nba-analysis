@@ -645,14 +645,14 @@ def player_prop_calculation(playerStats_df,
         #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
         minutes_array = np.array(minutes_weighted_simulations)
         stat_min_array = np.array(stat_min_weighted_simulations)
-        game_simulation_array = np.array([minutes_array, stat_min_array, home_total_pts_array, away_total_pts_array])
+        game_simulation_array = np.column_stack([minutes_array, stat_min_array, home_total_pts_array, away_total_pts_array])
 
         ######################################################################################################
         #CRITERIA #1 - BLOWOUTS OF TEAMS REDUCING MINUTES
         ######################################################################################################
 
         #CONDITION - PTS DIFFERENCE > 20
-        pts_difference = np.abs(game_simulation_array[2] - game_simulation_array[3])
+        pts_difference = np.abs(game_simulation_array[:, 2] - game_simulation_array[:, 3])
 
         #PTS CONDITIONS
         pts_conditions = {
@@ -713,7 +713,7 @@ def player_prop_calculation(playerStats_df,
         for pts_diff, pts_condition in pts_conditions.items():
                 for min_val, max_val in min_ranges:
                         #CONDITION MIN
-                        min_condition = (game_simulation_array[0] >= min_val) & (game_simulation_array[0] < max_val)
+                        min_condition = (game_simulation_array[:, 0] >= min_val) & (game_simulation_array[:, 0] < max_val)
 
                         #COMBINE THE ADJUSTMENTS FOR BOTH THE POINT AND MIN
                         combined_condition = pts_condition & min_condition
@@ -729,18 +729,19 @@ def player_prop_calculation(playerStats_df,
         ######################################################################################################
                                     
         #CONDITION - PACE x ADJUSTED MINUTES x SIMULATED STAT/MIN    
-        pace_adj_array = pace_adj * game_simulation_array[0] * game_simulation_array[1]
+        pace_adj_array = pace_adj * game_simulation_array[:, 0] * game_simulation_array[:, 1]
 
         #MEDIAN CALCULATIONS
         stat_median = np.median(pace_adj_array)
-        min_median = np.median(game_simulation_array[0])
+        min_median = np.median(game_simulation_array[:, 0])
 
         #COUNT ABOVE THRESHOLD
         count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
         count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
 
         #COMBINING FINAL SIMULATION ARRAY
-        final_game_simulation_array = np.concatenate((pace_adj_array, game_simulation_array), axis=0)
+        pace_adj_array_reshaped = pace_adj_array.reshape(-1, 1)
+        final_game_simulation_array = np.concatenate((pace_adj_array_reshaped, game_simulation_array), axis=1)
                                     
         #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
         result_dict = {
