@@ -389,7 +389,6 @@ def scores_simulation(#UPLOAD FILES
         away_team_gamelog_adj = per_possession_stats(away_team_gamelog)
 
         #REMOVING OUTLIERS FROM THE DATA
-        st.dataframe(home_team_gamelog_adj)
         home_team_gamelog_adj = calculate_zscores(df=home_team_gamelog_adj, columns=team_stats_columns)
         away_team_gamelog_adj = calculate_zscores(df=away_team_gamelog_adj, columns=team_stats_columns)        
 
@@ -1559,6 +1558,13 @@ elif option == 'NBA Player Props':
                 #HOME TEAM PACE & AWAY TEAM PACE
                 team_pace = (home_team_row_off['Possessions'] + away_team_row_def['Possessions'])/2
                 away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
+
+                ######################################################################################################
+                #REMOVE OUTLIERS WITH Z-SCORES - CALCULATION
+                ######################################################################################################
+
+                #REMOVING OUTLIERS FROM THE DATA
+                playerStats_df = calculate_zscores(df=playerStats_df, columns=player_stats_columns)
                 
                 ######################################################################################################
                 #MINUTES PLAYED - DEFINED VARIABLES
@@ -1566,6 +1572,7 @@ elif option == 'NBA Player Props':
                 
                 #MINUTES PLAYED
                 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
+                
                 foul_out_per = foul_out_per(playerStats_df, 'PF')
                 
                 #MEDIAN MINUTES LAST 3 GAMES
