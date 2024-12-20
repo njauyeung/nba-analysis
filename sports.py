@@ -733,7 +733,7 @@ def player_prop_calculation(playerStats_df,
 
         #MEDIAN CALCULATIONS
         stat_median = np.median(pace_adj_array)
-        min_median = np.median(game_simultaion_array[0])
+        min_median = np.median(game_simulation_array[0])
 
         #COUNT ABOVE THRESHOLD
         count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
