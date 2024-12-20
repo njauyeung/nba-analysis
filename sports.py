@@ -660,7 +660,7 @@ def player_prop_calculation(playerStats_df,
 
         #PTS CONDITIONS
         pts_conditions = {
-                            20: pts_difference > 20,
+                            25: pts_difference > 25,
                            }
         
         #MINUTE RANGES AS TUPLES (MIN, MAX)
