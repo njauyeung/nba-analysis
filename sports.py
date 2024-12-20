@@ -722,7 +722,7 @@ def player_prop_calculation(playerStats_df,
                         adjustment = min_adj[min_val]
                         
                         #APPLYING THE ADJUSTMENT TO MINUTES ARRAY OF GAME SIMULATION ARRAY
-                        game_simulation_array[0][combined_condition] += adjustment
+                        game_simulation_array[:, 0][combined_condition] += adjustment
 
         ######################################################################################################                                    
         #CRITERIA #2 - PACE ADJUSTED STATISTICS
