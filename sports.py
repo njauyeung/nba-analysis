@@ -1728,6 +1728,15 @@ elif option == 'NBA Player Props':
                                 st.write(f"League Avg Home Team Pace: {round(avg_off_pace,2)}")
                         elif home_or_away == 'Away':
                                 st.write(f"League Avg Away Team Pace: {round(avg_def_pace,2)}") 
+                        st.divider()
+                        
+                        #AVERAGE SPREAD
+                        st.markdown('**Average Stats**')
+                        st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
+                        st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
+                        st.write(f'Average Spread: {round(average_spread,2)}')
+                        st.divider()   
+                
 
                 with st.expander('Injury Report'):
                         st.markdown('**Player Team**')
