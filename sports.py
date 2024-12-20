@@ -487,12 +487,16 @@ def scores_simulation(#UPLOAD FILES
         away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_Tm_PTS/Poss'], 0.01)
         home_def_std_dev_pts_poss = max(home_def_std_devs['home_def_std_dev_Opp_PTS/Poss'], 0.01)
         away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS/Poss'], 0.01)
-        
-        #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
-        home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_pts_poss, scale=home_off_std_dev_pts_poss, size=num_simulations))
-        home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_pts_poss, scale=home_def_std_dev_pts_poss, size=num_simulations))
-        away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_pts_poss, scale=away_off_std_dev_pts_poss, size=num_simulations))
-        away_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_away_pts_poss, scale=away_def_std_dev_pts_poss, size=num_simulations))
+
+        #TRY/EXCEPT BLOCK SO SAME TEAM IS NOT SELECTED
+        try:
+                #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
+                home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_pts_poss, scale=home_off_std_dev_pts_poss, size=num_simulations))
+                home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_pts_poss, scale=home_def_std_dev_pts_poss, size=num_simulations))
+                away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_pts_poss, scale=away_off_std_dev_pts_poss, size=num_simulations))
+                away_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_away_pts_poss, scale=away_def_std_dev_pts_poss, size=num_simulations))
+        except:
+                st.warning(f"Same Team Cannot be Selected")
 
         #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
         home_off_array = np.array(home_off_pts_simulations)
