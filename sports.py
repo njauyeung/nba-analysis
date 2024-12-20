@@ -740,7 +740,7 @@ def player_prop_calculation(playerStats_df,
         count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
 
         #COMBINING FINAL SIMULATION ARRAY
-        final_game_simulation_array = np.concatenate((pace_adj_array, game_simulation_array), axis=1)
+        final_game_simulation_array = np.concatenate((pace_adj_array, game_simulation_array), axis=0)
                                     
         #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
         result_dict = {
