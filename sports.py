@@ -1638,8 +1638,9 @@ elif option == 'NBA Player Props':
                         count_below_threshold = result['count_below_threshold']
                         stat_median = result['stat_median']
                         min_median = result['min_median']
-                        game_simulation_array = result['game_simulation_array']
-                        player_stats = result['player_stats']   
+                        final_game_simulation_array = result['final_game_simulation_array']
+                        pace_adj_array = result['pace_adj_array']
+                        player_stats = result['player_stats'] 
                 
                 else:
                         result = player_prop_calculation(playerStats_df=playerStats_df, 
