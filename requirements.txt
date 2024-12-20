@@ -1,6 +1,7 @@
 numpy
 pandas
 requests
+scipy
 streamlit
 streamlit-option-menu
 unidecode
