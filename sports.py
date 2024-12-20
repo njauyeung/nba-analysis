@@ -1744,5 +1744,6 @@ elif option == 'NBA Player Props':
                         final_adj_stats_df = pd.DataFrame(final_game_simulation_array, columns=[f'{player_prop} Adj', player_prop, 'Min', 'Home Pts', 'Away Pts'])
                         st.dataframe(final_adj_stats_df)                                
         
-        except (TypeError, NameError):
+        except (TypeError, NameError) as e:
+                st.write(e)
                 st.warning(f"Please Upload Files")
