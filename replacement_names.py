@@ -22,6 +22,45 @@ rename_dict = {
         'Opp_3P': 'Opp_3PM'
         }
 
+stats_columns = ['MP', 
+                 'PTS', 
+                 'FG', 
+                 'FGA', 
+                 'FG%', 
+                 '3P', 
+                 '3PA', 
+                 '3P%', 
+                 'FT', 
+                 'FTA', 
+                 'FT%', 
+                 'ORB', 
+                 'DRB', 
+                 'TRB', 
+                 'AST', 
+                 'STL', 
+                 'BLK', 
+                 'TOV', 
+                 'Possessions', 
+                 'FG/Poss', 
+                 'FGA/Poss', 
+                 'FG%/Poss', 
+                 '3P/Poss', 
+                 '3PA/Poss', 
+                 '3P%/Poss', 
+                 'FT/Poss', 
+                 'FTA/Poss', 
+                 'FT/Poss', 
+                 'ORB/Poss', 
+                 'DRB/Poss', 
+                 'TRB/Poss', 
+                 'AST/Poss', 
+                 'STL/Poss', 
+                 'BLK/Poss', 
+                 'TOV/Poss', 
+                 'PF/Poss', 
+                 'PTS/Poss'
+                ]
+
 roster_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
 
 names_replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
