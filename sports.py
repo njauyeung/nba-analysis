@@ -581,7 +581,6 @@ def player_prop_calculation(playerStats_df,
                             last_three_std_min, 
                             foul_out_per, 
                             selected_props,
-                            box_scores,
                             stat):
 
         #COMBO VARIABLES
