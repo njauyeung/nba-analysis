@@ -1773,4 +1773,5 @@ elif option == 'NBA Player Props':
                         st.dataframe(final_adj_stats_df_sample)                                
         
         except (TypeError, NameError) as e:
+                st.error(e)
                 st.warning(f"Please Upload Files")
