@@ -1435,22 +1435,25 @@ elif option == 'NBA Player Props':
         
                                 #PROP LINES
                                 try:
-                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
+                                        selected_props = float(st.text_input("Player Prop Line:", value="10"))
                                 except:
                                         st.error('Player Prop Inputted Invalid')
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
                                 num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-        
-                                #OPPONENT
-                                opponent = st.selectbox("Opponent:", nba_teams)
-        
+
+                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                                bankroll = float(st.text_input("Bankroll:", value="100"))
+                                
                                 #TEAM
                                 team_cd = playerStats_df['Tm'].iloc[-1]
                                 team = nba_team_cd[team_cd]
                                 st.write("Team:")
                                 st.write(team) 
+
+                                #OPPONENT
+                                opponent = st.selectbox("Opponent:", nba_teams)
                                 
                                 #HOME OR AWAY TEAM
                                 home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
@@ -1693,7 +1696,7 @@ elif option == 'NBA Player Props':
                 
                 #KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
                 kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
-                over_expected_value = (over_per * ol_decimal_odds * 10) - (under_per * 10)
+                over_expected_value = (over_per * ol_decimal_odds) - (under_per)
                 
                 #EXPECTED VALUE OF BETS - Converting Under Odds
                 if odds == "American":
@@ -1707,11 +1710,10 @@ elif option == 'NBA Player Props':
                 elif odds == "Decimal":
                         ul_decimal_odds = under_line
                 
-                under_expected_value = (under_per * ul_decimal_odds * 10) - (over_per * 10)
-                
                 #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
                 kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
-
+                under_expected_value = (under_per * ul_decimal_odds) - (over_per)
+                
                 ######################################################################################################  
                 #RESULTS
                 ######################################################################################################  
@@ -1741,8 +1743,8 @@ elif option == 'NBA Player Props':
                         st.divider()  
                         
                         st.markdown('**Kelly Criterion**')
-                        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4)}")
-                        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4)}")
+                        st.write(f"Kelly Criterion Over: {round(kelly_criterion_over,4) * bankroll}")
+                        st.write(f"Kelly Criterion Under: {round(kelly_criterion_under,4) * bankroll}")
                         st.divider()
                         
                         st.markdown('**Pace**')
