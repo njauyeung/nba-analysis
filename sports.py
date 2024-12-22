@@ -1460,6 +1460,11 @@ elif option == 'NBA Player Props':
                                 elif home_or_away == 'Away':
                                         home_team = opponent
                                         away_team = team
+
+                                #WARNING TAGS
+                                st.write("Tags:")
+                                if len(playerStats_df) < 15:
+                                        st.warning('Warning: Player has played < 15 games. Model accuracy may be limited.')          
                         
                         #ODDS SELECTION
                         if odds == "American":
@@ -1472,8 +1477,7 @@ elif option == 'NBA Player Props':
                                         over_line = float(st.number_input("Over Odds:", value=1.1))
                                         under_line = float(st.number_input("Under Odds:", value=2.1))
         
-                        if len(playerStats_df) < 15:
-                                st.warning('Warning: Player has played < 15 games. Model accuracy may be limited.')
+             
         
                 ######################################################################################################
                 #BOX SCORES CALCULATION
