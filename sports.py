@@ -1106,8 +1106,8 @@ if option == 'Teams Model':
                                 #SPREAD SELECTION
                                 spread_selection = float(st.number_input("Points Spread:", value=1.5))  
 
-                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))
+                        #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                        bankroll = float(st.text_input("Bankroll:", value="100"))
                 
                 ######################################################################################################
                 #ODDS CONVERSION
@@ -1281,10 +1281,10 @@ if option == 'Teams Model':
                         
                         #KELLY CRITERION
                         st.markdown('**Kelly Criterion**')
-                        st.write(f'{home_team} Kelly Criterion: ${0.17 * round(home_team_kelly*100, 2) * bankroll}')
-                        st.write(f'{away_team} Kelly Criterion: ${0.17 * round(away_team_kelly*100, 2) * bankroll}')
-                        st.write(f'Cover Spread Kelly Criterion: ${0.17 * round(cover_spread_kelly*100, 2) * bankroll}')
-                        st.write(f'Not Cover Spread Kelly Criterion: ${0.17 * round(not_cover_spread_kelly*100, 2) * bankroll}')
+                        st.write(f'{home_team} Kelly Criterion: ${round(0.2 * home_team_kelly * bankroll, 2)}')
+                        st.write(f'{away_team} Kelly Criterion: ${round(0.2 * away_team_kelly * bankroll, 2)}')
+                        st.write(f'Cover Spread Kelly Criterion: ${round(0.2 * cover_spread_kelly * bankroll, 2)}')
+                        st.write(f'Not Cover Spread Kelly Criterion: ${round(0.2 * not_cover_spread_kelly * bankroll, 2)}')
                 
                 with st.expander('Team Tables'):
                         st.write('Home vs. Away Offensive Efficiency:')
@@ -1746,8 +1746,8 @@ elif option == 'NBA Player Props':
                         st.divider()  
                         
                         st.markdown('**Kelly Criterion**')
-                        st.write(f"Kelly Criterion Over: ${0.17 * round(kelly_criterion_over,4) * bankroll}")
-                        st.write(f"Kelly Criterion Under: ${0.17 * round(kelly_criterion_under,4) * bankroll}")
+                        st.write(f"Kelly Criterion Over: ${round(0.2 * kelly_criterion_over * bankroll, 2)}")
+                        st.write(f"Kelly Criterion Under: ${round(0.2 * kelly_criterion_under * bankroll, 2)}")
                         st.divider()
                         
                         st.markdown('**Pace**')
