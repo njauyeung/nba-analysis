@@ -1464,7 +1464,7 @@ elif option == 'NBA Player Props':
                                 #WARNING TAGS
                                 st.write("Tags:")
                                 if len(playerStats_df) < 15:
-                                        st.warning('Warning: Player has played < 15 games. Model accuracy may be limited.')          
+                                        st.warning('Player has played < 15 games.')          
                         
                         #ODDS SELECTION
                         if odds == "American":
