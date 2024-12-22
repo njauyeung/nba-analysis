@@ -1462,8 +1462,8 @@ elif option == 'NBA Player Props':
                                         away_team = team
 
                                 #WARNING TAGS
-                                st.write("Tags:")
                                 if len(playerStats_df) < 15:
+                                        st.write("Tags:")
                                         st.warning('Player has played < 15 games.')          
                         
                         #ODDS SELECTION
