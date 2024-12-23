@@ -94,6 +94,8 @@ def redistribute_stats(injury_df,
         #GET INJURED PLAYER'S STATS
         player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
 
+        st.write(player_stats)
+
         for stat in relevant_stats:
                 #GET THE STAT TO REDISTRIBUTE
                 stat_to_redistribute = player_stats[stat].values[0]
