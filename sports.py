@@ -694,6 +694,10 @@ def player_prop_calculation(playerStats_df,
                             selected_props,
                             stat):
 
+        #RE-ALIGN VARIABLES
+        if stat == '3PM':
+                stat = '3P'
+                                    
         #COMBO VARIABLES
         if stat == 'PTS_AST_TRB':
                 #DEFINING VARIABLES
@@ -765,7 +769,7 @@ def player_prop_calculation(playerStats_df,
 
         #PTS CONDITIONS
         pts_conditions = {
-                            30: pts_difference > 30,
+                            min_threshold_30: pts_difference > min_threshold_30,
                            }
                                     
         #APPLY CONDITIONS DYNAMICALLY
@@ -1291,12 +1295,12 @@ if option == 'Teams Model':
                 
                 #EXPECTED VALUE OF BETS - Converting Over Odds
                 #EXPECTED VALUE MONEYLINE
-                home_expected_value = (home_win_per * home_ml_decimal_odds * 10) - (away_win_per * 10)
-                away_expected_value = (away_win_per * away_ml_decimal_odds * 10) - (home_win_per * 10)
+                home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
+                away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
 
                 #EXPECTED VALUE SPREAD
-                spread_covered_expected_value = (spread_covered_per * cover_spread_decimal_odds * 10) - (not_cover_spread_decimal_odds * 10)
-                spread_not_covered_expected_value = (spread_not_covered_per * not_cover_spread_decimal_odds * 10) - (cover_spread_decimal_odds * 10)
+                spread_covered_expected_value = (spread_covered_per * cover_spread_decimal_odds) - (not_cover_spread_decimal_odds)
+                spread_not_covered_expected_value = (spread_not_covered_per * not_cover_spread_decimal_odds) - (cover_spread_decimal_odds)
 
                 #KELLY CRITERION - Divided by 4 For Optimal Betting Size
                 home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)/4
@@ -1728,56 +1732,30 @@ elif option == 'NBA Player Props':
                 #PLAYER PROP - CALCULATION
                 ###################################################################################################### 
 
-                #PLAYER PROP PASSED AS A VARIABLE (3PM EXCEPTION)
-                if player_prop == '3PM':
-                        result = player_prop_calculation(playerStats_df=playerStats_df, 
-                                                         home_total_pts_array=home_total_pts_array,
-                                                         away_total_pts_array=away_total_pts_array,
-                                                         home_or_away=home_or_away, 
-                                                         team_pace=team_pace, 
-                                                         avg_off_pace=avg_off_pace, 
-                                                         avg_def_pace=avg_def_pace, 
-                                                         median_min=median_min, 
-                                                         std_min=std_min,
-                                                         num_simulations=num_simulations, 
-                                                         last_three_median_min=last_three_median_min,
-                                                         last_three_std_min=last_three_std_min, 
-                                                         foul_out_per=foul_out_per, 
-                                                         selected_props=selected_props, 
-                                                         stat='3P')
-                        
-                        count_above_threshold = result['count_above_threshold']
-                        count_below_threshold = result['count_below_threshold']
-                        stat_median = result['stat_median']
-                        min_median = result['min_median']
-                        final_game_simulation_array = result['final_game_simulation_array']
-                        pace_adj_array = result['pace_adj_array']
-                        player_stats = result['player_stats'] 
+                #PLAYER PROP PASSED AS A VARIABLE
+                result = player_prop_calculation(playerStats_df=playerStats_df, 
+                                                 home_total_pts_array=home_total_pts_array,
+                                                 away_total_pts_array=away_total_pts_array,                                                         
+                                                 home_or_away=home_or_away, 
+                                                 team_pace=team_pace, 
+                                                 avg_off_pace=avg_off_pace, 
+                                                 avg_def_pace=avg_def_pace, 
+                                                 median_min=median_min, 
+                                                 std_min=std_min,
+                                                 num_simulations=num_simulations, 
+                                                 last_three_median_min=last_three_median_min,
+                                                 last_three_std_min=last_three_std_min, 
+                                                 foul_out_per=foul_out_per, 
+                                                 selected_props=selected_props, 
+                                                 stat=player_prop)
                 
-                else:
-                        result = player_prop_calculation(playerStats_df=playerStats_df, 
-                                                         home_total_pts_array=home_total_pts_array,
-                                                         away_total_pts_array=away_total_pts_array,                                                         
-                                                         home_or_away=home_or_away, 
-                                                         team_pace=team_pace, 
-                                                         avg_off_pace=avg_off_pace, 
-                                                         avg_def_pace=avg_def_pace, 
-                                                         median_min=median_min, 
-                                                         std_min=std_min,
-                                                         num_simulations=num_simulations, 
-                                                         last_three_median_min=last_three_median_min,
-                                                         last_three_std_min=last_three_std_min, 
-                                                         foul_out_per=foul_out_per, 
-                                                         selected_props=selected_props, 
-                                                         stat=player_prop)
-                        
-                        count_above_threshold = result['count_above_threshold']
-                        count_below_threshold = result['count_below_threshold']
-                        stat_median = result['stat_median']
-                        min_median = result['min_median']
-                        final_game_simulation_array = result['final_game_simulation_array']
-                        pace_adj_array = result['pace_adj_array']
-                        player_stats = result['player_stats']                        
+                count_above_threshold = result['count_above_threshold']
+                count_below_threshold = result['count_below_threshold']
+                stat_median = result['stat_median']
+                min_median = result['min_median']
+                final_game_simulation_array = result['final_game_simulation_array']
+                pace_adj_array = result['pace_adj_array']
+                player_stats = result['player_stats']                        
                 
                 ######################################################################################################
                 #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATIONS
