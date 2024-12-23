@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 import datetime as dt
 from io import BytesIO
 import json
+from levers import *
 from nba_teams import *
 import numpy as np
 import pandas as pd
@@ -1034,12 +1035,6 @@ if option == 'Research':
         #MERGE AVG STATS TO ROSTERS
         home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
         away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-
-        stat_pos_weights = {
-            'G': {'PTS': 0.3, 'AST': 0.4, '3P': 0.4, 'STL': 0.3},
-            'F': {'PTS': 0.3, 'TRB': 0.3, 'FG': 0.3, 'STL': 0.1},
-            'C': {'PTS': 0.2, 'TRB': 0.4, 'BLK': 0.4}}
-
         injury_list = [selected_player]
                 
         home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
