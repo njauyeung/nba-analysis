@@ -678,7 +678,8 @@ def scores_simulation(#UPLOAD FILES
 ######################################################################################################
 
 #PLAYER PROP CALCULATIONS
-def player_prop_calculation(playerStats_df, 
+def player_prop_calculation(playerStats_df,
+                            injury_df,
                             home_total_pts_array,
                             away_total_pts_array,
                             home_or_away, 
@@ -699,7 +700,7 @@ def player_prop_calculation(playerStats_df,
                 stat = '3P'
                                     
         #COMBO VARIABLES
-        if stat == 'PTS_AST_TRB':
+        elif stat == 'PTS_AST_TRB':
                 #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']                                    
 
@@ -1727,13 +1728,22 @@ elif option == 'NBA Player Props':
                                                           injured_players=away_injured_list
                                                          )
 
+                #SETTING THE PLAYER ROSTER FOR INJURIES
+                if team == home_team:
+                        player_injury_df = home_roster_injuries
+
+                elif team == away_team:
+                        player_injury_df = away_roster_injuries
+
+                st.dataframe(player_injury_df)
                 
                 ######################################################################################################
                 #PLAYER PROP - CALCULATION
                 ###################################################################################################### 
 
                 #PLAYER PROP PASSED AS A VARIABLE
-                result = player_prop_calculation(playerStats_df=playerStats_df, 
+                result = player_prop_calculation(playerStats_df=playerStats_df,
+                                                 injury_df=player_injury_df,
                                                  home_total_pts_array=home_total_pts_array,
                                                  away_total_pts_array=away_total_pts_array,                                                         
                                                  home_or_away=home_or_away, 
