@@ -30,6 +30,18 @@ def replace_names(df, column_name, replace_dict):
 
 ######################################################################################################
 
+#SEARCH WORD IN DATAFRAME
+def search_dataframe(df, column_name, word):
+        return df[df[column_name].str.contains(word, case=False, na=False)
+
+######################################################################################################
+
+#EXTRACT STRING BEFORE DELIMITER IN DATAFRAME
+def extract_delimiter_dataframe(df, column_name, delimiter):
+        return df[column_name].str.split(delimiter).str[0]
+
+######################################################################################################
+
 #OBTAIN KEY BY VALUE
 def get_key_by_value(d, value):
         for key, val in d.items():
@@ -814,7 +826,7 @@ def player_prop_calculation(playerStats_df,
 #OPTION BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Test', 'Teams Model', 'NBA Player Props'],
+        options = ['Research', 'Teams Model', 'NBA Player Props'],
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
@@ -856,7 +868,7 @@ with st.sidebar:
 #TEST FUNCTION
 ######################################################################################################
 
-if option == 'Test':
+if option == 'Research':
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 upload_format = st.toggle(label='Upload Individual .CSV')
@@ -893,13 +905,20 @@ if option == 'Test':
                                 playerStats = stats_zip_files[stats_zip_file_names[4]]
                                 players_roster = stats_zip_files[stats_zip_file_names[5]]      
                                 gamelog = stats_zip_files[stats_zip_file_names[6]] 
+
+        #TEST INJURY REPORT
+        injuries = extract_delimiter_dataframe(df = injury_report, 
+                                               column_name = 'Description', 
+                                               delimiter = ' -'
+                                              )
+        st.write(injuries)
         
-        #####################INPUTS
+        #INPUTS
         with st.expander('Inputs'):
                 home_team = st.selectbox('Home Team:', nba_teams)
                 away_team = st.selectbox('Away Team:', nba_teams)
 
-        ####################TEST DATAFRAMES
+        #TEST DATAFRAMES
         with st.expander('Data'):
                 st.dataframe(injury_report)
                 st.dataframe(avg_def)
