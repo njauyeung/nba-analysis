@@ -762,7 +762,12 @@ def player_prop_calculation(playerStats_df,
 
         #CONDITION - PTS DIFFERENCE > 25
         pts_difference = np.abs(game_simulation_array[:, 2] - game_simulation_array[:, 3])
-        
+
+        #PTS CONDITIONS
+        pts_conditions = {
+                            30: pts_difference > 30,
+                           }
+                                    
         #APPLY CONDITIONS DYNAMICALLY
         for pts_diff, pts_condition in pts_conditions.items():
                 for min_val, max_val in min_ranges:
