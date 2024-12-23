@@ -1506,6 +1506,7 @@ elif option == 'NBA Player Props':
                                 if len(playerStats_df) < 15:
                                         st.warning('Player has played < 15 games.')
 
+                                #INJURY TAG
                                 injury_tag = search_and_return(df = injury_report, 
                                                                search_column = 'Name',
                                                                search_value = selected_player,
@@ -1515,7 +1516,7 @@ elif option == 'NBA Player Props':
                                         st.warning(f'Injury: {injury_tag}')
 
                                 else:
-                                        st.write(f'Injury: {injury_tag}')
+                                        st.info(f'Injury: {injury_tag}')
                         
                         #ODDS SELECTION
                         if odds == "American":
