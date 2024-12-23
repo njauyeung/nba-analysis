@@ -58,6 +58,72 @@ def get_key_by_value(d, value):
 
 ######################################################################################################
 
+#DEFINE GENERALIZED POSITIONS
+def general_position(pos):
+        if pos in ['SG', 'G', 'PG', 'GF']:
+                return 'G'
+        if pos in ['SF', 'PF', 'F']:
+                return 'F'
+        if pos in ['FC', 'C']:
+                return 'C'
+
+######################################################################################################
+
+#REDISTRIBUTE MINUTES OUT
+def redistribute_stats(injury_df, 
+                       relevant_stats,
+                       player_column, 
+                       general_pos_column,
+                       stat_weights,
+                       injured_player):
+
+        #GENERALIZED POSITIONS FOR STAT WEIGHTS
+        injury_df['General_Pos'] = injury_df[general_pos_column].apply(general_position)
+                               
+        #RANKING STATISTICS
+        for stat in relevant_stats:
+                #ADDING FILL NA WITH 0
+                injury_df[stat] = injury_df[stat].fillna(0)
+                
+                #TEAM-RANKED STATISTICS
+                injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
+
+                #POSITION-RANKED STATISTICS
+                injury_df[f'{stat}_Position_Rank'] = injury_df[stat].rank(ascending=False)
+                
+        #GET INJURED PLAYER'S STATS
+        player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
+
+        for stat in relevant_stats:
+                #GET THE STAT TO REDISTRIBUTE
+                stat_to_redistribute = player_stats[stat].values[0]
+
+                #SKIP REDISTRIBUTION IF THE STAT IS ZERO
+                if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute:
+                        continue
+
+                #FILTER OUT THE INJURED PLAYER FROM DATAFRAME FOR REDISTRIBUTION
+                filtered_injury_df = injury_df[injury_df[player_column] != injured_player]
+                
+                #NORMALIZE THE WEIGHTS
+                filtered_injury_df[f'{stat}_Weight'] = filtered_injury_df[f'{stat}_Position_Rank'] / filtered_injury_df[f'{stat}_Position_Rank'].sum()
+        
+                #REDISTRIBuTE THE MINUTES
+                injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute    
+                
+                #MINUTES BY POSITION
+                if stat == 'MP':
+                        #NORMALIZE THE MINUTES
+                        total_min = injury_df['MP'].sum()
+                        max_min = 48 * len(injury_df)
+                        if total_min > max_min:
+                                injury_df['MP'] *= max_min / total_min
+          
+        return injury_df
+        
+
+######################################################################################################
+
 #MINUTES PLAYED CALCULATION
 def minutes_played(time_str):
         if time_str is None:
@@ -918,13 +984,25 @@ if option == 'Research':
                                                column_name = 'Description', 
                                                delimiter = ' -'
                                               )
-        st.write(injury_report)
+
+        #INJURY TAG
+        injury_tag = search_and_return(df = injury_report, 
+                                       search_column = 'Name',
+                                       search_value = selected_player,
+                                       return_column = 'Injury Tag'
+                                      )
         
         #INPUTS
         with st.expander('Inputs'):
+                #SELECT TEAMS
                 home_team = st.selectbox('Home Team:', nba_teams)
                 away_team = st.selectbox('Away Team:', nba_teams)
-
+                
+                #SELECTED PLAYER
+                selected_player = st.selectbox('Select Player:', unique_players)
+                playerStats_df = playerStats[playerStats['Player'] == selected_player]
+                unique_players = playerStats['Player'].unique()
+                
         #TEST DATAFRAMES
         with st.expander('Data'):
                 st.dataframe(injury_report)
@@ -948,8 +1026,8 @@ if option == 'Research':
         away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
 
         #CALCULATE AVERAGE STATS FOR EACH PLAYER
-        relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
-        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+        relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
+        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
         stats_to_avg = playerStats[relevant_columns]
         stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
         avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
@@ -958,10 +1036,21 @@ if option == 'Research':
         home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
         away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
 
-        #RANK STATISTICS
-        for stat in relevant_stats:
-                home_roster_injuries[f'{stat}_Rank'] = home_roster_injuries[stat].rank(ascending=False)
-                away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
+        stat_pos_weights = {
+            'G': {'PTS': 0.3, 'AST': 0.4, '3P': 0.4, 'STL': 0.3},
+            'F': {'PTS': 0.3, 'TRB': 0.3, 'FG': 0.3, 'STL': 0.1},
+            'C': {'PTS': 0.2, 'TRB': 0.4, 'BLK': 0.4}
+
+
+                
+        home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
+                                                  relevant_stats=relevant_stats,
+                                                  player_column='Player',
+                                                  general_pos_column='Pos',
+                                                  stat_weights=stat_pos_weights,
+                                                  injured_player=selected_player
+                                                  
+                
 
         #TEST DATAFRAMES - STORE REPORT
         home_team_cd = get_key_by_value(nba_team_cd, home_team)
