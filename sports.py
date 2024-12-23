@@ -462,17 +462,17 @@ def scores_simulation(#UPLOAD FILES
         #POSSESSIONS - OFFENSE & DEFENSE
         #96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
         #44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
-        avg_stats_off['Possessions'] = 0.96*(avg_stats_off['FGA']+avg_stats_off['TOV']+
-                                        0.44*avg_stats_off['FTA'] - avg_stats_off['ORB'])
+        avg_stats_off['Possessions'] = adj_ob_tips*(avg_stats_off['FGA']+avg_stats_off['TOV']+
+                                        adj_ft_poss*avg_stats_off['FTA'] - avg_stats_off['ORB'])
         
-        avg_stats_def['Possessions'] = 0.96*(avg_stats_def['FGA']+avg_stats_def['TOV']+
-                                        0.44*avg_stats_def['FTA'] - avg_stats_def['ORB'])
+        avg_stats_def['Possessions'] = adj_ob_tips*(avg_stats_def['FGA']+avg_stats_def['TOV']+
+                                        adj_ft_poss*avg_stats_def['FTA'] - avg_stats_def['ORB'])
 
-        home_team_gamelog['Possessions'] = 0.96*(home_team_gamelog['FGA']+home_team_gamelog['TOV']+
-                                        0.44*home_team_gamelog['FTA'] - home_team_gamelog['ORB'])
+        home_team_gamelog['Possessions'] = adj_ob_tips*(home_team_gamelog['FGA']+home_team_gamelog['TOV']+
+                                        adj_ft_poss*home_team_gamelog['FTA'] - home_team_gamelog['ORB'])
 
-        away_team_gamelog['Possessions'] = 0.96*(away_team_gamelog['FGA']+away_team_gamelog['TOV']+
-                                        0.44*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
+        away_team_gamelog['Possessions'] = adj_ob_tips*(away_team_gamelog['FGA']+away_team_gamelog['TOV']+
+                                        adj_ft_poss*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
 
         ######################################################################################################
 
