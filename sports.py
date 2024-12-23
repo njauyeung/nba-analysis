@@ -75,7 +75,7 @@ def redistribute_stats(injury_df,
                        player_column, 
                        general_pos_column,
                        stat_weights,
-                       injured_player):
+                       injured_players):
 
         #GENERALIZED POSITIONS FOR STAT WEIGHTS
         injury_df['General_Pos'] = injury_df[general_pos_column].apply(general_position)
@@ -91,25 +91,27 @@ def redistribute_stats(injury_df,
                 #POSITION-RANKED STATISTICS
                 injury_df[f'{stat}_Position_Rank'] = injury_df[stat].rank(ascending=False)
 
-        #GET INJURED PLAYER'S STATS
-        player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
-
-        for stat in relevant_stats:
-                #GET THE STAT TO REDISTRIBUTE
-                stat_to_redistribute = player_stats[stat].values[0]
-
-                #SKIP REDISTRIBUTION IF THE STAT IS ZERO
-                if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
-                        continue
-
-                #FILTER OUT THE INJURED PLAYER FROM DATAFRAME FOR REDISTRIBUTION
-                filtered_injury_df = injury_df[injury_df[player_column] != injured_player]
+                #GET STATS TO REDISTRIBUTE FOR ALL INJURED PLAYERS
+                for injured_player in injured_players:
                 
-                #NORMALIZE THE WEIGHTS
-                filtered_injury_df[f'{stat}_Weight'] = filtered_injury_df[f'{stat}_Position_Rank'] / filtered_injury_df[f'{stat}_Position_Rank'].sum()
-        
-                #REDISTRIBuTE THE MINUTES
-                injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute    
+                        #GET INJURED PLAYER'S STATS
+                        player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
+
+                        #GET THE STAT TO REDISTRIBUTE
+                        stat_to_redistribute = player_stats[stat].values[0]
+
+                        #SKIP REDISTRIBUTION IF THE STAT IS ZERO
+                        if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
+                                continue
+
+                        #FILTER OUT THE INJURED PLAYER(S) FROM DATAFRAME FOR REDISTRIBUTION
+                        filtered_injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
+                
+                        #NORMALIZE THE WEIGHTS
+                        filtered_injury_df[f'{stat}_Weight'] = filtered_injury_df[f'{stat}_Position_Rank'] / filtered_injury_df[f'{stat}_Position_Rank'].sum()
+                
+                        #REDISTRIBuTE THE MINUTES
+                        injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute    
                 
                 #MINUTES BY POSITION
                 if stat == 'MP':
@@ -1034,7 +1036,7 @@ if option == 'Research':
             'F': {'PTS': 0.3, 'TRB': 0.3, 'FG': 0.3, 'STL': 0.1},
             'C': {'PTS': 0.2, 'TRB': 0.4, 'BLK': 0.4}}
 
-
+        st.dataframe(home_roster_injuries)
                 
         home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
                                                   relevant_stats=relevant_stats,
