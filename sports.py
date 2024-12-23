@@ -1752,6 +1752,8 @@ elif option == 'NBA Player Props':
                 #LIST OF INJURED PLAYERS
                 home_injured_list = home_roster_injuries[home_roster_injuries['Description'].notna()]
                 away_injured_list = away_roster_injuries[away_roster_injuries['Description'].notna()]
+                st.write(home_injured_list)
+                st.write(away_injured_list)
                 
                 #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
                 home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
