@@ -999,9 +999,9 @@ if option == 'Research':
                 away_team = st.selectbox('Away Team:', nba_teams)
                 
                 #SELECTED PLAYER
-                selected_player = st.selectbox('Select Player:', unique_players)
-                playerStats_df = playerStats[playerStats['Player'] == selected_player]
                 unique_players = playerStats['Player'].unique()
+                selected_player = st.selectbox('Select Player:', unique_players)
+
                 
         #TEST DATAFRAMES
         with st.expander('Data'):
