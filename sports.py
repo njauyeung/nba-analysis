@@ -1045,7 +1045,7 @@ if option == 'Research':
                                                   player_column='Player',
                                                   general_pos_column='Pos',
                                                   stat_weights=stat_pos_weights,
-                                                  injured_players=selected_player
+                                                  injured_players=injury_list
                                                  )
 
         away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
@@ -1053,7 +1053,7 @@ if option == 'Research':
                                                   player_column='Player',
                                                   general_pos_column='Pos',
                                                   stat_weights=stat_pos_weights,
-                                                  injured_players=selected_player
+                                                  injured_players=injury_list
                                                  )
 
         st.dataframe(home_roster_injuries)
