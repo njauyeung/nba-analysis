@@ -106,6 +106,10 @@ def redistribute_stats(injury_df,
 
                         #FILTER OUT THE INJURED PLAYER(S) FROM DATAFRAME FOR REDISTRIBUTION
                         filtered_injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
+
+                        #EXCLUDE PLAYERS WHO HAVE 0 OR NAAN FOR THEIR SPECIFIC STAT
+                        filtered_injury_df = filtered_injury_df[filtered_injury_df[stat] != 0]
+                        filtered_injury_df = filtered_injury_df[~filtered_injury_df[stat].isna()]
                 
                         #NORMALIZE THE WEIGHTS
                         filtered_injury_df[f'{stat}_Weight'] = filtered_injury_df[f'{stat}_Position_Rank'] / filtered_injury_df[f'{stat}_Position_Rank'].sum()
