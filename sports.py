@@ -32,7 +32,7 @@ def replace_names(df, column_name, replace_dict):
 
 #SEARCH WORD IN DATAFRAME
 def search_dataframe(df, column_name, word):
-        return df[df[column_name].str.contains(word, case=False, na=False)
+        return df[df[column_name].str.contains(word, case=False, na=False)]
 
 ######################################################################################################
 
