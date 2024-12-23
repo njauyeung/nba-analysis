@@ -907,11 +907,11 @@ if option == 'Research':
                                 gamelog = stats_zip_files[stats_zip_file_names[6]] 
 
         #TEST INJURY REPORT
-        injuries = extract_delimiter_dataframe(df = injury_report, 
+        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
                                                column_name = 'Description', 
                                                delimiter = ' -'
                                               )
-        st.write(injuries)
+        st.write(injury_report)
         
         #INPUTS
         with st.expander('Inputs'):
