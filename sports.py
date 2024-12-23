@@ -1037,6 +1037,8 @@ if option == 'Research':
             'C': {'PTS': 0.2, 'TRB': 0.4, 'BLK': 0.4}}
 
         st.dataframe(home_roster_injuries)
+
+        injury_list = [selected_player]
                 
         home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
                                                   relevant_stats=relevant_stats,
