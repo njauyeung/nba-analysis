@@ -1754,29 +1754,22 @@ elif option == 'NBA Player Props':
                 away_injured_list = away_roster_injuries[away_roster_injuries['Description'].notna()]
                 
                 #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
-                try:
-                        home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
-                                                                  relevant_stats=relevant_stats,
-                                                                  player_column='Player',
-                                                                  general_pos_column='Pos',
-                                                                  stat_weights=stat_pos_weights,
-                                                                  injured_players=away_injured_list
-                                                                 )
-                #INDEX ERROR OCCURS WHEN THERE ARE NO INJURIES
-                except IndexError:
-                        pass
+                home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
+                                                          relevant_stats=relevant_stats,
+                                                          player_column='Player',
+                                                          general_pos_column='Pos',
+                                                          stat_weights=stat_pos_weights,
+                                                          injured_players=home_injured_list
+                                                         )
 
-                #INDEX ERROR OCCURS WHEN THERE ARE NO INJURIES
-                try:
-                        away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
-                                                                  relevant_stats=relevant_stats,
-                                                                  player_column='Player',
-                                                                  general_pos_column='Pos',
-                                                                  stat_weights=stat_pos_weights,
-                                                                  injured_players=away_injured_list
-                                                                 )
-                except IndexError:
-                        pass
+                away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
+                                                          relevant_stats=relevant_stats,
+                                                          player_column='Player',
+                                                          general_pos_column='Pos',
+                                                          stat_weights=stat_pos_weights,
+                                                          injured_players=away_injured_list
+                                                         )
+
                 
                 ######################################################################################################
                 #PLAYER PROP - CALCULATION
