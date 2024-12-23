@@ -1040,8 +1040,6 @@ if option == 'Research':
             'F': {'PTS': 0.3, 'TRB': 0.3, 'FG': 0.3, 'STL': 0.1},
             'C': {'PTS': 0.2, 'TRB': 0.4, 'BLK': 0.4}}
 
-        st.dataframe(home_roster_injuries)
-
         injury_list = [selected_player]
                 
         home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
@@ -1059,10 +1057,6 @@ if option == 'Research':
                                                   stat_weights=stat_pos_weights,
                                                   injured_players=injury_list
                                                  )
-
-        st.dataframe(home_roster_injuries)
-        st.dataframe(away_roster_injuries)
-                
 
         #TEST DATAFRAMES - STORE REPORT
         home_team_cd = get_key_by_value(nba_team_cd, home_team)
@@ -1759,15 +1753,27 @@ elif option == 'NBA Player Props':
                 #MERGE AVG STATS TO ROSTERS
                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
                 away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-      
-                #RANK STATISTICS
-                for stat in relevant_stats:
-                        home_roster_injuries[f'{stat}_Rank'] = home_roster_injuries[stat].rank(ascending=False)
-                        away_roster_injuries[f'{stat}_Rank'] = away_roster_injuries[stat].rank(ascending=False)
 
-                #CLEAN UP DATAFRAMES
-                home_roster_injuries.drop(columns=['Current Team'], inplace=True)
-                away_roster_injuries.drop(columns=['Current Team'], inplace=True)  
+                #LIST OF INJURED PLAYERS
+                home_injured_list = home_roster_injuries[home_roster_injuries['Injury Tag'].notna()]
+                away_injured_list = away_roster_injuries[away_roster_injuries['Injury Tag'].notna()]
+                
+                #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
+                home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
+                                                          relevant_stats=relevant_stats,
+                                                          player_column='Player',
+                                                          general_pos_column='Pos',
+                                                          stat_weights=stat_pos_weights,
+                                                          injured_players=away_injured_list
+                                                         )
+        
+                away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
+                                                          relevant_stats=relevant_stats,
+                                                          player_column='Player',
+                                                          general_pos_column='Pos',
+                                                          stat_weights=stat_pos_weights,
+                                                          injured_players=away_injured_list
+                                                         )
                 
                 ######################################################################################################
                 #PLAYER PROP - CALCULATION
