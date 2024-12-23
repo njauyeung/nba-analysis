@@ -1,4 +1,12 @@
 ######################################################################################################
+#INHERENT LEVERS - BASIC STATISTICAL LEVERS BUILT-INTO MODEL
+######################################################################################################
+
+# A. PACE ADJUSTMENT FOR PER-POSSESSION STATISTICS TO PROVIDE A ONE-TO-ONE COMPARISON
+# B. FOUL-OUT PERCENTAGES BASED ON HISTORICAL PERSONAL FOULS GIVEN
+# C. MINUTE AND STAT/MINUTE CALCULATIONS AND SIMULATIONS ADJUSTED FOR POSSESSIONS
+
+######################################################################################################
 #LEVER #1 - STATISTICS REDSITRIBUTION FOR PLAYERS BASED ON THEIR INDIVIDUAL POSITIONS
 ######################################################################################################
 
