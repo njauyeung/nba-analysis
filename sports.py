@@ -90,11 +90,10 @@ def redistribute_stats(injury_df,
 
                 #POSITION-RANKED STATISTICS
                 injury_df[f'{stat}_Position_Rank'] = injury_df[stat].rank(ascending=False)
-                
+
+        st.dataframe(injury_df)
         #GET INJURED PLAYER'S STATS
         player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
-
-        st.dataframe(player_stats)
 
         for stat in relevant_stats:
                 #GET THE STAT TO REDISTRIBUTE
@@ -1044,8 +1043,7 @@ if option == 'Research':
                                                   general_pos_column='Pos',
                                                   stat_weights=stat_pos_weights,
                                                   injured_player=selected_player
-                                                 )
-                                                  
+                                                 )                 
                 
 
         #TEST DATAFRAMES - STORE REPORT
