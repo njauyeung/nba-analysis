@@ -18,3 +18,61 @@ adj_away_off_eff = 0.96
 
 #HIGHER WEIGHTING ON THE LAST 3 GAMES COMPARED TO HISTORICAL GAMES PLAYED
 weight_last3 = 0.64
+
+
+
+
+#PTS CONDITIONS
+pts_conditions = {
+                    30: pts_difference > 30,
+                   }
+
+#MINUTE RANGES AS TUPLES (MIN, MAX)
+min_ranges = [
+            (35, float('inf')),  # >= 35
+            (34, 35),  # 34 <= min < 35
+            (33, 34),  # 33 <= min < 34
+            (32, 33),  # 32 <= min < 33
+            (31, 32),  # 31 <= min < 32
+            (30, 31),  # 30 <= min < 31
+            (29, 30),  # 29 <= min < 30
+            (28, 29),  # 28 <= min < 29
+            (27, 28),  # 27 <= min < 28
+            (20, 27),  # 20 <= min < 27
+            (19, 20),  # 19 <= min < 20
+            (18, 19),  # 18 <= min < 19
+            (17, 18),  # 17 <= min < 18
+            (16, 17),  # 16 <= min < 17
+            (15, 16),  # 15 <= min < 16
+            (14, 15),  # 14 <= min < 15
+            (13, 14),  # 13 <= min < 14
+            (12, 13),  # 12 <= min < 13
+            (11, 12),  # 11 <= min < 12
+            (10, 11),  # 10 <= min < 11
+            (0, 10)    # < 10
+                ]
+
+#ADJUSTMENTS FOR EACH MINUTE RANGE
+min_adj = {
+            35: -6,
+            34: -5.5,
+            33: -5,
+            32: -4.5,
+            31: -4,
+            30: -3.5,
+            29: -3,
+            28: -2.5,
+            27: -2,
+            20: 0,
+            19: 2,
+            18: 2.5,
+            17: 3,
+            16: 3.5,
+            15: 4,
+            14: 4.5,
+            13: 5,
+            12: 5.5,
+            11: 6,
+            10: 6.5,
+            0: 7
+        }
