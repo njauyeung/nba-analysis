@@ -43,33 +43,38 @@ weight_last3 = 0.64
 #LEVER #5 - BLOWOUT GAMES MINUTES ADJUSTMENTS
 ######################################################################################################
 
-#MINUTES THRESHOLD
+# A. IF A GAME IS RESULTING IN A BLOWOUT (i.e. ABS VALUE OF SCORE IS > THRESHOLD), THEN DETERMINE
+#    THE PLAYER'S AMOUNT OF MINUTES PLAYED ON AVERAGE TO DETERMINE IF THEY ARE A STAR PLAYER OR A
+#    ROLE PLAYER. IF THEY ARE A ROLE PLAYER, INCREASE MINUTES, AND IF THEY ARE A START PLAYER, DE-
+#    CREASE MINUTES
+
+#POINTS THRESHOLD FOR A SIGNIFICANT REDUCTION IN MINUTES
 min_threshold_30 = 30
 min_threshold_25 = 25
 
 #MINUTE RANGES AS TUPLES (MIN, MAX)
 min_ranges = [
-            (35, float('inf')),  # >= 35
-            (34, 35),  # 34 <= min < 35
-            (33, 34),  # 33 <= min < 34
-            (32, 33),  # 32 <= min < 33
-            (31, 32),  # 31 <= min < 32
-            (30, 31),  # 30 <= min < 31
-            (29, 30),  # 29 <= min < 30
-            (28, 29),  # 28 <= min < 29
-            (27, 28),  # 27 <= min < 28
-            (20, 27),  # 20 <= min < 27
-            (19, 20),  # 19 <= min < 20
-            (18, 19),  # 18 <= min < 19
-            (17, 18),  # 17 <= min < 18
-            (16, 17),  # 16 <= min < 17
-            (15, 16),  # 15 <= min < 16
-            (14, 15),  # 14 <= min < 15
-            (13, 14),  # 13 <= min < 14
-            (12, 13),  # 12 <= min < 13
-            (11, 12),  # 11 <= min < 12
-            (10, 11),  # 10 <= min < 11
-            (0, 10)    # < 10
+            (35, float('inf')),  # >= 35 MIN
+            (34, 35),  # 34 <= MIN < 35
+            (33, 34),  # 33 <= MIN < 34
+            (32, 33),  # 32 <= MIN < 33
+            (31, 32),  # 31 <= MIN < 32
+            (30, 31),  # 30 <= MIN < 31
+            (29, 30),  # 29 <= MIN < 30
+            (28, 29),  # 28 <= MIN < 29
+            (27, 28),  # 27 <= MIN < 28
+            (20, 27),  # 20 <= MIN < 27
+            (19, 20),  # 19 <= MIN < 20
+            (18, 19),  # 18 <= MIN < 19
+            (17, 18),  # 17 <= MIN < 18
+            (16, 17),  # 16 <= MIN < 17
+            (15, 16),  # 15 <= MIN < 16
+            (14, 15),  # 14 <= MIN < 15
+            (13, 14),  # 13 <= MIN < 14
+            (12, 13),  # 12 <= MIN < 13
+            (11, 12),  # 11 <= MIN < 12
+            (10, 11),  # 10 <= MIN < 11
+            (0, 10)    # < 10 MIN
                 ]
 
 #ADJUSTMENTS FOR EACH MINUTE RANGE
