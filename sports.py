@@ -423,6 +423,8 @@ def calculate_zscores(df, columns):
     df = df[(df[columns].abs() < 3).all(axis=1)]
     return df
 
+######################################################################################################
+
 #SIMuLATION FUNCTION TO SIMULATE THE AVERAGE BOX SCORES BASED ON OFFENSIVE DIAMETRIC EFFICIENCIES
 def scores_simulation(#UPLOAD FILES
                         injury_report, 
