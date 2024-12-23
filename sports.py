@@ -1323,10 +1323,10 @@ if option == 'Teams Model':
                         not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 0 else "red"                        
 
                         #MARKDOWN EFFICIENCIES
-                        st.markdown(f'{home_team} Money Line EV (Bet +ve Values): <span style="color:{home_colour};">{round(home_expected_value, 2)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'{away_team} Money Line EV (Bet +ve Values): <span style="color:{away_colour};">{round(away_expected_value, 2)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'Cover Spread EV (Bet +ve Values): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 2)}</span>', unsafe_allow_html=True)                        
-                        st.markdown(f'Not Cover Spread EV (Bet +ve Values): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 2)}</span>', unsafe_allow_html=True)                            
+                        st.markdown(f'{home_team} Money Line EV (Bet +ve Values): <span style="color:{home_colour};">{round(home_expected_value, 4)}</span>', unsafe_allow_html=True)
+                        st.markdown(f'{away_team} Money Line EV (Bet +ve Values): <span style="color:{away_colour};">{round(away_expected_value, 4)}</span>', unsafe_allow_html=True)
+                        st.markdown(f'Cover Spread EV (Bet +ve Values): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 4)}</span>', unsafe_allow_html=True)                        
+                        st.markdown(f'Not Cover Spread EV (Bet +ve Values): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 4)}</span>', unsafe_allow_html=True)                            
                         st.divider()  
                         
                         #HOME TEAM STATS
@@ -1734,8 +1734,6 @@ elif option == 'NBA Player Props':
 
                 elif team == away_team:
                         player_injury_df = away_roster_injuries
-
-                st.dataframe(player_injury_df)
                 
                 ######################################################################################################
                 #PLAYER PROP - CALCULATION
