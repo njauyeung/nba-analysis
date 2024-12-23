@@ -36,6 +36,13 @@ def search_dataframe(df, column_name, word):
 
 ######################################################################################################
 
+#SEARCH & RETURN VALUE
+def search_and_return(df, search_column, search_value, return_column):
+        result = df.loc[df[search_column] == search_value, return_column]
+        return result.iloc[0] if not result.empty else None
+
+######################################################################################################
+
 #EXTRACT STRING BEFORE DELIMITER IN DATAFRAME
 def extract_delimiter_dataframe(df, column_name, delimiter):
         return df[column_name].str.split(delimiter).str[0]
@@ -1434,6 +1441,12 @@ elif option == 'NBA Player Props':
                 players_roster = replace_names(players_roster, 'Current Team', roster_replacement_dict)
                 playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
                 unique_players = playerStats['Player'].unique()
+
+                #ADDING INJURY REPORT TAGS
+                injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
+                                       column_name = 'Description', 
+                                       delimiter = ' -'
+                                      )
                 
                 ######################################################################################################
                 #INPUTS
@@ -1487,9 +1500,22 @@ elif option == 'NBA Player Props':
                                         away_team = team
 
                                 #WARNING TAGS
+                                st.write("Tags:")
+
+                                #TOTAL GAMES PLAYED < 15
                                 if len(playerStats_df) < 15:
-                                        st.write("Tags:")
-                                        st.warning('Player has played < 15 games.')          
+                                        st.warning('Player has played < 15 games.')
+
+                                injury_tag = search_and_return(df = injury_report, 
+                                                               search_column = 'Player',
+                                                               search_value = selected_player,
+                                                               return_column = 'Injury Tag'
+                                                              )
+                                if injury_tag is not None:
+                                        st.warning(f'Injury: {injury_tag}')
+
+                                else:
+                                        st.write(f'Injury: {injury_tag}')
                         
                         #ODDS SELECTION
                         if odds == "American":
