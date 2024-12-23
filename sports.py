@@ -91,13 +91,13 @@ def redistribute_stats(injury_df,
                 #POSITION-RANKED STATISTICS
                 injury_df[f'{stat}_Position_Rank'] = injury_df[stat].rank(ascending=False)
 
-        st.dataframe(injury_df)
         #GET INJURED PLAYER'S STATS
         player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
 
         for stat in relevant_stats:
                 #GET THE STAT TO REDISTRIBUTE
                 stat_to_redistribute = player_stats[stat].values[0]
+                st.write(stat_to_redistribute)
 
                 #SKIP REDISTRIBUTION IF THE STAT IS ZERO
                 if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
