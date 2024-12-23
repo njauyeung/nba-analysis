@@ -99,7 +99,7 @@ def redistribute_stats(injury_df,
                 stat_to_redistribute = player_stats[stat].values[0]
 
                 #SKIP REDISTRIBUTION IF THE STAT IS ZERO
-                if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute:
+                if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
                         continue
 
                 #FILTER OUT THE INJURED PLAYER FROM DATAFRAME FOR REDISTRIBUTION
