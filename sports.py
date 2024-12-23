@@ -724,7 +724,9 @@ def player_prop_calculation(playerStats_df,
         else:                     
                 #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
-                
+
+        st.dataframe(injury_df)
+                                    
         #MEDIAN STAT/MIN LAST 3 GAMES
         last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
         last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
