@@ -1049,6 +1049,7 @@ if option == 'Research':
                                                   general_pos_column='Pos',
                                                   stat_weights=stat_pos_weights,
                                                   injured_player=selected_player
+                                                 )
                                                   
                 
 
