@@ -97,7 +97,6 @@ def redistribute_stats(injury_df,
         for stat in relevant_stats:
                 #GET THE STAT TO REDISTRIBUTE
                 stat_to_redistribute = player_stats[stat].values[0]
-                st.write(stat_to_redistribute)
 
                 #SKIP REDISTRIBUTION IF THE STAT IS ZERO
                 if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
@@ -1043,7 +1042,18 @@ if option == 'Research':
                                                   general_pos_column='Pos',
                                                   stat_weights=stat_pos_weights,
                                                   injured_player=selected_player
-                                                 )                 
+                                                 )
+
+        away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
+                                                  relevant_stats=relevant_stats,
+                                                  player_column='Player',
+                                                  general_pos_column='Pos',
+                                                  stat_weights=stat_pos_weights,
+                                                  injured_player=selected_player
+                                                 )
+
+        st.dataframe(home_roster_injuries)
+        st.dataframe(away_roster_injuries)
                 
 
         #TEST DATAFRAMES - STORE REPORT
