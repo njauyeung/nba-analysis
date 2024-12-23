@@ -610,10 +610,10 @@ def scores_simulation(#UPLOAD FILES
         home_def_array = np.array(home_def_pts_simulations)
         away_off_array = np.array(away_off_pts_simulations)
         away_def_array = np.array(away_def_pts_simulations)
-        
+     
         #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY (HOME EFFICIENCY 4% HIGHER & AWAY EFFICIENCY 4% LOWER)
-        home_diametric_off_efficiency = (1.04*home_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
-        away_diametric_off_efficiency = (0.96*away_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (home_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
+        home_diametric_off_efficiency = (adj_home_off_eff*home_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (away_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
+        away_diametric_off_efficiency = (adj_away_off_eff*away_off_array - median_off_stats_df.iloc[0]['PTS/Poss']) + (home_def_array - median_def_stats_df.iloc[0]['PTS/Poss']) + median_off_stats_df.iloc[0]['PTS/Poss']
 
         #AVERAGE DIAMETRIC OFFENSIVE EFFICIENCY
         average_home_diametric_off_efficiency = np.mean(home_diametric_off_efficiency)
@@ -735,8 +735,6 @@ def player_prop_calculation(playerStats_df,
                 pace_adj = team_pace / avg_def_pace
                          
         #MONTE CARLO SIMULATION FOR STAT
-        weight_last3 = 0.64
-        
         #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
         minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
         
