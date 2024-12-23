@@ -22,11 +22,6 @@ weight_last3 = 0.64
 
 
 
-#PTS CONDITIONS
-pts_conditions = {
-                    30: pts_difference > 30,
-                   }
-
 #MINUTE RANGES AS TUPLES (MIN, MAX)
 min_ranges = [
             (35, float('inf')),  # >= 35
