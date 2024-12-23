@@ -1750,10 +1750,11 @@ elif option == 'NBA Player Props':
                 away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
 
                 #LIST OF INJURED PLAYERS
-                home_injured_list = home_roster_injuries[home_roster_injuries['Description'].notna()]
-                away_injured_list = away_roster_injuries[away_roster_injuries['Description'].notna()]
-                st.write(home_injured_list)
-                st.write(away_injured_list)
+                home_injured = home_roster_injuries[home_roster_injuries['Description'].notna()]
+                away_injured = away_roster_injuries[away_roster_injuries['Description'].notna()]
+
+                home_injured_list = home_injured['Player'].tolist()
+                away_injured_list = away_injured['Player'].tolist()
                 
                 #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
                 home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
@@ -1919,11 +1920,11 @@ elif option == 'NBA Player Props':
 
                 with st.expander('Injury Report'):
                         st.markdown('**Player Team**')
-                        st.dataframe(home_roster_injuries)
+                        st.dataframe(home_injured)
                         st.divider()
 
                         st.markdown('**Opponent Team**')
-                        st.dataframe(away_roster_injuries)
+                        st.dataframe(away_injured)
                 
                 with st.expander('Player Table'):
                         st.dataframe(player_stats)
