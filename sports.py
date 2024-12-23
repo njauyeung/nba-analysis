@@ -1506,6 +1506,7 @@ elif option == 'NBA Player Props':
                                 if len(playerStats_df) < 15:
                                         st.warning('Player has played < 15 games.')
 
+                                st.dataframe(injury_report)
                                 injury_tag = search_and_return(df = injury_report, 
                                                                search_column = 'Player',
                                                                search_value = selected_player,
