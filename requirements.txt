@@ -2,6 +2,7 @@ numpy
 pandas
 requests
 scipy
+setuptools
 sportsdataverse
 streamlit
 streamlit-option-menu
