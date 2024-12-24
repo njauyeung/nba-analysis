@@ -717,8 +717,7 @@ def player_prop_calculation(playerStats_df,
         ######################################################################################################
 
         #3PM
-        if stat == '3PM':
-                stat = '3P'
+
 
         #POINTS/ASSISTS/REBOUNDS
         elif stat == 'PTS_AST_TRB':
