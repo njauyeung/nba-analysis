@@ -1227,6 +1227,9 @@ if option == 'Teams Model':
         try: 
                 #EXTRACTING TEAMS
                 teams = avg_stats_off['Team'].tolist()
+                gamelog = replace_col_names(gamelog, rename_dict)
+                avg_def = replace_col_names(avg_def, rename_dict)
+                avg_off = replace_col_names(avg_off, rename_dict)
                 
                 ######################################################################################################
                 #INPUTS
@@ -1583,6 +1586,10 @@ elif option == 'NBA Player Props':
                 injury_report = replace_col_names(injury_report, rename_dict)
                 playerStats = replace_col_names(playerStats, rename_dict)
                 playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
+                gamelog = replace_col_names(gamelog, rename_dict)
+                avg_def = replace_col_names(avg_def, rename_dict)
+                avg_off = replace_col_names(avg_off, rename_dict)
+                                
                 unique_players = playerStats['Player'].unique()
 
                 #ADDING INJURY REPORT TAGS
