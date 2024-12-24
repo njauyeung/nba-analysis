@@ -777,7 +777,7 @@ def player_prop_calculation(playerStats_df,
                         #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
                         fatigue_impact = fatigue_effects[stat]
                         playerStats_df[f'{stat}/Min'] = (playerStats_df[stat] * (1 - fatigue_impact)) / \
-                                                        (playerStats_df['MP'] * (1 - fatigue_effects['MP'])
+                                                        (playerStats_df['MP'] * (1 - fatigue_effects['MP']))
                         injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
                         injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
                 else:
@@ -789,7 +789,7 @@ def player_prop_calculation(playerStats_df,
                         playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                          playerStats_df['AST'] * (1 - fatigue_effects['AST']) + \
                                                          playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP'])
+                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))
                         injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                           injury_df['AST'] * (1 - fatigue_effects['AST']) + \
                                           injury_df['TRB'] * (1 - fatigue_effects['TRB'])   
@@ -803,7 +803,7 @@ def player_prop_calculation(playerStats_df,
                 if fatigue_factor:
                         playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                          playerStats_df['AST'] * (1 - fatigue_effects['AST'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP'])
+                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))
                         injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                           injury_df['AST'] * (1 - fatigue_effects['AST'])
                         injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
@@ -816,7 +816,7 @@ def player_prop_calculation(playerStats_df,
                 if fatigue_factor:
                         playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] * (1 - fatigue_effects['AST']) + \
                                                          playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP'])     
+                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))     
                         injury_df[stat] = injury_df['AST'] * (1 - fatigue_effects['AST']) + \
                                           injury_df['TRB'] * (1 - fatigue_effects['TRB']) 
                         injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
@@ -829,7 +829,7 @@ def player_prop_calculation(playerStats_df,
                 if fatigue_factor:
                         playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                          playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP'])       
+                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))       
                         injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                           injury_df['TRB'] * (1 - fatigue_effects['TRB'])
                         injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
@@ -842,7 +842,7 @@ def player_prop_calculation(playerStats_df,
                 if fatigue_factor:
                         playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] * (1 - fatigue_effects['STL']) + \
                                                          playerStats_df['BLK'] * (1 - fatigue_effects['BLK'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP'])        
+                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))        
                         injury_df[stat] = injury_df['STL'] * (1 - fatigue_effects['STL']) + \
                                           injury_df['BLK'] * (1 - fatigue_effects['BLK'])  
                         injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
