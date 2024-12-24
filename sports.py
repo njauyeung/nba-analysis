@@ -723,10 +723,6 @@ def player_prop_calculation(playerStats_df,
         #ADJUSTMENT OF VARIABLES FOR MULTI-STAT BETS
         ######################################################################################################
 
-        #3PM
-        if stat == '3PM':
-                stat = '3P'
-
         #POINTS/ASSISTS/REBOUNDS
         elif stat == 'PTS_AST_TRB':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']
