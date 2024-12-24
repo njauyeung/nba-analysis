@@ -686,12 +686,7 @@ def player_prop_calculation(playerStats_df,
                             team_pace, 
                             avg_off_pace, 
                             avg_def_pace, 
-                            median_min, 
-                            std_min,
                             num_simulations, 
-                            last_three_median_min,
-                            last_three_std_min, 
-                            foul_out_per, 
                             selected_props,
                             stat):
 
@@ -726,6 +721,28 @@ def player_prop_calculation(playerStats_df,
                 playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
 
         st.dataframe(injury_df)
+                                    
+        ######################################################################################################
+        #FOUL-OUT PERCENTAGE - CALCULATION
+        ######################################################################################################
+                                    
+        foul_out_per = foul_out_per(playerStats_df, 'PF')
+
+        ######################################################################################################
+        #MINUTES - MEDIAN & STD - CALCULATION
+        ######################################################################################################
+                                    
+        #MEDIAN MINUTES LAST 3 GAMES
+        last_three_median_min = playerStats_df['MP'][-3:].median()
+        last_three_std_min = playerStats_df['MP'][-3:].std()
+
+        #MEDIAN MINUTES & STD DEVIATION
+        median_min = playerStats_df['MP'].median()
+        std_min = playerStats_df['MP'].std()
+
+        ######################################################################################################
+        #STAT/MINUTE - MEDIAN & STD - CALCULATION
+        ######################################################################################################
                                     
         #MEDIAN STAT/MIN LAST 3 GAMES
         last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
@@ -1645,7 +1662,7 @@ elif option == 'NBA Player Props':
                 avg_league_def_stats_dict = scores_simulation_dict['avg_league_def_stats_dict'] 
 
                 ######################################################################################################
-                #PACE - DEFINED VARIABLES
+                #PACE & MINUTES PLAYED - DEFINED VARIABLES
                 ######################################################################################################   
                
                 #LEAGUE AVERAGES - OFFENSE & DEFENSE
@@ -1661,24 +1678,10 @@ elif option == 'NBA Player Props':
                 #HOME TEAM PACE & AWAY TEAM PACE
                 team_pace = (home_team_row_off['Possessions'] + away_team_row_def['Possessions'])/2
                 away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
-                
-                ######################################################################################################
-                #MINUTES PLAYED - DEFINED VARIABLES
-                ###################################################################################################### 
-                
+
                 #MINUTES PLAYED
                 playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
                 
-                foul_out_per = foul_out_per(playerStats_df, 'PF')
-                
-                #MEDIAN MINUTES LAST 3 GAMES
-                last_three_median_min = playerStats_df['MP'][-3:].median()
-                last_three_std_min = playerStats_df['MP'][-3:].std()
-        
-                #MEDIAN MINUTES & STD DEVIATION
-                median_min = playerStats_df['MP'].median()
-                std_min = playerStats_df['MP'].std()
-
                 ######################################################################################################
                 #INJURIES - DEFINED VARIABLES
                 ###################################################################################################### 
@@ -1700,7 +1703,7 @@ elif option == 'NBA Player Props':
                 relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
                 stats_to_avg = playerStats[relevant_columns]
                 stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
-                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
+                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).median()
         
                 #MERGE AVG STATS TO ROSTERS
                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
@@ -1750,12 +1753,7 @@ elif option == 'NBA Player Props':
                                                  team_pace=team_pace, 
                                                  avg_off_pace=avg_off_pace, 
                                                  avg_def_pace=avg_def_pace, 
-                                                 median_min=median_min, 
-                                                 std_min=std_min,
                                                  num_simulations=num_simulations, 
-                                                 last_three_median_min=last_three_median_min,
-                                                 last_three_std_min=last_three_std_min, 
-                                                 foul_out_per=foul_out_per, 
                                                  selected_props=selected_props, 
                                                  stat=player_prop)
                 
