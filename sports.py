@@ -717,10 +717,11 @@ def player_prop_calculation(playerStats_df,
         ######################################################################################################
 
         #3PM
-
+        if stat == '3PM':
+                stat = '3P'
 
         #POINTS/ASSISTS/REBOUNDS
-        if stat == 'PTS_AST_TRB':
+        elif stat == 'PTS_AST_TRB':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']
                 injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
 
