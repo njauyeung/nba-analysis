@@ -5,7 +5,7 @@ rename_dict = {
         'FGM': 'FG',
         'FGA': 'FGA',
         'FG%': 'FG%',
-        '3PM': '3P',
+        '3P': '3PM',
         '3PA': '3PA',
         '3P%': '3P%',
         'FTM': 'FT',
