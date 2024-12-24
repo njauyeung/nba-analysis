@@ -1610,7 +1610,6 @@ elif option == 'NBA Player Props':
                                 #SELECTED PLAYER
                                 selected_player = st.selectbox('Select Player:', unique_players)
                                 playerStats_df = playerStats[playerStats['Player'] == selected_player]
-                                st.dataframe(playerStats_df)
         
                                 #PROP LINES
                                 try:
