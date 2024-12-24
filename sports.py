@@ -214,7 +214,7 @@ def per_possession_stats(df):
                 'FG/Poss': ['FG', 'Possessions'],
                 'FGA/Poss': ['FGA', 'Possessions'],
                 'FG%/Poss': ['FG/Poss', 'FGA/Poss'],
-                '3P/Poss': ['3P', 'Possessions'],
+                '3PM/Poss': ['3PM', 'Possessions'],
                 '3PA/Poss': ['3PA', 'Possessions'],
                 '3P%/Poss': ['3P/Poss', '3PA/Poss'],
                 'FT/Poss': ['FT', 'Possessions'],
@@ -255,7 +255,7 @@ def league_avg_stats_calc(df):
         avg_fg = df['FG'].median()
         avg_fga = df['FGA'].median()
         avg_fg_per = df['FG%'].median()
-        avg_three_pt = df['3P'].median()
+        avg_three_pt = df['3PM'].median()
         avg_three_pta = df['3PA'].median()
         avg_three_pt_per = df['3P%'].median()
         avg_ft = df['FT'].median()
@@ -302,7 +302,7 @@ def obtain_stats(df, team):
         fg = df.loc['FG', team]
         fga = df.loc['FGA', team]
         fg_per = df.loc['FG%', team]
-        three_pt = df.loc['3P', team]
+        three_pt = df.loc['3PM', team]
         three_pta = df.loc['3PA', team]
         three_pt_per = df.loc['3P%', team]
         ft = df.loc['FT', team]
