@@ -467,7 +467,6 @@ def scores_simulation(#UPLOAD FILES
         avg_stats_off.rename(columns=rename_dict, inplace=True)
         home_team_gamelog.rename(columns=rename_dict, inplace=True)
         away_team_gamelog.rename(columns=rename_dict, inplace=True)
-        st.dataframe(home_team_gamelog)
 
         ######################################################################################################
         #POSSESSIONS - CALCULATIONS
@@ -496,6 +495,8 @@ def scores_simulation(#UPLOAD FILES
         avg_stats_def_adj = per_possession_stats(avg_stats_def)  
         home_team_gamelog_adj = per_possession_stats(home_team_gamelog)
         away_team_gamelog_adj = per_possession_stats(away_team_gamelog)
+
+        st.dataframe(home_team_gamelog_adj)
 
         #REMOVING OUTLIERS FROM THE DATA
         home_team_gamelog_adj = calculate_zscores(df=home_team_gamelog_adj, columns=team_stats_columns)
