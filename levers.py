@@ -48,7 +48,28 @@ last_three_weighting = 0.315
 injury_weighting = 0.125
 
 ######################################################################################################
-#LEVER #5 - BLOWOUT GAMES MINUTES ADJUSTMENTS
+#LEVER #5 - FATIGUE AND GAME DENSITY OF PLAYER IN PAST WEEK
+# FATIGUE LEVER APPLIES WHEN THE GAME DENSITY FACTOR THRESHOLD OF 50% OF DAYS W/ GAMES IN WEEK MET
+# % DECREASE (+) / INCREASE(-) IN STATS (i.e. 0.065 IS 6.5% DECREASE)
+######################################################################################################
+
+#GAME DENSITY FACTOR THRESHOLD FOR WHEN GAME DENSITY IS > 50%
+game_density_factor_threshold = 0.5
+
+#FATIGUE EFFECTS
+fatigue_effects = {
+                   'MP': 0.03,
+                   '3PM': 0.0375, 
+                   'PTS': 0.05, 
+                   'TRB': 0.04,
+                   'AST': 0.04,
+                   'BLK': 0.025,                
+                   'STL': 0.025,                              
+                   'TOV': -0.055
+                   }
+
+######################################################################################################
+#LEVER #6 - BLOWOUT GAMES MINUTES ADJUSTMENTS
 ######################################################################################################
 
 # A. IF A GAME IS RESULTING IN A BLOWOUT (i.e. ABS VALUE OF SCORE IS > THRESHOLD), THEN DETERMINE
