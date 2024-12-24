@@ -1712,8 +1712,6 @@ elif option == 'NBA Player Props':
                                         away_team = team
 
                                 #WARNING TAGS
-                                st.write("Tags:")
-
                                 #TOTAL GAMES PLAYED < 15
                                 if len(playerStats_df) < 15:
                                         st.warning('Player has played < 15 games.')
@@ -2020,5 +2018,4 @@ elif option == 'NBA Player Props':
                         st.dataframe(final_adj_stats_df_sample)                                
         
         except (TypeError, NameError) as e:
-                st.error(e)
                 st.warning(f"Please Upload Files")
