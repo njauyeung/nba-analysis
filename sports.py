@@ -13,7 +13,7 @@ import re
 from replacement_names import *
 import requests
 from scipy.stats import zscore
-from sportsdataverse as sdv
+import sportsdataverse as sdv
 import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
