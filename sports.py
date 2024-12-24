@@ -319,7 +319,7 @@ def obtain_stats(df, team):
         fg_poss = df.loc['FG/Poss', team]
         fga_poss = df.loc['FGA/Poss', team]
         fg_per_poss = df.loc['FG%/Poss', team]
-        three_pt_poss = df.loc['3P/Poss', team]
+        three_pt_poss = df.loc['3PM/Poss', team]
         three_pta_poss = df.loc['3PA/Poss', team]
         three_pt_per_poss = df.loc['3P%/Poss', team]
         ft_poss = df.loc['FT/Poss', team]
@@ -1077,8 +1077,8 @@ if option == 'Research':
         away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
 
         #CALCULATE AVERAGE STATS FOR EACH PLAYER
-        relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
-        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
+        relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
+        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
         stats_to_avg = playerStats[relevant_columns]
         stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
         avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
@@ -1785,8 +1785,8 @@ elif option == 'NBA Player Props':
                 away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
         
                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
-                relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
-                relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+                relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+                relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
                 stats_to_avg = playerStats[relevant_columns]
                 stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
                 avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).median()
