@@ -720,7 +720,7 @@ def player_prop_calculation(playerStats_df,
 
 
         #POINTS/ASSISTS/REBOUNDS
-        elif stat == 'PTS_AST_TRB':
+        if stat == 'PTS_AST_TRB':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']
                 injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
 
