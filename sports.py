@@ -777,7 +777,7 @@ def player_prop_calculation(playerStats_df,
                         #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
                         fatigue_impact = fatigue_effects[stat]
                         playerStats_df[f'{stat}/Min'] = (playerStats_df[stat] * (1 - fatigue_impact)) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP'])
+                                                        (playerStats_df['MP'] * (1 - fatigue_effects['MP'])
                         injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
                         injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
                 else:
