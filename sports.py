@@ -13,6 +13,7 @@ import re
 from replacement_names import *
 import requests
 from scipy.stats import zscore
+from sportsdataverse.mbb import espn_mbb_team_boxscore
 import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
@@ -1000,6 +1001,13 @@ with st.sidebar:
 ######################################################################################################
 
 if option == 'Research':
+        #NCAAB BOX SCORES
+        ncaab_team_boxscores = espn_mbb_team_boxscore(season=2024)
+
+        ncaab_boxscores_df = pd.DataFrame(ncaab_team_boxscores)
+        st.dataframe(ncaab_boxscores_df)
+
+        
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 upload_format = st.toggle(label='Upload Individual .CSV')
@@ -1476,7 +1484,7 @@ if option == 'Teams Model':
                         st.write('Spread Simulation')
                         st.dataframe(simulation_df)
 
-        except AttributeError:
+        except (AttributeError, NameError) as e:
                  st.warning(f"Please Upload Files")               
 
 ######################################################################################################
