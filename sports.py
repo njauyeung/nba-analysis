@@ -726,7 +726,7 @@ def player_prop_calculation(playerStats_df,
         #FOUL-OUT PERCENTAGE - CALCULATION
         ######################################################################################################
                                     
-        foul_out_per = foul_out_per(playerStats_df, 'PF')
+        foul_out_percentage = foul_out_per(playerStats_df, 'PF')
 
         ######################################################################################################
         #MINUTES - MEDIAN & STD - CALCULATION
@@ -772,8 +772,8 @@ def player_prop_calculation(playerStats_df,
         stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
         
         #MONTE CARLO SIMULATION - Weighted Average of Minutes & Stat/Min w/ Foul Out Per
-        minutes_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
-        stat_min_weighted_simulations = (1 - foul_out_per) * ((1 - weight_last3) * stat_min_simulations + weight_last3 * stat_min_last3_simulations)
+        minutes_weighted_simulations = (1 - foul_out_percentage) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
+        stat_min_weighted_simulations = (1 - foul_out_percentage) * ((1 - weight_last3) * stat_min_simulations + weight_last3 * stat_min_last3_simulations)
         
         #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
         minutes_array = np.array(minutes_weighted_simulations)
