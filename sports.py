@@ -467,6 +467,7 @@ def scores_simulation(#UPLOAD FILES
         avg_stats_off.rename(columns=rename_dict, inplace=True)
         home_team_gamelog.rename(columns=rename_dict, inplace=True)
         away_team_gamelog.rename(columns=rename_dict, inplace=True)
+        st.dataframe(home_team_gamelog)
 
         ######################################################################################################
         #POSSESSIONS - CALCULATIONS
