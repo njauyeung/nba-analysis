@@ -1,27 +1,25 @@
 ######################################################################################################
 #INHERENT LEVERS - BASIC STATISTICAL LEVERS BUILT-INTO MODEL
-######################################################################################################
-
 # A. PACE ADJUSTMENT FOR PER-POSSESSION STATISTICS TO PROVIDE A ONE-TO-ONE COMPARISON
 # B. FOUL-OUT PERCENTAGES BASED ON HISTORICAL PERSONAL FOULS GIVEN
 # C. MINUTE AND STAT/MINUTE CALCULATIONS AND SIMULATIONS ADJUSTED FOR POSSESSIONS
+######################################################################################################
 
 ######################################################################################################
 #LEVER #1 - STATISTICS REDSITRIBUTION FOR PLAYERS BASED ON THEIR INDIVIDUAL POSITIONS
 ######################################################################################################
 
 stat_pos_weights = {
-                    'G': {'PTS': 0.3, 'AST': 0.4, '3P': 0.4, 'STL': 0.3},
-                    'F': {'PTS': 0.3, 'TRB': 0.3, 'FG': 0.3, 'STL': 0.1},
-                    'C': {'PTS': 0.2, 'TRB': 0.4, 'BLK': 0.4}
+                    'G': {'PTS': 0.125, 'AST': 0.215, '3P': 0.0875, 'STL': 0.0515},
+                    'F': {'PTS': 0.1375, 'TRB': 0.1565, 'AST': 0.12125, 'FG': 0.15, 'STL': 0.0875},
+                    'C': {'PTS': 0.1715, 'TRB': 0.24065, 'BLK': 0.23215}
                     }
 
 ######################################################################################################
 #LEVER #2 - POSSESSIONS CALCULATION (OFFENSE & DEFENSE)
+# 96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
+# 44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSS
 ######################################################################################################
-
-#96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
-#44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSS
 
 adj_ob_tips = 0.96
 adj_ft_poss = 0.44
@@ -35,9 +33,19 @@ adj_away_off_eff = 0.96
 
 ######################################################################################################
 #LEVER #4 - HIGHER WEIGHTING ON LAST 3 GAMES COMPARED TO HISTORICAL GAMES PLAYED
+#MINUTES CALCULATION - (1 - FOUL-OUT PERCENTAGE [AUTO-CALCULATED]) x (
+#                      (1 - LAST-3 WEIGHTING - INJURY WEIGHTING) x MINUTES SIMULATION + 
+#                      LAST-3 WEIGHTING x LAST-3 MINUTES SIMULATION +
+#                      INJURY WEIGHTING x INJURY MINUTES SIMULATION +
+
+#STAT/MIN CALCULATION - (1 - FOUL-OUT PERCENTAGE [AUTO-CALCULATED]) x (
+#                       (1 - LAST-3 WEIGHTING - INJURY WEIGHTING) x STAT/MIN SIMULATION + 
+#                       LAST-3 WEIGHTING x LAST-3 STAT/MIN SIMULATION +
+#                       INJURY WEIGHTING x INJURY STAT/MIN SIMULATION +
 ######################################################################################################
 
-weight_last3 = 0.64
+last_three_weighting = 0.315
+injury_weighting = 0.125
 
 ######################################################################################################
 #LEVER #5 - BLOWOUT GAMES MINUTES ADJUSTMENTS
