@@ -444,6 +444,10 @@ def scores_simulation(#UPLOAD FILES
                         nba_team_cd
                         ):
 
+        ######################################################################################################
+        #INITIAL - DATA CLEANSING
+        ######################################################################################################
+                                
         #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
         home_team_cd = get_key_by_value(nba_team_cd, home_team)
         away_team_cd = get_key_by_value(nba_team_cd, away_team)
@@ -458,10 +462,11 @@ def scores_simulation(#UPLOAD FILES
         away_team_gamelog.rename(columns=rename_dict, inplace=True)
 
         ######################################################################################################
+        #POSSESSIONS - CALCULATIONS
+        # 96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
+        # 44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
+        ######################################################################################################
 
-        #POSSESSIONS - OFFENSE & DEFENSE
-        #96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
-        #44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
         avg_stats_off['Possessions'] = adj_ob_tips*(avg_stats_off['FGA']+avg_stats_off['TOV']+
                                         adj_ft_poss*avg_stats_off['FTA'] - avg_stats_off['ORB'])
         
@@ -474,6 +479,8 @@ def scores_simulation(#UPLOAD FILES
         away_team_gamelog['Possessions'] = adj_ob_tips*(away_team_gamelog['FGA']+away_team_gamelog['TOV']+
                                         adj_ft_poss*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
 
+        ######################################################################################################
+        #PER-POSSESSION STATISTICS - CALCULATION
         ######################################################################################################
 
         #PER POSSESSION STATISTICS
@@ -499,6 +506,8 @@ def scores_simulation(#UPLOAD FILES
         median_def_stats_df = pd.DataFrame([median_avg_stats_def_dict])
 
         ######################################################################################################
+        #LEAGUE AVERAGES - CALCULATION
+        ######################################################################################################
         
         #LEAGUE AVERAGES - OFFENSE
         off_results = league_avg_stats_calc(avg_stats_off_adj)
@@ -508,6 +517,8 @@ def scores_simulation(#UPLOAD FILES
         def_results = league_avg_stats_calc(avg_stats_def_adj)
         avg_league_def_stats_dict = map_league_avg_stats(def_results)
 
+        ######################################################################################################
+        #OFFENSIVE EFFICIENCY HOME & AWAY - CALCULATION
         ######################################################################################################
       
         #HOME & AWAY TEAM MEAN OFFENSIVE EFFICIENCY - COMPARISON
@@ -528,6 +539,8 @@ def scores_simulation(#UPLOAD FILES
         defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
         defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])                    
         
+        ######################################################################################################
+        #MEDIAN & STD STATISTICS HOME & AWAY - CALCULATION
         ######################################################################################################
 
         #OBTAIN MEAN STATS FOR HOME & AWAY DEF & OFF
@@ -588,13 +601,15 @@ def scores_simulation(#UPLOAD FILES
         league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_def_adj, stat_column = league_avg_def_columns, prefix = 'league_avg_def')
 
         ######################################################################################################
+        #PRECAUTIONS FOR MODEL
+        ######################################################################################################
 
         #PREVENT INVALID STANDARD DEVIATIONS
         home_off_std_dev_pts_poss = max(home_off_std_devs['home_off_std_dev_Tm_PTS/Poss'], 0.01)
         away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_Tm_PTS/Poss'], 0.01)
         home_def_std_dev_pts_poss = max(home_def_std_devs['home_def_std_dev_Opp_PTS/Poss'], 0.01)
         away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_Opp_PTS/Poss'], 0.01)
-
+                                
         #TRY/EXCEPT BLOCK SO SAME TEAM IS NOT SELECTED
         try:
                 #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
@@ -605,6 +620,10 @@ def scores_simulation(#UPLOAD FILES
         except:
                 st.warning(f"Same Team Cannot be Selected")
 
+        ######################################################################################################
+        #ARRAY MULTIPLICATION IN MONTE CARLO SIMULATION - CALCULATION
+        ######################################################################################################
+                                
         #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
         home_off_array = np.array(home_off_pts_simulations)
         home_def_array = np.array(home_def_pts_simulations)
@@ -627,6 +646,10 @@ def scores_simulation(#UPLOAD FILES
         away_total_pts_array = away_diametric_off_efficiency * average_possessions
         spread = home_total_pts_array - away_total_pts_array
 
+        ######################################################################################################
+        #FINAL CALCULATIONS & RETURN DICT
+        ######################################################################################################
+                                
         #CONVERTING TO DATAFRAME FOR EASE OF DISPLAY
         simulation_df = pd.DataFrame({home_team: home_total_pts_array,
                                       away_team: away_total_pts_array,
@@ -641,8 +664,6 @@ def scores_simulation(#UPLOAD FILES
         average_spread = np.mean(home_total_pts_array - away_total_pts_array)
         average_home_pts = np.mean(home_total_pts_array)
         average_away_pts = np.mean(away_total_pts_array)
-
-        ######################################################################################################
 
         #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
         result_dict = {
@@ -688,39 +709,39 @@ def player_prop_calculation(playerStats_df,
                             avg_def_pace, 
                             num_simulations, 
                             selected_props,
+                            selected_player,
                             stat):
 
-        #RE-ALIGN VARIABLES
+        ######################################################################################################
+        #ADJUSTMENT OF VARIABLES FOR MULTI-STAT BETS
+        ######################################################################################################
+
+        #3PM
         if stat == '3PM':
                 stat = '3P'
-                                    
-        #COMBO VARIABLES
+
+        #POINTS/ASSISTS/REBOUNDS
         elif stat == 'PTS_AST_TRB':
-                #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']                                    
 
+        #POINTS/ASSISTS
         elif stat == 'PTS_AST':
-                #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
 
-
+        #ASSISTS/REBOUNDS
         elif stat == 'AST_TRB':
-                #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
 
+        #POINTS/REBOUNDS
         elif stat == 'PTS_TRB':
-                #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
-                                    
+
+        #STEALS/BLOCKS
         elif stat == 'STL_BLK':
-                #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
                                    
         else:                     
-                #DEFINING VARIABLES
                 playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
-
-        st.dataframe(injury_df)
                                     
         ######################################################################################################
         #FOUL-OUT PERCENTAGE - CALCULATION
@@ -729,57 +750,101 @@ def player_prop_calculation(playerStats_df,
         foul_out_percentage = foul_out_per(playerStats_df, 'PF')
 
         ######################################################################################################
-        #MINUTES - MEDIAN & STD - CALCULATION
-        ######################################################################################################
+        #LEAGUE AVERAGES - PACE - CALCULATION
+        ######################################################################################################  
                                     
-        #MEDIAN MINUTES LAST 3 GAMES
-        last_three_median_min = playerStats_df['MP'][-3:].median()
-        last_three_std_min = playerStats_df['MP'][-3:].std()
-
-        #MEDIAN MINUTES & STD DEVIATION
-        median_min = playerStats_df['MP'].median()
-        std_min = playerStats_df['MP'].std()
-
-        ######################################################################################################
-        #STAT/MINUTE - MEDIAN & STD - CALCULATION
-        ######################################################################################################
-                                    
-        #MEDIAN STAT/MIN LAST 3 GAMES
-        last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
-        last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
-        
-        #MEDIAN STAT/MIN & STD DEVIATION
-        median_stat_min = playerStats_df[f'{stat}/Min'].median()
-        std_stat_min = playerStats_df[f'{stat}/Min'].std()
-                                   
         #DEFINING LEAGUE AVERAGES
         if home_or_away == "Home":
                 pace_adj = team_pace / avg_off_pace
         else:
                 pace_adj = team_pace / avg_def_pace
-                         
-        #MONTE CARLO SIMULATION FOR STAT
-        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD
+
+        ######################################################################################################
+        #MONTE CARLO SIMULATION FOR STAT PREDICTION
+        #SIMULATION OF MINUTES IN 3 SEPARATE CATEGORIES
+        # 1. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
+        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEDIAN & STANDARD DEVIATION
+        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
+        ######################################################################################################                
+
+        ######################################################################################################
+        # 1. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
+        ######################################################################################################
+
+        #MEDIAN MINUTES & STD DEVIATION - NORMAL DISTRIBUTION
+        median_min = playerStats_df['MP'].median()
+        std_min = playerStats_df['MP'].std()
+
+        #MEDIAN STAT/MIN & STD DEVIATION
+        median_stat_min = playerStats_df[f'{stat}/Min'].median()
+        std_stat_min = playerStats_df[f'{stat}/Min'].std()
+                                    
+        #SIMULATION
         minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
-        
-        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD
         stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
         
-        #MONTE CARLO SIMULATION - Generating Random Samples of Minutes for Normal Distribution w/ Median & StD of Last 3 Games
+        ######################################################################################################
+        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEDIAN & STANDARD DEVIATION
+        ######################################################################################################
+
+        #MEDIAN MINUTES & STD DEVIATION - LAST-3 GAMES
+        last_three_median_min = playerStats_df['MP'][-3:].median()
+        last_three_std_min = playerStats_df['MP'][-3:].std()
+
+        #MEDIAN STAT/MIN & STD DEVIATION - LAST 3 GAMES
+        last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
+        last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
+                                    
+        #SIMULATION
         minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations))
-        
-        #MONTE CARLO SIMULATION - Generating Random Samples of Stat/Min for Normal Distribution w/ Median & StD of Last 3 Games
         stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
+
+        ######################################################################################################
+        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
+        ######################################################################################################
+
+        #MEDIAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
+        injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP']
+        injury_std_min = std_min
+
+        #MEDIAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
+        injury_median_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
+        injury_median_stat_min = injury_median_stat / injury_median_min
+        injury_std_stat_min = std_stat_min
+
+        #SIMULATION
+        injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
+        injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_median_stat_min, scale=injury_std_stat_min, size=num_simulations))
+                                    
+        ######################################################################################################
+        #WEIGHTED-AVERAGE OF MINUTES & STAT/MIN INCLUDING FOUL-OUT PERCENTAGE
+        ######################################################################################################                                    
+
+        #MINUTES WEIGHTING
+        minutes_weighted_simulations = (1 - foul_out_percentage) * (
+                                       (1 - last_three_weighting - injury_weighting) * minutes_simulations + 
+                                        last_three_weighting * minutes_last3_simulations +
+                                        injury_weighting * injury_minutes_simulations
+                                       )
+                                    
+        #STAT/MIN WEIGHTING - (1 - FOUL-OUT PERCENTAGE) x WEIGHTED MINUTES (REGULAR, LAST-3, INJURIES)        
+        stat_min_weighted_simulations = (1 - foul_out_percentage) * (
+                                        (1 - last_three_weighting - injury_weighting) * stat_min_simulations + 
+                                         last_three_weighting * stat_min_last3_simulations +
+                                         injury_weighting * injury_stat_min_simulations
+                                        )
         
-        #MONTE CARLO SIMULATION - Weighted Average of Minutes & Stat/Min w/ Foul Out Per
-        minutes_weighted_simulations = (1 - foul_out_percentage) * ((1 - weight_last3) * minutes_simulations + weight_last3 * minutes_last3_simulations)
-        stat_min_weighted_simulations = (1 - foul_out_percentage) * ((1 - weight_last3) * stat_min_simulations + weight_last3 * stat_min_last3_simulations)
-        
-        #MONTE CARLO SIMULATION - Convert the Arrays to NumPy Arrays for Element-Wise Multiplication
+        #CONVERT TO ARRAYS FOR ELEMENT-WISE MULTIPLICATION
         minutes_array = np.array(minutes_weighted_simulations)
         stat_min_array = np.array(stat_min_weighted_simulations)
         game_simulation_array = np.column_stack([minutes_array, stat_min_array, home_total_pts_array, away_total_pts_array])
 
+        ######################################################################################################                                    
+        #RESULTS CRITERIA - RESULTS OF MONTE CARLO SIMULATION ARE FURTHER ADJUSTED FOR THE FOLLOWING:
+        # 1. BLOWOUTS OF TEAMS REDUCING MINUTES
+        # 2. PACE ADJUSTMENT OF PER-POSSESSION STATISTICS
+        ######################################################################################################
+                                    
         ######################################################################################################
         #CRITERIA #1 - BLOWOUTS OF TEAMS REDUCING MINUTES
         ######################################################################################################
@@ -814,6 +879,10 @@ def player_prop_calculation(playerStats_df,
         #CONDITION - PACE x ADJUSTED MINUTES x SIMULATED STAT/MIN    
         pace_adj_array = pace_adj * game_simulation_array[:, 0] * game_simulation_array[:, 1]
 
+        ######################################################################################################                                    
+        #FINAL CALCULATIONS AND RETURN DICT
+        ######################################################################################################
+                                    
         #MEDIAN CALCULATIONS
         stat_median = np.median(pace_adj_array)
         min_median = np.median(game_simulation_array[:, 0])
@@ -1755,6 +1824,7 @@ elif option == 'NBA Player Props':
                                                  avg_def_pace=avg_def_pace, 
                                                  num_simulations=num_simulations, 
                                                  selected_props=selected_props, 
+                                                 selected_player=selected_player,
                                                  stat=player_prop)
                 
                 count_above_threshold = result['count_above_threshold']
