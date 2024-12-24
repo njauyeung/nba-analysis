@@ -969,7 +969,7 @@ if option == 'Research':
         st.write(dir(sdv))
         
         #NCAAB BOX SCORES
-        team_boxscores = sdv.mbb.load_mbb_team_boxscore()
+        team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2024)
         mbb_boxscores = pd.DataFrame(team_boxscores)
 
         st.dataframe(mbb_boxscores)
