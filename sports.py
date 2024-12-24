@@ -1001,13 +1001,15 @@ with st.sidebar:
 ######################################################################################################
 
 if option == 'Research':
+        st.write(dir(sdv))
+        
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.espn_mbb_team_boxscore(season=2024)
         mbb_boxscores = pd.DataFrame(team_boxscores)
 
         st.dataframe(mbb_boxscores)
         
-        st.write(dir(sdv))
+
 
         
         #UPLOADING FILES
