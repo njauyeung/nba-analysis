@@ -496,8 +496,6 @@ def scores_simulation(#UPLOAD FILES
         home_team_gamelog_adj = per_possession_stats(home_team_gamelog)
         away_team_gamelog_adj = per_possession_stats(away_team_gamelog)
 
-        st.dataframe(home_team_gamelog_adj)
-
         #REMOVING OUTLIERS FROM THE DATA
         home_team_gamelog_adj = calculate_zscores(df=home_team_gamelog_adj, columns=team_stats_columns)
         away_team_gamelog_adj = calculate_zscores(df=away_team_gamelog_adj, columns=team_stats_columns)        
