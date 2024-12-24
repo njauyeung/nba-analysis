@@ -31,6 +31,13 @@ def replace_names(df, column_name, replace_dict):
 
 ######################################################################################################
 
+#REPLACE COLUMN NAMES
+def replace_col_names(df, replace_dict):
+        df.rename(columns=replace_dict, inplace=True)
+        return df
+
+######################################################################################################
+
 #SEARCH WORD IN DATAFRAME
 def search_dataframe(df, column_name, word):
         return df[df[column_name].str.contains(word, case=False, na=False)]
@@ -1575,8 +1582,9 @@ elif option == 'NBA Player Props':
                                 gamelog = stats_zip_files[stats_zip_file_names[6]]
 
         try:
-                #TEAM STATS FOR POINTS                
+                #REPLACEMENT COLUMNS FOR EASE OF USE                
                 players_roster = replace_names(players_roster, 'Current Team', roster_replacement_dict)
+                playerStats = replace_names(playerStats, stat_col_replacement_dict)
                 playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
                 unique_players = playerStats['Player'].unique()
 
