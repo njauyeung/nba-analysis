@@ -716,6 +716,28 @@ def scores_simulation(#UPLOAD FILES
 
 ######################################################################################################
 
+#CALCULATING GAME DENSITY FACTOR
+def calculate_game_density_factor(df):
+        game_density_factors = []
+
+        #ITERATE OVER ROW AND CALCULATE THE GAME DENSITY FACTOR
+        for index, row in df.iterrows():
+                current_date = row['GameDate']
+
+                #GET THE DATES OF GAMES WITHIN 7 DAYS FROM CURRENT DATE
+                games_in_past_week = df[(df['GameDate'] <= current_date) & (df['GameDate'] > current_date - timedelta(days=7))]
+
+                #CALCULATE THE GAME DENSITY FACTOR
+                game_density_factor = len(games_in_past_week) / 7
+                game_density_factors.append(game_density_factor)
+
+        #ADD GAME DENSITY FACTOR COLUMN TO DATAFRAME
+        df['Game_Density_Factor'] = game_density_factors
+
+        return df
+
+######################################################################################################
+
 #PLAYER PROP CALCULATIONS
 def player_prop_calculation(playerStats_df,
                             injury_df,
@@ -731,36 +753,96 @@ def player_prop_calculation(playerStats_df,
                             stat):
 
         ######################################################################################################
-        #ADJUSTMENT OF VARIABLES FOR MULTI-STAT BETS
+        #FATIGUE FACTOR - CALCULATION
         ######################################################################################################
+                                    
+        playerStats_df['GameDate'] = pd.to_datetime(playerStats_df['GameDate'], format='%d/%m/%y')
+        playerStats_df = calculate_game_density_factor(playerStats_df)                            
+        latest_game_density_factor = playerStats_df['Game_Density_Factor'].iloc[-1]
 
+        #IF THE LATEST GAME DENSITY FACTOR IS > THRESHOLD THEN APPLY FATIGUE FACTOR
+        if latest_game_density_factor >= game_density_factor_threshold:
+                fatigue_factor = True
+
+        else:
+                fatigue_factor = False
+
+        ######################################################################################################
+        #SPECIFIC STAT ADJUSTMENTS - CALCULATIONS
+        ######################################################################################################
+                                    
+        #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
+        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):
+                if fatigue_factor:
+                        #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
+                        fatigue_impact = fatigue_effects[stat]
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df[stat] * (1 - fatigue_impact)) / 
+                                                         playerStats_df['MP'] * (1 - fatigue_effects['MP'])
+                        injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
+                else:
+                        playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']                 
+                
         #POINTS/ASSISTS/REBOUNDS
-        if stat == 'PTS_AST_TRB':
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']
-                injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
+        elif stat == 'PTS_AST_TRB':
+                if fatigue_factor:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + 
+                                                         playerStats_df['AST'] * (1 - fatigue_effects['AST']) + 
+                                                         playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / 
+                                                         playerStats_df['MP'] * (1 - fatigue_effects['MP'])
+                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + 
+                                          injury_df['AST'] * (1 - fatigue_effects['AST']) + 
+                                          injury_df['TRB'] * (1 - fatigue_effects['TRB'])                       
+                else:        
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']
+                        injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
 
         #POINTS/ASSISTS
         elif stat == 'PTS_AST':
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
-                injury_df[stat] = injury_df['PTS'] + injury_df['AST']
+                if fatigue_factor:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + 
+                                                         playerStats_df['AST'] * (1 - fatigue_effects['AST'])) / 
+                                                         playerStats_df['MP'] * (1 - fatigue_effects['MP'])
+                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + 
+                                          injury_df['AST'] * (1 - fatigue_effects['AST'])
+                else:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
+                        injury_df[stat] = injury_df['PTS'] + injury_df['AST']
                                     
         #ASSISTS/REBOUNDS
         elif stat == 'AST_TRB':
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
-                injury_df[stat] = injury_df['AST'] + injury_df['TRB']
+                if fatigue_factor:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] * (1 - fatigue_effects['AST']) + 
+                                                         playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / 
+                                                         playerStats_df['MP'] * (1 - fatigue_effects['MP'])     
+                        injury_df[stat] = injury_df['AST'] * (1 - fatigue_effects['AST']) + 
+                                          injury_df['TRB'] * (1 - fatigue_effects['TRB'])                        
+                else:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
+                        injury_df[stat] = injury_df['AST'] + injury_df['TRB']
                                     
         #POINTS/REBOUNDS
         elif stat == 'PTS_TRB':
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
-                injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
+                if fatigue_factor:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + 
+                                                         playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / 
+                                                         playerStats_df['MP'] * (1 - fatigue_effects['MP'])       
+                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + 
+                                          injury_df['TRB'] * (1 - fatigue_effects['TRB'])                        
+                else:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
+                        injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
 
         #STEALS/BLOCKS
         elif stat == 'STL_BLK':
-                playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
-                injury_df[stat] = injury_df['STL'] + injury_df['BLK']
-                                    
-        else:                     
-                playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
+                if fatigue_factor:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] * (1 - fatigue_effects['STL']) + 
+                                                         playerStats_df['BLK'] * (1 - fatigue_effects['BLK'])) / 
+                                                         playerStats_df['MP'] * (1 - fatigue_effects['MP'])        
+                        injury_df[stat] = injury_df['STL'] * (1 - fatigue_effects['STL']) + 
+                                          injury_df['BLK'] * (1 - fatigue_effects['BLK'])                          
+                else:
+                        playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
+                        injury_df[stat] = injury_df['STL'] + injury_df['BLK']      
                                     
         ######################################################################################################
         #FOUL-OUT PERCENTAGE - CALCULATION
