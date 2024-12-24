@@ -216,7 +216,7 @@ def per_possession_stats(df):
                 'FG%/Poss': ['FG/Poss', 'FGA/Poss'],
                 '3PM/Poss': ['3PM', 'Possessions'],
                 '3PA/Poss': ['3PA', 'Possessions'],
-                '3P%/Poss': ['3P/Poss', '3PA/Poss'],
+                '3P%/Poss': ['3PM/Poss', '3PA/Poss'],
                 'FT/Poss': ['FT', 'Possessions'],
                 'FTA/Poss': ['FTA', 'Possessions'],
                 'FT%/Poss': ['FT/Poss', 'FTA/Poss'],
