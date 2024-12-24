@@ -2,6 +2,7 @@ numpy
 pandas
 requests
 scipy
+sportsdataverse
 streamlit
 streamlit-option-menu
 unidecode
