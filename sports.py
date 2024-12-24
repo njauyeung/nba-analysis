@@ -1584,7 +1584,8 @@ elif option == 'NBA Player Props':
         try:
                 #REPLACEMENT COLUMNS FOR EASE OF USE                
                 players_roster = replace_names(players_roster, 'Current Team', roster_replacement_dict)
-                playerStats = replace_names(playerStats, stat_col_replacement_dict)
+                injury_report = replace_col_names(injury_report, rename_dict)
+                playerStats = replace_col_names(playerStats, rename_dict)
                 playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
                 unique_players = playerStats['Player'].unique()
 
