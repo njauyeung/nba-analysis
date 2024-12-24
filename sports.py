@@ -723,27 +723,27 @@ def player_prop_calculation(playerStats_df,
         #POINTS/ASSISTS/REBOUNDS
         elif stat == 'PTS_AST_TRB':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']
-                injury_df[f'{stat}/Min'] = (injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']) / injury_df['MP']
+                injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
 
         #POINTS/ASSISTS
         elif stat == 'PTS_AST':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
-                injury_df[f'{stat}/Min'] = (injury_df['PTS'] + injury_df['AST']) / injury_df['MP']
+                injury_df[stat] = injury_df['PTS'] + injury_df['AST']
                                     
         #ASSISTS/REBOUNDS
         elif stat == 'AST_TRB':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
-                injury_df[f'{stat}/Min'] = (injury_df['AST'] + injury_df['TRB']) / injury_df['MP']
+                injury_df[stat] = injury_df['AST'] + injury_df['TRB']
                                     
         #POINTS/REBOUNDS
         elif stat == 'PTS_TRB':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
-                injury_df[f'{stat}/Min'] = (injury_df['PTS'] + injury_df['TRB']) / injury_df['MP'] 
+                injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
 
         #STEALS/BLOCKS
         elif stat == 'STL_BLK':
                 playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
-                injury_df[f'{stat}/Min'] = (injury_df['STL'] + injury_df['BLK']) / injury_df['MP']  
+                injury_df[stat] = injury_df['STL'] + injury_df['BLK']
                                     
         else:                     
                 playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']       
