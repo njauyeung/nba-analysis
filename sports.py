@@ -1411,10 +1411,10 @@ if option == 'Teams Model':
                         not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 0 else "red"                        
 
                         #MARKDOWN EFFICIENCIES
-                        st.markdown(f'{home_team} Money Line EV (Bet +ve Values): <span style="color:{home_colour};">{round(home_expected_value, 4)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'{away_team} Money Line EV (Bet +ve Values): <span style="color:{away_colour};">{round(away_expected_value, 4)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'Cover Spread EV (Bet +ve Values): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 4)}</span>', unsafe_allow_html=True)                        
-                        st.markdown(f'Not Cover Spread EV (Bet +ve Values): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 4)}</span>', unsafe_allow_html=True)                            
+                        st.markdown(f'{home_team} Money Line EV (Bet +ve Values): <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)
+                        st.markdown(f'{away_team} Money Line EV (Bet +ve Values): <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
+                        st.markdown(f'Cover Spread EV (Bet +ve Values): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                        
+                        st.markdown(f'Not Cover Spread EV (Bet +ve Values): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                            
                         st.divider()  
                         
                         #HOME TEAM STATS
@@ -1886,9 +1886,9 @@ elif option == 'NBA Player Props':
                         under_colour = "green" if under_expected_value >= 0 else "red"
 
                         #MARKDOWN OF THE COLOURS
-                        st.markdown(f'Over Expected Value (Bet +ve Values): <span style="color:{over_colour};">{round(over_expected_value,4)}</span>', 
+                        st.markdown(f'Over Expected Value (Bet +ve Values): <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
                                     unsafe_allow_html=True)
-                        st.markdown(f'Under Expected Value (Bet +ve Values): <span style="color:{under_colour};">{round(under_expected_value,4)}</span>', 
+                        st.markdown(f'Under Expected Value (Bet +ve Values): <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
                                     unsafe_allow_html=True)
                         
                         st.divider()
