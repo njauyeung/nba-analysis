@@ -755,7 +755,7 @@ def player_prop_calculation(playerStats_df,
         ######################################################################################################
         #FATIGUE FACTOR - CALCULATION
         ######################################################################################################
-        st.write(injury_df)
+
         playerStats_df['GameDate'] = pd.to_datetime(playerStats_df['GameDate'], format='%d/%m/%y')
         playerStats_df = calculate_game_density_factor(playerStats_df)                            
         latest_game_density_factor = playerStats_df['Game_Density_Factor'].iloc[-1]
@@ -918,9 +918,6 @@ def player_prop_calculation(playerStats_df,
         injury_median_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
         injury_median_stat_min = injury_median_stat / injury_median_min
         injury_std_stat_min = std_stat_min
-
-        st.write(playerStats_df)
-        st.write(injury_median_min)
                                     
         #SIMULATION
         injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
