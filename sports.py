@@ -919,8 +919,8 @@ def player_prop_calculation(playerStats_df,
         injury_median_stat_min = injury_median_stat / injury_median_min
         injury_std_stat_min = std_stat_min
 
+        st.write(playerStats_df)
         st.write(injury_median_min)
-        st.write(injury_df)
                                     
         #SIMULATION
         injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
