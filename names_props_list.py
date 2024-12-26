@@ -100,7 +100,7 @@ ncaab_teams_drop_cols = ['team_uid',
                          'team_is_active',
                          'team_is_all_star',
                          'team_logos',
-                         'team_location'
+                         'team_location',
                         ]
 
 ######################################################################################################
@@ -126,11 +126,11 @@ ncaab_drop_cols = ['season_type',
                    'opponent_team_color',
                    'opponent_team_alternate_color',
                    'opp_team_id',
-                   'opponent_team_id'
-                   'opponent_team_abbreviation'
-                   'opponent_team_display_name'
-                   'opponent_team_logo'
-                   'opponent_team_score'
+                   'opponent_team_id',
+                   'opponent_team_abbreviation',
+                   'opponent_team_display_name',
+                   'opponent_team_logo',
+                   'opponent_team_score',
                   ]
 
 ncaab_col_headers = {'game_id': 'Game_ID',
