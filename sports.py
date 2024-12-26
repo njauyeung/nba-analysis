@@ -101,14 +101,14 @@ if option == 'Research':
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
         team_boxscores = team_boxscores.to_pandas()
-        mbb_gamelogs = combine_game_id(df=team_boxscores,
-                                       drop_cols=ncaab_drop_cols,
-                                       rename_cols=ncaab_col_headers,
-                                       game_id_col='Game_ID', 
-                                       col_headers=ncaab_col_headers)
-        mbb_gamelogs = mbb_gamelogs['combined_df']
-        away_gamelogs = mbb_gamelogs['away_df']
-        home_gamelogs = mbb_gamelogs['home_df']
+        mbb_results_dict = combine_game_id(df=team_boxscores,
+                                           drop_cols=ncaab_drop_cols,
+                                           rename_cols=ncaab_col_headers,
+                                           game_id_col='Game_ID', 
+                                           col_headers=ncaab_col_headers)
+        mbb_gamelog = mbb_results_dict['combined_df']
+        away_gamelog = mbb_results_dict['away_df']
+        home_gamelog = mbb_results_dict['home_df']
 
         st.dataframe(mbb_gamelogs)
         st.dataframe(away_gamelogs)
