@@ -95,7 +95,11 @@ if option == 'Research':
         st.write('team boxscores headers')
         st.write(team_boxscores[0])
         mbb_boxscores = pd.DataFrame(team_boxscores)
-        mbb_boxscores = mbb_boxscores.rename(columns = ncaab_col_headers)
+        mbb_boxscores = mbb_boxscores.rename(columns = {col: ncaab_col_headers[col] for \
+                                                        col in ncaab_col_headers if col in \
+                                                        mbb_boxscores.columns},
+                                                        inplace=True                                                        
+                                                        )
 
         st.dataframe(mbb_boxscores)
 
