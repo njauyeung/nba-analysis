@@ -113,7 +113,7 @@ if option == 'Research':
 
                 return df_combined_renamed
                 
-        mbb_boxscores = combine_game_id(mbb_boxscores)
+        mbb_boxscores = combine_game_id(df=mbb_boxscores, game_id_col='Game_ID')
         st.dataframe(mbb_boxscores)
 
         #NCAAB TEAM NAMES
