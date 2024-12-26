@@ -168,7 +168,30 @@ ncaab_col_headers = {'game_id': 'Game_ID',
                      'total_turnovers': 'TOV',
                      'turnover_points': 'TOV_PTS',
                     }
-                     
+
+######################################################################################################
+# NCAAB MBB - CALCULATION - COLUMN HEADERS (SPORTSDATAVERSE)
+######################################################################################################
+
+ncaab_calc_cols = ['FG',
+                   'FGA',
+                   'FG%',
+                   '3PM',
+                   '3PA',
+                   '3P%',
+                   'FT',
+                   'FTA',
+                   'FT%',
+                   'ORB',
+                   'DRB',
+                   'TRB',
+                   'AST',
+                   'ASTL',
+                   'BLK',
+                   'TOV',
+                   'PF',
+                   'PTS'
+                  ]
 
 ######################################################################################################
 # NBA STATISTICS - RENAME DICTIONARY
