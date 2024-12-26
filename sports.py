@@ -105,6 +105,7 @@ if option == 'Research':
                 ncaab_teams = ncaab_teams.to_pandas()
                 mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
                 mbb_teams['Team_ID'] = mbb_teams['Team_ID'].astype(str)
+                mbb_teams_list = mbb_teams['Display_Name'].tolist()
                 st.dataframe(mbb_teams)
 
         with st.expander('NCAAB - Inputs'):
@@ -112,8 +113,8 @@ if option == 'Research':
                 season = st.number_input('Season', value=2025, step=1)
                 
                 #SELECT TEAMS
-                home_team = st.selectbox('Home Team:', mbb_teams.tolist('Display_Name'))
-                away_team = st.selectbox('Away Team:', mbb_teams.tolist('Display_Name'))
+                home_team = st.selectbox('Home Team:', mbb_teams_list)
+                away_team = st.selectbox('Away Team:', mbb_teams_list)
         
         with st.expander('NCAAB Statistics - Team Gamelogs'):    
                 #NCAAB BOX SCORES
