@@ -4,7 +4,7 @@
 
 #BUILDING DATABASE
 db_username = 'analyst_user'
-db_password = '681sRTLc0VripIn73j5qvC5xbZQoo9iM'
+db_password = '6T@TAWRiSUhvdiG'
 db_host = 'dpg-ctm9q523esus739nt8ig-a'
 db_port = '5432'
 db_name = 'analyst'
