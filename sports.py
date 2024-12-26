@@ -34,22 +34,28 @@ with st.sidebar:
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
-#CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
-def execute_query(query: str, params: dict = None):
-        try:
-                with engine.connect() as connection:
-                        #EXECUTE THE QUERY
-                        result = connection.execute(text(query), params or {})
 
-                        #FETCH ALL ROWS
-                        if result.returns_rows:
-                                return result.fetchall()
-
-        except Exception as e:
-                st.write(f'Error executing query: {e}')
-                return None
 
 if option == 'Research':
+        ######################################################################################################
+        # SQL DATABASE - QUERY BUILDING
+        ######################################################################################################
+        
+        #CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
+        def execute_query(query: str, params: dict = None):
+                try:
+                        with engine.connect() as connection:
+                                #EXECUTE THE QUERY
+                                result = connection.execute(text(query), params or {})
+        
+                                #FETCH ALL ROWS
+                                if result.returns_rows:
+                                        return result.fetchall()
+        
+                except Exception as e:
+                        st.write(f'Error executing query: {e}')
+                        return None
+        
         ######################################################################################################
         # STREAMLIT BUTTONS
         ######################################################################################################
@@ -76,7 +82,10 @@ if option == 'Research':
                 #EXECUTE QUERY
                 query_result = execute_query(query)
                 st.write(query_result)
-        
+
+        ######################################################################################################
+        # SPORTS DATAVERSE BUILDING FUNCTION
+        ######################################################################################################        
         
         #SPORTSDATAVERSE TEST BUILDING FUNCTIONS
         st.write(dir(sdv))
@@ -85,7 +94,7 @@ if option == 'Research':
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
         st.write('team boxscores headers')
         st.write(team_boxscores[0])
-        mbb_boxscores = pd.DataFrame(team_boxscores)
+        mbb_boxscores = pd.DataFrame(team_boxscores, columns = ncaab_col_headers)
 
         st.dataframe(mbb_boxscores)
 
