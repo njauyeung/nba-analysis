@@ -8,6 +8,7 @@ import json
 from levers import *
 import numpy as np
 import pandas as pd
+import polars as pl
 from names_props_list import *
 import random
 import re
@@ -92,8 +93,7 @@ if option == 'Research':
         
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
-        st.write(team_boxscores)
-        st.markdown(type(team_boxscores))
+        team_boxscores = team_boxscores.to_pandas()
         mbb_boxscores = team_boxscores.rename(columns=ncaab_col_headers)
 
         st.dataframe(mbb_boxscores)
