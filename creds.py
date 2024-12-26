@@ -4,7 +4,7 @@
 
 #BUILDING DATABASE
 db_username = 'postgres'
-db_password = '6T@TAWRiSUhvdiG'
+db_password = 'aSPEIFRS1357!'
 db_host = 'db.coysujcwzejrqhudorlo.supabase.co'
 db_port = '5432'
 db_name = 'postgres'
