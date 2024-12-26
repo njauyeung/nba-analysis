@@ -99,14 +99,17 @@ if option == 'Research':
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
         team_boxscores = team_boxscores.to_pandas()
         mbb_boxscores = team_boxscores.drop(columns=ncaab_drop_cols).rename(columns=ncaab_col_headers)
-
+        st.dataframe(mbb_box_scores)
+        
         #CLEANING ROWS OF SPORTSDATAVERSE API CALL
         def combine_game_id(df, game_id_col, col_headers):
                 #AGGREGATE THE COLUMNS
                 agg_dict = {value: 'first' for value in col_headers.values()}
                 
                 #TAKE FIRST ROW OF GAME ID COLUMN & COMBINE ROWS - MAKE SURE THE COLUMN IS A STRING TYPE FIRST
-                df_combined = df.groupby(game_id_col, as_index=False).agg(agg_dict).reset_index()
+                df_combined = df.groupby(game_id_col, as_index=False).agg(agg_dict)
+
+                df_away = df
                 st.dataframe(df_combined)
 
                 #RENAME THE OPPONENT COLUMNS ADDING THE OPPONENT PREFIX
