@@ -178,12 +178,9 @@ def redistribute_stats(injury_df,
 
 #SIMuLATION FUNCTION TO SIMULATE THE AVERAGE BOX SCORES BASED ON OFFENSIVE DIAMETRIC EFFICIENCIES
 def scores_simulation(#UPLOAD FILES
-                        injury_report, 
                         avg_stats_def,
                         avg_stats_off,
                         box_scores,                       
-                        playerStats,
-                        players_roster,
                         gamelog,
 
                         #INPUTS
@@ -1095,12 +1092,9 @@ if option == 'Teams Model':
                 
                 #RUNNING THE SCORES SIMULATION FUNCTION AND 
                 scores_simulation_dict = scores_simulation(#UPLOAD FILES
-                                                                injury_report=injury_report, 
                                                                 avg_stats_def=avg_stats_def,
                                                                 avg_stats_off=avg_stats_off,
                                                                 box_scores=box_scores,                       
-                                                                playerStats=playerStats,
-                                                                players_roster=players_roster,
                                                                 gamelog=gamelog,
                         
                                                                 #INPUTS
@@ -1450,12 +1444,9 @@ elif option == 'NBA Player Props':
                         
                 #RUNNING THE SCORES SIMULATION FUNCTION AND 
                 scores_simulation_dict = scores_simulation(#UPLOAD FILES
-                                                                injury_report=injury_report, 
                                                                 avg_stats_def=avg_def,
                                                                 avg_stats_off=avg_off,
                                                                 box_scores=box_scores,                       
-                                                                playerStats=playerStats,
-                                                                players_roster=players_roster,
                                                                 gamelog=gamelog,
                         
                                                                 #INPUTS
