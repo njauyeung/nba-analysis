@@ -99,14 +99,12 @@ if option == 'Research':
                 st.write('Sportsdataverse NBA Directory:')
                 st.write(dir(sdv.nba))
 
-        with st.expander('NCAAB Statistics - MBB Teams'):
-                #NCAAB TEAM NAMES
-                ncaab_teams = sdv.mbb.espn_mbb_teams()
-                ncaab_teams = ncaab_teams.to_pandas()
-                mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
-                mbb_teams['Team_ID'] = mbb_teams['Team_ID'].astype(str)
-                mbb_teams_list = mbb_teams['Display_Name'].tolist()
-                st.dataframe(mbb_teams)
+        #NCAAB TEAM NAMES
+        ncaab_teams = sdv.mbb.espn_mbb_teams()
+        ncaab_teams = ncaab_teams.to_pandas()
+        mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
+        mbb_teams['Team_ID'] = mbb_teams['Team_ID'].astype(str)
+        mbb_teams_list = mbb_teams['Display_Name'].tolist()
 
         with st.expander('NCAAB - Inputs'):
                 #SEASON SELECTION
