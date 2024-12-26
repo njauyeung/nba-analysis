@@ -2,7 +2,7 @@
 import pandas as pd
 import numpy as np
 import streamlit as st
-import date as dt
+import datetime as dt
 from datetime import datetime, timedelta
 from io import BytesIO
 from scipy.stats import zscore
