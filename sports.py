@@ -105,7 +105,7 @@ if option == 'Research':
         ncaab_teams = sdv.mbb.espn_mbb_teams()
         ncaab_teams = ncaab_teams.to_pandas()
         st.write(ncaab_teams)
-        ncaab_teams = ncaab_teams.drop(columns=ncaab_drop_cols).rename(columns=ncaab_col_headers)
+        ncaab_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
         st.write(ncaab_teams)
 
 
