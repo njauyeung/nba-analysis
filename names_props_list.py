@@ -1,3 +1,17 @@
+props = ['TRB',
+         '3PM',
+         'PTS',
+         'AST',
+         'STL',
+         'BLK',
+         'TOV',
+         'STL_BLK',
+         'PTS_AST_TRB',
+         'PTS_AST',
+         'AST_TRB',
+         'PTS_TRB'
+        ]
+
 nba_teams = ['Minnesota Timberwolves',
             'New York Knicks',
             'Orlando Magic',
