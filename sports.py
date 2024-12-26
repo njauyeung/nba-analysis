@@ -230,18 +230,18 @@ def redistribute_stats(injury_df,
 
 #SIMuLATION FUNCTION TO SIMULATE THE AVERAGE BOX SCORES BASED ON OFFENSIVE DIAMETRIC EFFICIENCIES
 def scores_simulation(#UPLOAD FILES
-                        avg_stats_def,
-                        avg_stats_off,
-                        box_scores,                       
-                        gamelog,
+                        avg_stats_def: pd.DataFrame,
+                        avg_stats_off: pd.DataFrame,
+                        box_scores: pd.DataFrame,                       
+                        gamelog: pd.DataFrame,
 
                         #INPUTS
-                        num_simulations,
-                        home_team,
-                        away_team,
+                        num_simulations: int,
+                        home_team: str,
+                        away_team: str,
 
                         #ADDITIONAL LIST INPUTS
-                        nba_team_cd
+                        team_cd: dict = None
                         ):
 
         ######################################################################################################
@@ -249,11 +249,16 @@ def scores_simulation(#UPLOAD FILES
         ######################################################################################################
                                 
         #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
-        home_team_cd = get_key_by_value(nba_team_cd, home_team)
-        away_team_cd = get_key_by_value(nba_team_cd, away_team)
-        
-        home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
-        away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
+        if team_cd:
+                home_team_cd = get_key_by_value(team_cd, home_team)
+                away_team_cd = get_key_by_value(team_cd, away_team)
+                                
+                home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
+                away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
+
+        else:
+                home_team_gamelog = gamelog[gamelog['Tm'] == home_team]
+                away_team_gamelog = gamelog[gamelog['Tm'] == away_team]
 
         #RENAME COLUMNS IN AVERAGE AWAY AND HOME STATS AND GANELOGS
         avg_stats_def.rename(columns=rename_dict, inplace=True)
@@ -1155,7 +1160,7 @@ if option == 'Teams Model':
                                                                 away_team=away_team,
                         
                                                                 #ADDITIONAL LIST INPUTS
-                                                                nba_team_cd=nba_team_cd
+                                                                team_cd=nba_team_cd
                                                                 )
                 
                 #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
@@ -1507,7 +1512,7 @@ elif option == 'NBA Player Props':
                                                                 away_team=away_team,
                         
                                                                 #ADDITIONAL LIST INPUTS
-                                                                nba_team_cd=nba_team_cd
+                                                                team_cd=nba_team_cd
                                                                 )
 
                 #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
