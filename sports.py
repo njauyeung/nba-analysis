@@ -39,15 +39,24 @@ def execute_query(query: str, params: dict = None):
                         result = connection.execute(text(query), params or {})
 
                         #FETCH ALL ROWS
-                        row = result.fetchall()
-                        return rows
+                        if result.returns_rows:
+                                return result.fetchall()
 
         except Exception as e:
                 st.write(f'Error executing query: {e}')
                 return None
 
 if option == 'Research':
+        #TESTING DATABASE
         engine = create_engine(db_url)
+
+        #TEST QUERY
+        query = 'SELECT * FROM test_table;'
+
+        #EXECUTE QUERY
+        query_result = execute_query(query)
+        st.write(query_result)
+        
         
         #SPORTSDATAVERSE TEST BUILDING FUNCTIONS
         st.write(dir(sdv))
