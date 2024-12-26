@@ -102,7 +102,9 @@ if option == 'Research':
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
         team_boxscores = team_boxscores.to_pandas()
         mbb_boxscores = team_boxscores.drop(columns=ncaab_drop_cols).rename(columns=ncaab_col_headers)
-        mbb_boxscores = combine_game_id(df=mbb_boxscores, 
+        mbb_boxscores = combine_game_id(df=team_boxscores,
+                                        drop_cols=ncaab_drop_cols,
+                                        rename_cols=ncaab_col_headers,
                                         game_id_col='Game_ID', 
                                         col_headers=ncaab_col_headers)
         st.dataframe(mbb_boxscores)
