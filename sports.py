@@ -50,8 +50,23 @@ def execute_query(query: str, params: dict = None):
                 return None
 
 if option == 'Research':
+        ######################################################################################################
+        # STREAMLIT BUTTONS
+        ######################################################################################################
+        #INITIALIZE SESSION STATE FOR TRACKING BUTTON CLICKS
+        if 'clicked' not in st.session_stae:
+                st.session_state.clicked = False
+
+        #TREAMLIT BUTTON
         db_test = st.button('Test DB')
+
+        #TOGGLE THE CLICKED BUTTON
         if db_test:
+                #TOGGLE THE CLICKED STATE IN THE SESSION STATE
+                st.session_state.clicked = True
+
+        #IF THE SESSION STATE IS CLICKED IN
+        if st.session_state.clicked:
                 #TESTING DATABASE
                 engine = create_engine(db_url)
         
@@ -68,6 +83,8 @@ if option == 'Research':
         
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
+        st.write('team boxscores headers')
+        st.write(team_boxscores[0])
         mbb_boxscores = pd.DataFrame(team_boxscores)
 
         st.dataframe(mbb_boxscores)
