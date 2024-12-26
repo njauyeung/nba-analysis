@@ -87,7 +87,23 @@ nba_team_cd = {'MIN':'Minnesota Timberwolves',
 roster_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
 
 ######################################################################################################
-# NCAAB TEAMS - DATA - COLUMN HEADERS (SPORTSDATAVERSE)
+# NCAAB MBB - TEAMS - COLUMN HEADERS (SPORTSDATAVERSE)
+######################################################################################################
+
+ncaab_teams_drop_cols = ['team_uid',
+                         'team_slug',
+                         'team_short_display_name',
+                         'team_name',
+                         'team_nickname',
+                         'team_color',
+                         'team_alternate_color',
+                         'team_is_active',
+                         'team_is_all_star',
+                         'team_logos'
+                        ]
+
+######################################################################################################
+# NCAAB MBB - BOX SCORE DATA - COLUMN HEADERS (SPORTSDATAVERSE)
 ######################################################################################################
 
 ncaab_drop_cols = ['season_type',
