@@ -106,9 +106,9 @@ if option == 'Research':
                                            rename_cols=ncaab_col_headers,
                                            game_id_col='Game_ID', 
                                            col_headers=ncaab_col_headers)
-        mbb_gamelog = mbb_results_dict['combined_df']
-        away_gamelog = mbb_results_dict['away_df']
-        home_gamelog = mbb_results_dict['home_df']
+        mbb_gamelogs = mbb_results_dict['combined_df']
+        away_gamelogs = mbb_results_dict['away_df']
+        home_gamelogs = mbb_results_dict['home_df']
 
         st.dataframe(mbb_gamelogs)
         st.dataframe(away_gamelogs)
