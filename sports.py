@@ -97,6 +97,12 @@ if option == 'Research':
 
         st.write('Sportsdataverse NBA Directory:')
         st.write(dir(sdv.nba))
+
+        #NCAAB TEAM NAMES
+        ncaab_teams = sdv.mbb.espn_mbb_teams()
+        ncaab_teams = ncaab_teams.to_pandas()
+        mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
+        st.dataframe(mbb_teams)
         
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
@@ -110,10 +116,8 @@ if option == 'Research':
         mbb_gamelogs = mbb_results_dict['combined_df']
         away_gamelogs = mbb_results_dict['away_df']
         home_gamelogs = mbb_results_dict['home_df']
-
+        st.write('MBB - Gamelogs:')
         st.dataframe(mbb_gamelogs)
-        st.dataframe(away_gamelogs)
-        st.dataframe(home_gamelogs)
 
         #BOX SCORES DATAFRAME
         mbb_boxscores = mbb_gamelogs[[#GAME ID AND GAME DATE
@@ -130,22 +134,22 @@ if option == 'Research':
                                       'Opp_Home_Away',
                                       'Opp_PTS'        
                                         ]].copy()
+        st.write('MBB - Boxscores')
         st.dataframe(mbb_boxscores)
         
-        #CALCULATING TEAM AVERAGES
+        #CALCULATING TEAM AVERAGES - HOME & AWAY
         avg_away = away_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+        avg_away = pd.merge(mbb_teams, avg_away, how='left', left_on='Team_ID', right_on='Team_ID')
+        
         avg_home = home_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+        avg_home = pd.merge(mbb_teams, avg_home, how='left', left_on='Team_ID', right_on='Team_ID')
 
+        st.write('MBB - Avg Away')
         st.dataframe(avg_away)
+
+        st.write('MBB - Avg Home')
         st.dataframe(avg_home)
         
-
-        #NCAAB TEAM NAMES
-        ncaab_teams = sdv.mbb.espn_mbb_teams()
-        ncaab_teams = ncaab_teams.to_pandas()
-        mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
-        st.dataframe(mbb_teams)
-
 
 
 ######################################################################################################
