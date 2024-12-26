@@ -101,11 +101,13 @@ if option == 'Research':
         mbb_boxscores = team_boxscores.drop(columns=ncaab_drop_cols).rename(columns=ncaab_col_headers)
 
         #CLEANING ROWS OF SPORTSDATAVERSE API CALL
-        def combine_game_id(df, game_id_col):
+        def combine_game_id(df, game_id_col, col_headers):
+                #AGGREGATE THE COLUMNS
+                agg_dict = {value: 'first' for value in col_headers.values()}
+                
                 #TAKE FIRST ROW OF GAME ID COLUMN & COMBINE ROWS - MAKE SURE THE COLUMN IS A STRING TYPE FIRST
-                df_combined = df.groupby(game_id_col).agg(lambda x: x.iloc[0] if x.name == game_id_col else ' '.join(x.astype(str)))
-
-                st.dataframe(df_combined)
+                df_combined = df.groupby(game_id_col).agg(agg_dict).reset_index()
+                
                 #DROP DUPLICATE COLUMNS
                 df_combined = df_combined.drop_duplicates(subset=game_id_col)
 
