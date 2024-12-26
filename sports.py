@@ -94,6 +94,9 @@ if option == 'Research':
 
         st.write('Sportsdataverse MBB Directory:')
         st.write(dir(sdv.mbb))
+
+        st.write('Sportsdataverse NBA Directory:')
+        st.write(dir(sdv.nba))
         
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
