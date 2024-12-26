@@ -102,7 +102,7 @@ if option == 'Research':
         st.dataframe(mbb_boxscores)
 
         #NCAAB TEAM NAMES
-        ncaab_teams = sdv.mbb.mbb_teams()
+        ncaab_teams = sdv.mbb.espn_mbb_teams()
         st.write(ncaab_teams)
 
 
