@@ -99,6 +99,21 @@ if option == 'Research':
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
         team_boxscores = team_boxscores.to_pandas()
         mbb_boxscores = team_boxscores.drop(columns=ncaab_drop_cols).rename(columns=ncaab_col_headers)
+
+        #CLEANING ROWS OF SPORTSDATAVERSE API CALL
+        def combine_game_id(df, game_id_col):
+                #TAKE FIRST ROW OF GAME ID COLUMN & COMBINE ROWS
+                df_combined = df.groupby(game_id_col).agg(lambda x: x.iloc[0] if x.name == game_id_col else ' '.join(x))
+
+                #DROP DUPLICATE COLUMNS
+                df_combined = df_combined.drop_duplicates(subset=game_id_col)
+
+                #RENAME THE OPPONENT COLUMNS ADDING THE OPPONENT PREFIX
+                df_combined_renamed = df_combined.rename(columns=lambda col: f'Opp_{col}' if col != game_id_col else col)
+
+                return df_combined_renamed
+                
+        mbb_boxscores = combine_game_id(mbb_boxscores)
         st.dataframe(mbb_boxscores)
 
         #NCAAB TEAM NAMES
