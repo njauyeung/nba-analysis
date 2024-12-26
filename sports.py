@@ -113,8 +113,8 @@ if option == 'Research':
                 season = st.number_input('Season', value=2025, step=1)
                 
                 #SELECT TEAMS
-                home_team = st.selectbox('Home Team:', mbb_teams_list)
-                away_team = st.selectbox('Away Team:', mbb_teams_list)
+                home_team = st.selectbox('Home Team:', mbb_teams_list, index='Duke Blue Devils')
+                away_team = st.selectbox('Away Team:', mbb_teams_list, index='Ohio State Buckeyes')
         
         with st.expander('NCAAB Statistics - Team Gamelogs'):    
                 #NCAAB BOX SCORES
