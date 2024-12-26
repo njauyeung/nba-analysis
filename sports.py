@@ -99,7 +99,7 @@ if option == 'Research':
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
         team_boxscores = team_boxscores.to_pandas()
         mbb_boxscores = team_boxscores.drop(columns=ncaab_drop_cols).rename(columns=ncaab_col_headers)
-        st.dataframe(mbb_box_scores)
+        st.dataframe(mbb_boxscores)
         
         #CLEANING ROWS OF SPORTSDATAVERSE API CALL
         def combine_game_id(df, game_id_col, col_headers):
