@@ -131,10 +131,10 @@ ncaab_drop_cols = ['season_type',
                    'opponent_team_display_name',
                    'opponent_team_logo',
                    'opponent_team_score',
+                   'season',
                   ]
 
 ncaab_col_headers = {'game_id': 'Game_ID',
-                     'season': 'Season',
                      'game_date': 'Game_Date',
                      'team_id': 'Team_ID',
                      'team_abbreviation': 'Team_Abbreviation',
