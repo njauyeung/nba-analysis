@@ -97,6 +97,10 @@ if option == 'Research':
         mbb_boxscores = team_boxscores.drop(columns=ncaab_drop_cols).rename(columns=ncaab_col_headers)
         st.dataframe(mbb_boxscores)
 
+        #NCAAB TEAM NAMES
+        ncaab_teams = sdv.mbb.mbb_teams()
+        st.write(ncaab_teams)
+
 
 
 ######################################################################################################
