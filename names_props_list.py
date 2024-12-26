@@ -17,7 +17,7 @@ props = ['TRB',
         ]
 
 ######################################################################################################
-# NBA TEAMS
+# NBA - TEAMS
 ######################################################################################################
 
 nba_teams = ['Minnesota Timberwolves',
@@ -85,6 +85,71 @@ nba_team_cd = {'MIN':'Minnesota Timberwolves',
               }
 
 roster_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
+
+######################################################################################################
+# NCAAB TEAMS - DATA - COLUMN HEADERS
+######################################################################################################
+
+ncaab_col_headers = ['game_id',
+                     'season',
+                     'season_type',
+                     'game_date',
+                     'game_date_time',
+                     'team_id',
+                     'team_uid',
+                     'team_slug',
+                     'team_location',
+                     'team_name',
+                     'team_abbreviation',
+                     'team_display_name',
+                     'team_short_display_name',
+                     'team_color',
+                     'team_alternate_color',
+                     'team_logo',
+                     'team_home_away',
+                     'team_score',
+                     'team_winner',
+                     'team_assists',
+                     'team_blocks',
+                     'team_drb',
+                     'team_fast_break_points',
+                     'team_fg%',
+                     'team_fg',
+                     'team_fga',
+                     'team_flagrant_fouls',
+                     'team_fouls',
+                     'team_ft%',
+                     'team_ft',
+                     'team_fta',
+                     'team_largest_lead',
+                     'team_orb',
+                     'team_pts_in_paint',
+                     'team_stl',
+                     'team_tov',
+                     'team_technical_fouls',
+                     'team_3p%',
+                     'team_3pm',
+                     'team_3pa',
+                     'team_trb',
+                     'team_technical_fouls',
+                     'team_total_tov',
+                     'team_total_tov_pts',
+                     'tov',
+                     'tov_pts',
+                     'opp_id',
+                     'opp_uiud',
+                     'opp_slug',
+                     'opp_location',
+                     'opp_name',
+                     'opp_abbreviation',
+                     'opp_display_name',
+                     'opp_short_display_name',
+                     'opp_color',
+                     'opp_alternate_color',
+                     'opp_logo',
+                     'opp_score'
+                    ]
+                     
 
 ######################################################################################################
 # STATISTICS - RENAME DICTIONARY
@@ -198,7 +263,7 @@ player_stats_columns = ['MP',
                         ]
 
 ######################################################################################################
-# PLAYER NAMES - RENAME DICTIONARY
+# NBA PLAYER NAMES - RENAME DICTIONARY
 ######################################################################################################
 
 names_replacement_dict = {'Vlatko ?an?ar': 'Vlatko Cancar',
