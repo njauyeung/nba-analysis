@@ -10,7 +10,7 @@ import pandas as pd
 from props import *
 import random
 import re
-from replacement_names import *
+from names import *
 import requests
 from scipy.stats import zscore
 import sportsdataverse as sdv
