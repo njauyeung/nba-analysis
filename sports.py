@@ -105,6 +105,7 @@ if option == 'Research':
                 #TAKE FIRST ROW OF GAME ID COLUMN & COMBINE ROWS - MAKE SURE THE COLUMN IS A STRING TYPE FIRST
                 df_combined = df.groupby(game_id_col).agg(lambda x: x.iloc[0] if x.name == game_id_col else ' '.join(x.astype(str)))
 
+                st.dataframe(df_combined)
                 #DROP DUPLICATE COLUMNS
                 df_combined = df_combined.drop_duplicates(subset=game_id_col)
 
