@@ -6,7 +6,6 @@ from basic_functions import *
 from io import BytesIO
 import json
 from levers import *
-from nba_teams import *
 import numpy as np
 import pandas as pd
 from names_props_list import *
@@ -33,7 +32,25 @@ with st.sidebar:
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
+#CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
+def execute_query(query: str, params: dict = None):
+        try:
+                with engine.connect() as connection:
+                        #EXECUTE THE QUERY
+                        result = connection.execute(text(query), params or {})
+
+                        #FETCH ALL ROWS
+                        row = result.fetchall()
+                        return rows
+
+        except Exception as e:
+                st.write(f'Error executing query: {e}')
+                return None
+
 if option == 'Research':
+        engine = create_engine(db_url)
+        
+        #SPORTSDATAVERSE TEST BUILDING FUNCTIONS
         st.write(dir(sdv))
         
         #NCAAB BOX SCORES
