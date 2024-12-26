@@ -11,7 +11,6 @@ import pandas as pd
 from names_props_list import *
 import random
 import re
-from names import *
 import requests
 from scipy.stats import zscore
 import sportsdataverse as sdv
