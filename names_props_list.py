@@ -125,6 +125,12 @@ ncaab_drop_cols = ['season_type',
                    'opponent_team_short_display_name',
                    'opponent_team_color',
                    'opponent_team_alternate_color',
+                   'opp_team_id',
+                   'opponent_team_id'
+                   'opponent_team_abbreviation'
+                   'opponent_team_display_name'
+                   'opponent_team_logo'
+                   'opponent_team_score'
                   ]
 
 ncaab_col_headers = {'game_id': 'Game_ID',
@@ -161,11 +167,6 @@ ncaab_col_headers = {'game_id': 'Game_ID',
                      'total_technical_fouls': 'Team_Total_Technical_Fouls',
                      'total_turnovers': 'Team_Total_TOV',
                      'turnover_points': 'Team_Total_TOV_PTS',
-                     'opponent_team_id': 'Opp_ID',
-                     'opponent_team_abbreviation': 'Opp_Abbreviation',
-                     'opponent_team_display_name': 'Opp_Display_Name',
-                     'opponent_team_logo': 'Opp_Logo',
-                     'opponent_team_score': 'Opp_Score'
                     }
                      
 
