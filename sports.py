@@ -50,15 +50,17 @@ def execute_query(query: str, params: dict = None):
                 return None
 
 if option == 'Research':
-        #TESTING DATABASE
-        engine = create_engine(db_url)
-
-        #TEST QUERY
-        query = 'SELECT * FROM test_table;'
-
-        #EXECUTE QUERY
-        query_result = execute_query(query)
-        st.write(query_result)
+        db_test = st.button('Test DB')
+        if db_test:
+                #TESTING DATABASE
+                engine = create_engine(db_url)
+        
+                #TEST QUERY
+                query = 'SELECT * FROM test_table;'
+        
+                #EXECUTE QUERY
+                query_result = execute_query(query)
+                st.write(query_result)
         
         
         #SPORTSDATAVERSE TEST BUILDING FUNCTIONS
