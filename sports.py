@@ -92,12 +92,7 @@ if option == 'Research':
         
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
-        st.write(team_boxscores)
-        st.write(type(team_boxscores))
-        st.write('team boxscores headers')
-        st.write(team_boxscores[0])
-        mbb_boxscores = pd.DataFrame(team_boxscores)
-        mbb_boxscores = mbb_boxscores.rename(columns = ncaab_col_headers)
+        mbb_boxscores = team_boxscores.rename(columns=ncaab_col_headers)
 
         st.dataframe(mbb_boxscores)
 
