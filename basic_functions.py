@@ -382,7 +382,14 @@ def map_league_avg_stats(results):
 ######################################################################################################
 
 #CLEANING ROWS OF SPORTSDATAVERSE API CALL
-def combine_game_id(df, game_id_col, col_headers):
+def combine_game_id(df,
+                    drop_cols,
+                    rename_cols,
+                    game_id_col, 
+                    col_headers):
+        #DROP & RENAME COLUMN HEADERS
+        df = df.drop(columns=drop_cols).rename(columns=rename_cols)
+        
         #AGGREGATE THE COLUMNS
         agg_team_dict = {value: 'first' for value in col_headers.values()}
         agg_opp_dict = {value: 'last' for value in col_headers.values()}
