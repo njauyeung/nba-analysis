@@ -102,6 +102,7 @@ if option == 'Research':
         ncaab_teams = sdv.mbb.espn_mbb_teams()
         ncaab_teams = ncaab_teams.to_pandas()
         mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
+        mbb_teams['Team_ID'] = mbb_teams['Team_ID'].astype(str)
         st.dataframe(mbb_teams)
         
         #NCAAB BOX SCORES
@@ -139,9 +140,11 @@ if option == 'Research':
         
         #CALCULATING TEAM AVERAGES - HOME & AWAY
         avg_away = away_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+        avg_away['Team_ID'] = avg_away['Team_ID'].astype(str)
         avg_away = pd.merge(mbb_teams, avg_away, how='left', left_on='Team_ID', right_on='Team_ID')
         
         avg_home = home_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+        avg_home['Team_ID'] = avg_home['Team_ID'].astype(str)
         avg_home = pd.merge(mbb_teams, avg_home, how='left', left_on='Team_ID', right_on='Team_ID')
 
         st.write('MBB - Avg Away')
