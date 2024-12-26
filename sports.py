@@ -7,7 +7,7 @@ from levers import *
 from nba_teams import *
 import numpy as np
 import pandas as pd
-from props import *
+from names_props_list import *
 import random
 import re
 from names import *
