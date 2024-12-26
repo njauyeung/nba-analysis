@@ -33,6 +33,15 @@ with st.sidebar:
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
+if option == 'Research':
+        st.write(dir(sdv))
+        
+        #NCAAB BOX SCORES
+        team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
+        mbb_boxscores = pd.DataFrame(team_boxscores)
+
+        st.dataframe(mbb_boxscores)
+
 ######################################################################################################
 #DEFINED FUNCTIONS
 ######################################################################################################
@@ -686,14 +695,6 @@ def player_prop_calculation(playerStats_df,
 ######################################################################################################
 
 if option == 'Research':
-        st.write(dir(sdv))
-        
-        #NCAAB BOX SCORES
-        team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
-        mbb_boxscores = pd.DataFrame(team_boxscores)
-
-        st.dataframe(mbb_boxscores)
-        
         #UPLOADING FILES
         with st.expander('Upload Files'):
                 upload_format = st.toggle(label='Upload Individual .CSV')
