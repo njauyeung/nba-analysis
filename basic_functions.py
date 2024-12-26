@@ -399,10 +399,10 @@ def combine_game_id(df,
         df_opp = df.groupby(game_id_col, as_index=False).agg(agg_opp_dict)
 
         #AWAY - RENAME THE AWAY COLUMN
-        df_opp = df_opp.rename(columns=lambda col: f'Opp_{col}' if col != game_id_col else col)
+        df_opp_renamed = df_opp.rename(columns=lambda col: f'Opp_{col}' if col != game_id_col else col)
 
         #COMBINE THE TEAM & AWAY DATAFRAMES
-        df_combined = pd.merge(df_team, df_opp, on=game_id_col)
+        df_combined = pd.merge(df_team, df_opp_renamed, on=game_id_col)
 
         #DROP DUPLICATES IF ANY
         df_combined = df_combined.drop_duplicates(subset=game_id_col)
