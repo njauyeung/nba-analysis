@@ -99,7 +99,7 @@ ncaab_teams_drop_cols = ['team_uid',
                          'team_alternate_color',
                          'team_is_active',
                          'team_is_all_star',
-                         'team_logos'
+                         'team_logos',
                          'team_location'
                         ]
 
