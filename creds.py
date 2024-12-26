@@ -10,4 +10,4 @@ db_port = '5432'
 db_name = 'postgres'
 
 #DATABASE STRING
-db_url = f'postgresql://{db_username}:{db_password}@{db_host}:{db_port}/{db_name}'
+db_url = f'postgresql://{db_username}:{db_password}@{db_host}:{db_port}/{db_name}?sslmode=require'
