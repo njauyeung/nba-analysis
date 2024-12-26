@@ -112,7 +112,7 @@ if option == 'Research':
                 df_combined = df_combined.drop_duplicates(subset=game_id_col)
 
                 #RENAME THE OPPONENT COLUMNS ADDING THE OPPONENT PREFIX
-                df_combined_renamed = df_combined.rename(columns=lambda col: f'Opp_{col}' if col != game_id_col else col)
+                df_combined_renamed = df_combined.rename(columns=lambda col: f'Opp_{col}')
 
                 return df_combined_renamed
                 
