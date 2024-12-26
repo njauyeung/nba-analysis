@@ -54,7 +54,7 @@ if option == 'Research':
         # STREAMLIT BUTTONS
         ######################################################################################################
         #INITIALIZE SESSION STATE FOR TRACKING BUTTON CLICKS
-        if 'clicked' not in st.session_stae:
+        if 'clicked' not in st.session_state:
                 st.session_state.clicked = False
 
         #TREAMLIT BUTTON
