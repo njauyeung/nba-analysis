@@ -133,10 +133,11 @@ if option == 'Research':
         st.dataframe(mbb_boxscores)
         
         #CALCULATING TEAM AVERAGES
-        away_df = away_gamelogs.groupby('Team_ID')[stat_columns].median().reset_index()
-        home_df = home_gamelogs.groupby('Team_ID')[stat_columns].median().reset_index()
+        avg_away = away_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+        avg_home = home_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
 
-
+        st.dataframe(avg_away)
+        st.dataframe(avg_home)
         
 
         #NCAAB TEAM NAMES
