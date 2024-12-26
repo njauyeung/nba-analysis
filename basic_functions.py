@@ -95,3 +95,64 @@ def upload_file(file_data):
         
         else:
                 return None
+
+######################################################################################################
+
+#CALCULATING GAME DENSITY FACTOR
+def calculate_game_density_factor(df):
+        game_density_factors = []
+
+        #ITERATE OVER ROW AND CALCULATE THE GAME DENSITY FACTOR
+        for index, row in df.iterrows():
+                current_date = row['GameDate']
+
+                #GET THE DATES OF GAMES WITHIN 7 DAYS FROM CURRENT DATE
+                games_in_past_week = df[(df['GameDate'] <= current_date) & (df['GameDate'] > current_date - timedelta(days=7))]
+
+                #CALCULATE THE GAME DENSITY FACTOR
+                game_density_factor = len(games_in_past_week) / 7
+                game_density_factors.append(game_density_factor)
+
+        #ADD GAME DENSITY FACTOR COLUMN TO DATAFRAME
+        df['Game_Density_Factor'] = game_density_factors
+
+        return df
+
+######################################################################################################
+
+def calculate_zscores(df, columns):
+    #APPLY ZSCORES TO SPECIFIC COLUMNS
+    df[columns] = df[columns].apply(zscore)
+    
+    #FILTER OUT OUTLIERS
+    df = df[(df[columns].abs() < 3).all(axis=1)]
+    return df
+        
+######################################################################################################
+
+#STANDARD DEVIATION OF GAMELOGS
+def calculate_std_deviation(team_df, stat_column):
+        std_dev = team_df[stat_column].std(ddof=0)
+        return std_dev
+
+######################################################################################################
+
+#STANDARD DEVIATION FOR MuLTIPLE STATS
+def calculate_all_std_deviations(team_df, stat_column, prefix, exclude_cols = None):
+        std_devs = {}
+
+        if exclude_cols is None:
+                exclude_cols = set()
+
+        #LOOP THROUGH COLUMNS
+        for stat in team_df.columns:
+                if stat in exclude_cols:
+                        continue
+
+                try:
+                        stat_name = f'{prefix}_std_dev_{stat}'
+                        std_devs[stat_name] = calculate_std_deviation(team_df, stat)
+                except:
+                        pass
+        
+        return std_devs
