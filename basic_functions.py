@@ -407,4 +407,10 @@ def combine_game_id(df,
         #DROP DUPLICATES IF ANY
         df_combined = df_combined.drop_duplicates(subset=game_id_col)
 
-        return df_combined
+        #RETURN DICTIONARY
+        results = {'away_df': df_team,
+                   'home_df': df_opp,
+                   'combined_df': df_combined
+                  }
+                            
+        return results
