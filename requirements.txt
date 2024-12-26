@@ -1,5 +1,6 @@
 numpy
 pandas
+polars
 psycopg2-binary
 requests
 scipy
