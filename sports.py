@@ -89,7 +89,11 @@ if option == 'Research':
         ######################################################################################################        
         
         #SPORTSDATAVERSE TEST BUILDING FUNCTIONS
+        st.write('Sportsdataverse Directory:')
         st.write(dir(sdv))
+
+        st.write('Sportsdataverse MBB Directory:')
+        st.write(dir(sdv.mbb))
         
         #NCAAB BOX SCORES
         team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=2025)
@@ -98,7 +102,7 @@ if option == 'Research':
         st.dataframe(mbb_boxscores)
 
         #NCAAB TEAM NAMES
-        ncaab_teams = sdv.mbb_teams()
+        ncaab_teams = sdv.mbb.mbb_teams()
         st.write(ncaab_teams)
 
 
