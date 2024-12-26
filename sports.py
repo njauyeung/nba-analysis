@@ -106,6 +106,7 @@ if option == 'Research':
                                            rename_cols=ncaab_col_headers,
                                            game_id_col='Game_ID', 
                                            col_headers=ncaab_col_headers)
+        
         mbb_gamelogs = mbb_results_dict['combined_df']
         away_gamelogs = mbb_results_dict['away_df']
         home_gamelogs = mbb_results_dict['home_df']
@@ -114,11 +115,35 @@ if option == 'Research':
         st.dataframe(away_gamelogs)
         st.dataframe(home_gamelogs)
 
+        #BOX SCORES DATAFRAME
+        mbb_boxscores = mbb_gamelogs[[#GAME ID AND GAME DATE
+                                      'Game_ID', 
+                                      'Game_Date',
+
+                                      #AWAY GAMELOG COLUMNS
+                                      'Display_Name', 
+                                      'Home_Away', 
+                                      'PTS',
+
+                                      #HOME GAMELOG COLUMNS
+                                      'Opp_Display_Name',
+                                      'Opp_Home_Away',
+                                      'Opp_PTS'        
+                                        ]].copy()
+        st.dataframe(mbb_boxscores)
+        
+        #CALCULATING TEAM AVERAGES
+        away_df = away_gamelogs.groupby('Team_ID')[stat_columns].median().reset_index()
+        home_df = home_gamelogs.groupby('Team_ID')[stat_columns].median().reset_index()
+
+
+        
+
         #NCAAB TEAM NAMES
         ncaab_teams = sdv.mbb.espn_mbb_teams()
         ncaab_teams = ncaab_teams.to_pandas()
-        ncaab_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
-        st.dataframe(ncaab_teams)
+        mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
+        st.dataframe(mbb_teams)
 
 
 
