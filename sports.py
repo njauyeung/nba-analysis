@@ -107,9 +107,6 @@ if option == 'Research':
                 
                 #TAKE FIRST ROW OF GAME ID COLUMN & COMBINE ROWS - MAKE SURE THE COLUMN IS A STRING TYPE FIRST
                 df_combined = df.groupby(game_id_col, as_index=False).agg(agg_dict).reset_index()
-                
-                #DROP DUPLICATE COLUMNS
-                df_combined = df_combined.drop_duplicates(subset=game_id_col)
 
                 #RENAME THE OPPONENT COLUMNS ADDING THE OPPONENT PREFIX
                 df_combined_renamed = df_combined.rename(columns=lambda col: f'Opp_{col}' if col != game_id_col else col)
