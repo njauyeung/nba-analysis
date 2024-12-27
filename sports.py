@@ -179,9 +179,9 @@ if option == 'Research':
                 avg_away_def['Team_ID'] = avg_away_def['Team_ID'].astype(str)
                 avg_away_def = pd.merge(mbb_teams, avg_away_def, how='left', left_on='Team_ID', right_on='Team_ID')
 
-                avg_home_def = df_home_def.groupby('Opp_Team_ID')[ncaab_calc_cols].median().reset_index()
-                avg_home_def['Opp_Team_ID'] = avg_home_def['Opp_Team_ID'].astype(str)
-                avg_home_def = pd.merge(mbb_teams, avg_home_def, how='left', left_on='Team_ID', right_on='Opp_Team_ID')
+                avg_home_def = df_home_def.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_home_def['Team_ID'] = avg_home_def['Team_ID'].astype(str)
+                avg_home_def = pd.merge(mbb_teams, avg_home_def, how='left', left_on='Team_ID', right_on='Team_ID')
 
 
                 st.write('MBB - Avg Away Defense:')
