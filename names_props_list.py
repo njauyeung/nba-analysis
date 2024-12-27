@@ -193,9 +193,8 @@ ncaab_calc_cols = ['FG',
                    'PTS'
                   ]
 
-ncaab_off_def_rename_dict = {
-                             'Opp_Team_ID': 'Team_ID',
-                             'Opp_Home_Away': 'Home_Away',
+df_away_def_columns = {
+
                              'Opp_FG': 'FG',
                              'Opp_FGA': 'FGA',
                              'Opp_FG%': 'FG',
@@ -215,7 +214,12 @@ ncaab_off_def_rename_dict = {
                              'Opp_PF': 'PF',
                              'Opp_PTS': 'PTS',
                              }
-         
+
+df_home_def_columns = {
+                             'Opp_Team_ID': 'Team_ID',
+                             'Opp_Home_Away': 'Home_Away',
+                             }       
+
 ######################################################################################################
 # NBA STATISTICS - RENAME DICTIONARY
 ######################################################################################################
