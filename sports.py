@@ -358,8 +358,12 @@ def scores_simulation(#UPLOAD FILES
         ######################################################################################################
 
         #PER POSSESSION STATISTICS
-        avg_stats_off_adj = per_possession_stats(avg_stats_off)
-        avg_stats_def_adj = per_possession_stats(avg_stats_def)  
+        avg_away_off_adj = per_possession_stats(avg_away_off)
+        avg_away_def_adj = per_possession_stats(avg_away_def)   
+
+        avg_home_off_adj = per_possession_stats(avg_home_off)                                
+        avg_home_def_adj = per_possession_stats(avg_home_def)  
+                              
         home_team_gamelog_adj = per_possession_stats(home_team_gamelog)
         away_team_gamelog_adj = per_possession_stats(away_team_gamelog)      
 
