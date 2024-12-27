@@ -109,9 +109,17 @@ if option == 'Research':
         st.write('NBA Teams')
         st.dataframe(nba_teams)
 
+        with st.expander('NBA - Inputs'):
+                #SEASON SELECTION
+                season = st.number_input('Season', value=2025, step=1)
+                
+                #NCAAB SELECT TEAMS
+                nba_home_team = st.selectbox('NBA Home Team:', nba_teams_list)
+                nba_away_team = st.selectbox('NBA Away Team:', nba_teams_list, index=1)
+        
         with st.expander('NBA Statistics'):
                 #NBA BOX SCORES
-                nba_team_boxscores = sdv.nba.load_nba_team_boxscore()
+                nba_team_boxscores = sdv.nba.load_nba_team_boxscore(seasons=season)
                 nba_team_boxscores = nba_team_boxscores.to_pandas()
                 st.write('NBA Boxscores:')
                 st.dataframe(nba_team_boxscores)
@@ -140,9 +148,9 @@ if option == 'Research':
                 #SEASON SELECTION
                 season = st.number_input('Season', value=2025, step=1)
                 
-                #SELECT TEAMS
-                home_team = st.selectbox('Home Team:', mbb_teams_list)
-                away_team = st.selectbox('Away Team:', mbb_teams_list, index=1)
+                #NCAAB SELECT TEAMS
+                ncaab_home_team = st.selectbox('NCAAB Home Team:', mbb_teams_list)
+                ncaab_away_team = st.selectbox('NCAAB Away Team:', mbb_teams_list, index=1)
                 
         with st.expander('NCAAB Statistics'):    
                 #NCAAB BOX SCORES
