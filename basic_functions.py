@@ -5,7 +5,7 @@ import streamlit as st
 import datetime as dt
 from datetime import datetime, timedelta
 from io import BytesIO
-from name_props import *
+from name_props_list import *
 from scipy.stats import zscore
 import sportsdataverse as sdv
 import zipfile
