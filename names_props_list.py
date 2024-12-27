@@ -198,7 +198,7 @@ ncaab_off_def_rename_dict = {
                              'Opp_Home_Away': 'Home_Away',
                              'Opp_FG': 'FG',
                              'Opp_FGA': 'FGA',
-                             'Opp_FG%': 'FG',
+                             'Opp_FG%': 'FG%',
                              'Opp_3PM': '3PM',
                              'Opp_3PA': '3PA',
                              'Opp_3P%': '3P%',
