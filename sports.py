@@ -99,15 +99,15 @@ if option == 'Research':
                 st.write(dir(sdv.nba))
 
 
+        #NCAAB OR NBA SELECTION
+        nba_ncaab = st.toggle('NBA or NCAAB')
+
         with st.expander('Player Statistics'):
                 #NBA PLAYER STATS
                 nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
                 nba_player_stats = nba_player_stats.to_pandas()
                 st.write('NBA Player Stats:')
                 st.dataframe(nba_player_stats)
-
-        #NCAAB OR NBA SELECTION
-        nba_ncaab = st.toggle('NBA or NCAAB')
         
         with st.expander('Inputs'):
                 #SEASON SELECTION
