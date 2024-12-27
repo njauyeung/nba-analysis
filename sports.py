@@ -167,17 +167,18 @@ if option == 'Research':
                 #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
                 #DEFENSIVE STATISTICS
                 df_away_def = mbb_gamelogs[['Team_ID'] + ['Home_Away'] + ['Opp_' + col for col in ncaab_calc_cols]]
-                df_away_def_columns = []
+                df_away_def_columns = {}
                 for col in df_away_def.columns:
                         if col in ncaab_off_def_rename_dict:
-                                df_away_def_columns.append(ncaab_off_def_rename_dict[col])
+                                df_away_def_columns[col] = ncaab_off_def_rename_dict[col]
                         else:
-                                df_away_def_columns.append(col)
-                df_away_def.columns = df_away_def_columns
+                                df_away_def_columns[col] = col
+                                
+                df_away_def.columns = [df_away_def_columns[col] for col in df_away_def.columns]
                 st.dataframe(df_away_def)
                 
                 df_home_def = mbb_gamelogs[['Opp_Team_ID'] + ['Opp_Home_Away'] + ncaab_calc_cols]
-                df_home_def_columns = []
+                df_home_def_columns = {}
                 for col in df_home_def.columns:
                         if col in ncaab_off_def_rename_dict:
                                 df_home_def.rename(columns={col: ncaab_off_def_rename_dict[col]}, inplace=True)
