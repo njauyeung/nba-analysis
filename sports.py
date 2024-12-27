@@ -112,7 +112,7 @@ if option == 'Research':
                         
                 elif league_selection == 'nba':
                         teams = sdv.nba.espn_nba_teams()
-                        team_gamelogs = sdb.nba.load_nba_team_boxscore(seasons=season)
+                        team_gamelogs = sdv.nba.load_nba_team_boxscore(seasons=season)
                         
                 ######################################################################################################
                 #TEAM NAMES - LIST
@@ -128,7 +128,7 @@ if option == 'Research':
                 ######################################################################################################
                 
                 team_gamelogs = team_gamelogs.to_pandas()
-                team_gamelogs_results = combine_game_id(df=team_boxscores,
+                team_gamelogs_results = combine_game_id(df=team_gamelogs,
                                                         drop_cols=bb_drop_cols,
                                                         rename_cols=bb_col_headers,
                                                         game_id_col='Game_ID',
