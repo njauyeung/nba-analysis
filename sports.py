@@ -140,8 +140,8 @@ if option == 'Research':
                 st.dataframe(player_stats)
 
                 #NCAAB PLAYER STATS
-                player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season)
-                st.dataframe(player_stats)
+                #player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season)
+                #st.dataframe(player_stats)
 
 
 ######################################################################################################
