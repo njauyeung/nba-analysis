@@ -86,50 +86,114 @@ if option == 'Research':
         ######################################################################################################
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################        
-        
-        #SPORTSDATAVERSE TEST BUILDING FUNCTIONS
-        with st.expander('Sportsdataverse Directory'):
-                st.write('Sportsdataverse Directory:')
-                st.write(dir(sdv))
-        
-                st.write('Sportsdataverse MBB Directory:')
-                st.write(dir(sdv.mbb))
-        
-                st.write('Sportsdataverse NBA Directory:')
-                st.write(dir(sdv.nba))
 
-        with st.expander('Inputs'):
-                #NCAAB OR NBA SELECTION
-                nba_ncaab = st.toggle('NBA or NCAAB')
-                
-                #SEASON SELECTION
-                season = st.number_input('Season', value=2025, step=1)
+        #TEST DATA
+        bb_results = get_teams_data(league_selection='nba', season=season )
+        teams_list = bb_results['teams_list'] 
+        teams_df = bb_results['teams_df'] 
+        gamelogs = bb_results['gamelogs'] 
+        boxscores = bb_results['boxscores'] 
+        avg_away_def = bb_results['avg_away_def'] 
+        avg_home_def = bb_results['avg_home_def'] 
+        avg_away_off = bb_results['avg_away_off'] 
+        avg_home_off = bb_results['avg_home_off']
 
-                '''
-                if nba_ncaab:
-                        bb_results = get_teams_data(league_selection='mbb',
-                                                   season=season
-                                                  )
-        
-                else:  
-                        bb_results = get_teams_data(league_selection='nba',
-                                                    season=season
-                                                    )        
-        
-                teams_list = bb_results['teams_list']
-                teams_df = bb_results['teams_df']
-                gamelogs = bb_results['gamelogs']
-                boxscores = bb_results['boxscores']
-                avg_away_def = bb_results['avg_away_def']
-                avg_home_def = bb_results['avg_home_def']
-                avg_away_off = bb_results['avg_away_off']
-                avg_home_off = bb_results['avg_home_off']
+        with st.expander('Sportsdataverse Test Dataframes')
+                st.write('Teams')
+                st.dataframe(teams_df)
 
-                #SELECT TEAMS
-                home_team = st.selectbox('Home Team:', teams_list)
-                away_team = st.selectbox('Away Team:', teams_list, index=1)
-                '''
-        
+                st.write('Gamelogs')
+                st.dataframe(gamelogs)
+
+                st.write('Boxscores')
+                st.dataframe(boxscores)
+
+                st.write('Average Away Defense')
+                st.dataframe(avg_away_def)
+
+                st.write('Average Home Defense')
+                st.dataframe(avg_home_off)
+
+                st.write('Average Home Defense')
+                st.dataframe(avg_home_def)
+
+                st.write('Average Away Offense')
+                st.dataframe(avg_home_off)
+
+        #UPLOADING FILES
+        with st.expander('Original Excel Model Upload Files'):
+                upload_format = st.toggle(label='Upload Individual .CSV')
+                if upload_format:
+                        injury_report = st.file_uploader('Injury Report', type='csv')                
+                        avg_def = st.file_uploader("League Averages Defense", type="csv")
+                        avg_off = st.file_uploader("League Averages Offense", type="csv")
+                        box_scores = st.file_uploader("NBA Box Scores", type="csv")
+                        playerStats = st.file_uploader("NBA Player Stats", type="csv")                
+                        players_roster = st.file_uploader('Players', type='csv')
+                        gamelog = st.file_uploader('NBA Gamelog', type='csv')
+
+                        #PLAYER STATS FOR CALCULATION
+                        injury_report = upload_file(injury_report)
+                        avg_def = upload_file(avg_def)
+                        avg_off = upload_file(avg_off)
+                        box_scores = upload_file(box_scores)                        
+                        playerStats = upload_file(playerStats)
+                        players_roster = upload_file(players_roster)
+                        gamelog = upload_file(gamelog)
+
+                else:
+                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
+                        if stats_zip:
+                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
+                                stats_zip_files = upload_file(stats_zip)
+                                stats_zip_file_names = list(stats_zip_files.keys())
+                                
+                                #ACCESS DATAFRAME BY POSITION
+                                injury_report = stats_zip_files[stats_zip_file_names[0]]
+                                avg_def = stats_zip_files[stats_zip_file_names[1]]
+                                avg_off = stats_zip_files[stats_zip_file_names[2]]
+                                box_scores = stats_zip_files[stats_zip_file_names[3]]                   
+                                playerStats = stats_zip_files[stats_zip_file_names[4]]
+                                players_roster = stats_zip_files[stats_zip_file_names[5]]
+                                gamelog = stats_zip_files[stats_zip_file_names[6]]
+
+        #REPLACEMENT COLUMNS FOR EASE OF USE                
+        players_roster = replace_names(players_roster, 'Current Team', roster_replacement_dict)
+        injury_report = replace_col_names(injury_report, rename_dict)
+        playerStats = replace_col_names(playerStats, rename_dict)
+        playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
+        gamelog = replace_col_names(gamelog, rename_dict)
+        avg_def = replace_col_names(avg_def, rename_dict)
+        avg_off = replace_col_names(avg_off, rename_dict)
+                        
+        unique_players = playerStats['Player'].unique()
+
+        #ADDING INJURY REPORT TAGS
+        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
+                               column_name = 'Description', 
+                               delimiter = ' -'
+                              )
+
+        with st.expander('Original Excel Model Dataframes):
+                st.write('Player Roster')
+                st.dataframe(players_roster)
+
+                st.write('Injury Report')
+                st.dataframe(injury_report)
+
+                st.write('Player Stats')
+                st.dataframe(playerStats)
+
+                st.write('Gamelogs')
+                st.dataframe(gamelog)
+
+                st.write('Average Home Offense')
+                st.dataframe(avg_def)
+
+                st.write('Average Away Offense')
+                st.dataframe(avg_off)
+
+        '''
         with st.expander('Player Statistics'):
                 #NBA PLAYER STATS
                 player_stats = sdv.nba.load_nba_player_boxscore(seasons=2025, return_as_pandas=True)
@@ -147,7 +211,28 @@ if option == 'Research':
                 #NCAAB PLAYER STATS
                 #player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season)
                 #st.dataframe(player_stats)
+  
+                #PLAYER PROP CALCULATIONS
+                def player_prop_calculation(playerStats_df,
+                                            injury_df,
+                                            home_total_pts_array,
+                                            away_total_pts_array,
+                                            home_or_away, 
+                                            team_pace, 
+                                            avg_off_pace, 
+                                            avg_def_pace, 
+                                            num_simulations, 
+                                            selected_props,
+                                            selected_player,
+                                            stat):
 
+                def redistribute_stats(injury_df, 
+                                       relevant_stats,
+                                       player_column, 
+                                       general_pos_column,
+                                       stat_weights,
+                                       injured_players):
+                  '''
 
 ######################################################################################################
 #DEFINED FUNCTIONS
@@ -215,41 +300,26 @@ def redistribute_stats(injury_df,
 
 #SIMuLATION FUNCTION TO SIMULATE THE AVERAGE BOX SCORES BASED ON OFFENSIVE DIAMETRIC EFFICIENCIES
 def scores_simulation(#UPLOAD FILES
-                        avg_stats_def: pd.DataFrame,
-                        avg_stats_off: pd.DataFrame,
-                        box_scores: pd.DataFrame,                       
-                        gamelog: pd.DataFrame,
+                      avg_away_def: pd.DataFrame,
+                      avg_home_def: pd.DataFrame,
+                      avg_away_off: pd.DataFrame,
+                      avg_home_off: pd.DataFrame,
+                      box_scores: pd.DataFrame,                       
+                      gamelog: pd.DataFrame,
 
-                        #INPUTS
-                        num_simulations: int,
-                        home_team: str,
-                        away_team: str,
-
-                        #ADDITIONAL LIST INPUTS
-                        team_cd: dict = None
-                        ):
+                      #INPUTS
+                      num_simulations: int,
+                      home_team: str,
+                      away_team: str,
+                      ):
 
         ######################################################################################################
         #INITIAL - DATA CLEANSING
         ######################################################################################################
                                 
         #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
-        if team_cd:
-                home_team_cd = get_key_by_value(team_cd, home_team)
-                away_team_cd = get_key_by_value(team_cd, away_team)
-                                
-                home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
-                away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
-
-        else:
-                home_team_gamelog = gamelog[gamelog['Tm'] == home_team]
-                away_team_gamelog = gamelog[gamelog['Tm'] == away_team]
-
-        #RENAME COLUMNS IN AVERAGE AWAY AND HOME STATS AND GANELOGS
-        avg_stats_def.rename(columns=rename_dict, inplace=True)
-        avg_stats_off.rename(columns=rename_dict, inplace=True)
-        home_team_gamelog.rename(columns=rename_dict, inplace=True)
-        away_team_gamelog.rename(columns=rename_dict, inplace=True)
+        home_team_gamelog = gamelog[gamelog['Display_Name'] == home_team]
+        away_team_gamelog = gamelog[gamelog['Display_Name'] == away_team]
 
         ######################################################################################################
         #POSSESSIONS - CALCULATIONS
@@ -257,17 +327,29 @@ def scores_simulation(#UPLOAD FILES
         # 44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
         ######################################################################################################
 
-        avg_stats_off['Possessions'] = adj_ob_tips*(avg_stats_off['FGA']+avg_stats_off['TOV']+
-                                        adj_ft_poss*avg_stats_off['FTA'] - avg_stats_off['ORB'])
-        
-        avg_stats_def['Possessions'] = adj_ob_tips*(avg_stats_def['FGA']+avg_stats_def['TOV']+
-                                        adj_ft_poss*avg_stats_def['FTA'] - avg_stats_def['ORB'])
+        #OFFENSIVE POSSESSIONS - AWAY
+        avg_away_off['Possessions'] = adj_ob_tips*(avg_away_off['FGA']+avg_away_off['TOV']+ \
+                                                   adj_ft_poss*avg_away_off['FTA'] - avg_away_off['ORB'])
 
-        home_team_gamelog['Possessions'] = adj_ob_tips*(home_team_gamelog['FGA']+home_team_gamelog['TOV']+
-                                        adj_ft_poss*home_team_gamelog['FTA'] - home_team_gamelog['ORB'])
+        #DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - AWAY
+        avg_away_def['Possessions'] = adj_ob_tips*(avg_away_def['FGA']+avg_away_def['TOV']+ \
+                                                   adj_ft_poss*avg_away_def['FTA'] - avg_away_def['ORB'])
 
-        away_team_gamelog['Possessions'] = adj_ob_tips*(away_team_gamelog['FGA']+away_team_gamelog['TOV']+
-                                        adj_ft_poss*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
+        #OFFENSIVE POSSESSIONS - HOME
+        avg_home_off['Possessions'] = adj_ob_tips*(avg_home_off['FGA']+avg_home_off['TOV']+ \
+                                                    adj_ft_poss*avg_home_off['FTA'] - avg_home_off['ORB'])
+
+        #DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - HOME
+        avg_home_def['Possessions'] = adj_ob_tips*(avg_home_def['FGA']+avg_home_def['TOV']+ \
+                                                    adj_ft_poss*avg_home_def['FTA'] - avg_home_def['ORB'])
+
+        #HOME TEAM POSSESSIONS
+        home_team_gamelog['Possessions'] = adj_ob_tips*(home_team_gamelog['FGA']+home_team_gamelog['TOV']+ \
+                                                        adj_ft_poss*home_team_gamelog['FTA'] - home_team_gamelog['ORB'])
+
+        #AWAY TEAM POSSESSIONS
+        away_team_gamelog['Possessions'] = adj_ob_tips*(away_team_gamelog['FGA']+away_team_gamelog['TOV']+ \
+                                                        adj_ft_poss*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
 
         ######################################################################################################
         #PER-POSSESSION STATISTICS - CALCULATION
@@ -800,165 +882,6 @@ def player_prop_calculation(playerStats_df,
 ######################################################################################################
 
 ######################################################################################################
-#TEST FUNCTION
-######################################################################################################
-
-if option == 'Research':
-        #UPLOADING FILES
-        with st.expander('Upload Files'):
-                upload_format = st.toggle(label='Upload Individual .CSV')
-                if upload_format:
-                        injury_report = st.file_uploader('Injury Report', type='csv')                
-                        avg_def = st.file_uploader("League Averages Defense", type="csv")
-                        avg_off = st.file_uploader("League Averages Offense", type="csv")
-                        box_scores = st.file_uploader("NBA Box Scores", type="csv")
-                        playerStats = st.file_uploader("NBA Player Stats", type="csv")                
-                        players_roster = st.file_uploader('Players', type='csv')
-                        gamelog = st.file_uploader('NBA Gamelog', type='csv')
-
-                        #PLAYER STATS FOR CALCULATION
-                        injury_report = upload_file(injury_report)
-                        avg_def = upload_file(avg_def)
-                        avg_off = upload_file(avg_off)
-                        box_scores = upload_file(box_scores)                        
-                        playerStats = upload_file(playerStats)
-                        players_roster = upload_file(players_roster)
-                        gamelog = upload_file(gamelog)
-
-                else:
-                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
-                        if stats_zip:
-                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
-                                stats_zip_files = upload_file(stats_zip)
-                                stats_zip_file_names = list(stats_zip_files.keys())
-                                
-                                #ACCESS DATAFRAME BY POSITION
-                                injury_report = stats_zip_files[stats_zip_file_names[0]]
-                                avg_def = stats_zip_files[stats_zip_file_names[1]]
-                                avg_off = stats_zip_files[stats_zip_file_names[2]]
-                                box_scores = stats_zip_files[stats_zip_file_names[3]]                   
-                                playerStats = stats_zip_files[stats_zip_file_names[4]]
-                                players_roster = stats_zip_files[stats_zip_file_names[5]]      
-                                gamelog = stats_zip_files[stats_zip_file_names[6]] 
-
-        #TEST INJURY REPORT
-        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                                               column_name = 'Description', 
-                                               delimiter = ' -'
-                                              )
-        
-        #INPUTS
-        with st.expander('Inputs'):
-                #SELECT TEAMS
-                home_team = st.selectbox('Home Team:', nba_teams)
-                away_team = st.selectbox('Away Team:', nba_teams)
-                
-                #SELECTED PLAYER
-                unique_players = playerStats['Player'].unique()
-                selected_player = st.selectbox('Select Player:', unique_players)
-
-                
-        #TEST DATAFRAMES
-        with st.expander('Data'):
-                st.dataframe(injury_report)
-                st.dataframe(avg_def)
-                st.dataframe(avg_off)
-                st.dataframe(box_scores)
-                st.dataframe(playerStats)
-                st.dataframe(players_roster)
-                st.dataframe(gamelog)
-        
-        #HOME TEAM - ROSTERS AND INJURY REPORT
-        home_roster = players_roster[players_roster['Current Team'] == home_team]
-        home_injury_report = injury_report[injury_report['Team'] == home_team]
-        home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-        home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
-
-        #HOME TEAM - ROSTERS AND INJURY REPORT
-        away_roster = players_roster[players_roster['Current Team'] == away_team]
-        away_injury_report = injury_report[injury_report['Team'] == away_team]
-        away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-        away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
-
-        #CALCULATE AVERAGE STATS FOR EACH PLAYER
-        relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
-        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
-        stats_to_avg = playerStats[relevant_columns]
-        stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
-        avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).mean()
-
-        #MERGE AVG STATS TO ROSTERS
-        home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-        away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-        injury_list = [selected_player]
-                
-        home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
-                                                  relevant_stats=relevant_stats,
-                                                  player_column='Player',
-                                                  general_pos_column='Pos',
-                                                  stat_weights=stat_pos_weights,
-                                                  injured_players=injury_list
-                                                 )
-
-        away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
-                                                  relevant_stats=relevant_stats,
-                                                  player_column='Player',
-                                                  general_pos_column='Pos',
-                                                  stat_weights=stat_pos_weights,
-                                                  injured_players=injury_list
-                                                 )
-
-        #TEST DATAFRAMES - STORE REPORT
-        home_team_cd = get_key_by_value(nba_team_cd, home_team)
-        away_team_cd = get_key_by_value(nba_team_cd, away_team)
-        
-        home_team_gamelog = gamelog[gamelog['Tm'] == home_team_cd]
-        away_team_gamelog = gamelog[gamelog['Tm'] == away_team_cd]
-
-        with st.expander('Gamelogs'):
-                st.dataframe(home_team_gamelog)
-                st.dataframe(away_team_gamelog)
-        
-        #TEST DATAFRAMES
-        with st.expander('Injury Report'):
-                st.dataframe(home_roster_injuries)
-                st.dataframe(away_roster_injuries)
-
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-
-######################################################################################################
 #TEAMS MODEL
 ######################################################################################################
 
@@ -995,21 +918,9 @@ if option == 'Teams Model':
                 #CSV UPLOAD FORMAT
                 if upload_format:
                         injury_report = st.file_uploader('Injury Report', type='csv')                
-                        avg_def = st.file_uploader("League Averages Defense", type="csv")
-                        avg_off = st.file_uploader("League Averages Offense", type="csv")
-                        box_scores = st.file_uploader("NBA Box Scores", type="csv")
-                        playerStats = st.file_uploader("NBA Player Stats", type="csv")                
-                        players_roster = st.file_uploader('Players', type='csv')
-                        gamelog = st.file_uploader('NBA Gamelog', type='csv')
 
                         #READ FILE
                         injury_report = upload_file(injury_report)
-                        avg_stats_def = upload_file(avg_def)
-                        avg_stats_off = upload_file(avg_off)
-                        box_scores = upload_file(box_scores)                        
-                        playerStats = upload_file(playerStats)
-                        players_roster = upload_file(players_roster)
-                        gamelog = upload_file(gamelog)
 
                 else:
                         #ZIP UPLOAD FORMAT
@@ -1021,26 +932,36 @@ if option == 'Teams Model':
                                 
                                 #READ CSV FROM ZIP FILE
                                 injury_report = stats_zip_files[stats_zip_file_names[0]]
-                                avg_stats_def = stats_zip_files[stats_zip_file_names[1]]
-                                avg_stats_off = stats_zip_files[stats_zip_file_names[2]]
-                                box_scores = stats_zip_files[stats_zip_file_names[3]]                   
-                                playerStats = stats_zip_files[stats_zip_file_names[4]]
-                                players_roster = stats_zip_files[stats_zip_file_names[5]]      
-                                gamelog = stats_zip_files[stats_zip_file_names[6]] 
-
-        try: 
-                #EXTRACTING TEAMS
-                teams = avg_stats_off['Team'].tolist()
-                gamelog = replace_col_names(gamelog, rename_dict)
-                avg_def = replace_col_names(avg_def, rename_dict)
-                avg_off = replace_col_names(avg_off, rename_dict)
-                
+        
+        try:                 
                 ######################################################################################################
                 #INPUTS
                 ######################################################################################################
                 
                 #INPUTS   
                 with st.expander('Inputs'):
+                        #NCAAB OR NBA SELECTION               
+                        nba_ncaab = st.toggle('NBA or NCAAB')
+                
+                        #SEASON SELECTION
+                        season = st.number_input('Season', value=2025, step=1)
+
+                        #NCAAB - TEAMS DATA SELECTION
+                        if nba_ncaab:
+                                bb_results = get_teams_data(league_selection='mbb', season=season)
+
+                        #NBA - TEAMS DATA SELECTION
+                        else:  
+                                bb_results = get_teams_data(league_selection='nba', season=season)        
+                
+                        teams = bb_results['teams_list']
+                        gamelog = bb_results['gamelogs']
+                        box_scores = bb_results['boxscores']
+                        avg_away_def = bb_results['avg_away_def']
+                        avg_home_def = bb_results['avg_home_def']
+                        avg_away_off = bb_results['avg_away_off']
+                        avg_home_off = bb_results['avg_home_off']
+                                           
                         col1, col2 = st.columns(2)
                         with col1:
                                 #ODDS SELECTION
@@ -1134,19 +1055,18 @@ if option == 'Teams Model':
                 
                 #RUNNING THE SCORES SIMULATION FUNCTION AND 
                 scores_simulation_dict = scores_simulation(#UPLOAD FILES
-                                                                avg_stats_def=avg_stats_def,
-                                                                avg_stats_off=avg_stats_off,
-                                                                box_scores=box_scores,                       
-                                                                gamelog=gamelog,
+                                                           avg_away_def=avg_away_def,
+                                                           avg_home_def=avg_home_def,
+                                                           avg_away_off=avg_away_off,
+                                                           avg_home_off=avg_home_off,
+                                                           box_scores=box_scores,                       
+                                                           gamelog=gamelog,
                         
-                                                                #INPUTS
-                                                                num_simulations=num_simulations,
-                                                                home_team=home_team,
-                                                                away_team=away_team,
-                        
-                                                                #ADDITIONAL LIST INPUTS
-                                                                team_cd=nba_team_cd
-                                                                )
+                                                           #INPUTS
+                                                           num_simulations=num_simulations,
+                                                           home_team=home_team,
+                                                           away_team=away_team,
+                                                           )
                 
                 #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
                 home_team_gamelog_adj = scores_simulation_dict['home_team_gamelog_adj']
@@ -1486,19 +1406,18 @@ elif option == 'NBA Player Props':
                         
                 #RUNNING THE SCORES SIMULATION FUNCTION AND 
                 scores_simulation_dict = scores_simulation(#UPLOAD FILES
-                                                                avg_stats_def=avg_def,
-                                                                avg_stats_off=avg_off,
-                                                                box_scores=box_scores,                       
-                                                                gamelog=gamelog,
+                                                           avg_away_def=avg_away_def,
+                                                           avg_home_def=avg_home_def,
+                                                           avg_away_off=avg_away_off,
+                                                           avg_home_off=avg_home_off,
+                                                           box_scores=box_scores,                       
+                                                           gamelog=gamelog,
                         
-                                                                #INPUTS
-                                                                num_simulations=num_simulations,
-                                                                home_team=home_team,
-                                                                away_team=away_team,
-                        
-                                                                #ADDITIONAL LIST INPUTS
-                                                                team_cd=nba_team_cd
-                                                                )
+                                                           #INPUTS
+                                                           num_simulations=num_simulations,
+                                                           home_team=home_team,
+                                                           away_team=away_team,
+                                                           )
 
                 #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
                 avg_off = scores_simulation_dict['avg_stats_off_adj']
