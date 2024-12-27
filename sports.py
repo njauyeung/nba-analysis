@@ -361,11 +361,7 @@ def scores_simulation(#UPLOAD FILES
         avg_stats_off_adj = per_possession_stats(avg_stats_off)
         avg_stats_def_adj = per_possession_stats(avg_stats_def)  
         home_team_gamelog_adj = per_possession_stats(home_team_gamelog)
-        away_team_gamelog_adj = per_possession_stats(away_team_gamelog)
-
-        #REMOVING OUTLIERS FROM THE DATA
-        home_team_gamelog_adj = calculate_zscores(df=home_team_gamelog_adj, columns=team_stats_columns)
-        away_team_gamelog_adj = calculate_zscores(df=away_team_gamelog_adj, columns=team_stats_columns)        
+        away_team_gamelog_adj = per_possession_stats(away_team_gamelog)      
 
         #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
         median_avg_stats_off_adj = avg_stats_off_adj.drop(columns='Team').median()
