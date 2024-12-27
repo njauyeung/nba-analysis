@@ -17,76 +17,6 @@ props = ['TRB',
         ]
 
 ######################################################################################################
-# NBA - TEAMS
-######################################################################################################
-
-nba_teams = ['Minnesota Timberwolves',
-            'New York Knicks',
-            'Orlando Magic',
-            'Cleveland Cavaliers',
-            'Boston Celtics',
-            'Miami Heat',
-            'Denver Nuggets',
-            'New Orleans Pelicans',
-            'Memphis Grizzlies',
-            'Houston Rockets',
-            'Los Angeles Clippers',
-            'Philadelphia 76ers',
-            'Oklahoma City Thunder',
-            'Chicago Bulls',
-            'Brooklyn Nets',
-            'Phoenix Suns',
-            'Portland Trail Blazers',
-            'Golden State Warriors',
-            'Charlotte Hornets',
-            'Milwaukee Bucks',
-            'Sacramento Kings',
-            'Dallas Mavericks',
-            'Los Angeles Lakers',
-            'Toronto Raptors',
-            'San Antonio Spurs',
-            'Detroit Pistons',
-            'Utah Jazz',
-            'Atlanta Hawks',
-            'Indiana Pacers',
-            'Washington Wizards'
-            ]
-
-nba_team_cd = {'MIN':'Minnesota Timberwolves',
-            'NYK':'New York Knicks',
-            'ORL':'Orlando Magic',
-            'CLE':'Cleveland Cavaliers',
-            'BOS':'Boston Celtics',
-            'MIA':'Miami Heat',
-            'DEN':'Denver Nuggets',
-            'NOP':'New Orleans Pelicans',
-            'MEM':'Memphis Grizzlies',
-            'HOU':'Houston Rockets',
-            'LAC':'Los Angeles Clippers',
-            'PHI':'Philadelphia 76ers',
-            'OKC':'Oklahoma City Thunder',
-            'CHI':'Chicago Bulls',
-            'BRK':'Brooklyn Nets',
-            'PHO':'Phoenix Suns',
-            'POR':'Portland Trail Blazers',
-            'GSW':'Golden State Warriors',
-            'CHO':'Charlotte Hornets',
-            'MIL':'Milwaukee Bucks',
-            'SAC':'Sacramento Kings',
-            'DAL':'Dallas Mavericks',
-            'LAL':'Los Angeles Lakers',
-            'TOR':'Toronto Raptors',
-            'SAS':'San Antonio Spurs',
-            'DET':'Detroit Pistons',
-            'UTA':'Utah Jazz',
-            'ATL':'Atlanta Hawks',
-            'IND':'Indiana Pacers',
-            'WAS':'Washington Wizards'
-              }
-
-roster_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
-
-######################################################################################################
 # BB - TEAMS - COLUMN HEADERS (SPORTSDATAVERSE)
 ######################################################################################################
 
@@ -102,6 +32,70 @@ bb_teams_drop_cols = ['team_uid',
                       'team_logos',
                       'team_location',
                         ]
+
+######################################################################################################
+# BB - PLAYERS - COLUMN HEADERS (SPORTSDATAVERSE)
+######################################################################################################
+
+player_drop_cols = ['season_type',
+                    'season',
+                    'game_date_time',
+                    'team_id',
+                    'team_name',
+                    'team_location',
+                    'team_short_display_name',
+                    'athlete_jersey',
+                    'athlete_short_name',
+                    'athlete_position_name',
+                    'team_uid',
+                    'team_slug',
+                    'team_logo',
+                    'team_abbreviation',
+                    'team_color',
+                    'team_alternate_color',
+                    'team_winner',
+                    'opponent_team_name',
+                    'opponent_team_location',
+                    'opponent_team_abbreviation',
+                    'opponent_team_logo',
+                    'opponent_team_color',
+                    'opponent_team_alternate_color',
+                   ]
+
+player_col_headers = {'game_id': 'Game_ID',
+                      'game_date': 'Game_Date',
+                      'athlete_id': 'Player_ID',
+                      'athlete_display_name': 'Player',
+                      'minutes': 'MP',
+                      'field_goals_made': 'FG',
+                      'field_goals_attempted': 'FGA',
+                      'three_point_field_goals_made': '3PM',
+                      'three_point_field_goals_attempted': '3PA',
+                      'free_throws_made': 'FT',
+                      'free_throws_attempted': 'FTA',
+                      'offensive_rebounds': 'ORB',
+                      'defensive_rebounds': 'DRB',
+                      'rebounds': 'TRB',
+                      'assists': 'AST',
+                      'steals': 'STL',
+                      'blocks': 'BLK',
+                      'turnovers': 'TOV',
+                      'fouls': 'PF',
+                      'plus_minus': 'Plus_Minus',
+                      'points': 'PTS',
+                      'starter': 'Starter',
+                      'ejected': 'Ejected',
+                      'did_not_play': 'Did_Not_Play',
+                      'reason': 'Reason',
+                      'active': 'Active',
+                      'athlete_headshot_href': 'Headshot',
+                      'athlete_position_abbreviation': 'Position',
+                      'team_display_name': 'Team_Display_Name',
+                      'team_score': 'Team_PTS',
+                      'home_away': 'Home_Away',
+                      'opponent_team_display_name': 'Opp_Team_Display_Name',
+                      'opponent_team_score': 'Opp_Team_PTS',
+                      }
 
 ######################################################################################################
 # BB - BOX SCORE DATA - COLUMN HEADERS (SPORTSDATAVERSE)
@@ -167,7 +161,7 @@ bb_col_headers = {'game_id': 'Game_ID',
                   'total_technical_fouls': 'Technical_Fouls',
                   'total_turnovers': 'TOV',
                   'turnover_points': 'TOV_PTS',
-                    }
+                  }
 
 ######################################################################################################
 # BB - CALCULATION - COLUMN HEADERS (SPORTSDATAVERSE)
@@ -326,6 +320,74 @@ player_stats_columns = ['MP',
                          'PF/Poss', 
                          'PTS/Poss'
                         ]
+
+######################################################################################################
+# NBA - TEAMS
+######################################################################################################
+
+nba_teams = ['Minnesota Timberwolves',
+            'New York Knicks',
+            'Orlando Magic',
+            'Cleveland Cavaliers',
+            'Boston Celtics',
+            'Miami Heat',
+            'Denver Nuggets',
+            'New Orleans Pelicans',
+            'Memphis Grizzlies',
+            'Houston Rockets',
+            'Los Angeles Clippers',
+            'Philadelphia 76ers',
+            'Oklahoma City Thunder',
+            'Chicago Bulls',
+            'Brooklyn Nets',
+            'Phoenix Suns',
+            'Portland Trail Blazers',
+            'Golden State Warriors',
+            'Charlotte Hornets',
+            'Milwaukee Bucks',
+            'Sacramento Kings',
+            'Dallas Mavericks',
+            'Los Angeles Lakers',
+            'Toronto Raptors',
+            'San Antonio Spurs',
+            'Detroit Pistons',
+            'Utah Jazz',
+            'Atlanta Hawks',
+            'Indiana Pacers',
+            'Washington Wizards'
+            ]
+
+nba_team_cd = {'MIN':'Minnesota Timberwolves',
+               'NYK':'New York Knicks',
+               'ORL':'Orlando Magic',
+               'CLE':'Cleveland Cavaliers',
+               'BOS':'Boston Celtics',
+               'MIA':'Miami Heat',
+               'DEN':'Denver Nuggets',
+               'NOP':'New Orleans Pelicans',
+               'MEM':'Memphis Grizzlies',
+               'HOU':'Houston Rockets',
+               'LAC':'Los Angeles Clippers',
+               'PHI':'Philadelphia 76ers',
+               'OKC':'Oklahoma City Thunder',
+               'CHI':'Chicago Bulls',
+               'BRK':'Brooklyn Nets',
+               'PHO':'Phoenix Suns',
+               'POR':'Portland Trail Blazers',
+               'GSW':'Golden State Warriors',
+               'CHO':'Charlotte Hornets',
+               'MIL':'Milwaukee Bucks',
+               'SAC':'Sacramento Kings',
+               'DAL':'Dallas Mavericks',
+               'LAL':'Los Angeles Lakers',
+               'TOR':'Toronto Raptors',
+               'SAS':'San Antonio Spurs',
+               'DET':'Detroit Pistons',
+               'UTA':'Utah Jazz',
+               'ATL':'Atlanta Hawks',
+               'IND':'Indiana Pacers',
+               'WAS':'Washington Wizards'
+                }
 
 ######################################################################################################
 # NBA PLAYER NAMES - RENAME DICTIONARY
