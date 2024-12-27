@@ -145,8 +145,6 @@ if option == 'Research':
         mbb_teams_list = mbb_teams['Display_Name'].tolist()
         
         with st.expander('NCAAB - Inputs'):
-                #SEASON SELECTION
-                season = st.number_input('Season', value=2025, step=1)
                 
                 #NCAAB SELECT TEAMS
                 ncaab_home_team = st.selectbox('NCAAB Home Team:', mbb_teams_list)
