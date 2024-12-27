@@ -179,7 +179,7 @@ if option == 'Research':
                 avg_def_stats = combined_gamelogs_def.groupby('Team_ID').median().reset_index()
 
                 #MERGE WITH MBB_TEAMS TO GET TEAM NAMES
-                avg_def_stats = avg_def_stats.merge(mbb_teams, on='Team_ID')
+                avg_def_stats = pd.merge(mbb_teams, avg_def_stats, how='left', left_on='Team_ID', right_on='Team_ID')
                 st.dataframe(avg_def_stats)
 
 ######################################################################################################
