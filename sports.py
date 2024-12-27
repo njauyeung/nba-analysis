@@ -88,7 +88,7 @@ if option == 'Research':
         ######################################################################################################        
 
         #TEST DATA
-        bb_results = get_teams_data(league_selection='nba', seasons=2025)
+        bb_results = get_teams_data(league_selection='nba', season=2025)
         teams_list = bb_results['teams_list'] 
         teams_df = bb_results['teams_df'] 
         gamelogs = bb_results['gamelogs'] 
