@@ -166,9 +166,12 @@ if option == 'Research':
 
                 #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
                 #DEFENSIVE STATISTICS
-                df_away_def = mbb_gamelogs[['Team_ID'] + ['Opp_' + col for col in ncaab_calc_cols]]
+                df_away_def = mbb_gamelogs[['Team_ID'] + ['Home_Away'] + ['Opp_' + col for col in ncaab_calc_cols]]
                 df_home_def = mbb_gamelogs[['Opp_Team_ID'] + ['Opp_Home_Away'] + ncaab_calc_cols]
 
+                st.dataframe(df_away_def)
+                st.dataframe(df_home_def)
+                
                 #COMBINING THE DATAFRAMES WHERE EACH TEAM IS TREATED AS THE OPPONENT                
                 avg_away_def = df_away_def.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
                 avg_away_def['Team_ID'] = avg_away_def['Team_ID'].astype(str)
