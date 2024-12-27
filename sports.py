@@ -98,7 +98,7 @@ if option == 'Research':
         avg_away_off = bb_results['avg_away_off'] 
         avg_home_off = bb_results['avg_home_off']
 
-        with st.expander('Sportsdataverse Test Dataframes')
+        with st.expander('Sportsdataverse Test Dataframes'):
                 st.write('Teams')
                 st.dataframe(teams_df)
 
