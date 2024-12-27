@@ -99,133 +99,150 @@ if option == 'Research':
                 st.write('Sportsdataverse NBA Directory:')
                 st.write(dir(sdv.nba))
 
-        
-        with st.expander('NBA - Inputs'):
-                #SEASON SELECTION
-                season = st.number_input('Season', value=2025, step=1)
-                
-                #NBA SELECT TEAMS
-                nba_home_team = st.selectbox('NBA Home Team:', nba_teams_list)
-                nba_away_team = st.selectbox('NBA Away Team:', nba_teams_list, index=1)
-        
-        with st.expander('NBA Statistics'):
-
-                #NBA PLAYER STATS
-                nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
-                nba_player_stats = nba_player_stats.to_pandas()
-                st.write('NBA Player Stats:')
-                st.dataframe(nba_player_stats)
-
-
-
 
         #FUNCTION TO GET BASKETBALL DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
-        def get_teams_data(league_selection, seasons):      
+        def get_teams_data(league_selection, season):      
+                ######################################################################################################
                 #NBA & NCAAB SELECTION
+                ######################################################################################################
+                
                 if league_selection == 'mbb':
                         teams = sdv.mbb.espn_mbb_teams()
-                        team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=season)
+                        team_gamelogs = sdv.mbb.load_mbb_team_boxscore(seasons=season)
                         
                 elif league_selection == 'nba':
                         teams = sdv.nba.espn_nba_teams()
-                        team_boxscores = sdb.nba.load_nba_team_boxscore(seasons=season)
-
+                        team_gamelogs = sdb.nba.load_nba_team_boxscore(seasons=season)
+                        
+                ######################################################################################################
                 #TEAM NAMES - LIST
+                ######################################################################################################
+                
                 teams = teams.to_pandas()
                 teams = teams.drop(columns=bb_teams_drop_cols).rename(columns=bb_col_headers)
                 teams['Team_ID'] = teams['Team_ID'].astype(str)
                 teams_list = teams['Display_Name'].tolist()
 
-                #TEAM BOXSCORES
-            
-                                   
-                ncaab_teams = sdv.mbb.espn_mbb_teams()
-                ncaab_teams = ncaab_teams.to_pandas()
-                mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
-                mbb_teams['Team_ID'] = mbb_teams['Team_ID'].astype(str)
-                mbb_teams_list = mbb_teams['Display_Name'].tolist()
-         
-                #NCAAB BOX SCORES
-                team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=season)
-                team_boxscores = team_boxscores.to_pandas()
-                mbb_results_dict = combine_game_id(df=team_boxscores,
-                                                   drop_cols=ncaab_drop_cols,
-                                                   rename_cols=ncaab_col_headers,
-                                                   game_id_col='Game_ID', 
-                                                   col_headers=ncaab_col_headers)
+                ######################################################################################################
+                #TEAM GAMELOGS
+                ######################################################################################################
                 
-                mbb_gamelogs = mbb_results_dict['combined_df']
-                away_gamelogs = mbb_results_dict['away_df']
-                home_gamelogs = mbb_results_dict['home_df']
+                team_gamelogs = team_gamelogs.to_pandas()
+                team_gamelogs_results = combine_game_id(df=team_boxscores,
+                                                        drop_cols=bb_drop_cols,
+                                                        rename_cols=bb_col_headers,
+                                                        game_id_col='Game_ID',
+                                                        col_headers=bb_col_headers)
 
-                #BOX SCORES DATAFRAME
-                mbb_boxscores = mbb_gamelogs[[#GAME ID AND GAME DATE
-                                              'Game_ID', 
-                                              'Game_Date',
-        
-                                              #AWAY GAMELOG COLUMNS
-                                              'Display_Name', 
-                                              'Home_Away', 
-                                              'PTS',
-        
-                                              #HOME GAMELOG COLUMNS
-                                              'Opp_Display_Name',
-                                              'Opp_Home_Away',
-                                              'Opp_PTS'        
-                                                ]].copy()
-        
+                gamelogs = team_gamelogs_results['combined_df']
+                away_gamelogs = team_gamelogs_results['away_df']
+                home_gamelogs = team_gamelogs_results['home_df']
+
+                ######################################################################################################
+                #BOXSCORES
+                ######################################################################################################
+                
+                boxscores = gamelogs[[#GAME ID AND GAME DATE
+                                      'Game_ID', 
+                                      'Game_Date',
+
+                                      #AWAY BOXSCORES COLUMNS
+                                      'Display_Name', 
+                                      'Home_Away', 
+                                      'PTS',
+
+                                      #HOME BOXSCORES COLUMNS
+                                      'Opp_Display_Name',
+                                      'Opp_Home_Away',
+                                      'Opp_PTS'        
+                                     ]].copy()
+                
+                ######################################################################################################
                 #CALCULATING TEAM AVERAGES - HOME & AWAY - OFFENSE
+                ######################################################################################################
+                
                 #OFFENSIVE STATISTICS
-                avg_away_off = away_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_away_off = away_gamelogs.groupby('Team_ID')[bb_calc_cols].median().reset_index()
                 avg_away_off['Team_ID'] = avg_away_off['Team_ID'].astype(str)
-                avg_away_off = pd.merge(mbb_teams, avg_away_off, how='left', left_on='Team_ID', right_on='Team_ID')
+                avg_away_off = pd.merge(teams, avg_away_off, how='left', left_on='Team_ID', right_on='Team_ID')
                 
-                avg_home_off = home_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_home_off = home_gamelogs.groupby('Team_ID')[bb_calc_cols].median().reset_index()
                 avg_home_off['Team_ID'] = avg_home_off['Team_ID'].astype(str)
-                avg_home_off = pd.merge(mbb_teams, avg_home_off, how='left', left_on='Team_ID', right_on='Team_ID')
-        
+                avg_home_off = pd.merge(teams, avg_home_off, how='left', left_on='Team_ID', right_on='Team_ID')
+
+                ######################################################################################################
                 #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
+                ######################################################################################################
+                
                 #DEFENSIVE STATISTICS
-                df_away_def = mbb_gamelogs[['Team_ID'] + ['Home_Away'] + ['Opp_' + col for col in ncaab_calc_cols]]
-                df_away_def = df_away_def.rename(columns=ncaab_off_def_rename_dict)
+                df_away_def = gamelogs[['Team_ID'] + ['Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
+                df_away_def = df_away_def.rename(columns=bb_off_def_rename_dict)
                 
-                df_home_def = mbb_gamelogs[['Opp_Team_ID'] + ['Opp_Home_Away'] + ncaab_calc_cols]
-                df_home_def = df_home_def.rename(columns=ncaab_off_def_rename_dict)
+                df_home_def = gamelogs[['Opp_Team_ID'] + ['Opp_Home_Away'] + bb_calc_cols]
+                df_home_def = df_home_def.rename(columns=bb_off_def_rename_dict)
                 
-                #COMBINING THE DATAFRAMES WHERE EACH TEAM IS TREATED AS THE OPPONENT                
-                avg_away_def = df_away_def.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                ######################################################################################################
+                #COMBINING DATAFRAMES - CLEANUP & RESULTS DICT
+                ######################################################################################################
+                
+                avg_away_def = df_away_def.groupby('Team_ID')[bb_calc_cols].median().reset_index()
                 avg_away_def['Team_ID'] = avg_away_def['Team_ID'].astype(str)
-                avg_away_def = pd.merge(mbb_teams, avg_away_def, how='left', left_on='Team_ID', right_on='Team_ID')
+                avg_away_def = pd.merge(teams, avg_away_def, how='left', left_on='Team_ID', right_on='Team_ID')
 
-                avg_home_def = df_home_def.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_home_def = df_home_def.groupby('Team_ID')[bb_calc_cols].median().reset_index()
                 avg_home_def['Team_ID'] = avg_home_def['Team_ID'].astype(str)
-                avg_home_def = pd.merge(mbb_teams, avg_home_def, how='left', left_on='Team_ID', right_on='Team_ID')
+                avg_home_def = pd.merge(teams, avg_home_def, how='left', left_on='Team_ID', right_on='Team_ID')
 
-                results_dict = {
-                        
+                results_dict = {'teams_list': teams_list,
+                                'teams_df': teams,
+                                'gamelogs': gamelogs,
+                                'boxscores': boxscores,
+                                'avg_away_def': avg_away_def,
+                                'avg_home_def': avg_home_def,
+                                'avg_away_off': avg_away_off,
+                                'avg_home_off': avg_home_off,
                                 }
 
                 return results_dict
                 
-
-        ncaab_mbb = get_teams_data(league_selection='mbb')
-
+        #NCAAB OR NBA SELECTION
+        nba_ncaab = st.toggle('NBA or NCAAB')
         
+        with st.expander('Inputs'):
+                #SEASON SELECTION
+                season = st.number_input('Season', value=2025, step=1)
+
+        if nba_ncaab:
+                bb_results = get_teams_data(league_selection='mbb',
+                                           season=season
+                                          )
+
+        else:  
+                bb_results = get_teams_data(league_selection='nba',
+                                            season=season
+                                            )        
+
+        teams_list = bb_results['teams_list']
+        teams_df =  = bb_results['teams_df']
+        gamelogs = bb_results['gamelogs']
+        boxscores = bb_results['boxscores']
+        avg_away_def = bb_results['avg_away_def']
+        avg_home_def = bb_results['avg_home_def']
+        avg_away_off = bb_results['avg_away_off']
+        avg_home_off = bb_results['avg_home_off']
+
+        with st.expander('Results Inputs'):
+                #SELECT TEAMS
+                home_team = st.selectbox('Home Team:', teams_list)
+                away_team = st.selectbox('Away Team:', teams_list, index=1)
         
-        with st.expander('NCAAB - Inputs'):
-                
-                #NCAAB SELECT TEAMS
-                ncaab_home_team = st.selectbox('NCAAB Home Team:', mbb_teams_list)
-                ncaab_away_team = st.selectbox('NCAAB Away Team:', mbb_teams_list, index=1)
-
-
-                
+        with st.expander('Team Statistics'):
                 #DATAFRAMES
                 st.write('MBB - Gamelogs:')
-                st.dataframe(mbb_gamelogs)
+                st.dataframe(gamelogs)
                 
                 st.write('MBB - Boxscores:')
-                st.dataframe(mbb_boxscores)
+                st.dataframe(boxscores)
                 
                 st.write('MBB - Avg Away Defense:')
                 st.dataframe(avg_away_def)
@@ -238,6 +255,13 @@ if option == 'Research':
         
                 st.write('MBB - Avg Home Offense:')
                 st.dataframe(avg_home_off)
+
+        with st.expander('Player Statistics'):
+                #NBA PLAYER STATS
+                nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
+                nba_player_stats = nba_player_stats.to_pandas()
+                st.write('NBA Player Stats:')
+                st.dataframe(nba_player_stats)
 
 ######################################################################################################
 #DEFINED FUNCTIONS
