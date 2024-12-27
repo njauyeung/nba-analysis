@@ -87,110 +87,113 @@ if option == 'Research':
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################        
 
-        #TEST DATA
-        bb_results = get_teams_data(league_selection='nba', season=2025)
-        teams_list = bb_results['teams_list'] 
-        teams_df = bb_results['teams_df'] 
-        gamelogs = bb_results['gamelogs'] 
-        boxscores = bb_results['boxscores'] 
-        avg_away_def = bb_results['avg_away_def'] 
-        avg_home_def = bb_results['avg_home_def'] 
-        avg_away_off = bb_results['avg_away_off'] 
-        avg_home_off = bb_results['avg_home_off']
+        col1, col2 = st.columns(2)
+        with col1:
+                #TEST DATA
+                bb_results = get_teams_data(league_selection='nba', season=2025)
+                teams_list = bb_results['teams_list'] 
+                teams_df = bb_results['teams_df'] 
+                gamelogs = bb_results['gamelogs'] 
+                boxscores = bb_results['boxscores'] 
+                avg_away_def = bb_results['avg_away_def'] 
+                avg_home_def = bb_results['avg_home_def'] 
+                avg_away_off = bb_results['avg_away_off'] 
+                avg_home_off = bb_results['avg_home_off']
+        
+                with st.expander('Sportsdataverse Test Dataframes'):
+                        st.write('Teams')
+                        st.dataframe(teams_df)
+        
+                        st.write('Gamelogs')
+                        st.dataframe(gamelogs)
+        
+                        st.write('Boxscores')
+                        st.dataframe(boxscores)
+        
+                        st.write('Average Away Defense')
+                        st.dataframe(avg_away_def)
+        
+                        st.write('Average Home Defense')
+                        st.dataframe(avg_home_off)
+        
+                        st.write('Average Home Defense')
+                        st.dataframe(avg_home_def)
+        
+                        st.write('Average Away Offense')
+                        st.dataframe(avg_home_off)
 
-        with st.expander('Sportsdataverse Test Dataframes'):
-                st.write('Teams')
-                st.dataframe(teams_df)
-
-                st.write('Gamelogs')
-                st.dataframe(gamelogs)
-
-                st.write('Boxscores')
-                st.dataframe(boxscores)
-
-                st.write('Average Away Defense')
-                st.dataframe(avg_away_def)
-
-                st.write('Average Home Defense')
-                st.dataframe(avg_home_off)
-
-                st.write('Average Home Defense')
-                st.dataframe(avg_home_def)
-
-                st.write('Average Away Offense')
-                st.dataframe(avg_home_off)
-
-        #UPLOADING FILES
-        with st.expander('Original Excel Model Upload Files'):
-                upload_format = st.toggle(label='Upload Individual .CSV')
-                if upload_format:
-                        injury_report = st.file_uploader('Injury Report', type='csv')                
-                        avg_def = st.file_uploader("League Averages Defense", type="csv")
-                        avg_off = st.file_uploader("League Averages Offense", type="csv")
-                        box_scores = st.file_uploader("NBA Box Scores", type="csv")
-                        playerStats = st.file_uploader("NBA Player Stats", type="csv")                
-                        players_roster = st.file_uploader('Players', type='csv')
-                        gamelog = st.file_uploader('NBA Gamelog', type='csv')
-
-                        #PLAYER STATS FOR CALCULATION
-                        injury_report = upload_file(injury_report)
-                        avg_def = upload_file(avg_def)
-                        avg_off = upload_file(avg_off)
-                        box_scores = upload_file(box_scores)                        
-                        playerStats = upload_file(playerStats)
-                        players_roster = upload_file(players_roster)
-                        gamelog = upload_file(gamelog)
-
-                else:
-                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
-                        if stats_zip:
-                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
-                                stats_zip_files = upload_file(stats_zip)
-                                stats_zip_file_names = list(stats_zip_files.keys())
+        with col2:
+                #UPLOADING FILES
+                with st.expander('Original Excel Model Upload Files'):
+                        upload_format = st.toggle(label='Upload Individual .CSV')
+                        if upload_format:
+                                injury_report = st.file_uploader('Injury Report', type='csv')                
+                                avg_def = st.file_uploader("League Averages Defense", type="csv")
+                                avg_off = st.file_uploader("League Averages Offense", type="csv")
+                                box_scores = st.file_uploader("NBA Box Scores", type="csv")
+                                playerStats = st.file_uploader("NBA Player Stats", type="csv")                
+                                players_roster = st.file_uploader('Players', type='csv')
+                                gamelog = st.file_uploader('NBA Gamelog', type='csv')
+        
+                                #PLAYER STATS FOR CALCULATION
+                                injury_report = upload_file(injury_report)
+                                avg_def = upload_file(avg_def)
+                                avg_off = upload_file(avg_off)
+                                box_scores = upload_file(box_scores)                        
+                                playerStats = upload_file(playerStats)
+                                players_roster = upload_file(players_roster)
+                                gamelog = upload_file(gamelog)
+        
+                        else:
+                                stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
+                                if stats_zip:
+                                        #EXTRACTING THE CSV FROM THE ZIP FOLDER
+                                        stats_zip_files = upload_file(stats_zip)
+                                        stats_zip_file_names = list(stats_zip_files.keys())
+                                        
+                                        #ACCESS DATAFRAME BY POSITION
+                                        injury_report = stats_zip_files[stats_zip_file_names[0]]
+                                        avg_def = stats_zip_files[stats_zip_file_names[1]]
+                                        avg_off = stats_zip_files[stats_zip_file_names[2]]
+                                        box_scores = stats_zip_files[stats_zip_file_names[3]]                   
+                                        playerStats = stats_zip_files[stats_zip_file_names[4]]
+                                        players_roster = stats_zip_files[stats_zip_file_names[5]]
+                                        gamelog = stats_zip_files[stats_zip_file_names[6]]
+        
+                #REPLACEMENT COLUMNS FOR EASE OF USE                
+                injury_report = replace_col_names(injury_report, rename_dict)
+                playerStats = replace_col_names(playerStats, rename_dict)
+                playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
+                gamelog = replace_col_names(gamelog, rename_dict)
+                avg_def = replace_col_names(avg_def, rename_dict)
+                avg_off = replace_col_names(avg_off, rename_dict)
                                 
-                                #ACCESS DATAFRAME BY POSITION
-                                injury_report = stats_zip_files[stats_zip_file_names[0]]
-                                avg_def = stats_zip_files[stats_zip_file_names[1]]
-                                avg_off = stats_zip_files[stats_zip_file_names[2]]
-                                box_scores = stats_zip_files[stats_zip_file_names[3]]                   
-                                playerStats = stats_zip_files[stats_zip_file_names[4]]
-                                players_roster = stats_zip_files[stats_zip_file_names[5]]
-                                gamelog = stats_zip_files[stats_zip_file_names[6]]
-
-        #REPLACEMENT COLUMNS FOR EASE OF USE                
-        injury_report = replace_col_names(injury_report, rename_dict)
-        playerStats = replace_col_names(playerStats, rename_dict)
-        playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
-        gamelog = replace_col_names(gamelog, rename_dict)
-        avg_def = replace_col_names(avg_def, rename_dict)
-        avg_off = replace_col_names(avg_off, rename_dict)
-                        
-        unique_players = playerStats['Player'].unique()
-
-        #ADDING INJURY REPORT TAGS
-        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                               column_name = 'Description', 
-                               delimiter = ' -'
-                              )
-
-        with st.expander('Original Excel Model Dataframes'):
-                st.write('Player Roster')
-                st.dataframe(players_roster)
-
-                st.write('Injury Report')
-                st.dataframe(injury_report)
-
-                st.write('Player Stats')
-                st.dataframe(playerStats)
-
-                st.write('Gamelogs')
-                st.dataframe(gamelog)
-
-                st.write('Average Home Offense')
-                st.dataframe(avg_def)
-
-                st.write('Average Away Offense')
-                st.dataframe(avg_off)
+                unique_players = playerStats['Player'].unique()
+        
+                #ADDING INJURY REPORT TAGS
+                injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
+                                       column_name = 'Description', 
+                                       delimiter = ' -'
+                                      )
+        
+                with st.expander('Original Excel Model Dataframes'):
+                        st.write('Player Roster')
+                        st.dataframe(players_roster)
+        
+                        st.write('Injury Report')
+                        st.dataframe(injury_report)
+        
+                        st.write('Player Stats')
+                        st.dataframe(playerStats)
+        
+                        st.write('Gamelogs')
+                        st.dataframe(gamelog)
+        
+                        st.write('Average Home Offense')
+                        st.dataframe(avg_def)
+        
+                        st.write('Average Away Offense')
+                        st.dataframe(avg_off)
 
         '''
         with st.expander('Player Statistics'):
