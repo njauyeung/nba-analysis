@@ -99,30 +99,16 @@ if option == 'Research':
                 st.write('Sportsdataverse NBA Directory:')
                 st.write(dir(sdv.nba))
 
-        #NBA - TEAM NAMES
-        nba_teams = sdv.nba.espn_nba_teams()
-        nba_teams = nba_teams.to_pandas()
-        nba_teams = nba_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
-        nba_teams['Team_ID'] = nba_teams['Team_ID'].astype(str)
-        nba_teams_list = nba_teams['Display_Name'].tolist()
         
-        st.write('NBA Teams')
-        st.dataframe(nba_teams)
-
         with st.expander('NBA - Inputs'):
                 #SEASON SELECTION
                 season = st.number_input('Season', value=2025, step=1)
                 
-                #NCAAB SELECT TEAMS
+                #NBA SELECT TEAMS
                 nba_home_team = st.selectbox('NBA Home Team:', nba_teams_list)
                 nba_away_team = st.selectbox('NBA Away Team:', nba_teams_list, index=1)
         
         with st.expander('NBA Statistics'):
-                #NBA BOX SCORES
-                nba_team_boxscores = sdv.nba.load_nba_team_boxscore(seasons=season)
-                nba_team_boxscores = nba_team_boxscores.to_pandas()
-                st.write('NBA Boxscores:')
-                st.dataframe(nba_team_boxscores)
 
                 #NBA PLAYER STATS
                 nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
@@ -133,24 +119,32 @@ if option == 'Research':
 
 
 
+        #FUNCTION TO GET BASKETBALL DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
+        def get_teams_data(league_selection, seasons):      
+                #NBA & NCAAB SELECTION
+                if league_selection == 'mbb':
+                        teams = sdv.mbb.espn_mbb_teams()
+                        team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=season)
+                        
+                elif league_selection == 'nba':
+                        teams = sdv.nba.espn_nba_teams()
+                        team_boxscores = sdb.nba.load_nba_team_boxscore(seasons=season)
 
+                #TEAM NAMES - LIST
+                teams = teams.to_pandas()
+                teams = teams.drop(columns=bb_teams_drop_cols).rename(columns=bb_col_headers)
+                teams['Team_ID'] = teams['Team_ID'].astype(str)
+                teams_list = teams['Display_Name'].tolist()
 
-
-        
-        #NCAAB - TEAM NAMES
-        ncaab_teams = sdv.mbb.espn_mbb_teams()
-        ncaab_teams = ncaab_teams.to_pandas()
-        mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
-        mbb_teams['Team_ID'] = mbb_teams['Team_ID'].astype(str)
-        mbb_teams_list = mbb_teams['Display_Name'].tolist()
-        
-        with st.expander('NCAAB - Inputs'):
-                
-                #NCAAB SELECT TEAMS
-                ncaab_home_team = st.selectbox('NCAAB Home Team:', mbb_teams_list)
-                ncaab_away_team = st.selectbox('NCAAB Away Team:', mbb_teams_list, index=1)
-                
-        with st.expander('NCAAB Statistics'):    
+                #TEAM BOXSCORES
+            
+                                   
+                ncaab_teams = sdv.mbb.espn_mbb_teams()
+                ncaab_teams = ncaab_teams.to_pandas()
+                mbb_teams = ncaab_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
+                mbb_teams['Team_ID'] = mbb_teams['Team_ID'].astype(str)
+                mbb_teams_list = mbb_teams['Display_Name'].tolist()
+         
                 #NCAAB BOX SCORES
                 team_boxscores = sdv.mbb.load_mbb_team_boxscore(seasons=season)
                 team_boxscores = team_boxscores.to_pandas()
@@ -207,9 +201,22 @@ if option == 'Research':
                 avg_home_def['Team_ID'] = avg_home_def['Team_ID'].astype(str)
                 avg_home_def = pd.merge(mbb_teams, avg_home_def, how='left', left_on='Team_ID', right_on='Team_ID')
 
+                results_dict = {
+                        
+                                }
 
+                return results_dict
+                
 
+        ncaab_mbb = get_teams_data(league_selection='mbb')
 
+        
+        
+        with st.expander('NCAAB - Inputs'):
+                
+                #NCAAB SELECT TEAMS
+                ncaab_home_team = st.selectbox('NCAAB Home Team:', mbb_teams_list)
+                ncaab_away_team = st.selectbox('NCAAB Away Team:', mbb_teams_list, index=1)
 
 
                 
