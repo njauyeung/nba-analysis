@@ -158,7 +158,6 @@ if option == 'Research':
                                 gamelog = stats_zip_files[stats_zip_file_names[6]]
 
         #REPLACEMENT COLUMNS FOR EASE OF USE                
-        players_roster = replace_names(players_roster, 'Current Team', roster_replacement_dict)
         injury_report = replace_col_names(injury_report, rename_dict)
         playerStats = replace_col_names(playerStats, rename_dict)
         playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
