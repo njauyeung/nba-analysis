@@ -5,7 +5,9 @@ import streamlit as st
 import datetime as dt
 from datetime import datetime, timedelta
 from io import BytesIO
+from name_props import *
 from scipy.stats import zscore
+import sportsdataverse as sdv
 import zipfile
 
 ######################################################################################################
@@ -378,6 +380,115 @@ def map_league_avg_stats(results):
         
         #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
         return dict(zip(keys, results))
+
+######################################################################################################
+#SPORTSDATAVERSE API FUNCTIONS
+######################################################################################################
+
+#FUNCTION TO GET BASKETBALL DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
+def get_teams_data(league_selection, season):      
+        ######################################################################################################
+        #NBA & NCAAB SELECTION
+        ######################################################################################################
+        
+        if league_selection == 'mbb':
+                teams = sdv.mbb.espn_mbb_teams()
+                team_gamelogs = sdv.mbb.load_mbb_team_boxscore(seasons=season)
+                
+        elif league_selection == 'nba':
+                teams = sdv.nba.espn_nba_teams()
+                team_gamelogs = sdv.nba.load_nba_team_boxscore(seasons=season)
+                
+        ######################################################################################################
+        #TEAM NAMES - LIST
+        ######################################################################################################
+        
+        teams = teams.to_pandas()
+        teams = teams.drop(columns=bb_teams_drop_cols).rename(columns=bb_col_headers)
+        teams['Team_ID'] = teams['Team_ID'].astype(str)
+        teams_list = teams['Display_Name'].tolist()
+
+        ######################################################################################################
+        #TEAM GAMELOGS
+        ######################################################################################################
+        
+        team_gamelogs = team_gamelogs.to_pandas()
+        team_gamelogs_results = combine_game_id(df=team_gamelogs,
+                                                drop_cols=bb_drop_cols,
+                                                rename_cols=bb_col_headers,
+                                                game_id_col='Game_ID',
+                                                col_headers=bb_col_headers)
+
+        gamelogs = team_gamelogs_results['combined_df']
+        away_gamelogs = team_gamelogs_results['away_df']
+        home_gamelogs = team_gamelogs_results['home_df']
+
+        ######################################################################################################
+        #BOXSCORES
+        ######################################################################################################
+        
+        boxscores = gamelogs[[#GAME ID AND GAME DATE
+                              'Game_ID', 
+                              'Game_Date',
+
+                              #AWAY BOXSCORES COLUMNS
+                              'Display_Name', 
+                              'Home_Away', 
+                              'PTS',
+
+                              #HOME BOXSCORES COLUMNS
+                              'Opp_Display_Name',
+                              'Opp_Home_Away',
+                              'Opp_PTS'        
+                             ]].copy()
+        
+        ######################################################################################################
+        #CALCULATING TEAM AVERAGES - HOME & AWAY - OFFENSE
+        ######################################################################################################
+        
+        #OFFENSIVE STATISTICS
+        avg_away_off = away_gamelogs.groupby('Team_ID')[bb_calc_cols].median().reset_index()
+        avg_away_off['Team_ID'] = avg_away_off['Team_ID'].astype(str)
+        avg_away_off = pd.merge(teams, avg_away_off, how='left', left_on='Team_ID', right_on='Team_ID')
+        
+        avg_home_off = home_gamelogs.groupby('Team_ID')[bb_calc_cols].median().reset_index()
+        avg_home_off['Team_ID'] = avg_home_off['Team_ID'].astype(str)
+        avg_home_off = pd.merge(teams, avg_home_off, how='left', left_on='Team_ID', right_on='Team_ID')
+
+        ######################################################################################################
+        #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
+        ######################################################################################################
+        
+        #DEFENSIVE STATISTICS
+        df_away_def = gamelogs[['Team_ID'] + ['Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
+        df_away_def = df_away_def.rename(columns=bb_off_def_rename_dict)
+        
+        df_home_def = gamelogs[['Opp_Team_ID'] + ['Opp_Home_Away'] + bb_calc_cols]
+        df_home_def = df_home_def.rename(columns=bb_off_def_rename_dict)
+        
+        ######################################################################################################
+        #COMBINING DATAFRAMES - CLEANUP & RESULTS DICT
+        ######################################################################################################
+        
+        avg_away_def = df_away_def.groupby('Team_ID')[bb_calc_cols].median().reset_index()
+        avg_away_def['Team_ID'] = avg_away_def['Team_ID'].astype(str)
+        avg_away_def = pd.merge(teams, avg_away_def, how='left', left_on='Team_ID', right_on='Team_ID')
+
+        avg_home_def = df_home_def.groupby('Team_ID')[bb_calc_cols].median().reset_index()
+        avg_home_def['Team_ID'] = avg_home_def['Team_ID'].astype(str)
+        avg_home_def = pd.merge(teams, avg_home_def, how='left', left_on='Team_ID', right_on='Team_ID')
+
+        results_dict = {'teams_list': teams_list,
+                        'teams_df': teams,
+                        'gamelogs': gamelogs,
+                        'boxscores': boxscores,
+                        'avg_away_def': avg_away_def,
+                        'avg_home_def': avg_home_def,
+                        'avg_away_off': avg_away_off,
+                        'avg_home_off': avg_home_off,
+                        }
+
+        return results_dict
 
 ######################################################################################################
 
