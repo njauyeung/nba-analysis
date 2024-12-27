@@ -93,6 +93,7 @@ player_col_headers = {'game_id': 'Game_ID',
                       'team_display_name': 'Team_Display_Name',
                       'team_score': 'Team_PTS',
                       'home_away': 'Home_Away',
+                      'opponent_team_id': 'Opp_Team_ID',
                       'opponent_team_display_name': 'Opp_Team_Display_Name',
                       'opponent_team_score': 'Opp_Team_PTS',
                       }
