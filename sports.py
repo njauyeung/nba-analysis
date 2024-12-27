@@ -125,7 +125,7 @@ if option == 'Research':
                 st.dataframe(nba_team_boxscores)
 
                 #NBA PLAYER STATS
-                nba_player_stats = sdv.nba.load_nba_player_boxscore()
+                nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
                 nba_player_stats = nba_player_stats.to_pandas()
                 st.write('NBA Player Stats:')
                 st.dataframe(nba_player_stats)
