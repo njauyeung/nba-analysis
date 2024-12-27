@@ -131,6 +131,10 @@ if option == 'Research':
                 '''
         
         with st.expander('Player Statistics'):
+                rosters = sdv.nba.nba_game_rosters()
+                st.write('Rosters')
+                st.dataframe(rosters)
+                
                 #NBA PLAYER STATS
                 player_stats = sdv.nba.load_nba_player_boxscore(seasons=2025)
                 player_stats = player_stats.to_pandas()
