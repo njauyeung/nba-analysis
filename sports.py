@@ -166,21 +166,23 @@ if option == 'Research':
                 #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
                 #COMBINING THE DATAFRAMES WHERE EACH TEAM IS TREATED AS THE OPPONENT
                 ncaab_stats_columns = ['FG','FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FTA', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
-                gamelogs_teams_def = mbb_gamelogs[['Team_ID'] + ncaab_stats_columns]
-                gamelogs_opp_def = mbb_gamelogs[['Opp_Team_ID'] + ['Opp_' + col for col in ncaab_stats_columns]]     
+                df_away_def = mbb_gamelogs[['Team_ID'] + ['Opp_' + col for col in ncaab_stats_columns]]
+                df_home_def = mbb_gamelogs[['Opp_Team_ID'] + ['Opp_Home_Away'] + ncaab_stats_columns]
+                           
+                avg_away_def = df_away_def.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_away_def['Team_ID'] = avg_away_def['Team_ID'].astype(str)
+                avg_away_def = pd.merge(mbb_teams, avg_away_def, how='left', left_on='Team_ID', right_on='Team_ID')
 
-                #RENAME COLUMNS FOR CONSISTENCY
-                gamelogs_opp_def.columns = ['Team_ID'] + ncaab_stats_columns
+                avg_home_def = df_home_def.groupby('Opp_Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_home_def['Opp_Team_ID'] = avg_home_def['Opp_Team_ID'].astype(str)
+                avg_home_def = pd.merge(mbb_teams, avg_home_def, how='left', left_on='Team_ID', right_on='Opp_Team_ID')
 
-                #COMBINE THE DATAFRAMES
-                combined_gamelogs_def = pd.concat([gamelogs_teams_def, gamelogs_opp_def])
+                st.write('MBB - Avg Away Defense:')
+                st.dataframe(avg_away_def)
 
-                #CALCULATE MEDIAN STATISTICS FOR EACH TEAM
-                avg_def_stats = combined_gamelogs_def.groupby('Team_ID').median().reset_index()
+                st.write('MBB - Avg Home Defense:')
+                st.dataframe(avg_home_def)
 
-                #MERGE WITH MBB_TEAMS TO GET TEAM NAMES
-                avg_def_stats = pd.merge(mbb_teams, avg_def_stats, how='left', left_on='Team_ID', right_on='Team_ID')
-                st.dataframe(avg_def_stats)
 
 ######################################################################################################
 #DEFINED FUNCTIONS
