@@ -170,7 +170,7 @@ if option == 'Research':
                 df_away_def_columns = []
                 for col in df_away_def.columns:
                         if col in ncaab_off_def_rename_dict:
-                                df_away_def.append(ncaab_off_def_rename_dict[col])
+                                df_away_def_columns.append(ncaab_off_def_rename_dict[col])
                         else:
                                 df_away_def_columns.append(col)
                 df_away_def.columns = df_away_def_columns
