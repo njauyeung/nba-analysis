@@ -223,7 +223,7 @@ if option == 'Research':
                                             )        
 
         teams_list = bb_results['teams_list']
-        teams_df =  = bb_results['teams_df']
+        teams_df = bb_results['teams_df']
         gamelogs = bb_results['gamelogs']
         boxscores = bb_results['boxscores']
         avg_away_def = bb_results['avg_away_def']
