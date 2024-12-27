@@ -174,7 +174,7 @@ if option == 'Research':
                                delimiter = ' -'
                               )
 
-        with st.expander('Original Excel Model Dataframes):
+        with st.expander('Original Excel Model Dataframes'):
                 st.write('Player Roster')
                 st.dataframe(players_roster)
 
