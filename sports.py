@@ -148,21 +148,39 @@ if option == 'Research':
                 st.write('MBB - Boxscores:')
                 st.dataframe(mbb_boxscores)
         
-                #CALCULATING TEAM AVERAGES - HOME & AWAY
-                avg_away = away_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
-                avg_away['Team_ID'] = avg_away['Team_ID'].astype(str)
-                avg_away = pd.merge(mbb_teams, avg_away, how='left', left_on='Team_ID', right_on='Team_ID')
+                #CALCULATING TEAM AVERAGES - HOME & AWAY - OFFENSE
+                avg_away_off = away_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_away_off['Team_ID'] = avg_away_off['Team_ID'].astype(str)
+                avg_away_off = pd.merge(mbb_teams, avg_away_off, how='left', left_on='Team_ID', right_on='Team_ID')
                 
-                avg_home = home_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
-                avg_home['Team_ID'] = avg_home['Team_ID'].astype(str)
-                avg_home = pd.merge(mbb_teams, avg_home, how='left', left_on='Team_ID', right_on='Team_ID')
+                avg_home_off = home_gamelogs.groupby('Team_ID')[ncaab_calc_cols].median().reset_index()
+                avg_home_off['Team_ID'] = avg_home_off['Team_ID'].astype(str)
+                avg_home_off = pd.merge(mbb_teams, avg_home_off, how='left', left_on='Team_ID', right_on='Team_ID')
         
-                st.write('MBB - Avg Away:')
-                st.dataframe(avg_away)
+                st.write('MBB - Avg Away Offense:')
+                st.dataframe(avg_away_off)
         
-                st.write('MBB - Avg Home:')
-                st.dataframe(avg_home)
+                st.write('MBB - Avg Home Offense:')
+                st.dataframe(avg_home_off)
 
+                #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
+                #COMBINING THE DATAFRAMES WHERE EACH TEAM IS TREATED AS THE OPPONENT
+                ncaab_stats_columns = ['FG','FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FTA', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
+                gamelogs_teams_def = mbb_gamelogs[['Team_ID'] + ncaab_stats_columns]
+                gamelogs_opp_def = mbb_gamelogs[['Opp_Team_ID'] + ['Opp_' + col for col in ncaab_stats_columns]]     
+
+                #RENAME COLUMNS FOR CONSISTENCY
+                gamelogs_opp_def.columns = ['Team_ID'] + ncaab_stats_columns
+
+                #COMBINE THE DATAFRAMES
+                combined_gamelogs_def = pd.concat([gamelogs_teams_def, gamelogs_opp_def])
+
+                #CALCULATE MEDIAN STATISTICS FOR EACH TEAM
+                avg_def_stats = combined_gamelogs_def.groupby('Team_ID').median().reset_index()
+
+                #MERGE WITH MBB_TEAMS TO GET TEAM NAMES
+                avg_def_stats = avg_def_stats.merge(mbb_teams, on='Team_ID')
+                st.dataframe(avg_def_stats)
 
 ######################################################################################################
 #DEFINED FUNCTIONS
