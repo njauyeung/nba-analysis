@@ -102,12 +102,16 @@ if option == 'Research':
         #NBA - TEAM NAMES
         nba_teams = sdv.nba.espn_nba_teams()
         nba_teams = nba_teams.to_pandas()
+        nba_teams = nba_teams.drop(columns=ncaab_teams_drop_cols).rename(columns=ncaab_col_headers)
+        nba_teams['Team_ID'] = nba_teams['Team_ID'].astype(str)
+        nba_teams_list = nba_teams['Display_Name'].tolist()
+        
         st.write('NBA Teams')
         st.dataframe(nba_teams)
 
         with st.expander('NBA Statistics'):
                 #NBA BOX SCORES
-                nba_team_boxscores = sdv.nba.load_nba_boxscore()
+                nba_team_boxscores = sdv.nba.load_nba_team_boxscore()
                 nba_team_boxscores = nba_team_boxscores.to_pandas()
                 st.write('NBA Boxscores:')
                 st.dataframe(nba_team_boxscores)
