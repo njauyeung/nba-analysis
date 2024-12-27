@@ -167,6 +167,7 @@ if option == 'Research':
                 #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
                 #DEFENSIVE STATISTICS
                 df_away_def = mbb_gamelogs[['Team_ID'] + ['Home_Away'] + ['Opp_' + col for col in ncaab_calc_cols]]
+                st.dataframe(df_away_def)
                 df_away_def_columns = {}
                 for col in df_away_def.columns:
                         if col in ncaab_off_def_rename_dict:
