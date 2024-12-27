@@ -102,40 +102,46 @@ if option == 'Research':
         #NCAAB OR NBA SELECTION
         nba_ncaab = st.toggle('NBA or NCAAB')
 
-        with st.expander('Player Statistics'):
-                #NBA PLAYER STATS
-                nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
-                nba_player_stats = nba_player_stats.to_pandas()
-                st.write('NBA Player Stats:')
-                st.dataframe(nba_player_stats)
+
         
         with st.expander('Inputs'):
                 #SEASON SELECTION
                 season = st.number_input('Season', value=2025, step=1)
+                
+                if nba_ncaab:
+                        bb_results = get_teams_data(league_selection='mbb',
+                                                   season=season
+                                                  )
+        
+                else:  
+                        bb_results = get_teams_data(league_selection='nba',
+                                                    season=season
+                                                    )        
+        
+                teams_list = bb_results['teams_list']
+                teams_df = bb_results['teams_df']
+                gamelogs = bb_results['gamelogs']
+                boxscores = bb_results['boxscores']
+                avg_away_def = bb_results['avg_away_def']
+                avg_home_def = bb_results['avg_home_def']
+                avg_away_off = bb_results['avg_away_off']
+                avg_home_off = bb_results['avg_home_off']
 
-        if nba_ncaab:
-                bb_results = get_teams_data(league_selection='mbb',
-                                           season=season
-                                          )
-
-        else:  
-                bb_results = get_teams_data(league_selection='nba',
-                                            season=season
-                                            )        
-
-        teams_list = bb_results['teams_list']
-        teams_df = bb_results['teams_df']
-        gamelogs = bb_results['gamelogs']
-        boxscores = bb_results['boxscores']
-        avg_away_def = bb_results['avg_away_def']
-        avg_home_def = bb_results['avg_home_def']
-        avg_away_off = bb_results['avg_away_off']
-        avg_home_off = bb_results['avg_home_off']
-
-        with st.expander('Results Inputs'):
                 #SELECT TEAMS
                 home_team = st.selectbox('Home Team:', teams_list)
                 away_team = st.selectbox('Away Team:', teams_list, index=1)
+
+        
+        with st.expander('Player Statistics'):
+                #NBA PLAYER STATS
+                player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
+                player_stats = nba_player_stats.to_pandas()
+                st.write('Player Stats:')
+                st.dataframe(nba_player_stats)
+
+                #NCAAB PLAYER STATS
+                player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season)
+
 
 ######################################################################################################
 #DEFINED FUNCTIONS
