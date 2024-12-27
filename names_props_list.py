@@ -87,27 +87,27 @@ nba_team_cd = {'MIN':'Minnesota Timberwolves',
 roster_replacement_dict = {'Philadelphia Sixers': 'Philadelphia 76ers'}
 
 ######################################################################################################
-# NCAAB MBB - TEAMS - COLUMN HEADERS (SPORTSDATAVERSE)
+# BB - TEAMS - COLUMN HEADERS (SPORTSDATAVERSE)
 ######################################################################################################
 
-ncaab_teams_drop_cols = ['team_uid',
-                         'team_slug',
-                         'team_short_display_name',
-                         'team_name',
-                         'team_nickname',
-                         'team_color',
-                         'team_alternate_color',
-                         'team_is_active',
-                         'team_is_all_star',
-                         'team_logos',
-                         'team_location',
+bb_teams_drop_cols = ['team_uid',
+                      'team_slug',
+                      'team_short_display_name',
+                      'team_name',
+                      'team_nickname',
+                      'team_color',
+                      'team_alternate_color',
+                      'team_is_active',
+                      'team_is_all_star',
+                      'team_logos',
+                      'team_location',
                         ]
 
 ######################################################################################################
-# NCAAB MBB - BOX SCORE DATA - COLUMN HEADERS (SPORTSDATAVERSE)
+# BB - BOX SCORE DATA - COLUMN HEADERS (SPORTSDATAVERSE)
 ######################################################################################################
 
-ncaab_drop_cols = ['season_type',
+bb_drop_cols = ['season_type',
                    'game_date_time',
                    'team_uid',
                    'team_slug',
@@ -136,44 +136,44 @@ ncaab_drop_cols = ['season_type',
                    'technical_fouls',
                   ]
 
-ncaab_col_headers = {'game_id': 'Game_ID',
-                     'game_date': 'Game_Date',
-                     'team_id': 'Team_ID',
-                     'team_abbreviation': 'Abbreviation',
-                     'team_display_name': 'Display_Name',
-                     'team_logo': 'Logo',
-                     'team_home_away': 'Home_Away',
-                     'team_score': 'PTS',
-                     'assists': 'AST',
-                     'blocks': 'BLK',
-                     'defensive_rebounds': 'DRB',
-                     'fast_break_points': 'Fast_Break_PTS',
-                     'field_goal_pct': 'FG%',
-                     'field_goals_made': 'FG',
-                     'field_goals_attempted': 'FGA',
-                     'flagrant_fouls': 'Flagrant_Fouls',
-                     'fouls': 'PF',
-                     'free_throw_pct': 'FT%',
-                     'free_throws_made': 'FT',
-                     'free_throws_attempted': 'FTA',
-                     'largest_lead': 'Largest_Lead',
-                     'offensive_rebounds': 'ORB',
-                     'points_in_paint': 'PTS_In_Paint',
-                     'steals': 'STL',
-                     'three_point_field_goal_pct': '3P%',
-                     'three_point_field_goals_made': '3PM',
-                     'three_point_field_goals_attempted': '3PA',
-                     'total_rebounds': 'TRB',
-                     'total_technical_fouls': 'Technical_Fouls',
-                     'total_turnovers': 'TOV',
-                     'turnover_points': 'TOV_PTS',
+bb_col_headers = {'game_id': 'Game_ID',
+                  'game_date': 'Game_Date',
+                  'team_id': 'Team_ID',
+                  'team_abbreviation': 'Abbreviation',
+                  'team_display_name': 'Display_Name',
+                  'team_logo': 'Logo',
+                  'team_home_away': 'Home_Away',
+                  'team_score': 'PTS',
+                  'assists': 'AST',
+                  'blocks': 'BLK',
+                  'defensive_rebounds': 'DRB',
+                  'fast_break_points': 'Fast_Break_PTS',
+                  'field_goal_pct': 'FG%',
+                  'field_goals_made': 'FG',
+                  'field_goals_attempted': 'FGA',
+                  'flagrant_fouls': 'Flagrant_Fouls',
+                  'fouls': 'PF',
+                  'free_throw_pct': 'FT%',
+                  'free_throws_made': 'FT',
+                  'free_throws_attempted': 'FTA',
+                  'largest_lead': 'Largest_Lead',
+                  'offensive_rebounds': 'ORB',
+                  'points_in_paint': 'PTS_In_Paint',
+                  'steals': 'STL',
+                  'three_point_field_goal_pct': '3P%',
+                  'three_point_field_goals_made': '3PM',
+                  'three_point_field_goals_attempted': '3PA',
+                  'total_rebounds': 'TRB',
+                  'total_technical_fouls': 'Technical_Fouls',
+                  'total_turnovers': 'TOV',
+                  'turnover_points': 'TOV_PTS',
                     }
 
 ######################################################################################################
-# NCAAB MBB - CALCULATION - COLUMN HEADERS (SPORTSDATAVERSE)
+# BB - CALCULATION - COLUMN HEADERS (SPORTSDATAVERSE)
 ######################################################################################################
 
-ncaab_calc_cols = ['FG',
+bb_calc_cols = ['FG',
                    'FGA',
                    'FG%',
                    '3PM',
@@ -193,7 +193,7 @@ ncaab_calc_cols = ['FG',
                    'PTS'
                   ]
 
-ncaab_off_def_rename_dict = {
+bb_off_def_rename_dict = {
                              'Opp_Team_ID': 'Team_ID',
                              'Opp_Home_Away': 'Home_Away',
                              'Opp_FG': 'FG',
