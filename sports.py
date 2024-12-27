@@ -131,10 +131,6 @@ if option == 'Research':
                 '''
         
         with st.expander('Player Statistics'):
-                rosters = sdv.nba.nba_game_rosters()
-                st.write('Rosters')
-                st.dataframe(rosters)
-                
                 #NBA PLAYER STATS
                 player_stats = sdv.nba.load_nba_player_boxscore(seasons=2025)
                 player_stats = player_stats.to_pandas()
@@ -142,7 +138,9 @@ if option == 'Research':
                 st.write('Player Stats:')
                 st.dataframe(player_stats)
                 
-                
+                rosters = sdv.nba.getTeamPlayers(16, return_as_pandas=True)
+                st.write('Rosters')
+                st.dataframe(rosters)                
                 #NCAAB PLAYER STATS
                 #player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season)
                 #st.dataframe(player_stats)
