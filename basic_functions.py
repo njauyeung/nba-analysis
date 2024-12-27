@@ -392,18 +392,17 @@ def get_teams_data(league_selection, season):
         ######################################################################################################
         
         if league_selection == 'mbb':
-                teams = sdv.mbb.espn_mbb_teams()
-                team_gamelogs = sdv.mbb.load_mbb_team_boxscore(seasons=season)
+                teams = sdv.mbb.espn_mbb_teams(return_as_pandas=True)
+                team_gamelogs = sdv.mbb.load_mbb_team_boxscore(seasons=season, return_as_pandas=True)
                 
         elif league_selection == 'nba':
-                teams = sdv.nba.espn_nba_teams()
-                team_gamelogs = sdv.nba.load_nba_team_boxscore(seasons=season)
+                teams = sdv.nba.espn_nba_teams(return_as_pandas=True)
+                team_gamelogs = sdv.nba.load_nba_team_boxscore(seasons=season, return_as_pandas=True)
                 
         ######################################################################################################
         #TEAM NAMES - LIST
         ######################################################################################################
-        
-        teams = teams.to_pandas()
+
         teams = teams.drop(columns=bb_teams_drop_cols).rename(columns=bb_col_headers)
         teams['Team_ID'] = teams['Team_ID'].astype(str)
         teams_list = teams['Display_Name'].tolist()
@@ -412,7 +411,6 @@ def get_teams_data(league_selection, season):
         #TEAM GAMELOGS
         ######################################################################################################
         
-        team_gamelogs = team_gamelogs.to_pandas()
         team_gamelogs_results = combine_game_id(df=team_gamelogs,
                                                 drop_cols=bb_drop_cols,
                                                 rename_cols=bb_col_headers,
