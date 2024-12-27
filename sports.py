@@ -36,7 +36,6 @@ with st.sidebar:
         default_index=2)
 
 
-
 if option == 'Research':
         ######################################################################################################
         # SQL DATABASE - QUERY BUILDING
@@ -99,7 +98,14 @@ if option == 'Research':
                 st.write('Sportsdataverse NBA Directory:')
                 st.write(dir(sdv.nba))
 
-                
+
+        with st.expander('Player Statistics'):
+                #NBA PLAYER STATS
+                nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
+                nba_player_stats = nba_player_stats.to_pandas()
+                st.write('NBA Player Stats:')
+                st.dataframe(nba_player_stats)
+
         #NCAAB OR NBA SELECTION
         nba_ncaab = st.toggle('NBA or NCAAB')
         
@@ -130,33 +136,6 @@ if option == 'Research':
                 #SELECT TEAMS
                 home_team = st.selectbox('Home Team:', teams_list)
                 away_team = st.selectbox('Away Team:', teams_list, index=1)
-        
-        with st.expander('Team Statistics'):
-                #DATAFRAMES
-                st.write('MBB - Gamelogs:')
-                st.dataframe(gamelogs)
-                
-                st.write('MBB - Boxscores:')
-                st.dataframe(boxscores)
-                
-                st.write('MBB - Avg Away Defense:')
-                st.dataframe(avg_away_def)
-
-                st.write('MBB - Avg Home Defense:')
-                st.dataframe(avg_home_def)
-                
-                st.write('MBB - Avg Away Offense:')
-                st.dataframe(avg_away_off)
-        
-                st.write('MBB - Avg Home Offense:')
-                st.dataframe(avg_home_off)
-
-        with st.expander('Player Statistics'):
-                #NBA PLAYER STATS
-                nba_player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
-                nba_player_stats = nba_player_stats.to_pandas()
-                st.write('NBA Player Stats:')
-                st.dataframe(nba_player_stats)
 
 ######################################################################################################
 #DEFINED FUNCTIONS
