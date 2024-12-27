@@ -98,16 +98,14 @@ if option == 'Research':
                 st.write('Sportsdataverse NBA Directory:')
                 st.write(dir(sdv.nba))
 
-
-        #NCAAB OR NBA SELECTION
-        nba_ncaab = st.toggle('NBA or NCAAB')
-
-
-        
         with st.expander('Inputs'):
+                #NCAAB OR NBA SELECTION
+                nba_ncaab = st.toggle('NBA or NCAAB')
+                
                 #SEASON SELECTION
                 season = st.number_input('Season', value=2025, step=1)
-                
+
+                '''
                 if nba_ncaab:
                         bb_results = get_teams_data(league_selection='mbb',
                                                    season=season
@@ -130,15 +128,22 @@ if option == 'Research':
                 #SELECT TEAMS
                 home_team = st.selectbox('Home Team:', teams_list)
                 away_team = st.selectbox('Away Team:', teams_list, index=1)
-
+                '''
         
         with st.expander('Player Statistics'):
+                #TEAM ROSTERS
+                rosters = sdv.nba.nba_game_rosters(seasons=season)
+                rosters = rosters.to_pandas()
+                st.write('NBA Rosters')
+                st.dataframe(rosters)
+                
                 #NBA PLAYER STATS
                 player_stats = sdv.nba.load_nba_player_boxscore(seasons=season)
                 player_stats = player_stats.to_pandas()
                 st.write('Player Stats:')
                 st.dataframe(player_stats)
-
+                
+                
                 #NCAAB PLAYER STATS
                 #player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season)
                 #st.dataframe(player_stats)
