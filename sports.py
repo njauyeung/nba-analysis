@@ -223,7 +223,7 @@ def scores_simulation(#UPLOAD FILES
         average_possessions = (home_team_off_adj.iloc[0]['Possessions'] + \
                                home_team_def_adj.iloc[0]['Possessions'] + \
                                away_team_off_adj.iloc[0]['Possessions'] + \
-                               away_team_def_adj.iloc[0]['Possessions'] + ) / 4
+                               away_team_def_adj.iloc[0]['Possessions']) / 4
                               
         #EXPECTED OUTCOME FROM STATISTICS (POINTS & SPREAD)
         home_total_pts_array = home_diametric_off_efficiency * average_possessions
