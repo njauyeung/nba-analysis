@@ -90,6 +90,7 @@ if option == 'Research':
         injury_data = []
         for row in rows[1:]:
                 cols = row.find_all(['td','td'])
+                st.write(cols)
                 if len(cols) == 4:
                         injury_data.append({
                                                 'Player': cols[0].text.strip(), 
