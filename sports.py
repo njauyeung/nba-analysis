@@ -846,6 +846,8 @@ elif option == 'NBA Player Props':
         #PLAYER PROP - CALCULATION
         ###################################################################################################### 
 
+        st.dataframe(selected_player_stats_df)
+        
         #PLAYER PROP PASSED AS A VARIABLE
         result = player_prop_calculation(selected_player_stats_df=selected_player_stats_df,
                                          injury_df=player_injury_df,
