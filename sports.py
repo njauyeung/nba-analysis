@@ -96,7 +96,6 @@ if option == 'Research':
                                             headers[0]: cols[0].text.strip(),
                                             headers[1]: cols[1].text.strip(),
                                             headers[2]: cols[2].text.strip(),
-                                            headers[3]: cols[3].text.strip(),
                                             })
 
         #INJURY DATA - CONVERT TO DATAFRAME
