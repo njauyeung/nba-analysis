@@ -455,9 +455,6 @@ def get_teams_data(league_selection, season):
         #OFFENSIVE STATISTICS - HOME
         df_home_off = gamelogs[['Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
         df_home_off = df_home_off.rename(columns=bb_off_def_rename_dict)
-
-        st.dataframe(home_gamelogs)
-        st.dataframe(away_gamelogs)
         
         avg_home_off = home_gamelogs.groupby('Team_Name')[bb_calc_cols].median().reset_index()
         avg_home_off['Team_Name'] = avg_home_off['Team_Name'].astype(str)
@@ -478,6 +475,7 @@ def get_teams_data(league_selection, season):
         #DEFENSIVE STATISTICS - HOME
         df_home_def = gamelogs[['Opp_Team_Name', 'Opp_Home_Away'] + bb_calc_cols]
         df_home_def = df_home_def.rename(columns=bb_off_def_rename_dict)
+        st.dataframe(df_home_def)
         
         avg_home_def = df_home_def.groupby('Opp_Team_Name')[bb_calc_cols].median().reset_index()
         avg_home_def['Team_Name'] = avg_home_def['Opp_Team_Name'].astype(str)
