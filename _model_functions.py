@@ -35,8 +35,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                            
         home_team_row_off = avg_home_off_adj[avg_home_off_adj['Team_Name'] == home_team].iloc[0]
         home_team_row_def = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team].iloc[0]
-        away_team_row_off = avg_away_off_adj[avg_away_off_adj['Team'] == away_team].iloc[0]
-        away_team_row_def = avg_away_def_adj[avg_away_def_adj['Team'] == away_team].iloc[0]
+        away_team_row_off = avg_away_off_adj[avg_away_off_adj['Team_Name'] == away_team].iloc[0]
+        away_team_row_def = avg_away_def_adj[avg_away_def_adj['Team_Name'] == away_team].iloc[0]
 
         #HOME TEAM PACE & AWAY TEAM PACE
         home_team_pace = (home_team_row_off['Possessions'] + away_team_row_def['Possessions'])/2
