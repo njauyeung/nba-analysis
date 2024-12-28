@@ -2,14 +2,14 @@
 from creds import *
 from datetime import datetime, timedelta
 import datetime as dt
-from basic_functions import *
+from _basic_functions import *
 from io import BytesIO
 import json
 from levers import *
 import numpy as np
 import pandas as pd
 import polars as pl
-from model_functions import *
+from _model_functions import *
 from names_props_list import *
 import random
 import re
