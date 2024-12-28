@@ -1,4 +1,5 @@
 #LIBRARIES
+from bs4 import BeautifulSoup
 from creds import *
 from datetime import datetime, timedelta
 import datetime as dt
@@ -73,9 +74,31 @@ if option == 'Research':
         ######################################################################################################
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################
-        st.write(dir(basketball_reference_scraper))
 
-        injury_data = scraper.get_injury_report(season=2025)
+        #INJURY DATA - BASKETBALL REFERENCE WEB SCRAPING
+        injury_url = 'https://www.basketball-reference.com/friv/injuries.fcgi'
+
+        #INJURY DATA - MAKE REQUEST
+        response = requests.get(injury_url)
+        soup = BeautifulSoup(response.content, 'html.parser')
+
+        #INJURY DATA - PARSE THE TABLE DATA
+        table = soup.find('table', {'id': 'injuries'})
+        rows = table.find_all('tr')
+
+        #INJURY DATA - EXTRACT THE DATA INTO A LIST OF DICTIONARIES
+        injury_data = []
+        for row in rows[1:]: #SKIP HEADER ROW
+                cols = row.find_all('td')
+                if len(cols) > 0:
+                        injury_data.append({
+                                'Date': cols[0].text.strip(),
+                                'Player': cols[1].text.strip(),
+                                'Team': cols[2].text.strip(),
+                                'Description': cols[3].text.strip()
+                        })
+
+        #INJURY DATA - CONVERT TO DATAFRAME
         injury_df = pd.DataFrame(injury_data)
         st.dataframe(injury_df)
 
