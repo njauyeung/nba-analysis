@@ -49,12 +49,6 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 pace_adj = home_team_pace
         elif home_or_away == 'Away':
                 pace_adj = away_team_pace
-
-        ######################################################################################################
-        #MINUTES PLAYED CALCULATION
-        ###################################################################################################### 
-
-        selected_player_stats_df['MP'] = selected_player_stats_df['MP'].apply(minutes_played)
                                     
         ######################################################################################################
         #FATIGUE FACTOR - CALCULATION
