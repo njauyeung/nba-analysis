@@ -641,10 +641,11 @@ elif option == 'NBA Player Props':
                         #PLAYER PROPS SELECTION
                         player_prop = st.selectbox("Player Prop:", props)
                         
-                        #SELECTED PLAYER
+                        #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
                         selected_player = st.selectbox('Select Player:', players_list)
                         selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
-
+                        selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
+                        
                         #PROP LINES
                         try:
                                 selected_props = float(st.text_input("Player Prop Line:", value="10"))
@@ -845,9 +846,6 @@ elif option == 'NBA Player Props':
         ######################################################################################################
         #PLAYER PROP - CALCULATION
         ###################################################################################################### 
-
-        selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != False]
-        st.dataframe(selected_player_stats_df)
         
         #PLAYER PROP PASSED AS A VARIABLE
         result = player_prop_calculation(selected_player_stats_df=selected_player_stats_df,
