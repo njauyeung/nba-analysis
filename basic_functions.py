@@ -405,7 +405,7 @@ def get_teams_data(league_selection, season):
 
         teams = teams.drop(columns=bb_teams_drop_cols).rename(columns=bb_col_headers)
         teams['Team_ID'] = teams['Team_ID'].astype(str)
-        teams_list = teams['Display_Name'].tolist()
+        teams_list = teams['Team_Name'].tolist()
 
         ######################################################################################################
         #TEAM GAMELOGS
@@ -430,12 +430,12 @@ def get_teams_data(league_selection, season):
                               'Game_Date',
 
                               #AWAY BOXSCORES COLUMNS
-                              'Display_Name', 
+                              'Team_Name', 
                               'Home_Away', 
                               'PTS',
 
                               #HOME BOXSCORES COLUMNS
-                              'Opp_Display_Name',
+                              'Opp_Team_Name',
                               'Opp_Home_Away',
                               'Opp_PTS'        
                              ]].copy()
@@ -453,7 +453,7 @@ def get_teams_data(league_selection, season):
         avg_away_off = pd.merge(teams, avg_away_off, how='left', left_on='Team_ID', right_on='Team_ID')
 
         #OFFENSIVE STATISTICS - HOME
-        df_home_off = gamelogs[['Opp_' + col for col in bb_calc_cols]]
+        df_home_off = gamelogs[['Opp_Team_ID', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
         df_home_off = df_home_off.rename(columns=bb_off_def_rename_dict)
         
         avg_home_off = home_gamelogs.groupby('Team_ID')[bb_calc_cols].median().reset_index()
