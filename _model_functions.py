@@ -297,6 +297,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         'stat_median': stat_median,
                         'min_median': min_median,
                         'pace_adj_array': pace_adj_array,
+                        'team_pace': pace_adj,
                         'final_game_simulation_array': final_game_simulation_array,
                         'player_stats': selected_player_stats_df,                
                         }
