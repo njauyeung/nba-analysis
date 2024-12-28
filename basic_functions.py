@@ -14,6 +14,13 @@ import zipfile
 # DEFINED FUNCTIONS
 ######################################################################################################
 
+#LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
+def calc_possessions(df, adj_ob_tips, adj_ft_poss):
+        df['Possessions'] = adj_ob_tips * (df['FGA'] + df['TOV'] + adj_ft_poss * df['FTA'] - df['ORB'])
+        return df
+
+######################################################################################################
+
 #REMOVE ACCENTS FROM STRINGS
 def replace_names(df, column_name, replace_dict):
         df[column_name] = df[column_name].replace(replace_dict)
