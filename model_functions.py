@@ -76,10 +76,10 @@ def scores_simulation(#UPLOAD FILES
         #LEAGUE AVERAGE - MEDIAN OF PER-POSSESSION STATISTICS
         ######################################################################################################
 
-        median_avg_home_off_df = calc_median_stats(df=avg_home_off, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
-        median_avg_home_def_df = calc_median_stats(df=avg_home_def, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
-        median_avg_away_off_df = calc_median_stats(df=avg_away_off, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
-        median_avg_away_def_df = calc_median_stats(df=avg_away_def, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_home_off_df = calc_median_stats(df=avg_home_off, df_name='League Average Home Off', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_home_def_df = calc_median_stats(df=avg_home_def, df_name='League Average Home Def', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_away_off_df = calc_median_stats(df=avg_away_off, df_name='League Average Away Off', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_away_def_df = calc_median_stats(df=avg_away_def, df_name='League Average Away Def', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
 
         ######################################################################################################
         #LEAGUE AVERAGES - CALCULATION
@@ -102,33 +102,23 @@ def scores_simulation(#UPLOAD FILES
                               
         #HOME & AWAY TEAM MEAN OFFENSIVE & DEFENSIVE EFFICIENCY - COMPARISON
         home_team_off_adj = avg_home_off_adj[avg_home_off_adj['Team_Name'] == home_team]
-        home_team_def_adj = avg_home_def_adj[avg_home_Def_adj['Team_Name'] == home_team]
+        home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team]
         away_team_off_adj = avg_away_off_adj[avg_away_off_adj['Team_Name'] == away_team]
         away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team_Name'] == away_team]
-        
+
+        #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON                  
         offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_avg_home_off_df, median_avg_away_off_df], ignore_index=True)
-        offensive_efficiency = offensive_efficiency.T
-        offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
-        offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
-
-        #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON
-        home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team'] == home_team]
-        away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team'] == away_team]          
-
-        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_avg_home_def_df, median_avg_away_def_df], ignore_index=True)
-        defensive_efficiency = defensive_efficiency.T
-        defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
-        defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])                    
-        
+        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_avg_home_def_df, median_avg_away_def_df], ignore_index=True)     
+              
         ######################################################################################################
         #STANDARD DEVIATION STATISTICS - CALCULATION
         ######################################################################################################
 
         #OBTAIN MEDIAN STATS FOR HOME & AWAY DEF & OFF
-        avg_off_home_stats = obtain_team_stats(offensive_efficiency, home_team)
-        avg_def_home_stats = obtain_team_stats(defensive_efficiency, home_team)
-        avg_off_away_stats = obtain_team_stats(offensive_efficiency, away_team)
-        avg_def_away_stats = obtain_team_stats(defensive_efficiency, away_team)
+        avg_off_home_stats = obtain_team_stats(df=offensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=home_team)
+        avg_def_home_stats = obtain_team_stats(df=defensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=home_team)
+        avg_off_away_stats = obtain_team_stats(df=offensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=away_team)
+        avg_def_away_stats = obtain_team_stats(df=defensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=away_team)
 
         #AVERAGE HOME & AWAY DEF & OFF PTS/POSSESSION
         avg_off_home_pts_poss = avg_off_home_stats['PTS/Poss']
