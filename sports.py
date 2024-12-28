@@ -846,27 +846,27 @@ elif option == 'NBA Player Props':
         ######################################################################################################
         #PLAYER PROP - CALCULATION
         ###################################################################################################### 
-
-        st.dataframe(selected_player_stats_df)
-        st.write(player_injury_df)
-        st.write(home_total_pts_array)
-        st.write(away_total_pts_array)
-        st.write(home_or_away)
-        st.write(num_simulations)
-        st.write(selected_props)
-        st.write(selected_player)
-        st.write(player_prop)
         
         #PLAYER PROP PASSED AS A VARIABLE
-        result = player_prop_calculation(selected_player_stats_df=selected_player_stats_df,
+        result = player_prop_calculation(#PLAYER & INJURY DATAFRAMES
+                                         selected_player_stats_df=selected_player_stats_df,
                                          injury_df=player_injury_df,
+                                         avg_home_off_adj=avg_home_off_adj,
+                                         avg_home_def_adj=avg_home_def_adj,
+                                         avg_away_off_adj=avg_away_off_adj,
+                                         avg_away_def_adj=avg_away_def_adj,
+
+                                         #SCORES SIMULATION ARRAYS
                                          home_total_pts_array=home_total_pts_array,
-                                         away_total_pts_array=away_total_pts_array,                                                         
+                                         away_total_pts_array=away_total_pts_array,   
+
+                                         #INPUTS
                                          home_or_away=home_or_away, 
                                          num_simulations=num_simulations, 
-                                         selected_props=selected_props, 
+                                         stat=player_prop,
                                          selected_player=selected_player,
-                                         stat=player_prop)
+                                         selected_props=selected_props,
+                                         )
         
         count_above_threshold = result['count_above_threshold']
         count_below_threshold = result['count_below_threshold']
