@@ -20,7 +20,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             away_total_pts_array: np.array,
         
                             #INPUTS
-                            home_or_away: str, 
+                            home_or_away: str,
+                            home_team: str,
+                            away_team: str,
                             num_simulations: int, 
                             stat: str,
                             selected_player: str,
