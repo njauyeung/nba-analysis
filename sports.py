@@ -374,21 +374,13 @@ def scores_simulation(#UPLOAD FILES
         # 44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
         ######################################################################################################
 
-        #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
-        avg_away_off['Possessions'] = adj_ob_tips*(avg_away_off['FGA']+avg_away_off['TOV']+ \
-                                                   adj_ft_poss*avg_away_off['FTA'] - avg_away_off['ORB'])
+        #LEAGUE AVERAGE - DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) & OFFENSIVE POSSESSIONS - HOME & AWAY
+        avg_away_off = calc_possessions(df=avg_away_off, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        avg_away_def = calc_possessions(df=avg_away_def, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        avg_home_off = calc_possessions(df=avg_home_off, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        avg_home_def = calc_possessions(df=avg_home_def, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+                              
 
-        #LEAGUE AVERAGE - DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - AWAY
-        avg_away_def['Possessions'] = adj_ob_tips*(avg_away_def['FGA']+avg_away_def['TOV']+ \
-                                                   adj_ft_poss*avg_away_def['FTA'] - avg_away_def['ORB'])
-
-        #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - HOME
-        avg_home_off['Possessions'] = adj_ob_tips*(avg_home_off['FGA']+avg_home_off['TOV']+ \
-                                                    adj_ft_poss*avg_home_off['FTA'] - avg_home_off['ORB'])
-
-        #LEAGUE AVERAGE - DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - HOME
-        avg_home_def['Possessions'] = adj_ob_tips*(avg_home_def['FGA']+avg_home_def['TOV']+ \
-                                                    adj_ft_poss*avg_home_def['FTA'] - avg_home_def['ORB'])
 
         #HOME TEAM POSSESSIONS
         home_team_gamelog['Possessions'] = adj_ob_tips*(home_team_gamelog['FGA']+home_team_gamelog['TOV']+ \
