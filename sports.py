@@ -358,7 +358,13 @@ def scores_simulation(#UPLOAD FILES
         #INITIAL - DATA CLEANSING
         ######################################################################################################
                                 
-        #GET THE HOME TEAM AND AWAY TEAM GAMELOGS
+        #GET THE HOME TEAM AND AWAY TEAM OFFENSIVE & DEFENSIVE GAMELOGS
+        home_team_off_gamelog = df_home_off[df_home_off['Team_Name'] == home_team]
+        home_team_def_gamelog = df_home_def[df_home_def['Team_Name'] == home_team]
+        away_team_off_gamelog = df_away_off[df_away_off['Team_Name'] == away_team]
+        away_team_def_gamelog = df_away_def[df_away_def['Team_Name'] == away_team]
+        
+        
         home_team_gamelog = gamelog[gamelog['Display_Name'] == home_team]
         away_team_gamelog = gamelog[gamelog['Display_Name'] == away_team]
 
@@ -368,19 +374,19 @@ def scores_simulation(#UPLOAD FILES
         # 44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
         ######################################################################################################
 
-        #OFFENSIVE POSSESSIONS - AWAY
+        #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
         avg_away_off['Possessions'] = adj_ob_tips*(avg_away_off['FGA']+avg_away_off['TOV']+ \
                                                    adj_ft_poss*avg_away_off['FTA'] - avg_away_off['ORB'])
 
-        #DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - AWAY
+        #LEAGUE AVERAGE - DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - AWAY
         avg_away_def['Possessions'] = adj_ob_tips*(avg_away_def['FGA']+avg_away_def['TOV']+ \
                                                    adj_ft_poss*avg_away_def['FTA'] - avg_away_def['ORB'])
 
-        #OFFENSIVE POSSESSIONS - HOME
+        #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - HOME
         avg_home_off['Possessions'] = adj_ob_tips*(avg_home_off['FGA']+avg_home_off['TOV']+ \
                                                     adj_ft_poss*avg_home_off['FTA'] - avg_home_off['ORB'])
 
-        #DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - HOME
+        #LEAGUE AVERAGE - DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) - HOME
         avg_home_def['Possessions'] = adj_ob_tips*(avg_home_def['FGA']+avg_home_def['TOV']+ \
                                                     adj_ft_poss*avg_home_def['FTA'] - avg_home_def['ORB'])
 
