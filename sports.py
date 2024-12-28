@@ -138,7 +138,7 @@ if option == 'Research':
                         st.dataframe(avg_home_def)
         
                         st.write('Average Away Offense')
-                        st.dataframe(avg_home_off)
+                        st.dataframe(avg_away_off)
 
                         st.write('Home Offense')
                         st.dataframe(df_home_off)
@@ -337,10 +337,6 @@ def scores_simulation(#UPLOAD FILES
                       avg_home_def: pd.DataFrame,
                       avg_away_off: pd.DataFrame,
                       avg_home_off: pd.DataFrame,
-                      box_scores: pd.DataFrame,
-
-                      #GAMELOGS
-                      gamelog: pd.DataFrame,
 
                       #GAMELOGS
                       df_home_def: pd.DataFrame,
@@ -363,58 +359,44 @@ def scores_simulation(#UPLOAD FILES
         home_team_def_gamelog = df_home_def[df_home_def['Team_Name'] == home_team]
         away_team_off_gamelog = df_away_off[df_away_off['Team_Name'] == away_team]
         away_team_def_gamelog = df_away_def[df_away_def['Team_Name'] == away_team]
-        
-        
-        home_team_gamelog = gamelog[gamelog['Display_Name'] == home_team]
-        away_team_gamelog = gamelog[gamelog['Display_Name'] == away_team]
 
         ######################################################################################################
         #POSSESSIONS - CALCULATIONS
-        # 96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
-        # 44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSSESSION
         ######################################################################################################
 
         #LEAGUE AVERAGE - DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) & OFFENSIVE POSSESSIONS - HOME & AWAY
-        avg_away_off = calc_possessions(df=avg_away_off, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
-        avg_away_def = calc_possessions(df=avg_away_def, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
         avg_home_off = calc_possessions(df=avg_home_off, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
         avg_home_def = calc_possessions(df=avg_home_def, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        avg_away_off = calc_possessions(df=avg_away_off, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        avg_away_def = calc_possessions(df=avg_away_def, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
                               
-
-
-        #HOME TEAM POSSESSIONS
-        home_team_gamelog['Possessions'] = adj_ob_tips*(home_team_gamelog['FGA']+home_team_gamelog['TOV']+ \
-                                                        adj_ft_poss*home_team_gamelog['FTA'] - home_team_gamelog['ORB'])
-
-        #AWAY TEAM POSSESSIONS
-        away_team_gamelog['Possessions'] = adj_ob_tips*(away_team_gamelog['FGA']+away_team_gamelog['TOV']+ \
-                                                        adj_ft_poss*away_team_gamelog['FTA'] - away_team_gamelog['ORB'])
+        #TEAM-SPECIFIC - DEFENSIVE POSSESSIONS (POSSESSIONS ALLOWED) & OFFENSIVE POSSESSIONS - HOME & AWAY
+        home_team_off = calc_possessions(df=home_team_off, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        home_team_def = calc_possessions(df=home_team_def, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        away_team_off = calc_possessions(df=away_team_off, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
+        away_team_def = calc_possessions(df=away_team_def, adj_ob_tips=adj_ob_tips, adj_ft_poss=adj_ft_poss)
 
         ######################################################################################################
         #PER-POSSESSION STATISTICS - CALCULATION
         ######################################################################################################
 
-        #PER POSSESSION STATISTICS
+        #LEAGUE AVERAGE - PER POSSESSION STATISTICS
+        avg_home_off_adj = per_possession_stats(avg_home_off)                                
+        avg_home_def_adj = per_possession_stats(avg_home_def)                              
         avg_away_off_adj = per_possession_stats(avg_away_off)
         avg_away_def_adj = per_possession_stats(avg_away_def)   
 
-        avg_home_off_adj = per_possession_stats(avg_home_off)                                
-        avg_home_def_adj = per_possession_stats(avg_home_def)  
+        #TEAM-SPECIFIC - PER POSSESSION STATISTICS
+        home_team_off_adj = per_possession_stats(home_team_off)
+        home_team_def_adj = per_possession_stats(home_team_def)
+        away_team_off_adj = per_possession_stats(away_team_off)
+        away_team_def_adj = per_possession_stats(away_team_def)
                               
-        home_team_gamelog_adj = per_possession_stats(home_team_gamelog)
-        away_team_gamelog_adj = per_possession_stats(away_team_gamelog)      
-
-        #MEDIAN OF PER OFFENSIVE POSSESSION STATISTICS (ADJ STATS)
-        median_avg_stats_off_adj = avg_stats_off_adj.drop(columns='Team').median()
-        median_avg_stats_off_dict = median_avg_stats_off_adj.to_dict()
-        median_avg_stats_off_dict['Team'] = 'League Average'
-        median_off_stats_df = pd.DataFrame([median_avg_stats_off_dict])
-
-        #MEDIAN OF PER DEFENSIVE POSESSION STATISTICS (ADJ STATS)
-        median_avg_stats_def_adj = avg_stats_def_adj.drop(columns='Team').median()
-        median_avg_stats_def_dict = median_avg_stats_def_adj.to_dict()
-        median_avg_stats_def_dict['Team'] = 'League Average'
-        median_def_stats_df = pd.DataFrame([median_avg_stats_def_dict])
+        #LEAGUE AVERAGE - MEDIAN OF PER-POSSESSION OFFENSIVE STATISTICS
+        median_avg_home_off_df = calc_median_stats(df=avg_home_off, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_home_def_df = calc_median_stats(df=avg_home_def, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_away_off_df = calc_median_stats(df=avg_away_off, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_away_def_df = calc_median_stats(df=avg_away_def, drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
 
         ######################################################################################################
         #LEAGUE AVERAGES - CALCULATION
