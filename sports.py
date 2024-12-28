@@ -1,5 +1,4 @@
 #LIBRARIES
-import basketball_reference_scraper
 from creds import *
 from datetime import datetime, timedelta
 import datetime as dt
