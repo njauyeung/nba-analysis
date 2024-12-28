@@ -608,12 +608,12 @@ elif option == 'NBA Player Props':
                 
                         #SEASON SELECTION
                         season = st.number_input('Season', value=2025, step=1)
-
+ 
                         #NCAAB - TEAMS DATA SELECTION
                         if nba_ncaab:
                                 bb_results = get_teams_data(league_selection='mbb', 
-                                                            team_drop_cols=team_drop_cols,
-                                                            team_col_headers=team_col_headers,                                                            
+                                                            bb_teams_drop_cols=bb_teams_drop_cols,
+                                                            bb_col_headers=bb_col_headers,                                                            
                                                             season=season)
                                 
                                 bb_players_results = get_players_data(league_selection='mbb', 
@@ -624,8 +624,8 @@ elif option == 'NBA Player Props':
                         #NBA - TEAMS DATA SELECTION
                         else:  
                                 bb_results = get_teams_data(league_selection='nba',
-                                                            team_drop_cols=team_drop_cols,
-                                                            team_col_headers=team_col_headers,
+                                                            bb_teams_drop_cols=bb_teams_drop_cols,
+                                                            bb_col_headers=bb_col_headers,
                                                             season=season)  
                                 
                                 bb_players_results = get_players_data(league_selection='nba', 
