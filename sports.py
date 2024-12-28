@@ -799,6 +799,7 @@ elif option == 'NBA Player Props':
         relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', 'Plus_Minus']
         relevant_stats = ['MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', 'Plus_Minus']
         stats_to_avg = players_stats[relevant_columns]       
+        st.dataframe(stats_to_avg)
         avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).median()
 
         #MERGE AVG STATS TO ROSTERS
