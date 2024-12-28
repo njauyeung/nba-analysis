@@ -848,6 +848,14 @@ elif option == 'NBA Player Props':
         ###################################################################################################### 
 
         st.dataframe(selected_player_stats_df)
+        st.write(type(player_injury_df))
+        st.write(type(home_total_pts_array))
+        st.write(type(away_total_pts_array))
+        st.write(type(home_or_away))
+        st.write(type(num_simulations))
+        st.write(type(selected_props))
+        st.write(type(selected_player))
+        st.write(type(player_prop))
         
         #PLAYER PROP PASSED AS A VARIABLE
         result = player_prop_calculation(selected_player_stats_df=selected_player_stats_df,
