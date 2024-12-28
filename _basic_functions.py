@@ -7,6 +7,8 @@ from datetime import datetime, timedelta
 from io import BytesIO
 from names_props_list import *
 from scipy.stats import zscore
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
 import sportsdataverse as sdv
 import zipfile
 
@@ -131,7 +133,10 @@ def combine_game_id(df,
 ######################################################################################################
 
 #CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
-def execute_query(query: str, params: dict = None):
+def execute_query(query: str, 
+                  engine: Engine,
+                  params: dict = None):
+
         try:
                 with engine.connect() as connection:
                         #EXECUTE THE QUERY
