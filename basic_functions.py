@@ -21,6 +21,16 @@ def calc_possessions(df, adj_ob_tips, adj_ft_poss):
 
 ######################################################################################################
 
+#LEAGUE AVERAGE - CALCULATE MEDIAN STATISTICS
+def calc_median_stats(df, drop_cols):       
+        df_adj = df.drop(columns=drop_cols).median()
+        df_adj_dict = df_adj.to_dict()
+        df_adj_dict['Team'] = 'League Average'
+        new_df = pd.DataFrame([df_adj_dict])
+        return new_df
+
+######################################################################################################
+
 #REMOVE ACCENTS FROM STRINGS
 def replace_names(df, column_name, replace_dict):
         df[column_name] = df[column_name].replace(replace_dict)
