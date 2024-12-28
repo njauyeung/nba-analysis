@@ -141,8 +141,8 @@ def scores_simulation(#UPLOAD FILES
         offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
 
         #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON
-        home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team'] == home_team]
-        away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team'] == away_team]          
+        home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team]
+        away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team_Name'] == away_team]          
 
         defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_avg_home_def_df, median_avg_away_def_df], ignore_index=True)
         defensive_efficiency = defensive_efficiency.T
