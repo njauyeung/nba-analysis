@@ -575,7 +575,7 @@ elif option == 'NBA Player Props':
                 #INPUTS
                 ######################################################################################################
 
-                def get_players_data(league_selection, season):
+                def get_players_data(league_selection, player_drop_cols, player_col_headers, season):
                         #LEAGUE SELECITON
                         if league_selection == 'mbb':
                                 player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
@@ -583,7 +583,8 @@ elif option == 'NBA Player Props':
                                 player_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
 
                         #PLAYER STATS DATAFRAME
-                        player_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+                        player_stats = player_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+                        st.dataframe(player_stats)
 
                         #PLAYERS DATAFRAME
                         players_df = player_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
@@ -610,13 +611,27 @@ elif option == 'NBA Player Props':
 
                         #NCAAB - TEAMS DATA SELECTION
                         if nba_ncaab:
-                                bb_results = get_teams_data(league_selection='mbb', season=season)
-                                bb_players_results = get_players_data(league_selection='mbb', season=season)
+                                bb_results = get_teams_data(league_selection='mbb', 
+                                                            team_drop_cols=team_drop_cols,
+                                                            team_col_headers=team_col_headers,                                                            
+                                                            season=season)
+                                
+                                bb_players_results = get_players_data(league_selection='mbb', 
+                                                                      player_drop_cols=player_drop_cols,
+                                                                      player_col_headers=player_col_headers,
+                                                                      season=season)
 
                         #NBA - TEAMS DATA SELECTION
                         else:  
-                                bb_results = get_teams_data(league_selection='nba', season=season)  
-                                bb_players_results = get_players_data(league_selection='nba', season=season)
+                                bb_results = get_teams_data(league_selection='nba',
+                                                            team_drop_cols=team_drop_cols,
+                                                            team_col_headers=team_col_headers,
+                                                            season=season)  
+                                
+                                bb_players_results = get_players_data(league_selection='nba', 
+                                                                      player_drop_cols=player_drop_cols,
+                                                                      player_col_headers=player_col_headers,                                                                      
+                                                                      season=season)
 
                         #TEAMS RESULTS
                         teams_list = bb_results['teams_list']
