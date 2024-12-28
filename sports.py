@@ -131,7 +131,7 @@ def scores_simulation(#UPLOAD FILES
                               
         #HOME & AWAY TEAM MEAN OFFENSIVE & DEFENSIVE EFFICIENCY - COMPARISON
         home_team_off_adj = avg_home_off_adj[avg_home_off_adj['Team_Name'] == home_team]
-        home_team_def_adj = avg_home_def_adj[avg_home_Def_adj['Team_Name'] == home_team]
+        home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team]
         away_team_off_adj = avg_away_off_adj[avg_away_off_adj['Team_Name'] == away_team]
         away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team_Name'] == away_team]
         
