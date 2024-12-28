@@ -1,4 +1,5 @@
 #LIBRARIES
+from basketball_reference_scraper import BasketballReferenceScraper
 from creds import *
 from datetime import datetime, timedelta
 import datetime as dt
@@ -72,11 +73,17 @@ if option == 'Research':
 
         ######################################################################################################
         # SPORTS DATAVERSE BUILDING FUNCTION
-        ######################################################################################################        
+        ######################################################################################################
+        scraper = BasketballReferenceScraper()
+
+        injury_data = scraper.get_injury_report(season=2025)
+        injury_df = pd.DataFrame(injury_data)
+        st.dataframe(injury_df)
+
         
+        '''
         col1, col2 = st.columns(2)
         with col1:
-                '''
                 #TEST DATA
                 bb_results = get_teams_data(league_selection='nba', season=2025)
                 teams_list = bb_results['teams_list'] 
@@ -91,63 +98,6 @@ if option == 'Research':
                 df_away_def = bb_results['df_away_def']
                 df_home_off = bb_results['df_home_off']
                 df_away_off = bb_results['df_away_off']
-                
-                with st.expander('Sportsdataverse Test Dataframes'):
-                        st.write('Teams')
-                        st.dataframe(teams_df)
-        
-                        st.write('Gamelogs')
-                        st.dataframe(gamelogs)
-        
-                        st.write('Boxscores')
-                        st.dataframe(boxscores)
-        
-                        st.write('Average Away Defense')
-                        st.dataframe(avg_away_def)
-        
-                        st.write('Average Home Defense')
-                        st.dataframe(avg_home_off)
-        
-                        st.write('Average Home Defense')
-                        st.dataframe(avg_home_def)
-        
-                        st.write('Average Away Offense')
-                        st.dataframe(avg_away_off)
-
-                        st.write('Home Offense')
-                        st.dataframe(df_home_off)
-
-                        st.write('Home Defense')
-                        st.dataframe(df_home_def)
-
-                        st.write('Away Offense')
-                        st.dataframe(df_away_off)
-
-                        st.write('Away Defense')
-                        st.dataframe(df_away_def)
-                '''
-                with st.expander('Player Statistics'):
-                        #NBA PLAYER STATS
-                        player_stats = sdv.nba.load_nba_player_boxscore(seasons=2025, return_as_pandas=True)
-                        player_stats = player_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
-                        st.write('Player Stats:')
-                        st.dataframe(player_stats)
-        
-                        #NBA PLAYERS
-                        players = player_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
-                        players = players.drop_duplicates()
-                        st.write('Players:')
-                        st.dataframe(players)
-                        
-                        #def redistribute_stats(injury_df, 
-                         #                      relevant_stats,
-                          #                     player_column, 
-                           #                    general_pos_column,
-                            #                   stat_weights,
-                             #                  injured_players):                                      
-                        #NCAAB PLAYER STATS
-                        #player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season)
-                        #st.dataframe(player_stats)     
         
         with col2:
                 #UPLOADING FILES
@@ -174,24 +124,9 @@ if option == 'Research':
                                       )
         
                 with st.expander('Original Excel Model Dataframes'):
-                        st.write('Player Roster')
-                        st.dataframe(players_roster)
-        
                         st.write('Injury Report')
                         st.dataframe(injury_report)
-        
-                        st.write('Player Stats')
-                        st.dataframe(player_stats)
-        
-                        st.write('Gamelogs')
-                        st.dataframe(gamelog)
-        
-                        st.write('Average Home Offense')
-                        st.dataframe(avg_def)
-        
-                        st.write('Average Away Offense')
-                        st.dataframe(avg_off)
-
+        '''
 ######################################################################################################
 ######################################################################################################
 ######################################################################################################
