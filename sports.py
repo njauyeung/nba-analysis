@@ -95,7 +95,6 @@ if option == 'Research':
                                 'Date': cols[0].text.strip(),
                                 'Player': cols[1].text.strip(),
                                 'Team': cols[2].text.strip(),
-                                'Description': cols[3].text.strip()
                         })
 
         #INJURY DATA - CONVERT TO DATAFRAME
