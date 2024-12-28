@@ -187,8 +187,10 @@ def general_position(pos):
         if pos in ['FC', 'C']:
                 return 'C'
 
+######################################################################################################
+
 #FUNCTION TO GET BASKETBALL DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
-def get_teams_data(league_selection, season):      
+def get_teams_data(league_selection, bb_teams_drop_cols, bb_col_headers, season):      
         ######################################################################################################
         #NBA & NCAAB SELECTION
         ######################################################################################################
