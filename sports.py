@@ -823,7 +823,7 @@ elif option == 'NBA Player Props':
         home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
                                                   relevant_stats=relevant_stats,
                                                   player_column='Player',
-                                                  general_pos_column='Pos',
+                                                  general_pos_column='Position',
                                                   stat_weights=stat_pos_weights,
                                                   injured_players=home_injured_list
                                                  )
@@ -831,7 +831,7 @@ elif option == 'NBA Player Props':
         away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
                                                   relevant_stats=relevant_stats,
                                                   player_column='Player',
-                                                  general_pos_column='Pos',
+                                                  general_pos_column='Position',
                                                   stat_weights=stat_pos_weights,
                                                   injured_players=away_injured_list
                                                  )
