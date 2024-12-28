@@ -31,99 +31,6 @@ def calc_median_stats(df, drop_cols):
 
 ######################################################################################################
 
-#REMOVE ACCENTS FROM STRINGS
-def replace_names(df, column_name, replace_dict):
-        df[column_name] = df[column_name].replace(replace_dict)
-        return df
-
-######################################################################################################
-
-#REPLACE COLUMN NAMES
-def replace_col_names(df, replace_dict):
-        df.rename(columns=replace_dict, inplace=True)
-        return df
-
-######################################################################################################
-
-#SEARCH WORD IN DATAFRAME
-def search_dataframe(df, column_name, word):
-        return df[df[column_name].str.contains(word, case=False, na=False)]
-
-######################################################################################################
-
-#SEARCH & RETURN VALUE
-def search_and_return(df, search_column, search_value, return_column):
-        result = df.loc[df[search_column] == search_value, return_column]
-        return result.iloc[0] if not result.empty else None
-
-######################################################################################################
-
-#EXTRACT STRING BEFORE DELIMITER IN DATAFRAME
-def extract_delimiter_dataframe(df, column_name, delimiter):
-        return df[column_name].str.split(delimiter).str[0]
-
-######################################################################################################
-
-#OBTAIN KEY BY VALUE
-def get_key_by_value(d, value):
-        for key, val in d.items():
-                if val == value:
-                        return key
-        return None
-
-######################################################################################################
-
-#DEFINE GENERALIZED POSITIONS
-def general_position(pos):
-        if pos in ['SG', 'G', 'PG', 'GF']:
-                return 'G'
-        if pos in ['SF', 'PF', 'F']:
-                return 'F'
-        if pos in ['FC', 'C']:
-                return 'C'
-
-######################################################################################################
-
-#UPLOAD FILE FUNCTION
-def upload_file(file_data):
-        if file_data is not None:
-                file_extension = file_data.name.split(".")[-1].lower()
-
-                #FOR CSV FILES
-                try:  
-                        #CSV FILES
-                        if file_extension == "csv":
-                                csv_file = pd.read_csv(file_data, encoding='latin1')
-                                return csv_file
-
-                        #ZIP FILES
-                        elif file_extension == "zip":
-                                with zipfile.ZipFile(BytesIO(file_data.read())) as zip_file:
-                                        csv_files = [f for f in zip_file.namelist() if f.endswith('.csv')]
-
-                                        if not csv_files:
-                                                st.error("ZIP file does not contain CSV files.")
-
-                                        #RETURN DICTIONARY OF DATAFRAMES FOR EACH CSV FILE
-                                        csv_dataframes = {}
-                                        for csv_file in csv_files:
-                                                with zip_file.open(csv_file) as file:
-                                                        df = pd.read_csv(file, encoding='latin1')
-                                                        csv_dataframes[csv_file] = df
-                                        return csv_dataframes               
-
-                        else:
-                                st.error("Unsupported file format. Please upload a CSV or ZIP file")
-                                return None
-                                
-                except Exception as e:
-                        st.error(f"An error occurred: {e}")
-        
-        else:
-                return None
-
-######################################################################################################
-
 #CALCULATING GAME DENSITY FACTOR
 def calculate_game_density_factor(df):
         game_density_factors = []
@@ -143,16 +50,6 @@ def calculate_game_density_factor(df):
         df['Game_Density_Factor'] = game_density_factors
 
         return df
-
-######################################################################################################
-
-def calculate_zscores(df, columns):
-    #APPLY ZSCORES TO SPECIFIC COLUMNS
-    df[columns] = df[columns].apply(zscore)
-    
-    #FILTER OUT OUTLIERS
-    df = df[(df[columns].abs() < 3).all(axis=1)]
-    return df
         
 ######################################################################################################
 
@@ -187,22 +84,72 @@ def calculate_all_std_deviations(team_df, prefix, exclude_cols=None):
 
 ######################################################################################################
 
-#MINUTES PLAYED CALCULATION
-def minutes_played(time_str):
-        if time_str is None:
-                return None           
-        parts = time_str.split(':')
-        if len(parts) == 3:
-                minutes = int(parts[0])
-                seconds = int(parts[1])
-                milleseconds = int(parts[2])
-        elif len(parts) == 2:
-                minutes = int(parts[0])
-                seconds = int(parts[1])
-        else:
+def calculate_zscores(df, columns):
+    #APPLY ZSCORES TO SPECIFIC COLUMNS
+    df[columns] = df[columns].apply(zscore)
+    
+    #FILTER OUT OUTLIERS
+    df = df[(df[columns].abs() < 3).all(axis=1)]
+    return df
+
+######################################################################################################
+
+#CLEANING ROWS OF SPORTSDATAVERSE API CALL
+def combine_game_id(df,
+                    drop_cols,
+                    rename_cols,
+                    game_id_col, 
+                    col_headers):
+        #DROP & RENAME COLUMN HEADERS
+        df = df.drop(columns=drop_cols).rename(columns=rename_cols)
+        
+        #AGGREGATE THE COLUMNS
+        agg_team_dict = {value: 'first' for value in col_headers.values()}
+        agg_opp_dict = {value: 'last' for value in col_headers.values()}
+        
+        #GROUP BY GAME ID, TAKING THE FIRST ROW OF EACH GAME
+        df_team = df.groupby(game_id_col, as_index=False).agg(agg_team_dict)
+        df_opp = df.groupby(game_id_col, as_index=False).agg(agg_opp_dict)
+
+        #AWAY - RENAME THE AWAY COLUMN
+        df_opp_renamed = df_opp.rename(columns=lambda col: f'Opp_{col}' if col != game_id_col else col)
+
+        #COMBINE THE TEAM & AWAY DATAFRAMES
+        df_combined = pd.merge(df_team, df_opp_renamed, on=game_id_col)
+
+        #DROP DUPLICATES IF ANY
+        df_combined = df_combined.drop_duplicates(subset=game_id_col)
+
+        #RETURN DICTIONARY
+        results = {'away_df': df_team,
+                   'home_df': df_opp,
+                   'combined_df': df_combined
+                  }
+                            
+        return results
+
+######################################################################################################
+
+#CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
+def execute_query(query: str, params: dict = None):
+        try:
+                with engine.connect() as connection:
+                        #EXECUTE THE QUERY
+                        result = connection.execute(text(query), params or {})
+
+                        #FETCH ALL ROWS
+                        if result.returns_rows:
+                                return result.fetchall()
+
+        except Exception as e:
+                st.write(f'Error executing query: {e}')
                 return None
-        total_minutes = minutes + seconds / 60
-        return total_minutes
+
+######################################################################################################
+
+#EXTRACT STRING BEFORE DELIMITER IN DATAFRAME
+def extract_delimiter_dataframe(df, column_name, delimiter):
+        return df[column_name].str.split(delimiter).str[0]
 
 ######################################################################################################
 
@@ -217,140 +164,23 @@ def foul_out_per(df,
 
 ######################################################################################################
 
-#PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
-def per_possession_stats(df):
-        columns_to_create = {
-                'FG/Poss': ['FG', 'Possessions'],
-                'FGA/Poss': ['FGA', 'Possessions'],
-                'FG%/Poss': ['FG/Poss', 'FGA/Poss'],
-                '3PM/Poss': ['3PM', 'Possessions'],
-                '3PA/Poss': ['3PA', 'Possessions'],
-                '3P%/Poss': ['3PM/Poss', '3PA/Poss'],
-                'FT/Poss': ['FT', 'Possessions'],
-                'FTA/Poss': ['FTA', 'Possessions'],
-                'FT%/Poss': ['FT/Poss', 'FTA/Poss'],
-                'ORB/Poss': ['ORB', 'Possessions'],
-                'DRB/Poss': ['DRB', 'Possessions'],
-                'TRB/Poss': ['TRB', 'Possessions'],
-                'AST/Poss': ['AST', 'Possessions'],
-                'STL/Poss': ['STL', 'Possessions'],
-                'BLK/Poss': ['BLK', 'Possessions'],
-                'TOV/Poss': ['TOV', 'Possessions'],
-                'PF/Poss': ['PF', 'Possessions'],
-                'PTS/Poss': ['PTS', 'Possessions'],
-                'Tm_PTS/Poss': ['Tm_PTS', 'Possessions'],
-                'Opp_PTS/Poss': ['Opp_PTS', 'Possessions']
-                }
-
-        #ITERATE OVER THE DICTIONARY TO COMPUTER PER-POSSESSION STATS
-        for new_col, (numerator_cols, denominator_cols) in columns_to_create.items():
-                try:
-                        #ENSURE THE NECESSARY COLUMNS EXIST IN THE DATAFRAME
-                        df[new_col] = df[numerator_cols] / df[denominator_cols]
-                except KeyError:
-                        #SKIP CALCULATION IF REQUIRED COLUMNS ARE MISSING
-                        pass
-                except ZeroDivisionError:
-                        #SET TO 0 OR HANDLE DIVISION BY 0
-                        df[new_col] = 0
-                        
-        return df
+#OBTAIN KEY BY VALUE
+def get_key_by_value(d, value):
+        for key, val in d.items():
+                if val == value:
+                        return key
+        return None
 
 ######################################################################################################
 
-#LEAGUE AVERAGE STATS FUNCTION
-def league_avg_stats_calc(df):
-        avg_stats = {
-                     'avg_fg': df['FG'].median(), 
-                     'avg_fga': df['FGA'].median(), 
-                     'avg_fg_per': df['FG%'].median(), 
-                     'avg_three_pt': df['3PM'].median(), 
-                     'avg_three_pta': df['3PA'].median(), 
-                     'avg_three_pt_per': df['3P%'].median(), 
-                     'avg_ft': df['FT'].median(), 
-                     'avg_fta': df['FTA'].median(), 
-                     'avg_ft_per': df['FT%'].median(), 
-                     'avg_orb': df['ORB'].median(), 
-                     'avg_drb': df['DRB'].median(), 
-                     'avg_trb': df['TRB'].median(), 
-                     'avg_ast': df['AST'].median(), 
-                     'avg_stl': df['STL'].median(), 
-                     'avg_blk': df['BLK'].median(), 
-                     'avg_tov': df['TOV'].median(), 
-                     'avg_foul': df['PF'].median(), 
-                     'avg_pts': df['PTS'].median(), 
-                     'avg_poss': df['Possessions'].median() 
-                     } 
-        
-        return avg_stats
-
-######################################################################################################
-
-#OBTAIN STATISTICS FROM DATAFRAME
-def obtain_team_stats(df, team):
-        stats = {
-                 'FG': df.loc['FG', team], 
-                 'FGA': df.loc['FGA', team], 
-                 'FG%': df.loc['FG%', team], 
-                 '3PM': df.loc['3PM', team], 
-                 '3PA': df.loc['3PA', team], 
-                 '3P%': df.loc['3P%', team], 
-                 'FT': df.loc['FT', team], 
-                 'FTA': df.loc['FTA', team], 
-                 'FT%': df.loc['FT%', team], 
-                 'ORB': df.loc['ORB', team], 
-                 'DRB': df.loc['DRB', team], 
-                 'TRB': df.loc['TRB', team], 
-                 'AST': df.loc['AST', team], 
-                 'STL': df.loc['STL', team], 
-                 'BLK': df.loc['BLK', team], 
-                 'TOV': df.loc['TOV', team], 
-                 'PF': df.loc['PF', team],
-                 'PTS': df.loc['PTS', team], 
-                 'Possessions': df.loc['Possessions', team], 
-                 'FG/Poss': df.loc['FG/Poss', team], 
-                 'FGA/Poss': df.loc['FGA/Poss', team], 
-                 'FG%/Poss': df.loc['FG%/Poss', team], 
-                 '3PM/Poss': df.loc['3PM/Poss', team], 
-                 '3PA/Poss': df.loc['3PA/Poss', team], 
-                 '3P%/Poss': df.loc['3P%/Poss', team], 
-                 'FT/Poss': df.loc['FT/Poss', team], 
-                 'FTA/Poss': df.loc['FTA/Poss', team], 
-                 'FT%/Poss': df.loc['FT%/Poss', team], 
-                 'ORB/Poss': df.loc['ORB/Poss', team], 
-                 'DRB/Poss': df.loc['DRB/Poss', team], 
-                 'TRB/Poss': df.loc['TRB/Poss', team], 
-                 'AST/Poss': df.loc['AST/Poss', team], 
-                 'STL/Poss': df.loc['STL/Poss', team], 
-                 'BLK/Poss': df.loc['BLK/Poss', team], 
-                 'TOV/Poss': df.loc['TOV/Poss', team], 
-                 'PF/Poss': df.loc['PF/Poss', team], 
-                 'PTS/Poss': df.loc['PTS/Poss', team]
-                }
-        
-        return stats  
-
-######################################################################################################
-
-#HELPER FUNCTION TO MAP LEAGUE AVERAGE STATS TO DICTIONARY
-def map_league_avg_stats(results):
-        keys = [#AGGREGATE STATISTICS
-                "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per", 
-                "ft", "fta", "ft_per", "orb", "drb", "trb", "ast", "stl", "blk", 
-                "tov", "foul", "pts", "poss",
-
-                #PER POSSESSION STATISTICS
-                "fg/poss", "fga/poss", "fg_per/poss", "three_pt/poss", "three_pta/poss", 
-                "three_pt_per/poss", "ft/poss", "fta/poss", "ft_per/poss", "orb/poss", "drb/poss", 
-                "trb/poss", "ast/poss", "stl/poss", "blk/poss", "tov/poss", "foul/poss", "pts/poss"                
-                ]
-        
-        #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
-        return dict(zip(keys, results))
-
-######################################################################################################
-#SPORTSDATAVERSE API FUNCTIONS
-######################################################################################################
+#DEFINE GENERALIZED POSITIONS
+def general_position(pos):
+        if pos in ['SG', 'G', 'PG', 'GF']:
+                return 'G'
+        if pos in ['SF', 'PF', 'F']:
+                return 'F'
+        if pos in ['FC', 'C']:
+                return 'C'
 
 #FUNCTION TO GET BASKETBALL DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
 def get_teams_data(league_selection, season):      
@@ -469,36 +299,220 @@ def get_teams_data(league_selection, season):
 
 ######################################################################################################
 
-#CLEANING ROWS OF SPORTSDATAVERSE API CALL
-def combine_game_id(df,
-                    drop_cols,
-                    rename_cols,
-                    game_id_col, 
-                    col_headers):
-        #DROP & RENAME COLUMN HEADERS
-        df = df.drop(columns=drop_cols).rename(columns=rename_cols)
+#LEAGUE AVERAGE STATS FUNCTION
+def league_avg_stats_calc(df):
+        avg_stats = {
+                     'avg_fg': df['FG'].median(), 
+                     'avg_fga': df['FGA'].median(), 
+                     'avg_fg_per': df['FG%'].median(), 
+                     'avg_three_pt': df['3PM'].median(), 
+                     'avg_three_pta': df['3PA'].median(), 
+                     'avg_three_pt_per': df['3P%'].median(), 
+                     'avg_ft': df['FT'].median(), 
+                     'avg_fta': df['FTA'].median(), 
+                     'avg_ft_per': df['FT%'].median(), 
+                     'avg_orb': df['ORB'].median(), 
+                     'avg_drb': df['DRB'].median(), 
+                     'avg_trb': df['TRB'].median(), 
+                     'avg_ast': df['AST'].median(), 
+                     'avg_stl': df['STL'].median(), 
+                     'avg_blk': df['BLK'].median(), 
+                     'avg_tov': df['TOV'].median(), 
+                     'avg_foul': df['PF'].median(), 
+                     'avg_pts': df['PTS'].median(), 
+                     'avg_poss': df['Possessions'].median() 
+                     } 
         
-        #AGGREGATE THE COLUMNS
-        agg_team_dict = {value: 'first' for value in col_headers.values()}
-        agg_opp_dict = {value: 'last' for value in col_headers.values()}
+        return avg_stats
+
+######################################################################################################
+
+#HELPER FUNCTION TO MAP LEAGUE AVERAGE STATS TO DICTIONARY
+def map_league_avg_stats(results):
+        keys = [#AGGREGATE STATISTICS
+                "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per", 
+                "ft", "fta", "ft_per", "orb", "drb", "trb", "ast", "stl", "blk", 
+                "tov", "foul", "pts", "poss",
+
+                #PER POSSESSION STATISTICS
+                "fg/poss", "fga/poss", "fg_per/poss", "three_pt/poss", "three_pta/poss", 
+                "three_pt_per/poss", "ft/poss", "fta/poss", "ft_per/poss", "orb/poss", "drb/poss", 
+                "trb/poss", "ast/poss", "stl/poss", "blk/poss", "tov/poss", "foul/poss", "pts/poss"                
+                ]
         
-        #GROUP BY GAME ID, TAKING THE FIRST ROW OF EACH GAME
-        df_team = df.groupby(game_id_col, as_index=False).agg(agg_team_dict)
-        df_opp = df.groupby(game_id_col, as_index=False).agg(agg_opp_dict)
+        #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
+        return dict(zip(keys, results))
 
-        #AWAY - RENAME THE AWAY COLUMN
-        df_opp_renamed = df_opp.rename(columns=lambda col: f'Opp_{col}' if col != game_id_col else col)
 
-        #COMBINE THE TEAM & AWAY DATAFRAMES
-        df_combined = pd.merge(df_team, df_opp_renamed, on=game_id_col)
+######################################################################################################
 
-        #DROP DUPLICATES IF ANY
-        df_combined = df_combined.drop_duplicates(subset=game_id_col)
+#MINUTES PLAYED CALCULATION
+def minutes_played(time_str):
+        if time_str is None:
+                return None           
+        parts = time_str.split(':')
+        if len(parts) == 3:
+                minutes = int(parts[0])
+                seconds = int(parts[1])
+                milleseconds = int(parts[2])
+        elif len(parts) == 2:
+                minutes = int(parts[0])
+                seconds = int(parts[1])
+        else:
+                return None
+        total_minutes = minutes + seconds / 60
+        return total_minutes
 
-        #RETURN DICTIONARY
-        results = {'away_df': df_team,
-                   'home_df': df_opp,
-                   'combined_df': df_combined
-                  }
-                            
-        return results
+######################################################################################################
+
+#OBTAIN STATISTICS FROM DATAFRAME
+def obtain_team_stats(df, team):
+        stats = {
+                 'FG': df.loc['FG', team], 
+                 'FGA': df.loc['FGA', team], 
+                 'FG%': df.loc['FG%', team], 
+                 '3PM': df.loc['3PM', team], 
+                 '3PA': df.loc['3PA', team], 
+                 '3P%': df.loc['3P%', team], 
+                 'FT': df.loc['FT', team], 
+                 'FTA': df.loc['FTA', team], 
+                 'FT%': df.loc['FT%', team], 
+                 'ORB': df.loc['ORB', team], 
+                 'DRB': df.loc['DRB', team], 
+                 'TRB': df.loc['TRB', team], 
+                 'AST': df.loc['AST', team], 
+                 'STL': df.loc['STL', team], 
+                 'BLK': df.loc['BLK', team], 
+                 'TOV': df.loc['TOV', team], 
+                 'PF': df.loc['PF', team],
+                 'PTS': df.loc['PTS', team], 
+                 'Possessions': df.loc['Possessions', team], 
+                 'FG/Poss': df.loc['FG/Poss', team], 
+                 'FGA/Poss': df.loc['FGA/Poss', team], 
+                 'FG%/Poss': df.loc['FG%/Poss', team], 
+                 '3PM/Poss': df.loc['3PM/Poss', team], 
+                 '3PA/Poss': df.loc['3PA/Poss', team], 
+                 '3P%/Poss': df.loc['3P%/Poss', team], 
+                 'FT/Poss': df.loc['FT/Poss', team], 
+                 'FTA/Poss': df.loc['FTA/Poss', team], 
+                 'FT%/Poss': df.loc['FT%/Poss', team], 
+                 'ORB/Poss': df.loc['ORB/Poss', team], 
+                 'DRB/Poss': df.loc['DRB/Poss', team], 
+                 'TRB/Poss': df.loc['TRB/Poss', team], 
+                 'AST/Poss': df.loc['AST/Poss', team], 
+                 'STL/Poss': df.loc['STL/Poss', team], 
+                 'BLK/Poss': df.loc['BLK/Poss', team], 
+                 'TOV/Poss': df.loc['TOV/Poss', team], 
+                 'PF/Poss': df.loc['PF/Poss', team], 
+                 'PTS/Poss': df.loc['PTS/Poss', team]
+                }
+        
+        return stats  
+
+######################################################################################################
+
+#PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
+def per_possession_stats(df):
+        columns_to_create = {
+                'FG/Poss': ['FG', 'Possessions'],
+                'FGA/Poss': ['FGA', 'Possessions'],
+                'FG%/Poss': ['FG/Poss', 'FGA/Poss'],
+                '3PM/Poss': ['3PM', 'Possessions'],
+                '3PA/Poss': ['3PA', 'Possessions'],
+                '3P%/Poss': ['3PM/Poss', '3PA/Poss'],
+                'FT/Poss': ['FT', 'Possessions'],
+                'FTA/Poss': ['FTA', 'Possessions'],
+                'FT%/Poss': ['FT/Poss', 'FTA/Poss'],
+                'ORB/Poss': ['ORB', 'Possessions'],
+                'DRB/Poss': ['DRB', 'Possessions'],
+                'TRB/Poss': ['TRB', 'Possessions'],
+                'AST/Poss': ['AST', 'Possessions'],
+                'STL/Poss': ['STL', 'Possessions'],
+                'BLK/Poss': ['BLK', 'Possessions'],
+                'TOV/Poss': ['TOV', 'Possessions'],
+                'PF/Poss': ['PF', 'Possessions'],
+                'PTS/Poss': ['PTS', 'Possessions'],
+                'Tm_PTS/Poss': ['Tm_PTS', 'Possessions'],
+                'Opp_PTS/Poss': ['Opp_PTS', 'Possessions']
+                }
+
+        #ITERATE OVER THE DICTIONARY TO COMPUTER PER-POSSESSION STATS
+        for new_col, (numerator_cols, denominator_cols) in columns_to_create.items():
+                try:
+                        #ENSURE THE NECESSARY COLUMNS EXIST IN THE DATAFRAME
+                        df[new_col] = df[numerator_cols] / df[denominator_cols]
+                except KeyError:
+                        #SKIP CALCULATION IF REQUIRED COLUMNS ARE MISSING
+                        pass
+                except ZeroDivisionError:
+                        #SET TO 0 OR HANDLE DIVISION BY 0
+                        df[new_col] = 0
+                        
+        return df
+
+######################################################################################################
+
+#REMOVE ACCENTS FROM STRINGS
+def replace_names(df, column_name, replace_dict):
+        df[column_name] = df[column_name].replace(replace_dict)
+        return df
+
+######################################################################################################
+
+#REPLACE COLUMN NAMES
+def replace_col_names(df, replace_dict):
+        df.rename(columns=replace_dict, inplace=True)
+        return df
+
+######################################################################################################
+
+#SEARCH WORD IN DATAFRAME
+def search_dataframe(df, column_name, word):
+        return df[df[column_name].str.contains(word, case=False, na=False)]
+
+######################################################################################################
+
+#SEARCH & RETURN VALUE
+def search_and_return(df, search_column, search_value, return_column):
+        result = df.loc[df[search_column] == search_value, return_column]
+        return result.iloc[0] if not result.empty else None
+
+######################################################################################################
+
+#UPLOAD FILE FUNCTION
+def upload_file(file_data):
+        if file_data is not None:
+                file_extension = file_data.name.split(".")[-1].lower()
+
+                #FOR CSV FILES
+                try:  
+                        #CSV FILES
+                        if file_extension == "csv":
+                                csv_file = pd.read_csv(file_data, encoding='latin1')
+                                return csv_file
+
+                        #ZIP FILES
+                        elif file_extension == "zip":
+                                with zipfile.ZipFile(BytesIO(file_data.read())) as zip_file:
+                                        csv_files = [f for f in zip_file.namelist() if f.endswith('.csv')]
+
+                                        if not csv_files:
+                                                st.error("ZIP file does not contain CSV files.")
+
+                                        #RETURN DICTIONARY OF DATAFRAMES FOR EACH CSV FILE
+                                        csv_dataframes = {}
+                                        for csv_file in csv_files:
+                                                with zip_file.open(csv_file) as file:
+                                                        df = pd.read_csv(file, encoding='latin1')
+                                                        csv_dataframes[csv_file] = df
+                                        return csv_dataframes               
+
+                        else:
+                                st.error("Unsupported file format. Please upload a CSV or ZIP file")
+                                return None
+                                
+                except Exception as e:
+                        st.error(f"An error occurred: {e}")
+        
+        else:
+                return None
