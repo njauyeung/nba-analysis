@@ -84,23 +84,18 @@ if option == 'Research':
 
         #INJURY DATA - PARSE THE TABLE DATA
         table = soup.find('table', {'id': 'injuries'})
-        st.write(table)
-        headers = [th['aria-label'] for th in table.find_all('th')]
         rows = table.find_all('tr')
-
-        #INJURY DATA - CREATE MAPPING OF LABELS TO COLUMN INDEX
-        header_map = {header: index for index, header in enumerate(headers)}
 
         #INJURY DATA - EXTRACT THE DATA INTO A LIST OF DICTIONARIES
         injury_data = []
         for row in rows[1:]:
-                cols = row.find_all('td')
+                cols = row.find_all(['td','td'])
                 if len(cols) == 4:
                         injury_data.append({
-                                            'Date': cols[header_map['Update']].text.strip(),
-                                            'Player': cols[header_map['Player']].text.strip(),
-                                            'Team': cols[header_map['Team']].text.strip(),
-                                            'Description': cols[header_map['Description']].text.strip()
+                                                'Player': cols[0].text.strip(), 
+                                                'Team': cols[1].text.strip(), 
+                                                'Date': cols[2].text.strip(), 
+                                                'Description': cols[3].text.strip()
                                             })
 
         #INJURY DATA - CONVERT TO DATAFRAME
