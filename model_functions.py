@@ -89,6 +89,8 @@ def scores_simulation(#UPLOAD FILES
                       #LEVERS
                       adj_home_off_eff: float,
                       adj_away_off_eff: float,
+                      adj_ob_tips: float,
+                      adj_ft_poss: float,
                       ):
 
         ######################################################################################################
