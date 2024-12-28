@@ -320,7 +320,7 @@ def obtain_team_stats(df, team):
                  'STL': df.loc['STL', team], 
                  'BLK': df.loc['BLK', team], 
                  'TOV': df.loc['TOV', team], 
-                 'PF': df.loc['PF'], team],
+                 'PF': df.loc['PF', team],
                  'PTS': df.loc['PTS', team], 
                  'Possessions': df.loc['Possessions', team], 
                  'FG/Poss': df.loc['FG/Poss', team], 
