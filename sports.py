@@ -846,7 +846,7 @@ elif option == 'NBA Player Props':
         #PLAYER PROP - CALCULATION
         ###################################################################################################### 
 
-        value = selected_player_stats_df.loc[selected_player_stats_df['Game_ID'] == '401704905', 'Did_Not_Play'].values[0]
+        value = selected_player_stats_df.loc[selected_player_stats_df['Did_Not_Play']].values[0]
         st.write(value)
         st.write(type(value))
         st.dataframe(selected_player_stats_df)
