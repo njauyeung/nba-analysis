@@ -84,18 +84,20 @@ if option == 'Research':
 
         #INJURY DATA - PARSE THE TABLE DATA
         table = soup.find('table', {'id': 'injuries'})
-        rows = table.find_all('tr')
+        headers = [th.text.strip() for th in table.find_all('th')]
+        rows = table.find_all('tr')[1:] #SKIP HEADER ROW
 
         #INJURY DATA - EXTRACT THE DATA INTO A LIST OF DICTIONARIES
         injury_data = []
-        for row in rows: #SKIP HEADER ROW
+        for row in rows:
                 cols = row.find_all('td')
                 if len(cols) > 0:
                         injury_data.append({
-                                'Team': cols[0].text.strip(),
-                                'Date': cols[1].text.strip(),
-                                'Description': cols[2].text.strip(),
-                        })
+                                            headers[0]: cols[0].text.strip(),
+                                            headers[1]: cols[1].text.strip(),
+                                            headers[2]: cols[2].text.strip(),
+                                            headers[3]: cols[3].text.strip(),
+                                            })
 
         #INJURY DATA - CONVERT TO DATAFRAME
         injury_df = pd.DataFrame(injury_data)
