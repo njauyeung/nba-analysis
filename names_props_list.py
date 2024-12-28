@@ -190,6 +190,7 @@ bb_calc_cols = ['FG',
 
 bb_off_def_rename_dict = {
                              'Opp_Team_ID': 'Team_ID',
+                             'Opp_Team_Name': 'Team_Name',
                              'Opp_Home_Away': 'Home_Away',
                              'Opp_FG': 'FG',
                              'Opp_FGA': 'FGA',
