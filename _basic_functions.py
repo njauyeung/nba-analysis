@@ -39,10 +39,10 @@ def calculate_game_density_factor(df):
 
         #ITERATE OVER ROW AND CALCULATE THE GAME DENSITY FACTOR
         for index, row in df.iterrows():
-                current_date = row['GameDate']
+                current_date = row['Game_Date']
 
                 #GET THE DATES OF GAMES WITHIN 7 DAYS FROM CURRENT DATE
-                games_in_past_week = df[(df['GameDate'] <= current_date) & (df['GameDate'] > current_date - timedelta(days=7))]
+                games_in_past_week = df[(df['Game_Date'] <= current_date) & (df['Game_Date'] > current_date - timedelta(days=7))]
 
                 #CALCULATE THE GAME DENSITY FACTOR
                 game_density_factor = len(games_in_past_week) / 7
