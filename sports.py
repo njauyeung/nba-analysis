@@ -587,10 +587,10 @@ elif option == 'NBA Player Props':
 
                 #PLAYERS DATAFRAME
                 players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
-                players_roster = players_df.drop_duplicates()
+                players_roster = players_roster.drop_duplicates()
                 
                 #PLAYERS LISTING
-                players_list = players_df['Player'].tolist()
+                players_list = players_roster['Player'].tolist()
 
                 results_dict = {'players_stats': players_stats,
                                 'players_roster': players_roster,
