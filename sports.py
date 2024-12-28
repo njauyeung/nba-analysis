@@ -876,7 +876,8 @@ elif option == 'NBA Player Props':
         min_median = result['min_median']
         final_game_simulation_array = result['final_game_simulation_array']
         pace_adj_array = result['pace_adj_array']
-        player_stats = result['player_stats']                        
+        player_stats = result['player_stats']    
+        team_pace = results['team_pace']
         
         ######################################################################################################
         #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATIONS
