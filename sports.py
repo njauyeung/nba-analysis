@@ -961,7 +961,7 @@ elif option == 'NBA Player Props':
                                 
                                 #ACCESS DATAFRAME BY POSITION
                                 injury_report = stats_zip_files[stats_zip_file_names[0]]                
-                                playerStats = stats_zip_files[stats_zip_file_names[4]]
+                                playerStats = stats_zip_files[stats_zip_file_names[1]]
 
         try:
                 #REPLACEMENT COLUMNS FOR EASE OF USE                
