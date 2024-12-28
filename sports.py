@@ -153,8 +153,8 @@ def scores_simulation(#UPLOAD FILES
         #STANDARD DEVIATION STATISTICS - CALCULATION
         ######################################################################################################
 
-        st.dataframe(offensive_efficiency)
-        st.dataframe(defensive_efficiency)
+        st.write(offensive_efficiency)
+        st.write(defensive_efficiency)
 
         #OBTAIN MEDIAN STATS FOR HOME & AWAY DEF & OFF
         avg_off_home_stats = obtain_team_stats(offensive_efficiency, home_team)
