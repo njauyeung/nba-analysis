@@ -312,26 +312,7 @@ with st.sidebar:
 #RESEARCH & TESTING
 ######################################################################################################
 
-if option == 'Research':
-        ######################################################################################################
-        # SQL DATABASE - QUERY BUILDING
-        ######################################################################################################
-        
-        #CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
-        def execute_query(query: str, params: dict = None):
-                try:
-                        with engine.connect() as connection:
-                                #EXECUTE THE QUERY
-                                result = connection.execute(text(query), params or {})
-        
-                                #FETCH ALL ROWS
-                                if result.returns_rows:
-                                        return result.fetchall()
-        
-                except Exception as e:
-                        st.write(f'Error executing query: {e}')
-                        return None
-        
+if option == 'Research':       
         ######################################################################################################
         # STREAMLIT BUTTONS
         ######################################################################################################
