@@ -159,12 +159,12 @@ if option == 'Research':
                                 
                                 #ACCESS DATAFRAME BY POSITION
                                 injury_report = stats_zip_files[stats_zip_file_names[0]]                 
-                                playerStats = stats_zip_files[stats_zip_file_names[1]]
+                                player_stats = stats_zip_files[stats_zip_file_names[1]]
         
                 #REPLACEMENT COLUMNS FOR EASE OF USE                
                 injury_report = replace_col_names(injury_report, rename_dict)
-                playerStats = replace_col_names(playerStats, rename_dict)
-                playerStats = replace_names(playerStats, 'Player', names_replacement_dict)
+                player_stats = replace_col_names(player_stats, rename_dict)
+                player_stats = replace_names(player_stats, 'Player', names_replacement_dict)
         
                 #ADDING INJURY REPORT TAGS
                 injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
@@ -180,7 +180,7 @@ if option == 'Research':
                         st.dataframe(injury_report)
         
                         st.write('Player Stats')
-                        st.dataframe(playerStats)
+                        st.dataframe(player_stats)
         
                         st.write('Gamelogs')
                         st.dataframe(gamelog)
@@ -190,313 +190,6 @@ if option == 'Research':
         
                         st.write('Average Away Offense')
                         st.dataframe(avg_off)
-
-######################################################################################################
-#DEFINED FUNCTIONS
-######################################################################################################
-
-#PLAYER PROP CALCULATIONS
-def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
-                            playerStats_df: pd.DataFrame,
-                            injury_df: pd.DataFrame,
-                            avg_home_off_adj: pd.DataFrame,
-                            avg_home_def_adj: pd.DataFrame,
-                            avg_away_off_adj: pd.DataFrame,
-                            avg_away_def_adj: pd.DataFrame,
-
-                            #SCORES SIMULATION ARRAYS
-                            home_total_pts_array: np.array,
-                            away_total_pts_array: np.array,
-
-                            #PACE
-                            away_team_pace: float,
-                            home_team_pace: float,
-        
-                            #INPUTS
-                            home_or_away: str, 
-                            num_simulations: int, 
-                            stat: str,
-                            selected_player: str,
-                            selected_props: str 
-                            ):
-
-        ######################################################################################################
-        #PACE - CALCULATION
-        ######################################################################################################  
-                                           
-        home_team_row_off = avg_home_off_adj[avg_home_off_adj['Team_Name'] == home_team].iloc[0]
-        home_team_row_def = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team].iloc[0]
-        away_team_row_off = avg_away_off_adj[avg_away_off_adj['Team'] == away_team].iloc[0]
-        away_team_row_def = avg_away_def_adj[avg_away_def_adj['Team'] == away_team].iloc[0]
-
-        #HOME TEAM PACE & AWAY TEAM PACE
-        home_team_pace = (home_team_row_off['Possessions'] + away_team_row_def['Possessions'])/2
-        away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
-
-        #DEFINING PACE
-        if home_or_away == 'Home':
-                pace_adj = home_team_pace
-        elif home_or_away == 'Away':
-                pace_adj = away_team_pace
-
-        ######################################################################################################
-        #MINUTES PLAYED CALCULATION
-        ###################################################################################################### 
-
-        playerStats_df['MP'] = playerStats_df['MP'].apply(minutes_played)
-                                    
-        ######################################################################################################
-        #FATIGUE FACTOR - CALCULATION
-        ######################################################################################################
-
-        playerStats_df['GameDate'] = pd.to_datetime(playerStats_df['GameDate'], format='%d/%m/%y')
-        playerStats_df = calculate_game_density_factor(playerStats_df)                            
-        latest_game_density_factor = playerStats_df['Game_Density_Factor'].iloc[-1]
-
-        #IF THE LATEST GAME DENSITY FACTOR IS > THRESHOLD THEN APPLY FATIGUE FACTOR
-        if latest_game_density_factor >= game_density_factor_threshold:
-                fatigue_factor = True
-
-        else:
-                fatigue_factor = False
-
-        ######################################################################################################
-        #SPECIFIC STAT ADJUSTMENTS - CALCULATIONS
-        ######################################################################################################
-                                    
-        #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
-        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):
-                if fatigue_factor:
-                        #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
-                        fatigue_impact = fatigue_effects[stat]
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df[stat] * (1 - fatigue_impact)) / \
-                                                        (playerStats_df['MP'] * (1 - fatigue_effects['MP']))
-                        injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
-                else:
-                        playerStats_df[f'{stat}/Min'] = playerStats_df[stat] / playerStats_df['MP']                 
-                
-        #POINTS/ASSISTS/REBOUNDS
-        elif stat == 'PTS_AST_TRB':
-                if fatigue_factor:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                         playerStats_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                         playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))
-                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                          injury_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                          injury_df['TRB'] * (1 - fatigue_effects['TRB'])   
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:        
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']
-                        injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
-
-        #POINTS/ASSISTS
-        elif stat == 'PTS_AST':
-                if fatigue_factor:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                         playerStats_df['AST'] * (1 - fatigue_effects['AST'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))
-                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                          injury_df['AST'] * (1 - fatigue_effects['AST'])
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['AST']) / playerStats_df['MP']
-                        injury_df[stat] = injury_df['PTS'] + injury_df['AST']
-                                    
-        #ASSISTS/REBOUNDS
-        elif stat == 'AST_TRB':
-                if fatigue_factor:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                         playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))     
-                        injury_df[stat] = injury_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                          injury_df['TRB'] * (1 - fatigue_effects['TRB']) 
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['AST'] + playerStats_df['TRB']) / playerStats_df['MP']     
-                        injury_df[stat] = injury_df['AST'] + injury_df['TRB']
-                                    
-        #POINTS/REBOUNDS
-        elif stat == 'PTS_TRB':
-                if fatigue_factor:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                         playerStats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))       
-                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                          injury_df['TRB'] * (1 - fatigue_effects['TRB'])
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['PTS'] + playerStats_df['TRB']) / playerStats_df['MP']   
-                        injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
-
-        #STEALS/BLOCKS
-        elif stat == 'STL_BLK':
-                if fatigue_factor:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] * (1 - fatigue_effects['STL']) + \
-                                                         playerStats_df['BLK'] * (1 - fatigue_effects['BLK'])) / \
-                                                         (playerStats_df['MP'] * (1 - fatigue_effects['MP']))        
-                        injury_df[stat] = injury_df['STL'] * (1 - fatigue_effects['STL']) + \
-                                          injury_df['BLK'] * (1 - fatigue_effects['BLK'])  
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        playerStats_df[f'{stat}/Min'] = (playerStats_df['STL'] + playerStats_df['BLK']) / playerStats_df['MP']       
-                        injury_df[stat] = injury_df['STL'] + injury_df['BLK']      
-                                    
-        ######################################################################################################
-        #FOUL-OUT PERCENTAGE - CALCULATION
-        ######################################################################################################
-                                    
-        foul_out_percentage = foul_out_per(playerStats_df, 'PF')
-
-        ######################################################################################################
-        #MONTE CARLO SIMULATION FOR STAT PREDICTION
-        #SIMULATION OF MINUTES IN 3 SEPARATE CATEGORIES
-        # 1. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
-        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEDIAN & STANDARD DEVIATION
-        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
-        ######################################################################################################                
-
-        ######################################################################################################
-        # 1. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
-        ######################################################################################################
-
-        #MEDIAN MINUTES & STD DEVIATION - NORMAL DISTRIBUTION
-        median_min = playerStats_df['MP'].median()
-        std_min = playerStats_df['MP'].std()
-
-        #MEDIAN STAT/MIN & STD DEVIATION
-        median_stat_min = playerStats_df[f'{stat}/Min'].median()
-        std_stat_min = playerStats_df[f'{stat}/Min'].std()
-                                    
-        #SIMULATION
-        minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
-        stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
-        
-        ######################################################################################################
-        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEDIAN & STANDARD DEVIATION
-        ######################################################################################################
-
-        #MEDIAN MINUTES & STD DEVIATION - LAST-3 GAMES
-        last_three_median_min = playerStats_df['MP'][-3:].median()
-        last_three_std_min = playerStats_df['MP'][-3:].std()
-
-        #MEDIAN STAT/MIN & STD DEVIATION - LAST 3 GAMES
-        last_three_median_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].median()
-        last_three_std_stat_min = playerStats_df.tail(3)[f'{stat}/Min'].std()
-                                    
-        #SIMULATION
-        minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations))
-        stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
-
-        ######################################################################################################
-        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
-        ######################################################################################################
-
-        #MEDIAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
-        injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP']
-        injury_std_min = std_min
-
-        #MEDIAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
-        injury_median_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
-        injury_median_stat_min = injury_median_stat / injury_median_min
-        injury_std_stat_min = std_stat_min
-                                    
-        #SIMULATION
-        injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
-        injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_median_stat_min, scale=injury_std_stat_min, size=num_simulations))
-                                    
-        ######################################################################################################
-        #WEIGHTED-AVERAGE OF MINUTES & STAT/MIN INCLUDING FOUL-OUT PERCENTAGE
-        ######################################################################################################                                    
-
-        #MINUTES WEIGHTING
-        minutes_weighted_simulations = (1 - foul_out_percentage) * (
-                                       (1 - last_three_weighting - injury_weighting) * minutes_simulations + 
-                                        last_three_weighting * minutes_last3_simulations +
-                                        injury_weighting * injury_minutes_simulations
-                                       )
-                                    
-        #STAT/MIN WEIGHTING - (1 - FOUL-OUT PERCENTAGE) x WEIGHTED MINUTES (REGULAR, LAST-3, INJURIES)        
-        stat_min_weighted_simulations = (1 - foul_out_percentage) * (
-                                        (1 - last_three_weighting - injury_weighting) * stat_min_simulations + 
-                                         last_three_weighting * stat_min_last3_simulations +
-                                         injury_weighting * injury_stat_min_simulations
-                                        )
-        
-        #CONVERT TO ARRAYS FOR ELEMENT-WISE MULTIPLICATION
-        minutes_array = np.array(minutes_weighted_simulations)
-        stat_min_array = np.array(stat_min_weighted_simulations)
-        game_simulation_array = np.column_stack([minutes_array, stat_min_array, home_total_pts_array, away_total_pts_array])
-
-        ######################################################################################################                                    
-        #RESULTS CRITERIA - RESULTS OF MONTE CARLO SIMULATION ARE FURTHER ADJUSTED FOR THE FOLLOWING:
-        # 1. BLOWOUTS OF TEAMS REDUCING MINUTES
-        # 2. PACE ADJUSTMENT OF PER-POSSESSION STATISTICS
-        ######################################################################################################
-                                    
-        ######################################################################################################
-        #CRITERIA #1 - BLOWOUTS OF TEAMS REDUCING MINUTES
-        ######################################################################################################
-
-        #CONDITION - PTS DIFFERENCE > 25
-        pts_difference = np.abs(game_simulation_array[:, 2] - game_simulation_array[:, 3])
-
-        #PTS CONDITIONS
-        pts_conditions = {
-                            min_threshold_30: pts_difference > min_threshold_30,
-                           }
-                                    
-        #APPLY CONDITIONS DYNAMICALLY
-        for pts_diff, pts_condition in pts_conditions.items():
-                for min_val, max_val in min_ranges:
-                        #CONDITION MIN
-                        min_condition = (game_simulation_array[:, 0] >= min_val) & (game_simulation_array[:, 0] < max_val)
-
-                        #COMBINE THE ADJUSTMENTS FOR BOTH THE POINT AND MIN
-                        combined_condition = pts_condition & min_condition
-
-                        #DEFINING THE ADJUSTMENT +/- ON CONDITION
-                        adjustment = min_adj[min_val]
-                        
-                        #APPLYING THE ADJUSTMENT TO MINUTES ARRAY OF GAME SIMULATION ARRAY
-                        game_simulation_array[:, 0][combined_condition] += adjustment
-
-        ######################################################################################################                                    
-        #CRITERIA #2 - PACE ADJUSTED STATISTICS
-        ######################################################################################################
-                                    
-        #CONDITION - PACE x ADJUSTED MINUTES x SIMULATED STAT/MIN    
-        pace_adj_array = pace_adj * game_simulation_array[:, 0] * game_simulation_array[:, 1]
-
-        ######################################################################################################                                    
-        #FINAL CALCULATIONS AND RETURN DICT
-        ######################################################################################################
-                                    
-        #MEDIAN CALCULATIONS
-        stat_median = np.median(pace_adj_array)
-        min_median = np.median(game_simulation_array[:, 0])
-
-        #COUNT ABOVE THRESHOLD
-        count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
-        count_below_threshold = np.count_nonzero(pace_adj_array <= selected_props)
-
-        #COMBINING FINAL SIMULATION ARRAY
-        pace_adj_array_reshaped = pace_adj_array.reshape(-1, 1)
-        final_game_simulation_array = np.concatenate((pace_adj_array_reshaped, game_simulation_array), axis=1)
-                                    
-        #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
-        result_dict = {
-                        'count_above_threshold': count_above_threshold,
-                        'count_below_threshold': count_below_threshold,
-                        'stat_median': stat_median,
-                        'min_median': min_median,
-                        'pace_adj_array': pace_adj_array,
-                        'final_game_simulation_array': final_game_simulation_array,
-                        'player_stats': playerStats_df,                
-                        }
-
-        return result_dict
 
 ######################################################################################################
 ######################################################################################################
@@ -577,18 +270,16 @@ if option == 'Teams Model':
                         #NBA - TEAMS DATA SELECTION
                         else:  
                                 bb_results = get_teams_data(league_selection='nba', season=season)        
-                
-                        teams = bb_results['teams_list']
+
+                        #TEAMS RESULTS
+                        teams_list = bb_results['teams_list']
                         teams_df = bb_results['teams_df']
-                        
                         gamelog = bb_results['gamelogs']
                         box_scores = bb_results['boxscores']
-                        
                         avg_away_def = bb_results['avg_away_def']
                         avg_home_def = bb_results['avg_home_def']
                         avg_away_off = bb_results['avg_away_off']
                         avg_home_off = bb_results['avg_home_off']
-                        
                         df_home_def = bb_results['df_home_def']
                         df_away_def = bb_results['df_away_def']
                         df_home_off = bb_results['df_home_off']
@@ -600,14 +291,14 @@ if option == 'Teams Model':
                                 odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
                                 
                                 #HOME TEAM
-                                home_team = st.selectbox('Home Team:', teams)                         
+                                home_team = st.selectbox('Home Team:', teams_list)                         
         
                         with col2:
                                 #NUMBER OF SIMULATIONS
                                 num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
                                 
                                 #AWAY TEAM
-                                away_team = st.selectbox('Away Team:', teams, index=1)
+                                away_team = st.selectbox('Away Team:', teams_list, index=1)
                         
                         if odds == "American":
                                 with col1:
@@ -895,11 +586,11 @@ elif option == 'NBA Player Props':
                 upload_format = st.toggle(label='Upload Individual .CSV')
                 if upload_format:
                         injury_report = st.file_uploader('Injury Report', type='csv')                
-                        playerStats = st.file_uploader("NBA Player Stats", type="csv")                
+                        player_stats = st.file_uploader("NBA Player Stats", type="csv")                
 
                         #PLAYER STATS FOR CALCULATION
                         injury_report = upload_file(injury_report)                   
-                        playerStats = upload_file(playerStats)
+                        player_stats = upload_file(player_stats)
 
                 else:
                         stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
@@ -910,7 +601,7 @@ elif option == 'NBA Player Props':
                                 
                                 #ACCESS DATAFRAME BY POSITION
                                 injury_report = stats_zip_files[stats_zip_file_names[0]]                
-                                playerStats = stats_zip_files[stats_zip_file_names[1]]
+                                player_stats = stats_zip_files[stats_zip_file_names[1]]
 
         try:
                 #REPLACEMENT COLUMNS FOR EASE OF USE                
@@ -923,6 +614,31 @@ elif option == 'NBA Player Props':
                 ######################################################################################################
                 #INPUTS
                 ######################################################################################################
+
+                def get_players_data(league_selection, season):
+                        #LEAGUE SELECITON
+                        if league_selection == 'mbb':
+                                player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
+                        elif league_selection == 'nba':
+                                player_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
+
+                        #PLAYER STATS DATAFRAME
+                        player_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+
+                        #PLAYERS DATAFRAME
+                        players_df = player_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
+                        players_df = players.drop_duplicates()
+
+                        #PLAYERS LISTING
+                        players_list = players.tolist()
+
+                        results_dict = {'player_stats': player_stats,
+                                        'players_df': players_df,
+                                        'players_list': players_list,
+                                        }
+
+                        return results_dict
+                        
                 
                 #INPUTS
                 with st.expander('Inputs'): 
@@ -935,26 +651,31 @@ elif option == 'NBA Player Props':
                         #NCAAB - TEAMS DATA SELECTION
                         if nba_ncaab:
                                 bb_results = get_teams_data(league_selection='mbb', season=season)
+                                bb_players_results = get_players_data(league_selection='mbb', season=season)
 
                         #NBA - TEAMS DATA SELECTION
                         else:  
-                                bb_results = get_teams_data(league_selection='nba', season=season)        
-                
-                        teams = bb_results['teams_list']
+                                bb_results = get_teams_data(league_selection='nba', season=season)  
+                                bb_players_results = get_players_data(league_seleciton='nba', season=season)
+
+                        #TEAMS RESULTS
+                        teams_list = bb_results['teams_list']
                         teams_df = bb_results['teams_df']
-                        
                         gamelog = bb_results['gamelogs']
                         box_scores = bb_results['boxscores']
-                        
                         avg_away_def = bb_results['avg_away_def']
                         avg_home_def = bb_results['avg_home_def']
                         avg_away_off = bb_results['avg_away_off']
                         avg_home_off = bb_results['avg_home_off']
-                        
                         df_home_def = bb_results['df_home_def']
                         df_away_def = bb_results['df_away_def']
                         df_home_off = bb_results['df_home_off']
                         df_away_off = bb_results['df_away_off']  
+
+                        #PLAYERS RESULTS
+                        players_stats = bb_players_results['players_stats']
+                        players_df = bb_players_results['players_df']
+                        players_list = bb_players_results['players_list']
                         
                         #COLUMNS
                         col1, col2 = st.columns(2)
@@ -967,8 +688,8 @@ elif option == 'NBA Player Props':
                                 player_prop = st.selectbox("Player Prop:", props)
                                 
                                 #SELECTED PLAYER
-                                selected_player = st.selectbox('Select Player:', unique_players)
-                                playerStats_df = playerStats[playerStats['Player'] == selected_player]
+                                selected_player = st.selectbox('Select Player:', players_list)
+                                selected_player_stats_df = player_stats[player_stats['Player'] == selected_player]
         
                                 #PROP LINES
                                 try:
@@ -984,13 +705,12 @@ elif option == 'NBA Player Props':
                                 bankroll = float(st.text_input("Bankroll:", value="100"))
                                 
                                 #TEAM
-                                team_cd = playerStats_df['Tm'].iloc[-1]
-                                team = nba_team_cd[team_cd]
+                                team = selected_player_stats_df['Team_Name'].iloc[-1]
                                 st.write("Team:")
                                 st.write(team) 
 
                                 #OPPONENT
-                                opponent = st.selectbox("Opponent:", nba_teams)
+                                opponent = st.selectbox("Opponent:", teams_list)
                                 
                                 #HOME OR AWAY TEAM
                                 home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
@@ -1003,7 +723,7 @@ elif option == 'NBA Player Props':
 
                                 #WARNING TAGS
                                 #TOTAL GAMES PLAYED < 15
-                                if len(playerStats_df) < 15:
+                                if len(selected_player_stats_df) < 15:
                                         st.warning('Player has played < 15 games.')
 
                                 #INJURY TAG
@@ -1130,8 +850,8 @@ elif option == 'NBA Player Props':
                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
                 relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
                 relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
-                stats_to_avg = playerStats[relevant_columns]
-                stats_to_avg['MP'] = playerStats['MP'].apply(minutes_played)        
+                stats_to_avg = player_stats[relevant_columns]
+                stats_to_avg['MP'] = player_stats['MP'].apply(minutes_played)        
                 avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).median()
         
                 #MERGE AVG STATS TO ROSTERS
@@ -1174,7 +894,7 @@ elif option == 'NBA Player Props':
                 ###################################################################################################### 
 
                 #PLAYER PROP PASSED AS A VARIABLE
-                result = player_prop_calculation(playerStats_df=playerStats_df,
+                result = player_prop_calculation(selected_player_stats_df=selected_player_stats_df,
                                                  injury_df=player_injury_df,
                                                  home_total_pts_array=home_total_pts_array,
                                                  away_total_pts_array=away_total_pts_array,                                                         
