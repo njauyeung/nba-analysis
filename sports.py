@@ -58,10 +58,7 @@ if option == 'Research':
                 st.session_state.clicked = True
 
         #IF THE SESSION STATE IS CLICKED IN
-        if st.session_state.clicked:
-                #TESTING DATABASE
-                engine = create_engine(db_url)
-        
+        if st.session_state.clicked:        
                 #TEST QUERY
                 query = 'SELECT * FROM test_table;'
         
