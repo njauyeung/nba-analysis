@@ -25,7 +25,7 @@ def calc_possessions(df, adj_ob_tips, adj_ft_poss):
 def calc_median_stats(df, drop_cols):       
         df_adj = df.drop(columns=drop_cols).median()
         df_adj_dict = df_adj.to_dict()
-        df_adj_dict['Team'] = 'League Average'
+        df_adj_dict['Team_Name'] = 'League Average'
         new_df = pd.DataFrame([df_adj_dict])
         return new_df
 
