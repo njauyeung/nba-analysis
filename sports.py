@@ -133,7 +133,7 @@ if option == 'Research':
                         st.dataframe(player_stats)
         
                         #NBA PLAYERS
-                        players = player_stats[['Player_ID', 'Player', 'Position', 'Team_Name']]
+                        players = player_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
                         players = players.drop_duplicates()
                         st.write('Players:')
                         st.dataframe(players)
