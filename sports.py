@@ -72,44 +72,6 @@ if option == 'Research':
         ######################################################################################################
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################        
-
-        '''
-        result_dict = {
-                        'home_team_off_gamelog_adj': home_team_off_gamelog_adj,
-                        'home_team_def_gamelog_adj': home_team_def_gamelog_adj,
-                        'away_team_off_gamelog_adj': away_team_off_gamelog_adj,
-                        'away_team_def_gamelog_adj': away_team_def_gamelog_adj,                
-                        'avg_home_off_adj': avg_home_off_adj,
-                        'avg_home_def_adj': avg_home_def_adj,
-                        'avg_away_off_adj': avg_away_off_adj,
-                        'avg_away_def_adj': avg_away_def_adj,
-                        'median_avg_home_off_df': median_avg_home_off_df,
-                        'median_avg_home_def_df': median_avg_home_def_df,
-                        'median_avg_away_off_df': median_avg_away_off_df,
-                        'median_avg_away_def_df': median_avg_away_def_df,                
-                        'avg_league_home_off_stats_dict': avg_league_home_off_stats_dict,
-                        'avg_league_home_def_stats_dict': avg_league_home_def_stats_dict,
-                        'avg_league_away_off_stats_dict': avg_league_away_off_stats_dict,
-                        'avg_league_away_def_stats_dict': avg_league_away_def_stats_dict,                
-                        'home_off_array': home_off_array,
-                        'home_def_array': home_def_array,
-                        'away_off_array': away_off_array,
-                        'away_def_array': away_def_array,
-                        'offensive_efficiency': offensive_efficiency,
-                        'defensive_efficiency': defensive_efficiency,
-                        'home_total_pts_array': home_total_pts_array,
-                        'away_total_pts_array': away_total_pts_array,
-                        'average_home_diametric_off_efficiency': average_home_diametric_off_efficiency,
-                        'average_away_diametric_off_efficiency': average_away_diametric_off_efficiency,
-                        'spread': spread,
-                        'simulation_df': simulation_df,
-                        'home_wins_count': home_wins_count,
-                        'away_wins_count': away_wins_count,
-                        'average_spread': average_spread,
-                        'average_home_pts': average_home_pts,
-                        'average_away_pts': average_away_pts
-                        }
-        '''
         
         col1, col2 = st.columns(2)
         with col1:
@@ -800,8 +762,10 @@ if option == 'Teams Model':
                                                            )
                 
                 #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
-                home_team_gamelog_adj = scores_simulation_dict['home_team_gamelog_adj']
-                away_team_gamelog_adj = scores_simulation_dict['away_team_gamelog_adj']
+                home_team_off_gamelog_adj = scores_simulation_dict['home_team_off_gamelog_adj']
+                away_team_off_gamelog_adj = scores_simulation_dict['away_team_off_gamelog_adj']
+                home_team_def_gamelog_adj = scores_simulation_dict['home_team_def_gamelog_adj']
+                away_team_def_gamelog_adj = scores_simulation_dict['away_team_def_gamelog_adj']
 
                 offensive_efficiency = scores_simulation_dict['offensive_efficiency']
                 defensive_efficiency = scores_simulation_dict['defensive_efficiency']
@@ -917,13 +881,21 @@ if option == 'Teams Model':
                         st.dataframe(defensive_efficiency)
 
                 with st.expander('Gamelogs'):
-                        st.markdown(f'**{home_team} Gamelogs**')
-                        st.dataframe(home_team_gamelog_adj)
+                        st.markdown(f'**{home_team} Off Gamelogs**')
+                        st.dataframe(home_team_off_gamelog_adj)
                         st.divider()
 
-                        st.markdown(f'**{away_team} Gamelogs**')                        
-                        st.dataframe(away_team_gamelog_adj)
-                
+                        st.markdown(f'**{home_team} Def Gamelogs**')
+                        st.dataframe(home_team_def_gamelog_adj)
+                        st.divider()
+                        
+                        st.markdown(f'**{away_team} Off Gamelogs**')                        
+                        st.dataframe(away_team_off_gamelog_adj)
+                        st.divider()
+
+                        st.markdown(f'**{away_team} Def Gamelogs**')                        
+                        st.dataframe(away_team_def_gamelog_adj)
+
                 with st.expander('Simulation'):
                         st.write('Spread Simulation')
                         st.dataframe(simulation_df)
@@ -1108,8 +1080,6 @@ elif option == 'NBA Player Props':
                                         over_line = float(st.number_input("Over Odds:", value=1.1))
                                         under_line = float(st.number_input("Under Odds:", value=2.1))
         
-             
-        
                 ######################################################################################################
                 #BOX SCORES CALCULATION
                 ######################################################################################################       
@@ -1138,14 +1108,6 @@ elif option == 'NBA Player Props':
                                                            adj_ob_tips=adj_ob_tips,
                                                            adj_ft_poss=adj_ft_poss,
                                                            )
-
-                #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
-                avg_off = scores_simulation_dict['avg_stats_off_adj']
-                avg_def = scores_simulation_dict['avg_stats_def_adj']
-                
-                #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
-                home_team_gamelog_adj = scores_simulation_dict['home_team_gamelog_adj']
-                away_team_gamelog_adj = scores_simulation_dict['away_team_gamelog_adj']
 
                 #OFFENSIVE & DEFENSIVE EFFICIENCY
                 offensive_efficiency = scores_simulation_dict['offensive_efficiency']
@@ -1178,7 +1140,30 @@ elif option == 'NBA Player Props':
                 average_home_diametric_off_efficiency = scores_simulation_dict['average_home_diametric_off_efficiency']
                 average_away_diametric_off_efficiency = scores_simulation_dict['average_away_diametric_off_efficiency']
 
+                #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
+                avg_home_off_adj = scores_simulation_dict['avg_home_off_adj']
+                avg_home_def_adj = scores_simulation_dict['avg_home_def_adj']
+                avg_away_off_adj = scores_simulation_dict['avg_away_off_adj']
+                avg_away_def_adj = scores_simulation-dict['avg_away_def_adj']
+                ###########################################################################################################
+                avg_off = scores_simulation_dict['avg_stats_off_adj']
+                avg_def = scores_simulation_dict['avg_stats_def_adj']
+                
+                #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
+                home_team_off_gamelog_adj = scores_simulation_dict['home_team_off_gamelog_adj']
+                home_team_def_gamelog_adj = scores_simulation_dict['home_team_def_gamelog_adj']
+                away_team_off_gamelog_adj = scores_simulation_dict['away_team_off_gamelog_adj']
+                away_team_def_gamelog_adj = scores_simulation_dict['away_team_def_gamelog_adj']
+                ###########################################################################################################
+                home_team_gamelog_adj = scores_simulation_dict['home_team_gamelog_adj']
+                away_team_gamelog_adj = scores_simulation_dict['away_team_gamelog_adj']
+                
                 #LEAGUE AVERAGE STATS
+                avg_league_home_off_stats_dict = scores_simulation_dict['avg_league_home_off_stats_dict']
+                avg_league_home_def_stats_dict = scores_simulation_dict['avg_league_home_def_stats_dict']
+                avg_league_away_off_stats_dict = scores_simulation_dict['avg_league_away_off_stats_dict']
+                avg_league_away_def_stats_dict = scores_simulation_dict['avg_league_away_def_stats_dict']
+                ############################################################################################################################
                 avg_league_off_stats_dict = scores_simulation_dict['avg_league_off_stats_dict']
                 avg_league_def_stats_dict = scores_simulation_dict['avg_league_def_stats_dict'] 
 
