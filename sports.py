@@ -185,6 +185,8 @@ if option == 'Research':
                 avg_league_def_stats_dict = scores_simulation_dict['avg_league_def_stats_dict'] 
                 '''
 
+                st.write(avg_home_off_adj)
+                st.write(avg_away_def_adj)
                 st.write(avg_league_home_off_stats_dict)
                 st.write(avg_league_home_def_stats_dict)
         
