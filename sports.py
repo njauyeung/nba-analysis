@@ -794,10 +794,11 @@ elif option == 'NBA Player Props':
         away_injury_report = injury_report[injury_report['Team'] == away_team]
         away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
         away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
+        st.dataframe(players_stats)
 
         #CALCULATE AVERAGE STATS FOR EACH PLAYER
-        relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
-        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-']
+        relevant_columns = ['Player', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', 'Plus_Minus']
+        relevant_stats = ['MP', 'FG', 'FGA', 'FG%', '3PM', '3PA', '3P%', 'FT', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', 'Plus_Minus']
         stats_to_avg = players_stats[relevant_columns]
         stats_to_avg['MP'] = players_stats['MP'].apply(minutes_played)        
         avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False).median()
@@ -950,8 +951,7 @@ elif option == 'NBA Player Props':
                 st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
                 st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
                 st.write(f'Average Spread: {round(average_spread,2)}')
-                st.divider()   
-        
+                st.divider()     
 
         with st.expander('Injury Report'):
                 st.markdown('**Player Team**')
