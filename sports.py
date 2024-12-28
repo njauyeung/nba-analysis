@@ -1,5 +1,5 @@
 #LIBRARIES
-from basketball_reference_scraper import BasketballReferenceScraper
+import basketball_reference_scraper
 from creds import *
 from datetime import datetime, timedelta
 import datetime as dt
@@ -74,7 +74,7 @@ if option == 'Research':
         ######################################################################################################
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################
-        scraper = BasketballReferenceScraper()
+        st.write(dir(basketball_reference_scraper))
 
         injury_data = scraper.get_injury_report(season=2025)
         injury_df = pd.DataFrame(injury_data)
