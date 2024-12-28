@@ -59,11 +59,15 @@ if option == 'Research':
 
         #IF THE SESSION STATE IS CLICKED IN
         if st.session_state.clicked:        
+                #TESTING DATABASE
+                engine = create_engine(db_url)
+                
                 #TEST QUERY
                 query = 'SELECT * FROM test_table;'
         
                 #EXECUTE QUERY
-                query_result = execute_query(query, engine)
+                query_result = execute_query(query=query, 
+                                             engine=engine)
                 st.write(query_result)
 
         ######################################################################################################
