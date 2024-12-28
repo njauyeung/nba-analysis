@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 import numpy as np
-from basic_functions import *
+from _basic_functions import *
 
 ######################################################################################################
 #PLAYER PROP CALCULATIONS FUNCTION
