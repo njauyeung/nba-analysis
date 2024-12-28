@@ -87,6 +87,20 @@ if option == 'Research':
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################        
 
+
+                results_dict = {'teams_list': teams_list,
+                        'teams_df': teams,
+                        'gamelogs': gamelogs,
+                        'boxscores': boxscores,
+                        'avg_away_def': avg_away_def,
+                        'avg_home_def': avg_home_def,
+                        'avg_away_off': avg_away_off,
+                        'avg_home_off': avg_home_off,
+                        'df_away_off': df_away_off,
+                        'df_home_off': df_home_off,
+                        'df_away_def': df_away_def,
+                        'df_home_def': df_home_def,
+                        }
         col1, col2 = st.columns(2)
         with col1:
                 #TEST DATA
@@ -99,6 +113,10 @@ if option == 'Research':
                 avg_home_def = bb_results['avg_home_def'] 
                 avg_away_off = bb_results['avg_away_off'] 
                 avg_home_off = bb_results['avg_home_off']
+                df_home_def = bb_results['df_home_def']
+                df_away_def = bb_results['df_away_def']
+                df_home_off = bb_results['df_home_off']
+                df_away_off = bb_results['df_away_off']
         
                 with st.expander('Sportsdataverse Test Dataframes'):
                         st.write('Teams')
@@ -121,6 +139,18 @@ if option == 'Research':
         
                         st.write('Average Away Offense')
                         st.dataframe(avg_home_off)
+
+                        st.write('Home Offense')
+                        st.dataframe(df_home_off)
+
+                        st.write('Home Defense')
+                        st.dataframe(df_home_def)
+
+                        st.write('Away Offense')
+                        st.dataframe(df_away_off)
+
+                        st.write('Away Defense')
+                        st.dataframe(df_away_def)
 
         with col2:
                 #UPLOADING FILES
@@ -302,12 +332,21 @@ def redistribute_stats(injury_df,
 
 #SIMuLATION FUNCTION TO SIMULATE THE AVERAGE BOX SCORES BASED ON OFFENSIVE DIAMETRIC EFFICIENCIES
 def scores_simulation(#UPLOAD FILES
+                      #AVERAGE STATISTICS
                       avg_away_def: pd.DataFrame,
                       avg_home_def: pd.DataFrame,
                       avg_away_off: pd.DataFrame,
                       avg_home_off: pd.DataFrame,
-                      box_scores: pd.DataFrame,                       
+                      box_scores: pd.DataFrame,
+
+                      #GAMELOGS
                       gamelog: pd.DataFrame,
+
+                      #GAMELOGS
+                      df_home_def: pd.DataFrame,
+                      df_away_def: pd.DataFrame,
+                      df_home_off: pd.DataFrame,
+                      df_away_off: pd.DataFrame,
 
                       #INPUTS
                       num_simulations: int,
