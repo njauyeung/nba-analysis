@@ -138,6 +138,7 @@ def scores_simulation(#UPLOAD FILES
         offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_avg_home_off_df, median_avg_away_off_df], ignore_index=True)
         st.dataframe(offensive_efficiency)
         offensive_efficiency = offensive_efficiency.T
+        st.dataframe(offensive_efficiency)
         offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
         offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
 
@@ -146,7 +147,6 @@ def scores_simulation(#UPLOAD FILES
         away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team_Name'] == away_team]          
 
         defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_avg_home_def_df, median_avg_away_def_df], ignore_index=True)
-        st.dataframe(defensive_efficiency)
         defensive_efficiency = defensive_efficiency.T
         defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
         defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])                    
