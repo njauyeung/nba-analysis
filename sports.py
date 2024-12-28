@@ -583,17 +583,16 @@ elif option == 'NBA Player Props':
                                 player_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
 
                         #PLAYER STATS DATAFRAME
-                        player_stats = player_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+                        players_stats = player_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
 
                         #PLAYERS DATAFRAME
                         players_df = player_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
                         players_df = players_df.drop_duplicates()
-                        st.dataframe(players_df)
                         
                         #PLAYERS LISTING
                         players_list = players_df['Player'].tolist()
 
-                        results_dict = {'player_stats': player_stats,
+                        results_dict = {'players_stats': players_stats,
                                         'players_df': players_df,
                                         'players_list': players_list,
                                         }
