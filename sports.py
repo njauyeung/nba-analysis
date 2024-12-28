@@ -156,7 +156,7 @@ if option == 'Research':
                 avg_home_off_adj = scores_simulation_dict['avg_home_off_adj']
                 avg_home_def_adj = scores_simulation_dict['avg_home_def_adj']
                 avg_away_off_adj = scores_simulation_dict['avg_away_off_adj']
-                avg_away_def_adj = scores_simulation-dict['avg_away_def_adj']
+                avg_away_def_adj = scores_simulation_dict['avg_away_def_adj']
                 '''
                 ###########################################################################################################
                 avg_off = scores_simulation_dict['avg_stats_off_adj']
