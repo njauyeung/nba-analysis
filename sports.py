@@ -862,6 +862,8 @@ elif option == 'NBA Player Props':
 
                                          #INPUTS
                                          home_or_away=home_or_away, 
+                                         home_team=home_team,
+                                         away_team=away_team,
                                          num_simulations=num_simulations, 
                                          stat=player_prop,
                                          selected_player=selected_player,
