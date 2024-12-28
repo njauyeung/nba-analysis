@@ -209,7 +209,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             away_total_pts_array: np.array,
 
                             #PACE
-                            away_team_pace: float
+                            away_team_pace: float,
                             home_team_pace: float,
         
                             #INPUTS
