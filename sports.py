@@ -616,7 +616,7 @@ elif option == 'NBA Player Props':
                         #NBA - TEAMS DATA SELECTION
                         else:  
                                 bb_results = get_teams_data(league_selection='nba', season=season)  
-                                bb_players_results = get_players_data(league_seleciton='nba', season=season)
+                                bb_players_results = get_players_data(league_selection='nba', season=season)
 
                         #TEAMS RESULTS
                         teams_list = bb_results['teams_list']
