@@ -578,15 +578,15 @@ elif option == 'NBA Player Props':
                 def get_players_data(league_selection, player_drop_cols, player_col_headers, season):
                         #LEAGUE SELECITON
                         if league_selection == 'mbb':
-                                player_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
+                                players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
                         elif league_selection == 'nba':
-                                player_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
+                                players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
 
                         #PLAYER STATS DATAFRAME
-                        players_stats = player_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+                        players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
 
                         #PLAYERS DATAFRAME
-                        players_df = player_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
+                        players_df = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
                         players_df = players_df.drop_duplicates()
                         
                         #PLAYERS LISTING
