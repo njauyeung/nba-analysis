@@ -853,8 +853,6 @@ elif option == 'NBA Player Props':
                                          home_total_pts_array=home_total_pts_array,
                                          away_total_pts_array=away_total_pts_array,                                                         
                                          home_or_away=home_or_away, 
-                                         home_team_pace=home_team_pace, 
-                                         away_team_pace=away_team_pace,
                                          num_simulations=num_simulations, 
                                          selected_props=selected_props, 
                                          selected_player=selected_player,
