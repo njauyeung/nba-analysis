@@ -591,7 +591,7 @@ elif option == 'NBA Player Props':
                         st.dataframe(players_df)
                         
                         #PLAYERS LISTING
-                        players_list = players_df.tolist()
+                        players_list = players_df['Player'].tolist()
 
                         results_dict = {'player_stats': player_stats,
                                         'players_df': players_df,
