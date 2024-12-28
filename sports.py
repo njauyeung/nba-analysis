@@ -89,7 +89,7 @@ if option == 'Research':
         #INJURY DATA - EXTRACT THE DATA INTO A LIST OF DICTIONARIES
         injury_data = []
         for row in rows[1:]:
-                cols = row.find_all(['td','td'])
+                cols = row.find_all(['th','td'])
                 st.write(cols)
                 if len(cols) == 4:
                         injury_data.append({
