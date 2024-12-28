@@ -189,7 +189,34 @@ def general_position(pos):
 
 ######################################################################################################
 
-#FUNCTION TO GET BASKETBALL DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
+#FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
+def get_players_data(league_selection, player_drop_cols, player_col_headers, season):
+        #LEAGUE SELECITON
+        if league_selection == 'mbb':
+                players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
+        elif league_selection == 'nba':
+                players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
+
+        #PLAYER STATS DATAFRAME
+        players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+
+        #PLAYERS DATAFRAME
+        players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
+        players_roster = players_roster.drop_duplicates()
+        
+        #PLAYERS LISTING
+        players_list = players_roster['Player'].tolist()
+
+        results_dict = {'players_stats': players_stats,
+                        'players_roster': players_roster,
+                        'players_list': players_list,
+                        }
+
+        return results_dict
+
+######################################################################################################
+
+#FUNCTION TO GET BASKETBALL TEAMS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
 def get_teams_data(league_selection, bb_teams_drop_cols, bb_col_headers, season):      
         ######################################################################################################
         #NBA & NCAAB SELECTION
