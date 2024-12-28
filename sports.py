@@ -586,14 +586,14 @@ elif option == 'NBA Player Props':
                 players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
 
                 #PLAYERS DATAFRAME
-                players_df = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
-                players_df = players_df.drop_duplicates()
+                players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
+                players_roster = players_df.drop_duplicates()
                 
                 #PLAYERS LISTING
                 players_list = players_df['Player'].tolist()
 
                 results_dict = {'players_stats': players_stats,
-                                'players_df': players_df,
+                                'players_roster': players_roster,
                                 'players_list': players_list,
                                 }
 
@@ -648,7 +648,7 @@ elif option == 'NBA Player Props':
 
                 #PLAYERS RESULTS
                 players_stats = bb_players_results['players_stats']
-                players_df = bb_players_results['players_df']
+                players_roster = bb_players_results['players_roster']
                 players_list = bb_players_results['players_list']
                 
                 #COLUMNS
@@ -810,13 +810,13 @@ elif option == 'NBA Player Props':
         ###################################################################################################### 
 
         #HOME TEAM - ROSTERS AND INJURY REPORT
-        home_roster = players_roster[players_roster['Current Team'] == home_team]
+        home_roster = players_roster[players_roster['Team_Name'] == home_team]
         home_injury_report = injury_report[injury_report['Team'] == home_team]
         home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
         home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
 
         #HOME TEAM - ROSTERS AND INJURY REPORT
-        away_roster = players_roster[players_roster['Current Team'] == away_team]
+        away_roster = players_roster[players_roster['Team_Name'] == away_team]
         away_injury_report = injury_report[injury_report['Team'] == away_team]
         away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
         away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
