@@ -88,13 +88,13 @@ if option == 'Research':
 
         #INJURY DATA - EXTRACT THE DATA INTO A LIST OF DICTIONARIES
         injury_data = []
-        for row in rows[1:]: #SKIP HEADER ROW
+        for row in rows: #SKIP HEADER ROW
                 cols = row.find_all('td')
                 if len(cols) > 0:
                         injury_data.append({
-                                'Date': cols[0].text.strip(),
-                                'Player': cols[1].text.strip(),
-                                'Team': cols[2].text.strip(),
+                                'Team': cols[0].text.strip(),
+                                'Date': cols[1].text.strip(),
+                                'Description': cols[2].text.strip(),
                         })
 
         #INJURY DATA - CONVERT TO DATAFRAME
