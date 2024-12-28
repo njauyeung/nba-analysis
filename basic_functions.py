@@ -302,83 +302,48 @@ def league_avg_stats_calc(df):
 ######################################################################################################
 
 #OBTAIN STATISTICS FROM DATAFRAME
-def obtain_stats(df, team):
-        gp = df.loc['G', team]
-        mp = df.loc['MP', team]
-        pts = df.loc['PTS', team]
-        fg = df.loc['FG', team]
-        fga = df.loc['FGA', team]
-        fg_per = df.loc['FG%', team]
-        three_pt = df.loc['3PM', team]
-        three_pta = df.loc['3PA', team]
-        three_pt_per = df.loc['3P%', team]
-        ft = df.loc['FT', team]
-        fta = df.loc['FTA', team]
-        ft_per = df.loc['FT%', team]
-        orb = df.loc['ORB', team]
-        drb = df.loc['DRB', team]
-        trb = df.loc['TRB', team]
-        ast = df.loc['AST', team]
-        stl = df.loc['STL', team]
-        blk = df.loc['BLK', team]
-        tov = df.loc['TOV', team]
-        possessions = df.loc['Possessions', team]
-        fg_poss = df.loc['FG/Poss', team]
-        fga_poss = df.loc['FGA/Poss', team]
-        fg_per_poss = df.loc['FG%/Poss', team]
-        three_pt_poss = df.loc['3PM/Poss', team]
-        three_pta_poss = df.loc['3PA/Poss', team]
-        three_pt_per_poss = df.loc['3P%/Poss', team]
-        ft_poss = df.loc['FT/Poss', team]
-        fta_poss = df.loc['FTA/Poss', team]
-        ft_per_poss = df.loc['FT/Poss', team]
-        orb_poss = df.loc['ORB/Poss', team]
-        drb_poss = df.loc['DRB/Poss', team]
-        trb_poss = df.loc['TRB/Poss', team]
-        ast_poss = df.loc['AST/Poss', team]
-        stl_poss = df.loc['STL/Poss', team]
-        blk_poss = df.loc['BLK/Poss', team]
-        tov_poss = df.loc['TOV/Poss', team]
-        pf_poss = df.loc['PF/Poss', team]
-        pts_poss = df.loc['PTS/Poss', team]
-        return (gp,
-                mp,
-                pts,
-                fg,
-                fga,
-                fg_per,
-                three_pt,
-                three_pta,
-                three_pt_per,
-                ft,
-                fta,
-                ft_per,
-                orb,
-                drb,
-                trb,
-                ast,
-                stl,
-                blk,
-                tov,
-                possessions,
-                fg_poss,
-                fga_poss,
-                fg_per_poss,
-                three_pt_poss,
-                three_pta_poss,
-                three_pt_per_poss,
-                ft_poss,
-                fta_poss,
-                ft_per_poss,
-                orb_poss,
-                drb_poss,
-                trb_poss,
-                ast_poss,
-                stl_poss,
-                tov_poss,
-                pf_poss,
-                pts_poss,
-                blk_poss)        
+def obtain_team_stats(df, team):
+        stats = {
+                 'FG': df.loc['FG', team], 
+                 'FGA': df.loc['FGA', team], 
+                 'FG%': df.loc['FG%', team], 
+                 '3PM': df.loc['3PM', team], 
+                 '3PA': df.loc['3PA', team], 
+                 '3P%': df.loc['3P%', team], 
+                 'FT': df.loc['FT', team], 
+                 'FTA': df.loc['FTA', team], 
+                 'FT%': df.loc['FT%', team], 
+                 'ORB': df.loc['ORB', team], 
+                 'DRB': df.loc['DRB', team], 
+                 'TRB': df.loc['TRB', team], 
+                 'AST': df.loc['AST', team], 
+                 'STL': df.loc['STL', team], 
+                 'BLK': df.loc['BLK', team], 
+                 'TOV': df.loc['TOV', team], 
+                 'PF': df.loc['PF'], team],
+                 'PTS': df.loc['PTS', team], 
+                 'Possessions': df.loc['Possessions', team], 
+                 'FG/Poss': df.loc['FG/Poss', team], 
+                 'FGA/Poss': df.loc['FGA/Poss', team], 
+                 'FG%/Poss': df.loc['FG%/Poss', team], 
+                 '3PM/Poss': df.loc['3PM/Poss', team], 
+                 '3PA/Poss': df.loc['3PA/Poss', team], 
+                 '3P%/Poss': df.loc['3P%/Poss', team], 
+                 'FT/Poss': df.loc['FT/Poss', team], 
+                 'FTA/Poss': df.loc['FTA/Poss', team], 
+                 'FT%/Poss': df.loc['FT%/Poss', team], 
+                 'ORB/Poss': df.loc['ORB/Poss', team], 
+                 'DRB/Poss': df.loc['DRB/Poss', team], 
+                 'TRB/Poss': df.loc['TRB/Poss', team], 
+                 'AST/Poss': df.loc['AST/Poss', team], 
+                 'STL/Poss': df.loc['STL/Poss', team], 
+                 'BLK/Poss': df.loc['BLK/Poss', team], 
+                 'TOV/Poss': df.loc['TOV/Poss', team], 
+                 'PF/Poss': df.loc['PF/Poss', team], 
+                 'PTS/Poss': df.loc['PTS/Poss', team]
+                }
+        
+        return stats  
 
 ######################################################################################################
 
