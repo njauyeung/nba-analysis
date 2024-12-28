@@ -22,10 +22,10 @@ def calc_possessions(df, adj_ob_tips, adj_ft_poss):
 ######################################################################################################
 
 #LEAGUE AVERAGE - CALCULATE MEDIAN STATISTICS
-def calc_median_stats(df, drop_cols):       
+def calc_median_stats(df, df_name, drop_cols):       
         df_adj = df.drop(columns=drop_cols).median()
         df_adj_dict = df_adj.to_dict()
-        df_adj_dict['Team_Name'] = 'League Average'
+        df_adj_dict['Team_Name'] = df_name
         new_df = pd.DataFrame([df_adj_dict])
         return new_df
 
@@ -366,46 +366,16 @@ def minutes_played(time_str):
 ######################################################################################################
 
 #OBTAIN STATISTICS FROM DATAFRAME
-def obtain_team_stats(df, team):
-        stats = {
-                 'FG': df.loc['FG', team], 
-                 'FGA': df.loc['FGA', team], 
-                 'FG%': df.loc['FG%', team], 
-                 '3PM': df.loc['3PM', team], 
-                 '3PA': df.loc['3PA', team], 
-                 '3P%': df.loc['3P%', team], 
-                 'FT': df.loc['FT', team], 
-                 'FTA': df.loc['FTA', team], 
-                 'FT%': df.loc['FT%', team], 
-                 'ORB': df.loc['ORB', team], 
-                 'DRB': df.loc['DRB', team], 
-                 'TRB': df.loc['TRB', team], 
-                 'AST': df.loc['AST', team], 
-                 'STL': df.loc['STL', team], 
-                 'BLK': df.loc['BLK', team], 
-                 'TOV': df.loc['TOV', team], 
-                 'PF': df.loc['PF', team],
-                 'PTS': df.loc['PTS', team], 
-                 'Possessions': df.loc['Possessions', team], 
-                 'FG/Poss': df.loc['FG/Poss', team], 
-                 'FGA/Poss': df.loc['FGA/Poss', team], 
-                 'FG%/Poss': df.loc['FG%/Poss', team], 
-                 '3PM/Poss': df.loc['3PM/Poss', team], 
-                 '3PA/Poss': df.loc['3PA/Poss', team], 
-                 '3P%/Poss': df.loc['3P%/Poss', team], 
-                 'FT/Poss': df.loc['FT/Poss', team], 
-                 'FTA/Poss': df.loc['FTA/Poss', team], 
-                 'FT%/Poss': df.loc['FT%/Poss', team], 
-                 'ORB/Poss': df.loc['ORB/Poss', team], 
-                 'DRB/Poss': df.loc['DRB/Poss', team], 
-                 'TRB/Poss': df.loc['TRB/Poss', team], 
-                 'AST/Poss': df.loc['AST/Poss', team], 
-                 'STL/Poss': df.loc['STL/Poss', team], 
-                 'BLK/Poss': df.loc['BLK/Poss', team], 
-                 'TOV/Poss': df.loc['TOV/Poss', team], 
-                 'PF/Poss': df.loc['PF/Poss', team], 
-                 'PTS/Poss': df.loc['PTS/Poss', team]
-                }
+def obtain_team_stats(df, obtain_team_stats_list, team_name_column, team_name):
+        stats = {}
+
+        #GET THE ROW CORRESPONDING TO THE TEAM NAME
+        team_row = df[df[team_name_column] == team_name]
+
+        #ITERATE OVER THE REQUIRED TEAM STATS REQUIRED STATS
+        for stat in obtain_team_stats_list:
+                if stat in df.columns:
+                        stats[stat] = team_row.iloc[0][stat]
         
         return stats  
 
