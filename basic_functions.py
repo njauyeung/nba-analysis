@@ -258,46 +258,29 @@ def per_possession_stats(df):
 
 #LEAGUE AVERAGE STATS FUNCTION
 def league_avg_stats_calc(df):
-        avg_mp = df['MP'].median()
-        avg_fg = df['FG'].median()
-        avg_fga = df['FGA'].median()
-        avg_fg_per = df['FG%'].median()
-        avg_three_pt = df['3PM'].median()
-        avg_three_pta = df['3PA'].median()
-        avg_three_pt_per = df['3P%'].median()
-        avg_ft = df['FT'].median()
-        avg_fta = df['FTA'].median()
-        avg_ft_per = df['FT%'].median()
-        avg_orb = df['ORB'].median()
-        avg_drb = df['DRB'].median()
-        avg_trb = df['TRB'].median()
-        avg_ast = df['AST'].median()
-        avg_stl = df['STL'].median()
-        avg_blk = df['BLK'].median()
-        avg_tov = df['TOV'].median()
-        avg_foul = df['PF'].median()
-        avg_pts = df['PTS'].median()
-        avg_poss = df['Possessions'].median()
-        return (avg_mp, 
-                avg_fg, 
-                avg_fga, 
-                avg_fg_per, 
-                avg_three_pt, 
-                avg_three_pta, 
-                avg_three_pt_per, 
-                avg_ft, 
-                avg_fta, 
-                avg_ft_per, 
-                avg_orb,
-                avg_drb, 
-                avg_trb, 
-                avg_ast, 
-                avg_stl, 
-                avg_blk, 
-                avg_tov,
-                avg_foul, 
-                avg_pts, 
-                avg_poss)
+        avg_stats = {
+                     'avg_fg': df['FG'].median(), 
+                     'avg_fga': df['FGA'].median(), 
+                     'avg_fg_per': df['FG%'].median(), 
+                     'avg_three_pt': df['3PM'].median(), 
+                     'avg_three_pta': df['3PA'].median(), 
+                     'avg_three_pt_per': df['3P%'].median(), 
+                     'avg_ft': df['FT'].median(), 
+                     'avg_fta': df['FTA'].median(), 
+                     'avg_ft_per': df['FT%'].median(), 
+                     'avg_orb': df['ORB'].median(), 
+                     'avg_drb': df['DRB'].median(), 
+                     'avg_trb': df['TRB'].median(), 
+                     'avg_ast': df['AST'].median(), 
+                     'avg_stl': df['STL'].median(), 
+                     'avg_blk': df['BLK'].median(), 
+                     'avg_tov': df['TOV'].median(), 
+                     'avg_foul': df['PF'].median(), 
+                     'avg_pts': df['PTS'].median(), 
+                     'avg_poss': df['Possessions'].median() 
+                     } 
+        
+        return avg_stats
 
 ######################################################################################################
 
