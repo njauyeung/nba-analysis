@@ -224,32 +224,6 @@ if option == 'Teams Model':
                 This app is not intended to be used to make decisions on the projected statistics of the teams, nor is it intended to be used as financial advice.
                 '''
                 )
-
-        ######################################################################################################
-        #UPLOAD FILES
-        ######################################################################################################
-        
-        #UPLOADING FILES
-        with st.expander('Upload Files'):
-                upload_format = st.toggle(label='Upload Individual .CSV')
-
-                #CSV UPLOAD FORMAT
-                if upload_format:
-                        injury_report = st.file_uploader('Injury Report', type='csv')                
-
-                        #READ FILE
-                        injury_report = upload_file(injury_report)
-
-                else:
-                        #ZIP UPLOAD FORMAT
-                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
-                        if stats_zip:
-                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
-                                stats_zip_files = upload_file(stats_zip)
-                                stats_zip_file_names = list(stats_zip_files.keys())
-                                
-                                #READ CSV FROM ZIP FILE
-                                injury_report = stats_zip_files[stats_zip_file_names[0]]
         
         try:                 
                 ######################################################################################################
@@ -584,25 +558,10 @@ elif option == 'NBA Player Props':
         
         #UPLOADING FILES
         with st.expander('Upload Files'):
-                upload_format = st.toggle(label='Upload Individual .CSV')
-                if upload_format:
-                        injury_report = st.file_uploader('Injury Report', type='csv')                
-                        player_stats = st.file_uploader("NBA Player Stats", type="csv")                
+                injury_report = st.file_uploader('Injury Report', type='csv')                              
 
-                        #PLAYER STATS FOR CALCULATION
-                        injury_report = upload_file(injury_report)                   
-                        player_stats = upload_file(player_stats)
-
-                else:
-                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
-                        if stats_zip:
-                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
-                                stats_zip_files = upload_file(stats_zip)
-                                stats_zip_file_names = list(stats_zip_files.keys())
-                                
-                                #ACCESS DATAFRAME BY POSITION
-                                injury_report = stats_zip_files[stats_zip_file_names[0]]                
-                                player_stats = stats_zip_files[stats_zip_file_names[1]]
+                #PLAYER STATS FOR CALCULATION
+                injury_report = upload_file(injury_report)                   
 
         try:
                 #REPLACEMENT COLUMNS FOR EASE OF USE                
