@@ -134,23 +134,11 @@ def scores_simulation(#UPLOAD FILES
         home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team]
         away_team_off_adj = avg_away_off_adj[avg_away_off_adj['Team_Name'] == away_team]
         away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team_Name'] == away_team]
-        
+
+        #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON                  
         offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_avg_home_off_df, median_avg_away_off_df], ignore_index=True)
-        st.dataframe(offensive_efficiency)
-        offensive_efficiency = offensive_efficiency.T
-        offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
-        offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
-        st.write(offensive_efficiency)
-
-        #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON
-        home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team]
-        away_team_def_adj = avg_away_def_adj[avg_away_def_adj['Team_Name'] == away_team]          
-
-        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_avg_home_def_df, median_avg_away_def_df], ignore_index=True)
-        defensive_efficiency = defensive_efficiency.T
-        defensive_efficiency = defensive_efficiency.set_axis(defensive_efficiency.iloc[1], axis=1)
-        defensive_efficiency = defensive_efficiency.drop(defensive_efficiency.index[1])                    
-        
+        defensive_efficiency = pd.concat([home_team_def_adj, away_team_def_adj, median_avg_home_def_df, median_avg_away_def_df], ignore_index=True)     
+              
         ######################################################################################################
         #STANDARD DEVIATION STATISTICS - CALCULATION
         ######################################################################################################
