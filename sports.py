@@ -439,7 +439,7 @@ def scores_simulation(#UPLOAD FILES
         #MEDIAN & STD STATISTICS HOME & AWAY - CALCULATION
         ######################################################################################################
 
-        #OBTAIN MEAN STATS FOR HOME & AWAY DEF & OFF
+        #OBTAIN MEDIAN STATS FOR HOME & AWAY DEF & OFF
         avg_off_home_stats = obtain_team_stats(offensive_efficiency, home_team)
         avg_def_home_stats = obtain_team_stats(defensive_efficiency, home_team)
         avg_off_away_stats = obtain_team_stats(offensive_efficiency, away_team)
@@ -451,7 +451,8 @@ def scores_simulation(#UPLOAD FILES
         avg_off_away_pts_poss = avg_off_away_stats['PTS/Poss']
         avg_def_away_pts_poss = avg_def_away_stats['PTS/Poss']
 
-        #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME/AWAY/LEAGUE AVG
+        #CALCULATE OFFENSIVE STANDARD DEVIATIONS - HOME/AWAY/LEAGUE AVERAGE
+        
         off_gamelog_excluded_columns = ['Date', '@', 'Opp', 'W/L', 'Opp_PTS',
                                         'Opp_FG', 'Opp_FGA', 'Opp_FG%',
                                         'Opp_3PM', 'Opp_3PA', 'Opp_3P%',
@@ -485,16 +486,16 @@ def scores_simulation(#UPLOAD FILES
         league_avg_def_columns = [col for col in avg_stats_def_adj.columns if col not in league_avg_excluded_columns]
         
         #CALCUATION OF STANDARD DEVIATION FOR HOME DEF AND OFF STATS
-        home_off_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog_adj, stat_column = home_off_gamelog_adj_columns, prefix = 'home_off')
-        home_def_std_devs = calculate_all_std_deviations(team_df = home_team_gamelog_adj, stat_column = home_def_gamelog_adj_columns, prefix = 'home_def')
+        home_off_std_devs = calculate_all_std_deviations(team_df=home_team_gamelog_adj, stat_column=home_off_gamelog_adj_columns, prefix='home_off')
+        home_def_std_devs = calculate_all_std_deviations(team_df=home_team_gamelog_adj, stat_column=home_def_gamelog_adj_columns, prefix='home_def')
 
         #CALCUATION OF STANDARD DEVIATION FOR AWAY DEF AND OFF STATS                                                                 
-        away_off_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog_adj, stat_column = away_off_gamelog_adj_columns, prefix = 'away_off')
-        away_def_std_devs = calculate_all_std_deviations(team_df = away_team_gamelog_adj, stat_column = away_def_gamelog_adj_columns, prefix = 'away_def')   
+        away_off_std_devs = calculate_all_std_deviations(team_df=away_team_gamelog_adj, stat_column=away_off_gamelog_adj_columns, prefix='away_off')
+        away_def_std_devs = calculate_all_std_deviations(team_df=away_team_gamelog_adj, stat_column=away_def_gamelog_adj_columns, prefix='away_def')   
 
         #CALCULATION OF LEAGUE AVERAGE HOME AND DEF STATS
-        league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_off_adj, stat_column = league_avg_off_columns, prefix = 'league_avg_off')
-        league_off_std_devs = calculate_all_std_deviations(team_df = avg_stats_def_adj, stat_column = league_avg_def_columns, prefix = 'league_avg_def')
+        league_off_std_devs = calculate_all_std_deviations(team_df=avg_stats_off_adj, stat_column=league_avg_off_columns, prefix='league_avg_off')
+        league_off_std_devs = calculate_all_std_deviations(team_df=avg_stats_def_adj, stat_column=league_avg_def_columns, prefix='league_avg_def')
 
         ######################################################################################################
         #PRECAUTIONS FOR MODEL
