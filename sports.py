@@ -138,9 +138,9 @@ def scores_simulation(#UPLOAD FILES
         offensive_efficiency = pd.concat([home_team_off_adj, away_team_off_adj, median_avg_home_off_df, median_avg_away_off_df], ignore_index=True)
         st.dataframe(offensive_efficiency)
         offensive_efficiency = offensive_efficiency.T
-        st.dataframe(offensive_efficiency)
         offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
         offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
+        st.dataframe(offensive_efficiency)
 
         #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON
         home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team]
@@ -155,14 +155,11 @@ def scores_simulation(#UPLOAD FILES
         #STANDARD DEVIATION STATISTICS - CALCULATION
         ######################################################################################################
 
-        st.write(offensive_efficiency)
-        st.write(defensive_efficiency)
-
         #OBTAIN MEDIAN STATS FOR HOME & AWAY DEF & OFF
-        avg_off_home_stats = obtain_team_stats(offensive_efficiency, home_team)
-        avg_def_home_stats = obtain_team_stats(defensive_efficiency, home_team)
-        avg_off_away_stats = obtain_team_stats(offensive_efficiency, away_team)
-        avg_def_away_stats = obtain_team_stats(defensive_efficiency, away_team)
+        avg_off_home_stats = obtain_team_stats(df=offensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_column='Team_Name', team_name=home_team)
+        avg_def_home_stats = obtain_team_stats(df=defensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_column='Team_Name', team_name=home_team)
+        avg_off_away_stats = obtain_team_stats(df=offensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_column='Team_Name', team_name=away_team)
+        avg_def_away_stats = obtain_team_stats(df=defensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_column='Team_Name', team_name=away_team)
 
         #AVERAGE HOME & AWAY DEF & OFF PTS/POSSESSION
         avg_off_home_pts_poss = avg_off_home_stats['PTS/Poss']
