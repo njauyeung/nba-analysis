@@ -9,6 +9,7 @@ from levers import *
 import numpy as np
 import pandas as pd
 import polars as pl
+from model_functions import *
 from names_props_list import *
 import random
 import re
@@ -304,64 +305,6 @@ if option == 'Research':
 ######################################################################################################
 #DEFINED FUNCTIONS
 ######################################################################################################
-
-#REDISTRIBUTE MINUTES OUT
-def redistribute_stats(injury_df, 
-                       relevant_stats,
-                       player_column, 
-                       general_pos_column,
-                       stat_weights,
-                       injured_players):
-
-        #GENERALIZED POSITIONS FOR STAT WEIGHTS
-        injury_df['General_Pos'] = injury_df[general_pos_column].apply(general_position)
-                               
-        #RANKING STATISTICS
-        for stat in relevant_stats:
-                #ADDING FILL NA WITH 0
-                injury_df[stat] = injury_df[stat].fillna(0)
-                
-                #TEAM-RANKED STATISTICS
-                injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
-
-                #POSITION-RANKED STATISTICS
-                injury_df[f'{stat}_Position_Rank'] = injury_df[stat].rank(ascending=False)
-
-                #GET STATS TO REDISTRIBUTE FOR ALL INJURED PLAYERS
-                for injured_player in injured_players:
-                
-                        #GET INJURED PLAYER'S STATS
-                        player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
-
-                        #GET THE STAT TO REDISTRIBUTE
-                        stat_to_redistribute = player_stats[stat].values[0]
-
-                        #SKIP REDISTRIBUTION IF THE STAT IS ZERO
-                        if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
-                                continue
-
-                        #FILTER OUT THE INJURED PLAYER(S) FROM DATAFRAME FOR REDISTRIBUTION
-                        filtered_injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
-
-                        #EXCLUDE PLAYERS WHO HAVE 0 OR NAAN FOR THEIR SPECIFIC STAT
-                        filtered_injury_df = filtered_injury_df[filtered_injury_df[stat] != 0]
-                        filtered_injury_df = filtered_injury_df[~filtered_injury_df[stat].isna()]
-                
-                        #NORMALIZE THE WEIGHTS
-                        filtered_injury_df[f'{stat}_Weight'] = filtered_injury_df[f'{stat}_Position_Rank'] / filtered_injury_df[f'{stat}_Position_Rank'].sum()
-                
-                        #REDISTRIBuTE THE MINUTES
-                        injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute    
-                
-                #MINUTES BY POSITION
-                if stat == 'MP':
-                        #NORMALIZE THE MINUTES
-                        total_min = injury_df['MP'].sum()
-                        max_min = 48 * len(injury_df)
-                        if total_min > max_min:
-                                injury_df['MP'] *= max_min / total_min
-          
-        return injury_df
 
 ######################################################################################################
 
