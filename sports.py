@@ -186,6 +186,8 @@ if option == 'Research':
                                                    #LEVERS
                                                    adj_home_off_eff=adj_home_off_eff,
                                                    adj_away_off_eff=adj_away_off_eff,
+                                                   adj_ob_tips=adj_ob_tips,
+                                                   adj_ft_poss=adj_ft_poss,
                                                    )
 
         with col2:
@@ -793,6 +795,8 @@ if option == 'Teams Model':
                                                            #LEVERS
                                                            adj_home_off_eff=adj_home_off_eff,
                                                            adj_away_off_eff=adj_away_off_eff,
+                                                           adj_ob_tips=adj_ob_tips,
+                                                           adj_ft_poss=adj_ft_poss,
                                                            )
                 
                 #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
@@ -1131,6 +1135,8 @@ elif option == 'NBA Player Props':
                                                            #LEVERS
                                                            adj_home_off_eff=adj_home_off_eff,
                                                            adj_away_off_eff=adj_away_off_eff,
+                                                           adj_ob_tips=adj_ob_tips,
+                                                           adj_ft_poss=adj_ft_poss,
                                                            )
 
                 #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
