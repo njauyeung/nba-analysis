@@ -364,6 +364,7 @@ if option == 'Research':
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################        
 
+        '''
         result_dict = {
                         'home_team_off_gamelog_adj': home_team_off_gamelog_adj,
                         'home_team_def_gamelog_adj': home_team_def_gamelog_adj,
@@ -399,6 +400,7 @@ if option == 'Research':
                         'average_home_pts': average_home_pts,
                         'average_away_pts': average_away_pts
                         }
+        '''
         
         col1, col2 = st.columns(2)
         with col1:
