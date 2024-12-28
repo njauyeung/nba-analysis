@@ -1,4 +1,4 @@
-basketball-reference-scraper
+basketball_reference_web_scraper
 numpy
 pandas
 polars
