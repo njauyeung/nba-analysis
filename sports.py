@@ -140,7 +140,7 @@ def scores_simulation(#UPLOAD FILES
         offensive_efficiency = offensive_efficiency.T
         offensive_efficiency = offensive_efficiency.set_axis(offensive_efficiency.iloc[1], axis=1)
         offensive_efficiency = offensive_efficiency.drop(offensive_efficiency.index[1])
-        st.dataframe(offensive_efficiency)
+        st.write(offensive_efficiency)
 
         #HOME & AWAY TEAM MEAN DEFENSIVE EFFICIENCY - COMPARISON
         home_team_def_adj = avg_home_def_adj[avg_home_def_adj['Team_Name'] == home_team]
