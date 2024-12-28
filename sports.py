@@ -152,6 +152,42 @@ if option == 'Research':
                                                    adj_ft_poss=adj_ft_poss,
                                                    )
 
+                #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
+                avg_home_off_adj = scores_simulation_dict['avg_home_off_adj']
+                avg_home_def_adj = scores_simulation_dict['avg_home_def_adj']
+                avg_away_off_adj = scores_simulation_dict['avg_away_off_adj']
+                avg_away_def_adj = scores_simulation-dict['avg_away_def_adj']
+                '''
+                ###########################################################################################################
+                avg_off = scores_simulation_dict['avg_stats_off_adj']
+                avg_def = scores_simulation_dict['avg_stats_def_adj']
+                '''
+                
+                #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
+                home_team_off_gamelog_adj = scores_simulation_dict['home_team_off_gamelog_adj']
+                home_team_def_gamelog_adj = scores_simulation_dict['home_team_def_gamelog_adj']
+                away_team_off_gamelog_adj = scores_simulation_dict['away_team_off_gamelog_adj']
+                away_team_def_gamelog_adj = scores_simulation_dict['away_team_def_gamelog_adj']
+                '''
+                ###########################################################################################################
+                home_team_gamelog_adj = scores_simulation_dict['home_team_gamelog_adj']
+                away_team_gamelog_adj = scores_simulation_dict['away_team_gamelog_adj']
+                '''
+                
+                #LEAGUE AVERAGE STATS
+                avg_league_home_off_stats_dict = scores_simulation_dict['avg_league_home_off_stats_dict']
+                avg_league_home_def_stats_dict = scores_simulation_dict['avg_league_home_def_stats_dict']
+                avg_league_away_off_stats_dict = scores_simulation_dict['avg_league_away_off_stats_dict']
+                avg_league_away_def_stats_dict = scores_simulation_dict['avg_league_away_def_stats_dict']
+                '''
+                ############################################################################################################################
+                avg_league_off_stats_dict = scores_simulation_dict['avg_league_off_stats_dict']
+                avg_league_def_stats_dict = scores_simulation_dict['avg_league_def_stats_dict'] 
+                '''
+
+                st.write(avg_league_home_off_stats_dict)
+                st.write(avg_league_home_def_stats_dict)
+        
         with col2:
                 #UPLOADING FILES
                 with st.expander('Original Excel Model Upload Files'):
