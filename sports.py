@@ -72,14 +72,47 @@ if option == 'Research':
                 st.write(query_result)
 
         ######################################################################################################
-        # SPORTS DATAVERSE BUILDING FUNCTION
+        # SPORTS DATAVERSE BUILDING
         ######################################################################################################
 
+        #DATABASE FUNCTION - PULL DATA FROM TABLE
+        @st.cache_data
+        def get_db_table(table_name: str,
+                         engine: Engine):
+                                 
+                #SET THE QUERY
+                query = f'SELECT * FROM {table_name}'
+                                 
+                try:
+                        with engine.connect() as connection:
+                                result = connection.execute(text(query))
+                                if result.returns_rows:
+                                        data = result.fetchall()
+                                        columns = result.keys()
+                                        df = pd.DataFrame(data, columns=columns)
+                                        return df
+                except Exception as e:
+                        st.write(f'Error executing query: {e}')
+
+        #DATABASE FUNCTION - APPEND ROWS TO TABLE
+        @st.cache_data
+        def append_db_table_rows(df: pd.DataFrame,
+                                 table_name: str,
+                                 engine: Engine):
+                                         
+                try:
+                        with engine.connect() as connection:
+                                df.to_sql(table_name, con=connection, if_exists='append', index=False)
+                                return True
+                except Exception as e:
+                        st.write(f'Error executing query: {e}')
+                        return False
         
         '''
         #INJURY DATA - CONVERT TO DATAFRAME
         injury_df = get_injury_data()
         st.dataframe(injury_df)
+        
         col1, col2 = st.columns(2)
         with col1:
                 #TEST DATA
@@ -96,34 +129,6 @@ if option == 'Research':
                 df_away_def = bb_results['df_away_def']
                 df_home_off = bb_results['df_home_off']
                 df_away_off = bb_results['df_away_off']
-        
-        with col2:
-                #UPLOADING FILES
-                with st.expander('Original Excel Model Upload Files'):
-                        stats_zip = st.file_uploader('NBA Stats ZIP Folder', type='zip')
-                        if stats_zip:
-                                #EXTRACTING THE CSV FROM THE ZIP FOLDER
-                                stats_zip_files = upload_file(stats_zip)
-                                stats_zip_file_names = list(stats_zip_files.keys())
-                                
-                                #ACCESS DATAFRAME BY POSITION
-                                injury_report = stats_zip_files[stats_zip_file_names[0]]                 
-                                player_stats = stats_zip_files[stats_zip_file_names[1]]
-        
-                #REPLACEMENT COLUMNS FOR EASE OF USE                
-                injury_report = replace_col_names(injury_report, rename_dict)
-                player_stats = replace_col_names(player_stats, rename_dict)
-                player_stats = replace_names(player_stats, 'Player', names_replacement_dict)
-        
-                #ADDING INJURY REPORT TAGS
-                injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                                       column_name = 'Description', 
-                                       delimiter = ' -'
-                                      )
-        
-                with st.expander('Original Excel Model Dataframes'):
-                        st.write('Injury Report')
-                        st.dataframe(injury_report)
         '''
 ######################################################################################################
 ######################################################################################################
