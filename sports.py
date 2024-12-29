@@ -75,32 +75,44 @@ if option == 'Research':
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################
 
-        #INJURY DATA - BASKETBALL REFERENCE WEB SCRAPING
-        injury_url = 'https://www.basketball-reference.com/friv/injuries.fcgi'
-
-        #INJURY DATA - MAKE REQUEST
-        response = requests.get(injury_url)
-        soup = BeautifulSoup(response.content, 'html.parser')
-
-        #INJURY DATA - PARSE THE TABLE DATA
-        table = soup.find('table', {'id': 'injuries'})
-        rows = table.find_all('tr')
-
-        #INJURY DATA - EXTRACT THE DATA INTO A LIST OF DICTIONARIES
-        injury_data = []
-        for row in rows[1:]:
-                cols = row.find_all(['th','td'])
-                st.write(cols)
-                if len(cols) == 4:
-                        injury_data.append({
-                                                'Player': cols[0].text.strip(), 
-                                                'Team': cols[1].text.strip(), 
-                                                'Date': cols[2].text.strip(), 
-                                                'Description': cols[3].text.strip()
-                                            })
+        #SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
+        def get_injury_data():
+                #INJURY DATA - BASKETBALL REFERENCE WEB SCRAPING
+                injury_url = 'https://www.basketball-reference.com/friv/injuries.fcgi'
+        
+                #INJURY DATA - MAKE REQUEST
+                response = requests.get(injury_url)
+                soup = BeautifulSoup(response.content, 'html.parser')
+        
+                #INJURY DATA - PARSE THE TABLE DATA
+                table = soup.find('table', {'id': 'injuries'})
+                rows = table.find_all('tr')
+        
+                #INJURY DATA - EXTRACT THE DATA INTO A LIST OF DICTIONARIES
+                injury_data = []
+                for row in rows[1:]:
+                        cols = row.find_all(['th','td'])
+                        if len(cols) == 4:
+                                injury_data.append({
+                                                        'Player': cols[0].text.strip(), 
+                                                        'Team': cols[1].text.strip(), 
+                                                        'Date': cols[2].text.strip(), 
+                                                        'Description': cols[3].text.strip()
+                                                    })
+                #INJURY DATA - CONVERT TO A DATAFRAME
+                injury_df = pd.DataFrame(injury_data)
+                
+                return injury_df
 
         #INJURY DATA - CONVERT TO DATAFRAME
-        injury_df = pd.DataFrame(injury_data)
+        injury_df = get_injury_data()
+
+        #CONVERT THE DATE COLUMN TO DATETIME FORMAT
+        injury_df['Date'] = pd.to_datetime(injury_df['Date'], format='%a, %b %d, %Y')
+
+        #FORMAT THE DATE COLUMN TO DD/MM/YY
+        injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')
+        
         st.dataframe(injury_df)
 
         
