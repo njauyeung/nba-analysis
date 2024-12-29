@@ -75,12 +75,11 @@ if option == 'Research':
         # SPORTS DATAVERSE BUILDING FUNCTION
         ######################################################################################################
 
+        
+        '''
         #INJURY DATA - CONVERT TO DATAFRAME
         injury_df = get_injury_data()
         st.dataframe(injury_df)
-
-        
-        '''
         col1, col2 = st.columns(2)
         with col1:
                 #TEST DATA
@@ -489,19 +488,11 @@ elif option == 'NBA Player Props':
                 '''
                 )
 
-        ######################################################################################################
-        #UPLOAD FILES
-        ######################################################################################################
-        
-        #UPLOADING FILES
-        with st.expander('Upload Files'):
-                injury_report = st.file_uploader('Injury Report', type='csv')                              
-
-                #PLAYER STATS FOR CALCULATION
-                injury_report = upload_file(injury_report)                   
 
 
-        #REPLACEMENT COLUMNS FOR EASE OF USE                
+
+        #REPLACEMENT COLUMNS FOR EASE OF USE
+        injury_report = get_injury_data()
         injury_report = replace_col_names(injury_report, rename_dict)
         injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
                                column_name = 'Description', 
