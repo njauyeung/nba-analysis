@@ -1,4 +1,5 @@
 #LIBRARIES
+from bs4 import BeautifulSoup
 import pandas as pd
 import numpy as np
 import streamlit as st
@@ -6,6 +7,7 @@ import datetime as dt
 from datetime import datetime, timedelta
 from io import BytesIO
 from names_props_list import *
+import requests
 from scipy.stats import zscore
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
