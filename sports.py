@@ -487,17 +487,6 @@ elif option == 'NBA Player Props':
                 This app is not intended to be used to make decisions on the projected statistics of the players, nor is it intended to be used as financial advice.
                 '''
                 )
-
-
-
-
-        #REPLACEMENT COLUMNS FOR EASE OF USE
-        injury_report = get_injury_data()
-        injury_report = replace_col_names(injury_report, rename_dict)
-        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                               column_name = 'Description', 
-                               delimiter = ' -'
-                              )
         
         ######################################################################################################
         #INPUTS
@@ -606,7 +595,14 @@ elif option == 'NBA Player Props':
                         if len(selected_player_stats_df) < 15:
                                 st.warning('Player has played < 15 games.')
 
-                        #INJURY TAG
+                        #INJURY REPORT
+                        injury_report = get_injury_data()
+                        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
+                                               column_name = 'Description', 
+                                               delimiter = ' -'
+                                              )
+                        
+                        #INJURY TAG                        
                         injury_tag = search_and_return(df = injury_report, 
                                                        search_column = 'Name',
                                                        search_value = selected_player,
