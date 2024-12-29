@@ -604,7 +604,7 @@ elif option == 'NBA Player Props':
                         
                         #INJURY TAG                        
                         injury_tag = search_and_return(df = injury_report, 
-                                                       search_column = 'Name',
+                                                       search_column = 'Player',
                                                        search_value = selected_player,
                                                        return_column = 'Injury Tag'
                                                       )
