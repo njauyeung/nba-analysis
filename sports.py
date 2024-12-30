@@ -42,7 +42,6 @@ with st.sidebar:
 ######################################################################################################
 
 #DATABASE FUNCTION - PULL DATA FROM TABLE
-@st.cache_data
 def get_db_table(table_name: str,
                  engine: Engine):
                          
@@ -61,7 +60,6 @@ def get_db_table(table_name: str,
                 st.write(f'Error executing query: {e}')
 
 #DATABASE FUNCTION - APPEND ROWS TO TABLE
-@st.cache_data
 def append_db_table_rows(df: pd.DataFrame,
                          table_name: str,
                          engine: Engine):
