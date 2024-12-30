@@ -9,7 +9,7 @@ import pandas as pd
 import requests
 from scipy.stats import zscore
 import sportsdataverse as sdv
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Engine
 import streamlit as st
 import zipfile
