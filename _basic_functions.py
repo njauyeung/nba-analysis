@@ -19,15 +19,31 @@ import zipfile
 ######################################################################################################
 
 #DATABASE FUNCTION - APPEND ROWS TO TABLE (ST.CACHE_DATA UNAVAILABLE)
-def append_db_table_rows(df: pd.DataFrame,
+def append_db_table_rows(api_df: pd.DataFrame,
                          table_name: str,
                          engine: Engine):
                                  
         try:
-                row_count = len(df)
-                with engine.connect() as connection:
-                        df.to_sql(table_name, con=connection, if_exists='append', index=False)
-                        return True, row_count, df
+                #CHECK IF TABLE EXISTS
+                inspector = inspect(engine)
+                if inspector.has_table(table_name):
+                        #TABLE EXISTS - FETCH EXISTING DATA
+                        db_df = pd.read_sql_table(table_name, con=engine)
+
+                        #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
+                        new_rows_df = api_df[~api_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
+
+                        #APPEND NEW ROWS TO THE TABLE
+                        if not new_rows_df.empty:
+                                new_rows_df.to_sql(table_name, con=engine, if_exists='append', index=False)
+                                return True, len(new_rows_df), new_rows_df
+                        else:
+                                return True, 0, pd.DataFrame()
+                  
+                else:
+                        #TABLE DOES NOT EXIST - CREATE NEW TABLE
+                        api_df.to_sql(table_name, con=engine, if_exists='fail', index=False)
+                  
         except Exception as e:
                 st.write(f'Error executing query: {e}')
                 return False, 0, pd.DataFrame()
@@ -182,22 +198,6 @@ def execute_query(query: str,
 @st.cache_data
 def extract_delimiter_dataframe(df, column_name, delimiter):
         return df[column_name].str.split(delimiter).str[0]
-
-######################################################################################################
-
-#FIND NEW ROWS ACROSS API DATAFRAME AND DATABASE DATAFRAME
-@st.cache_data
-def find_new_rows(api_df: pd.DataFrame,
-                  db_df: pd.DataFrame):
-                          
-        #CHECK IF API DATAFRAME AND DB DATAFRAME HAVE SAME COLUMNS
-        if set(api_df.columns) != set(db_df.columns):
-                st.error('DataFrame Columns Not Equal')
-
-        #FIND NEW ROWS IN API DATAFRAME THAT ARE NOT IN DB DATAFRAME
-        new_rows_df = api_df[~api_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
-
-        return new_rows_df
 
 ######################################################################################################
 
