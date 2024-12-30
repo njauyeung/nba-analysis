@@ -77,7 +77,7 @@ def append_db_table_rows(df: pd.DataFrame,
 if option == 'Research':       
     
         ######################################################################################################
-        #BUTTON #1 - PULL API DATA FROM SPORTSDATAVERSE/BASKETBALL REFERENCE
+        #BUTTON - PULL API DATA FROM SPORTSDATAVERSE/BASKETBALL REFERENCE
         ######################################################################################################
 
         #INITIALIZE SESSION STATE
@@ -126,34 +126,9 @@ if option == 'Research':
 
                         st.write('Boxscores')
                         st.dataframe(boxscores)
-        
+
         ######################################################################################################
-        #BUTTON #2 - PULL DATA TABLES FROM DATABASE TO MEMEORY
-        ######################################################################################################
-
-        #INITIALIZE SESSION STATE        
-        if 'db_pull_button_count' not in st.session_state:
-                st.session_state.db_pull_button_count = 0
-
-        #DEFINE VARIABLE
-        def db_pull_button():
-                st.session_state.db_pull_button_count += 1
-
-        #CREATE BUTTON        
-        st.button('Pull DB Data', on_click=db_pull_button)
-
-        #DISPLAY OUTPUT FROM BUTTON CLICK        
-        if st.session_state.db_pull_button_count > 0:
-                #INITIATE ENGINE
-                engine = create_engine(db_url)
-
-                teams_df = get_db_table(table_name='nba_teams_table',
-                                       engine=engine)
-                
-                st.dataframe(teams_df)
-        
-        ######################################################################################################
-        #BUTTON #3A - APPEND DATA FROM API CALLS TO DATABASE
+        #BUTTON - APPEND DATA FROM API CALLS TO DATABASE
         ######################################################################################################
 
         #INITIALIZE SESSION STATE        
@@ -180,7 +155,32 @@ if option == 'Research':
                 st.write(f'Teams DB Rows Appended {st.session_state.append_db_tables_button_count} Times')
         
         ######################################################################################################
-        #BUTTON #3B - UPDATE DATA FROM LATEST API CALL FOR BET TRACKER TO CONFIRM IF WON OR LOST & PAYOUT
+        #BUTTON - PULL DATA TABLES FROM DATABASE TO MEMEORY
+        ######################################################################################################
+
+        #INITIALIZE SESSION STATE        
+        if 'db_pull_button_count' not in st.session_state:
+                st.session_state.db_pull_button_count = 0
+
+        #DEFINE VARIABLE
+        def db_pull_button():
+                st.session_state.db_pull_button_count += 1
+
+        #CREATE BUTTON        
+        st.button('Pull DB Data', on_click=db_pull_button)
+
+        #DISPLAY OUTPUT FROM BUTTON CLICK        
+        if st.session_state.db_pull_button_count > 0:
+                #INITIATE ENGINE
+                engine = create_engine(db_url)
+
+                teams_df = get_db_table(table_name='nba_teams_table',
+                                       engine=engine)
+                
+                st.dataframe(teams_df)
+        
+        ######################################################################################################
+        #BUTTON - UPDATE DATA FROM LATEST API CALL FOR BET TRACKER TO CONFIRM IF WON OR LOST & PAYOUT
         ######################################################################################################
 
         #INITIALIZE SESSION STATE        
@@ -199,7 +199,7 @@ if option == 'Research':
                 st.write(f'Update DB Bet Table Button Clicked {st.session_state.update_api_db_bets_button_count} Times')
         
         ######################################################################################################
-        #BUTTON #4 - ADD BET TO TRACKER
+        #BUTTON - ADD BET TO TRACKER
         ######################################################################################################
 
         #INITIALIZE SESSION STATE        
