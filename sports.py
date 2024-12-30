@@ -50,7 +50,7 @@ if option == 'Research':
         if 'clicked' not in st.session_state:
                 st.session_state.clicked = False
 
-        #TREAMLIT BUTTON
+        #STREAMLIT BUTTON
         db_test = st.button('Test DB')
 
         #TOGGLE THE CLICKED BUTTON
@@ -70,6 +70,102 @@ if option == 'Research':
                 query_result = execute_query(query=query, 
                                              engine=engine)
                 st.write(query_result)
+
+
+        ######################################################################################################
+        #BUTTON #1 - PULL API DATA FROM SPORTSDATAVERSE/BASKETBALL REFERENCE
+        ######################################################################################################
+
+        #INITIALIZE SESSION STATE
+        if 'api_pull_button_clicked' not in st.session_state:
+                st.session_state.api_pull_button_clicked = False
+
+        #DEFINE VARIABLE
+        def api_pull_button():
+                st.session_state.api_pull_button_clicked = not st.session_state.api_pull_button_clicked  
+
+        #CREATE BUTTON
+        st.button('Pull API Data', on_click=api_pull_button)       
+
+        #DISPLAY OUTPUT FROM BUTTON CLICK
+        if st.session_state.api_pull_button_clicked:
+                st.write('Pull API Data Button Clicked')
+        
+        ######################################################################################################
+        #BUTTON #2 - PULL DATA TABLES FROM DATABASE TO MEMEORY
+        ######################################################################################################
+
+        #INITIALIZE SESSION STATE        
+        if 'db_pull_button_clicked' not in st.session_state:
+                st.session_state.db_pull_button_clicked = False
+
+        #DEFINE VARIABLE
+        def db_pull_button():
+                st.session_state.db_pull_button_clicked = not st.session_state.db_pull_button_clicked
+
+        #CREATE BUTTON        
+        st.button('Pull DB Data', on_click=db_pull_button)
+
+        #DISPLAY OUTPUT FROM BUTTON CLICK        
+        if st.session_state.db_pull_button_clicked:
+                st.write('Pull DB Data Button Clicked')
+        
+        ######################################################################################################
+        #BUTTON #3A - APPEND DATA FROM API CALLS TO DATABASE
+        ######################################################################################################
+
+        #INITIALIZE SESSION STATE        
+        if 'append_db_tables_button_clicked' not in st.session_state:
+                st.session_state.append_db_tables_button_clicked = False
+
+        #DEFINE VARIABLE
+        def append_db_tables_button():
+                st.session_state.append_db_tables_button_clicked = not st.session_state.append_db_tables_button_clicked
+
+        #CREATE BUTTON
+        st.button('Append DB Data', on_click=append_db_tables_button)
+
+        #DISPLAY OUTPUT FROM BUTTON CLICK
+        if st.session_state.append_db_tables_button_clicked:
+                st.write('Append DB Data Button Clicked')
+        
+        ######################################################################################################
+        #BUTTON #3B - UPDATE DATA FROM LATEST API CALL FOR BET TRACKER TO CONFIRM IF WON OR LOST & PAYOUT
+        ######################################################################################################
+
+        #INITIALIZE SESSION STATE        
+        if 'update_api_db_bets_button_clicked' not in st.session_state:
+                st.session_state.update_api_db_bets_button_clicked = False
+
+        #DEFINE VARIABLE
+        def update_api_db_bets_button():
+                st.session_state.update_api_db_bets_button_clicked = not st.session_state.update_api_db_bets_button_clicked
+                
+        #CREATE BUTTON
+        st.button('Update DB Bet Table', on_click=update_api_db_bets_button)
+
+        #DISPLAY OUTPUT FROM BUTTON CLICK
+        if st.session_state.update_api_db_bets_button_clicked:
+                st.write('Update DB Bet Table Button Clicked')
+        
+        ######################################################################################################
+        #BUTTON #4 - ADD BET TO TRACKER
+        ######################################################################################################
+
+        #INITIALIZE SESSION STATE        
+        if 'append_db_bets_button_clicked' not in st.session_state:
+                st.session_state.append_db_bets_button_clicked = False
+
+        #DEFINE VARIABLE
+        def append_db_bets_button():
+                st.session_state.append_db_bets_button_clicked = not st.session_state.append_db_bets_button_clicked
+
+        #CREATE BUTTON
+        st.button('Add DB Bet', on_click=append_db_bets_button)
+        
+        #DISPLAY OUTPUT FROM BUTTON CLICK
+        if st.session_state.append_db_bets_button_clicked:
+                st.write('Add DB Bet Button Clicked')
 
         ######################################################################################################
         # SPORTS DATAVERSE BUILDING
@@ -110,12 +206,15 @@ if option == 'Research':
         
         '''
         #INJURY DATA - CONVERT TO DATAFRAME
-        injury_df = get_injury_data()
-        st.dataframe(injury_df)
+
         
         col1, col2 = st.columns(2)
         with col1:
-                #TEST DATA
+                #INJURIES - BASKETBALL REFERENCE
+                injury_df = get_injury_data()
+                st.dataframe(injury_df)
+                
+                #SDV DATA
                 bb_results = get_teams_data(league_selection='nba', season=2025)
                 teams_list = bb_results['teams_list'] 
                 teams_df = bb_results['teams_df'] 
