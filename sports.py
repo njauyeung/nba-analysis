@@ -115,11 +115,11 @@ if option == 'Research':
                 engine = create_engine(db_url)
 
                 #APPEND DB TABLE ROWS
-                append_db_table_rows(df=teams_df,
-                                     table_name='nba_teams_table',
-                                     engine=engine)
-                                 
-                st.write(f'Teams DB Rows Appended {st.session_state.append_db_tables_button_count} Times')
+                rows_appended = append_db_table_rows(df=teams_df,
+                                                     table_name='nba_teams_table',
+                                                     engine=engine)
+                                
+                st.write(f'{rows_appended} Rows added to nba_teams_table')
         
         ######################################################################################################
         #BUTTON - PULL DATA TABLES FROM DATABASE TO MEMEORY
