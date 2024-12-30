@@ -110,16 +110,17 @@ if option == 'Research':
         st.button('Append DB Data', on_click=append_db_tables_button)
 
         #DISPLAY OUTPUT FROM BUTTON CLICK
-        if st.session_state.append_db_tables_button_count > 0:
+        if st.session_state.append_db_tables_button_count > 0:                
                 #INITIATE ENGINE
                 engine = create_engine(db_url)
 
                 #APPEND DB TABLE ROWS
-                rows_appended = append_db_table_rows(df=teams_df,
+                appended_df = find_new_rows(api_df=teams_df, db_df=teams_df)
+                rows_appended = append_db_table_rows(df=appended_df,
                                                      table_name='nba_teams_table',
                                                      engine=engine)
                                 
-                st.write(f'{rows_appended} Rows added to nba_teams_table')
+                st.write('Rows added to nba_teams_table')
         
         ######################################################################################################
         #BUTTON - PULL DATA TABLES FROM DATABASE TO MEMEORY
