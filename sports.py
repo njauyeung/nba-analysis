@@ -146,8 +146,10 @@ if option == 'Research':
 
                 table_names = ['nba_teams_table']
                 
-                teams_df = get_db_table(table_names=table_names,
+                results = get_db_table(table_names=table_names,
                                        engine=engine)
+
+                teams_df = results['nba_teams_table']
                 
                 st.dataframe(teams_df)
         
