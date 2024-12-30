@@ -133,7 +133,7 @@ if option == 'Research':
 
         #INITIALIZE SESSION STATE        
         if 'db_pull_button_count' not in st.session_state:
-                st.session_state.db_pull_button_count = False
+                st.session_state.db_pull_button_count = 0
 
         #DEFINE VARIABLE
         def db_pull_button():
@@ -158,7 +158,7 @@ if option == 'Research':
 
         #INITIALIZE SESSION STATE        
         if 'append_db_tables_button_count' not in st.session_state:
-                st.session_state.append_db_tables_button_count = False
+                st.session_state.append_db_tables_button_count = 0
 
         #DEFINE VARIABLE
         def append_db_tables_button():
@@ -185,7 +185,7 @@ if option == 'Research':
 
         #INITIALIZE SESSION STATE        
         if 'update_api_db_bets_button_count' not in st.session_state:
-                st.session_state.update_api_db_bets_button_count = False
+                st.session_state.update_api_db_bets_button_count = 0
 
         #DEFINE VARIABLE
         def update_api_db_bets_button():
@@ -204,7 +204,7 @@ if option == 'Research':
 
         #INITIALIZE SESSION STATE        
         if 'append_db_bets_button_count' not in st.session_state:
-                st.session_state.append_db_bets_button_count = False
+                st.session_state.append_db_bets_button_count = 0
 
         #DEFINE VARIABLE
         def append_db_bets_button():
