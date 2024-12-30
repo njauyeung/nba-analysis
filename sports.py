@@ -116,11 +116,14 @@ if option == 'Research':
 
                 #APPEND DB TABLE ROWS
                 appended_df = find_new_rows(api_df=teams_df, db_df=teams_df)
-                rows_appended = append_db_table_rows(df=appended_df,
-                                                     table_name='nba_teams_table',
-                                                     engine=engine)
-                                
-                st.write('Rows added to nba_teams_table')
+                success, rows_count, rows_appended = append_db_table_rows(df=appended_df,
+                                                                          table_name='nba_teams_table',
+                                                                          engine=engine)
+
+                if success:
+                        st.write(f'{rows_count} rows appended to nba_teams_table')
+                else:
+                        st.write('Failed to Append Rows to nba_teams_table')
         
         ######################################################################################################
         #BUTTON - PULL DATA TABLES FROM DATABASE TO MEMEORY
