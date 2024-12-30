@@ -41,37 +41,41 @@ with st.sidebar:
 #RESEARCH & TESTING
 ######################################################################################################
 
+#DATABASE FUNCTION - PULL DATA FROM TABLE
+@st.cache_data
+def get_db_table(table_name: str,
+                 engine: Engine):
+                         
+        #SET THE QUERY
+        query = f'SELECT * FROM {table_name}'
+                         
+        try:
+                with engine.connect() as connection:
+                        result = connection.execute(text(query))
+                        if result.returns_rows:
+                                data = result.fetchall()
+                                columns = result.keys()
+                                df = pd.DataFrame(data, columns=columns)
+                                return df
+        except Exception as e:
+                st.write(f'Error executing query: {e}')
+
+#DATABASE FUNCTION - APPEND ROWS TO TABLE
+@st.cache_data
+def append_db_table_rows(df: pd.DataFrame,
+                         table_name: str,
+                         engine: Engine):
+                                 
+        try:
+                with engine.connect() as connection:
+                        df.to_sql(table_name, con=connection, if_exists='append', index=False)
+                        return True
+        except Exception as e:
+                st.write(f'Error executing query: {e}')
+                return False
+
 if option == 'Research':       
-        ######################################################################################################
-        # STREAMLIT BUTTONS
-        ######################################################################################################
-        
-        #INITIALIZE SESSION STATE FOR TRACKING BUTTON CLICKS
-        if 'clicked' not in st.session_state:
-                st.session_state.clicked = False
-
-        #STREAMLIT BUTTON
-        db_test = st.button('Test DB')
-
-        #TOGGLE THE CLICKED BUTTON
-        if db_test:
-                #TOGGLE THE CLICKED STATE IN THE SESSION STATE
-                st.session_state.clicked = True
-
-        #IF THE SESSION STATE IS CLICKED IN
-        if st.session_state.clicked:        
-                #TESTING DATABASE
-                engine = create_engine(db_url)
-                
-                #TEST QUERY
-                query = 'SELECT * FROM test_table;'
-        
-                #EXECUTE QUERY
-                query_result = execute_query(query=query, 
-                                             engine=engine)
-                st.write(query_result)
-
-
+    
         ######################################################################################################
         #BUTTON #1 - PULL API DATA FROM SPORTSDATAVERSE/BASKETBALL REFERENCE
         ######################################################################################################
@@ -89,7 +93,35 @@ if option == 'Research':
 
         #DISPLAY OUTPUT FROM BUTTON CLICK
         if st.session_state.api_pull_button_count > 0:
-                st.write(f'Pull API Data Button Clicked {st.session_state.api_pull_button_count} Times')
+                with st.expander('Sports Data'):
+                        #INJURIES - BASKETBALL REFERENCE
+                        injury_df = get_injury_data()
+                        st.write('Injuries')
+                        st.dataframe(injury_df)
+                        
+                        #SDV DATA
+                        bb_results = get_teams_data(league_selection='nba', season=2025)
+                        teams_list = bb_results['teams_list'] 
+                        teams_df = bb_results['teams_df'] 
+                        gamelogs = bb_results['gamelogs'] 
+                        boxscores = bb_results['boxscores'] 
+                        avg_away_def = bb_results['avg_away_def'] 
+                        avg_home_def = bb_results['avg_home_def'] 
+                        avg_away_off = bb_results['avg_away_off'] 
+                        avg_home_off = bb_results['avg_home_off']
+                        df_home_def = bb_results['df_home_def']
+                        df_away_def = bb_results['df_away_def']
+                        df_home_off = bb_results['df_home_off']
+                        df_away_off = bb_results['df_away_off']
+        
+                        st.write('Teams')
+                        st.dataframe(teams_df)
+
+                        st.write('Gamelogs')
+                        st.dataframe(gamelogs)
+
+                        st.write('Boxscores')
+                        st.dataframe(boxscores)
         
         ######################################################################################################
         #BUTTON #2 - PULL DATA TABLES FROM DATABASE TO MEMEORY
@@ -108,7 +140,13 @@ if option == 'Research':
 
         #DISPLAY OUTPUT FROM BUTTON CLICK        
         if st.session_state.db_pull_button_count > 0:
-                st.write(f'Pull DB Data Button Clicked {st.session_state.db_pull_button_count} Times')
+                #INITIATE ENGINE
+                engine = create_engine(db_url)
+
+                teams_df = get_db_data(table_name='nba_teams_table',
+                                       engine=engine)
+                
+                st.dataframe(teams_df)
         
         ######################################################################################################
         #BUTTON #3A - APPEND DATA FROM API CALLS TO DATABASE
@@ -127,7 +165,15 @@ if option == 'Research':
 
         #DISPLAY OUTPUT FROM BUTTON CLICK
         if st.session_state.append_db_tables_button_count > 0:
-                st.write(f'Append DB Data Button Clicked {st.session_state.append_db_tables_button_count} Times')
+                #INITIATE ENGINE
+                engine = create_engine(db_url)
+
+                #APPEND DB TABLE ROWS
+                append_db_table_rows(df=teams_df,
+                                     table_name='nba_teams_table',
+                                     engine=engine)
+                                 
+                st.write(f'Teams DB Rows Appended {st.session_state.append_db_tables_button_count} Times')
         
         ######################################################################################################
         #BUTTON #3B - UPDATE DATA FROM LATEST API CALL FOR BET TRACKER TO CONFIRM IF WON OR LOST & PAYOUT
@@ -165,70 +211,9 @@ if option == 'Research':
         
         #DISPLAY OUTPUT FROM BUTTON CLICK
         if st.session_state.append_db_bets_button_count > 0:
-                st.write(f'Add DB Bet Button Clicked {st.session_state.append_db_bets_button_count} Times')
-
-        ######################################################################################################
-        # SPORTS DATAVERSE BUILDING
-        ######################################################################################################
-
-        #DATABASE FUNCTION - PULL DATA FROM TABLE
-        @st.cache_data
-        def get_db_table(table_name: str,
-                         engine: Engine):
-                                 
-                #SET THE QUERY
-                query = f'SELECT * FROM {table_name}'
-                                 
-                try:
-                        with engine.connect() as connection:
-                                result = connection.execute(text(query))
-                                if result.returns_rows:
-                                        data = result.fetchall()
-                                        columns = result.keys()
-                                        df = pd.DataFrame(data, columns=columns)
-                                        return df
-                except Exception as e:
-                        st.write(f'Error executing query: {e}')
-
-        #DATABASE FUNCTION - APPEND ROWS TO TABLE
-        @st.cache_data
-        def append_db_table_rows(df: pd.DataFrame,
-                                 table_name: str,
-                                 engine: Engine):
-                                         
-                try:
-                        with engine.connect() as connection:
-                                df.to_sql(table_name, con=connection, if_exists='append', index=False)
-                                return True
-                except Exception as e:
-                        st.write(f'Error executing query: {e}')
-                        return False
-        
-        '''
-        #INJURY DATA - CONVERT TO DATAFRAME
-
-        
-        col1, col2 = st.columns(2)
-        with col1:
-                #INJURIES - BASKETBALL REFERENCE
-                injury_df = get_injury_data()
-                st.dataframe(injury_df)
                 
-                #SDV DATA
-                bb_results = get_teams_data(league_selection='nba', season=2025)
-                teams_list = bb_results['teams_list'] 
-                teams_df = bb_results['teams_df'] 
-                gamelogs = bb_results['gamelogs'] 
-                boxscores = bb_results['boxscores'] 
-                avg_away_def = bb_results['avg_away_def'] 
-                avg_home_def = bb_results['avg_home_def'] 
-                avg_away_off = bb_results['avg_away_off'] 
-                avg_home_off = bb_results['avg_home_off']
-                df_home_def = bb_results['df_home_def']
-                df_away_def = bb_results['df_away_def']
-                df_home_off = bb_results['df_home_off']
-                df_away_off = bb_results['df_away_off']
-        '''
+                st.write(f'Add DB Bet Button Clicked {st.session_state.append_db_bets_button_count} Times')
+        
 ######################################################################################################
 ######################################################################################################
 ######################################################################################################
