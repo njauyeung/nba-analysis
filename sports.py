@@ -27,9 +27,13 @@ import time
 from unidecode import unidecode
 import zipfile
 
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 #OPTION MENU BAR
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 
 with st.sidebar:
         option = option_menu(menu_title = None,
@@ -37,9 +41,13 @@ with st.sidebar:
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 #RESEARCH & TESTING
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 
 if option == 'Research':       
     
@@ -189,19 +197,39 @@ if option == 'Research':
         
         #DISPLAY OUTPUT FROM BUTTON CLICK
         if st.session_state.append_db_bets_button_count > 0:
+                prop_category = 'Player_Prop'
+                player = 'Player'
+                prop = 'Prop'
+                over_under = 'Over'
+                wager = 'Wager'
+                result = None
+                odds_type = 'American'
+                calculated_edge = 'Calculated Edge'
+
+                bet_data = {
+                            'Prop_Category': [prop_category],
+                            'Player': [player],
+                            'Over_Under': [over_under],
+                            'Wager': [wager],
+                            'Result': [result],
+                            'Odds_Type': [odds_type],
+                            'Calculated_Edge': [calculated_edge]
+                            }
+
+                bet_df = pd.DataFrame(bet_data)
+                st.dataframe(bet_df)
+
                 
                 st.write(f'Add DB Bet Button Clicked {st.session_state.append_db_bets_button_count} Times')
         
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
 
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 #TEAMS MODEL
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 
 if option == 'Teams Model':
         st.subheader(option)
@@ -214,14 +242,19 @@ if option == 'Teams Model':
         with st.expander('Description'):
                 st.markdown(
                 '''
-                This app will be used to deploy a Monte Carlo simulation across box scores and spread that a matchup of basketball teams are projected to record. 
-                It will simulate the expected result up to a million times based on the given a median of points, standard deviation of points, and pace-adjusted statistics. 
-                Subsequently, the app will seek to display the team's pace compared to the league average pace, the median calculated from the simulation, and the simulated spread lines. 
-                The simulation will also provide an expected value of both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
+                This app will be used to deploy a Monte Carlo simulation across box scores and spread that a 
+                matchup of basketball teams are projected to record. It will simulate the expected result up 
+                to a million times based on the given a median of points, standard deviation of points, and 
+                pace-adjusted statistics. Subsequently, the app will seek to display the team's pace compared 
+                to the league average pace, the median calculated from the simulation, and the simulated 
+                spread lines. The simulation will also provide an expected value of both the over/under lines 
+                and will apply a partial Kelly criterion for an optimal bet size.
                 
-                The option will allow the ability to provide American Odds (+100, -110, etc.) or Decimal Odds (1.2, 2.2, etc.)
+                The option will allow the ability to provide American Odds (+100, -110, etc.) or Decimal 
+                Odds (1.2, 2.2, etc.)
         
-                This app is not intended to be used to make decisions on the projected statistics of the teams, nor is it intended to be used as financial advice.
+                This app is not intended to be used to make decisions on the projected statistics of the 
+                teams, nor is it intended to be used as financial advice.
                 '''
                 )
         
@@ -527,17 +560,13 @@ if option == 'Teams Model':
         except (AttributeError, NameError) as e:
                  st.warning(f"Please Upload Files")               
 
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-######################################################################################################
-
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 #PLAYER PROPS
-######################################################################################################
+##############################################################################################################
+##############################################################################################################
+##############################################################################################################
 
 elif option == 'Player Props':
         st.subheader(option)
@@ -550,14 +579,19 @@ elif option == 'Player Props':
         with st.expander('Description'):
                 st.markdown(
                 '''
-                This app will be used to deploy a Monte Carlo simulation across the different statistics that an NBA player is projected to record during games. 
-                It will simulate the expected result up to a million times based on the given median minutes, standard deviation of minutes, and pace-adjusted statistics. 
-                Subsequently, the app will seek to display the team's pace compared to the league average pace, the median calculated from the simulation, and the over/under % based on an inputted player prop line. 
-                The simulation will also provide an expected value of both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
+                This app will be used to deploy a Monte Carlo simulation across the different statistics 
+                that an NBA player is projected to record during games. It will simulate the expected result 
+                up to a million times based on the given median minutes, standard deviation of minutes, and 
+                pace-adjusted statistics. Subsequently, the app will seek to display the team's pace compared
+                to the league average pace, the median calculated from the simulation, and the over/under % 
+                based on an inputted player prop line. The simulation will also provide an expected value of 
+                both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
                 
-                The option will allow the ability to provide American Odds (+100, -110, etc.) or Decimal Odds (1.2, 2.2, etc.)
+                The option will allow the ability to provide American Odds (+100, -110, etc.) or Decimal 
+                Odds (1.2, 2.2, etc.)
         
-                This app is not intended to be used to make decisions on the projected statistics of the players, nor is it intended to be used as financial advice.
+                This app is not intended to be used to make decisions on the projected statistics of the 
+                players, nor is it intended to be used as financial advice.
                 '''
                 )
         
