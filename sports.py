@@ -147,7 +147,7 @@ if option == 'Research':
                 #INITIATE ENGINE
                 engine = create_engine(db_url)
 
-                teams_df = get_db_data(table_name='nba_teams_table',
+                teams_df = get_db_table(table_name='nba_teams_table',
                                        engine=engine)
                 
                 st.dataframe(teams_df)
@@ -269,11 +269,17 @@ if option == 'Teams Model':
 
                         #NCAAB - TEAMS DATA SELECTION
                         if nba_ncaab:
-                                bb_results = get_teams_data(league_selection='mbb', season=season)
+                                bb_results = get_teams_data(league_selection='mbb', 
+                                                            bb_teams_drop_cols=bb_teams_drop_cols,
+                                                            bb_col_headers=bb_col_headers,
+                                                            season=season)
 
                         #NBA - TEAMS DATA SELECTION
                         else:  
-                                bb_results = get_teams_data(league_selection='nba', season=season)        
+                                bb_results = get_teams_data(league_selection='nba', 
+                                                            bb_teams_drop_cols=bb_teams_drop_cols,
+                                                            bb_col_headers=bb_col_headers,
+                                                            season=season)        
 
                         #TEAMS RESULTS
                         teams_list = bb_results['teams_list']
