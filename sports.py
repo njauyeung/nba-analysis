@@ -197,28 +197,34 @@ if option == 'Research':
         
         #DISPLAY OUTPUT FROM BUTTON CLICK
         if st.session_state.append_db_bets_button_count > 0:
-                prop_category = 'Player_Prop'
-                player = 'Player'
-                prop = 'Prop'
+                prop_category = 'Player Prop'
+                player_team = 'Christian Braun'
+                prop_type = 'Rebounds'
+                prop = 1.5
                 over_under = 'Over'
-                wager = 'Wager'
+                bet_wager = 1.5
+                bet_return = None
                 result = None
                 odds_type = 'American'
-                calculated_edge = 'Calculated Edge'
+                odds = -140
+                calculated_edge = 14.5342
 
                 bet_data = {
                             'Prop_Category': [prop_category],
-                            'Player': [player],
+                            'Player_Team': [player_team],
+                            'Prop_Type': [prop_type],
+                            'Prop': [prop],
                             'Over_Under': [over_under],
-                            'Wager': [wager],
+                            'Bet_Wager': [bet_wager],
+                            'Bet_Return': [bet_return],
                             'Result': [result],
                             'Odds_Type': [odds_type],
+                            'Odds': [odds],
                             'Calculated_Edge': [calculated_edge]
                             }
 
                 bet_df = pd.DataFrame(bet_data)
                 st.dataframe(bet_df)
-
                 
                 st.write(f'Add DB Bet Button Clicked {st.session_state.append_db_bets_button_count} Times')
         
