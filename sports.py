@@ -115,8 +115,7 @@ if option == 'Research':
                 engine = create_engine(db_url)
 
                 #APPEND DB TABLE ROWS
-                appended_df = find_new_rows(api_df=teams_df, db_df=teams_df)
-                success, rows_count, rows_appended = append_db_table_rows(df=appended_df,
+                success, rows_count, rows_appended = append_db_table_rows(api_df=teams_df,
                                                                           table_name='nba_teams_table',
                                                                           engine=engine)
 
