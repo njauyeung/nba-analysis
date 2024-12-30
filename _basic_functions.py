@@ -237,22 +237,30 @@ def general_position(pos):
 ######################################################################################################
 
 #DATABASE FUNCTION - PULL DATA FROM TABLE (ST.CACHE_DATA UNAVAILABLE)
-def get_db_table(table_name: str,
+def get_db_table(table_names: list,
                  engine: Engine):
-                         
-        #SET THE QUERY
-        query = f'SELECT * FROM {table_name}'
-                         
-        try:
-                with engine.connect() as connection:
-                        result = connection.execute(text(query))
-                        if result.returns_rows:
-                                data = result.fetchall()
-                                columns = result.keys()
-                                df = pd.DataFrame(data, columns=columns)
-                                return df
-        except Exception as e:
-                st.write(f'Error executing query: {e}')
+                   
+        #INITIALIZE EMPTY DICTIONARY TO STORE THE TABLES
+        tables_data = {}
+                   
+        for table_name in table_names:
+                #SET THE QUERY
+                query = f'SELECT * FROM {table_name}'
+                                 
+                try:
+                        with engine.connect() as connection:
+                                result = connection.execute(text(query))
+                                if result.returns_rows:
+                                        data = result.fetchall()
+                                        columns = result.keys()
+                                        df = pd.DataFrame(data, columns=columns)
+                                        tables_data[table_name] = df
+                                  
+                except Exception as e:
+                        st.write(f'Error executing query: {e}')
+                        tables_data[table_name] = pd.DataFrame()
+
+        return tables_data
 
 ######################################################################################################
 
