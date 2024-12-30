@@ -19,7 +19,7 @@ import zipfile
 ######################################################################################################
 
 #DATABASE FUNCTION - APPEND ROWS TO TABLE (ST.CACHE_DATA UNAVAILABLE)
-def append_db_table_rows(api_df: pd.DataFrame,
+def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
                          engine: Engine):
                                  
@@ -31,7 +31,7 @@ def append_db_table_rows(api_df: pd.DataFrame,
                         db_df = pd.read_sql_table(table_name, con=engine)
 
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
-                        new_rows_df = api_df[~api_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
+                        new_rows_df = new_df[~new_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
 
                         #APPEND NEW ROWS TO THE TABLE
                         if not new_rows_df.empty:
@@ -42,8 +42,8 @@ def append_db_table_rows(api_df: pd.DataFrame,
                   
                 else:
                         #TABLE DOES NOT EXIST - CREATE NEW TABLE
-                        api_df.to_sql(table_name, con=engine, if_exists='fail', index=False)
-                        return True, len(api_df), api_df
+                        new_df.to_sql(table_name, con=engine, if_exists='fail', index=False)
+                        return True, len(new_df), new_df
                   
         except Exception as e:
                 st.write(f'Error executing query: {e}')
