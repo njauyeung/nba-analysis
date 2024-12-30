@@ -43,6 +43,7 @@ def append_db_table_rows(api_df: pd.DataFrame,
                 else:
                         #TABLE DOES NOT EXIST - CREATE NEW TABLE
                         api_df.to_sql(table_name, con=engine, if_exists='fail', index=False)
+                        return True, len(api_df), api_df
                   
         except Exception as e:
                 st.write(f'Error executing query: {e}')
