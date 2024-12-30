@@ -183,7 +183,7 @@ if option == 'Research':
         ######################################################################################################
         #BUTTON - ADD BET TO TRACKER
         ######################################################################################################
-
+                                                            
         #INITIALIZE SESSION STATE        
         if 'append_db_bets_button_count' not in st.session_state:
                 st.session_state.append_db_bets_button_count = 0
@@ -197,6 +197,7 @@ if option == 'Research':
         
         #DISPLAY OUTPUT FROM BUTTON CLICK
         if st.session_state.append_db_bets_button_count > 0:
+                bet_date = '12/30/2024'
                 prop_category = 'Player Prop'
                 player_team = 'Christian Braun'
                 prop_type = 'Rebounds'
@@ -271,9 +272,6 @@ if option == 'Teams Model':
                 
                 #INPUTS   
                 with st.expander('Inputs'):
-                        #DATABASE OR API PULL
-                        db_api = st.toggle('Database or API Update')
-                        
                         #NCAAB OR NBA SELECTION               
                         nba_ncaab = st.toggle('NBA or NCAAB')
                 
@@ -605,10 +603,7 @@ elif option == 'Player Props':
         #INPUTS
         ######################################################################################################
                         
-        with st.expander('Inputs'): 
-                #DATABASE OR API PULL
-                db_api = st.toggle('Database or API Update')
-                
+        with st.expander('Inputs'):                 
                 #NCAAB OR NBA SELECTION               
                 nba_ncaab = st.toggle('NBA or NCAAB')
         
