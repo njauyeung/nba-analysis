@@ -41,37 +41,6 @@ with st.sidebar:
 #RESEARCH & TESTING
 ######################################################################################################
 
-#DATABASE FUNCTION - PULL DATA FROM TABLE
-def get_db_table(table_name: str,
-                 engine: Engine):
-                         
-        #SET THE QUERY
-        query = f'SELECT * FROM {table_name}'
-                         
-        try:
-                with engine.connect() as connection:
-                        result = connection.execute(text(query))
-                        if result.returns_rows:
-                                data = result.fetchall()
-                                columns = result.keys()
-                                df = pd.DataFrame(data, columns=columns)
-                                return df
-        except Exception as e:
-                st.write(f'Error executing query: {e}')
-
-#DATABASE FUNCTION - APPEND ROWS TO TABLE
-def append_db_table_rows(df: pd.DataFrame,
-                         table_name: str,
-                         engine: Engine):
-                                 
-        try:
-                with engine.connect() as connection:
-                        df.to_sql(table_name, con=connection, if_exists='append', index=False)
-                        return True
-        except Exception as e:
-                st.write(f'Error executing query: {e}')
-                return False
-
 if option == 'Research':       
     
         ######################################################################################################
