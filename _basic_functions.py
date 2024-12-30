@@ -24,12 +24,15 @@ def append_db_table_rows(df: pd.DataFrame,
                          engine: Engine):
                                  
         try:
+                row_count = len(df)
                 with engine.connect() as connection:
                         df.to_sql(table_name, con=connection, if_exists='append', index=False)
-                        return True
+                        return True, row_count, df
         except Exception as e:
                 st.write(f'Error executing query: {e}')
-                return False
+                return False, 0, pd.DataFrame()
+
+######################################################################################################
 
 #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
 @st.cache_data
@@ -179,6 +182,22 @@ def execute_query(query: str,
 @st.cache_data
 def extract_delimiter_dataframe(df, column_name, delimiter):
         return df[column_name].str.split(delimiter).str[0]
+
+######################################################################################################
+
+#FIND NEW ROWS ACROSS API DATAFRAME AND DATABASE DATAFRAME
+@st.cache_data
+def find_new_rows(api_df: pd.DataFrame,
+                  db_df: pd.DataFrame):
+                          
+        #CHECK IF API DATAFRAME AND DB DATAFRAME HAVE SAME COLUMNS
+        if set(api_df.columns) != set(db_df.columns):
+                st.error('DataFrame Columns Not Equal')
+
+        #FIND NEW ROWS IN API DATAFRAME THAT ARE NOT IN DB DATAFRAME
+        new_rows_df = api_df[~api_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
+
+        return new_rows_df
 
 ######################################################################################################
 
