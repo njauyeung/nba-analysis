@@ -33,7 +33,7 @@ import zipfile
 
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Research', 'Teams Model', 'NBA Player Props'],
+        options = ['Research', 'Teams Model', 'Player Props'],
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
@@ -562,10 +562,10 @@ if option == 'Teams Model':
 ######################################################################################################
 
 ######################################################################################################
-#NBA PLAYER PROPS
+#PLAYER PROPS
 ######################################################################################################
 
-elif option == 'NBA Player Props':
+elif option == 'Player Props':
         st.subheader(option)
 
         ######################################################################################################
