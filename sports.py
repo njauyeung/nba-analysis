@@ -144,7 +144,9 @@ if option == 'Research':
                 #INITIATE ENGINE
                 engine = create_engine(db_url)
 
-                teams_df = get_db_table(table_name='nba_teams_table',
+                table_names = ['nba_teams_table']
+                
+                teams_df = get_db_table(table_names=table_names,
                                        engine=engine)
                 
                 st.dataframe(teams_df)
