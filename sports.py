@@ -25,14 +25,11 @@ from creds import *
 from levers import *
 from names_props_list import *
 
-
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 #OPTION MENU BAR
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 
 with st.sidebar:
         option = option_menu(menu_title = None,
@@ -40,67 +37,13 @@ with st.sidebar:
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 #RESEARCH & TESTING
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 
 if option == 'Research':       
-    
-        ######################################################################################################
-        #BUTTON - PULL API DATA FROM SPORTSDATAVERSE/BASKETBALL REFERENCE
-        ######################################################################################################
-
-        #INITIALIZE SESSION STATE
-        if 'api_pull_button_count' not in st.session_state:
-                st.session_state.api_pull_button_count = 0
-
-        #DEFINE VARIABLE
-        def api_pull_button():
-                st.session_state.api_pull_button_count += 1
-
-        #CREATE BUTTON
-        st.button('Pull API Data', on_click=api_pull_button)       
-
-        #DISPLAY OUTPUT FROM BUTTON CLICK
-        if st.session_state.api_pull_button_count > 0:
-                with st.expander('Sports Data'):
-                        #INJURIES - BASKETBALL REFERENCE
-                        injury_df = get_injury_data()
-                        st.write('Injuries')
-                        st.dataframe(injury_df)
-                        
-                        #SDV DATA
-                        bb_results = get_teams_data(league_selection='nba', 
-                                                    bb_teams_drop_cols=bb_teams_drop_cols,
-                                                    bb_col_headers=bb_col_headers,
-                                                    season=2025)
-                        
-                        teams_list = bb_results['teams_list'] 
-                        teams_df = bb_results['teams_df'] 
-                        gamelogs = bb_results['gamelogs'] 
-                        boxscores = bb_results['boxscores'] 
-                        avg_away_def = bb_results['avg_away_def'] 
-                        avg_home_def = bb_results['avg_home_def'] 
-                        avg_away_off = bb_results['avg_away_off'] 
-                        avg_home_off = bb_results['avg_home_off']
-                        df_home_def = bb_results['df_home_def']
-                        df_away_def = bb_results['df_away_def']
-                        df_home_off = bb_results['df_home_off']
-                        df_away_off = bb_results['df_away_off']
-        
-                        st.write('Teams')
-                        st.dataframe(teams_df)
-
-                        st.write('Gamelogs')
-                        st.dataframe(gamelogs)
-
-                        st.write('Boxscores')
-                        st.dataframe(boxscores)
-
         ######################################################################################################
         #BUTTON - APPEND DATA FROM API CALLS TO DATABASE
         ######################################################################################################
@@ -109,11 +52,7 @@ if option == 'Research':
         if 'append_db_tables_button_count' not in st.session_state:
                 st.session_state.append_db_tables_button_count = 0
 
-        #DEFINE VARIABLE
-        def append_db_tables_button():
-                st.session_state.append_db_tables_button_count += 1
-
-        #CREATE BUTTON
+        #CREATE BUTTON - FROM BASIC FUNCTION BUTTON
         st.button('Append DB Data', on_click=append_db_tables_button)
 
         #DISPLAY OUTPUT FROM BUTTON CLICK
@@ -132,47 +71,14 @@ if option == 'Research':
                         st.write('Failed to Append Rows to nba_teams_table')
         
         ######################################################################################################
-        #BUTTON - PULL DATA TABLES FROM DATABASE TO MEMEORY
-        ######################################################################################################
-
-        #INITIALIZE SESSION STATE        
-        if 'db_pull_button_count' not in st.session_state:
-                st.session_state.db_pull_button_count = 0
-
-        #DEFINE VARIABLE
-        def db_pull_button():
-                st.session_state.db_pull_button_count += 1
-
-        #CREATE BUTTON        
-        st.button('Pull DB Data', on_click=db_pull_button)
-
-        #DISPLAY OUTPUT FROM BUTTON CLICK        
-        if st.session_state.db_pull_button_count > 0:
-                #INITIATE ENGINE
-                engine = create_engine(db_url)
-
-                table_names = ['nba_teams_table']
-                
-                results = get_db_table(table_names=table_names,
-                                       engine=engine)
-
-                teams_df = results['nba_teams_table']
-                
-                st.dataframe(teams_df)
-        
-        ######################################################################################################
         #BUTTON - UPDATE DATA FROM LATEST API CALL FOR BET TRACKER TO CONFIRM IF WON OR LOST & PAYOUT
         ######################################################################################################
 
         #INITIALIZE SESSION STATE        
         if 'update_api_db_bets_button_count' not in st.session_state:
                 st.session_state.update_api_db_bets_button_count = 0
-
-        #DEFINE VARIABLE
-        def update_api_db_bets_button():
-                st.session_state.update_api_db_bets_button_count += 1
                 
-        #CREATE BUTTON
+        #CREATE BUTTON - FROM BASIC FUNCTION BUTTON
         st.button('Update DB Bet Table', on_click=update_api_db_bets_button)
 
         #DISPLAY OUTPUT FROM BUTTON CLICK
@@ -187,11 +93,7 @@ if option == 'Research':
         if 'append_db_bets_button_count' not in st.session_state:
                 st.session_state.append_db_bets_button_count = 0
 
-        #DEFINE VARIABLE
-        def append_db_bets_button():
-                st.session_state.append_db_bets_button_count += 1
-
-        #CREATE BUTTON
+        #CREATE BUTTON - FROM BASIC FUNCTION BUTTON
         st.button('Add DB Bet', on_click=append_db_bets_button)
         
         #DISPLAY OUTPUT FROM BUTTON CLICK
@@ -228,53 +130,53 @@ if option == 'Research':
                 
                 st.write(f'Add DB Bet Button Clicked {st.session_state.append_db_bets_button_count} Times')
         
-
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 #TEAMS MODEL
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 
 if option == 'Teams Model':
         st.subheader(option)
+        
+        ##############################################################################################################
+        #BUTTONS
+        #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
+        #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+        ##############################################################################################################
 
-        ######################################################################################################
-        #DESCRIPTION
-        ######################################################################################################
+        #BUTTON #1 - INITIALIZE SESSION STATE
+        if 'api_pull_button_count' not in st.session_state:
+                st.session_state.api_pull_button_count = 0
+
+        #BUTTON #2 - INITIALIZE SESSION STATE
+        if 'db_pull_button_count' not in st.session_state:
+                st.session_state.db_pull_button_count = 0        
         
-        #README
-        with st.expander('Description'):
-                st.markdown(
-                '''
-                This app will be used to deploy a Monte Carlo simulation across box scores and spread that a 
-                matchup of basketball teams are projected to record. It will simulate the expected result up 
-                to a million times based on the given a median of points, standard deviation of points, and 
-                pace-adjusted statistics. Subsequently, the app will seek to display the team's pace compared 
-                to the league average pace, the median calculated from the simulation, and the simulated 
-                spread lines. The simulation will also provide an expected value of both the over/under lines 
-                and will apply a partial Kelly criterion for an optimal bet size.
+        #CREATE THE COLUMNS AND BUTTONS
+        button_col1, button_col2 = st.columns(2)
+
+        with button_col1:
+                #BUTTON #1 - API - DATA PULL BUTTON
+                st.button('Pull API Data', on_click=api_pull_button)                     
+
+        with button_col2:
+                #BUTTON #2 - DATABASE - DATA PULL BUTTON
+                st.button('Pull DB Data', on_click=db_pull_button)
+
+        ##############################################################################################################
+        #BUTTON #1 - SESSION STATE
+        ##############################################################################################################
+        
+        if st.session_state.api_pull_button_count > 0:  
+                st.session_state.db_pull_button_count = 0
                 
-                The option will allow the ability to provide American Odds (+100, -110, etc.) or Decimal 
-                Odds (1.2, 2.2, etc.)
-        
-                This app is not intended to be used to make decisions on the projected statistics of the 
-                teams, nor is it intended to be used as financial advice.
-                '''
-                )
-        
-        try:                 
                 ######################################################################################################
                 #INPUTS
                 ######################################################################################################
                 
-                #INPUTS   
-                with st.expander('Inputs'):
-                        #NCAAB OR NBA SELECTION               
+                with st.expander('Inputs'):                                  
                         nba_ncaab = st.toggle('NBA or NCAAB')
-                
-                        #SEASON SELECTION
                         season = st.number_input('Season', value=2025, step=1)
 
                         #NCAAB - TEAMS DATA SELECTION
@@ -345,7 +247,28 @@ if option == 'Teams Model':
                                 spread_selection = float(st.number_input("Points Spread:", value=1.5))  
 
                         #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                        bankroll = float(st.text_input("Bankroll:", value="100"))
+                        bankroll = float(st.text_input("Bankroll:", value="100"))                
+
+        ##############################################################################################################
+        #BUTTON #2 - SESSION STATE
+        ##############################################################################################################
+        
+        elif st.session_state.db_pull_button_count > 0:
+                st.session_state.api_pull_button_count = 0
+                
+                #INITIATE ENGINE
+                engine = create_engine(db_url)
+
+                table_names = ['nba_teams_table']
+                
+                results = get_db_table(table_names=table_names,
+                                       engine=engine)
+
+                teams_df = results['nba_teams_table']
+            
+
+                
+
                 
                 ######################################################################################################
                 #ODDS CONVERSION
@@ -560,43 +483,17 @@ if option == 'Teams Model':
                         st.write('Spread Simulation')
                         st.dataframe(simulation_df)
 
-        except (AttributeError, NameError) as e:
-                 st.warning(f"Please Upload Files")               
+        else:
+                 st.warning(f"Pull API or Database Data")               
 
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 #PLAYER PROPS
-##############################################################################################################
-##############################################################################################################
-##############################################################################################################
+######################################################################################################################
+######################################################################################################################
 
 elif option == 'Player Props':
         st.subheader(option)
-
-        ######################################################################################################
-        #DESCRIPTION
-        ######################################################################################################  
-        
-        #README
-        with st.expander('Description'):
-                st.markdown(
-                '''
-                This app will be used to deploy a Monte Carlo simulation across the different statistics 
-                that an NBA player is projected to record during games. It will simulate the expected result 
-                up to a million times based on the given median minutes, standard deviation of minutes, and 
-                pace-adjusted statistics. Subsequently, the app will seek to display the team's pace compared
-                to the league average pace, the median calculated from the simulation, and the over/under % 
-                based on an inputted player prop line. The simulation will also provide an expected value of 
-                both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
-                
-                The option will allow the ability to provide American Odds (+100, -110, etc.) or Decimal 
-                Odds (1.2, 2.2, etc.)
-        
-                This app is not intended to be used to make decisions on the projected statistics of the 
-                players, nor is it intended to be used as financial advice.
-                '''
-                )
         
         ######################################################################################################
         #INPUTS
