@@ -1,17 +1,10 @@
 #LIBRARIES
 from bs4 import BeautifulSoup
-from creds import *
 from datetime import datetime, timedelta
 import datetime as dt
-from _basic_functions import *
-from io import BytesIO
 import json
-from levers import *
 import numpy as np
 import pandas as pd
-import polars as pl
-from _model_functions import *
-from names_props_list import *
 import random
 import re
 import requests
@@ -24,8 +17,14 @@ import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
 import time
-from unidecode import unidecode
-import zipfile
+
+#FUNCTIONS & DICTIONARIES
+from _basic_functions import *
+from _model_functions import *
+from creds import *
+from levers import *
+from names_props_list import *
+
 
 ##############################################################################################################
 ##############################################################################################################
