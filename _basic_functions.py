@@ -51,6 +51,38 @@ def append_db_table_rows(new_df: pd.DataFrame,
 
 ######################################################################################################
 
+#BUTTON FUNCTION - PULL DATA FROM API
+def api_pull_button():
+        st.session_state.api_pull_button_count += 1
+        st.session_state.db_pull_button_count = 0
+
+######################################################################################################
+
+#BUTTON FUNCTION - APPEND DATA FROM API TO DATABASE
+def append_db_tables_button():
+        st.session_state.append_db_tables_button_count += 1
+
+######################################################################################################
+
+#BUTTON FUNCTION - PULL DATA FROM DATABASE
+def db_pull_button():
+        st.session_state.db_pull_button_count += 1
+        st.session_state.api_pull_button_count = 0
+
+######################################################################################################
+
+#BUTTON FUNCTION - UPDATE DATABASE BETS WITH API DATA (W/L)
+def update_api_db_bets_button():
+        st.session_state.update_api_db_bets_button_count += 1
+
+######################################################################################################
+
+#BUTTON FUNCTION - ADD BET TO DATABASE BETTING TRACKER
+def append_db_bets_button():
+        st.session_state.append_db_bets_button_count += 1
+
+######################################################################################################
+
 #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
 @st.cache_data
 def calc_possessions(df, adj_ob_tips, adj_ft_poss):
