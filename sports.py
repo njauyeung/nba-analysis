@@ -427,8 +427,8 @@ if option == 'Teams Model':
                 #OPTIMUM BETTING SIZES
                 optimum_home_kelly = 0.05 * home_team_kelly * bankroll
                 optimum_away_kelly = 0.05 * away_team_kelly * bankroll
-                optimum_fav_cov_kelly = 0.05 * optimum_fav_cov_kelly * bankroll
-                optimum_ud_cov_kelly = 0.05 * optimum_ud_cov_kelly * bankroll
+                optimum_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
+                optimum_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
                 
                 ######################################################################################################
                 #RESULTS
