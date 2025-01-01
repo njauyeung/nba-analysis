@@ -245,7 +245,7 @@ if option == 'Teams Model':
                         odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
                         
                         #INPUT - HOME TEAM
-                        home_team = st.selectbox('Home Team:', teams_list)                         
+                        home_team = st.selectbox('Home Team:', teams_list)
 
                 with col2:
                         #INPUT - NUMBER OF SIMULATIONS
@@ -258,21 +258,26 @@ if option == 'Teams Model':
                 if odds == "American":
                         with col1:
                                 home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
-                                cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
+                                fav_cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
                                 
                         with col2:
                                 away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
-                                not_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
+                                ud_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
 
                 #INPUT - ODDS - DECIMAL
                 elif odds == "Decimal":
                         with col1:
                                 home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
-                                cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
+                                fav_cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
                                 
                         with col2:
                                 away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
-                                not_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
+                                ud_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
+
+                #INPUT - FAVORITE OR AWAY TEAM
+                with col2:
+                        fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])
+                        ud_team = st.selectbox('Underdog Team (+):', [away_team, home_team])
                                 
                 #INPUT - SPREAD SELECTION
                 spread_selection = float(st.number_input("Points Spread:", value=1.5))  
@@ -303,18 +308,18 @@ if option == 'Teams Model':
                 		st.error('Odds Invalid')
 
                         #HOME SPREAD LINE
-                	if cover_spread_line > 0:
-                		cover_spread_decimal_odds = (cover_spread_line/100)+1
-                	elif cover_spread_line < 0:
-                		cover_spread_decimal_odds = (100/abs(cover_spread_line))+1
+                	if fav_cover_spread_line > 0:
+                		fav_cover_spread_decimal_odds = (fav_cover_spread_line/100)+1
+                	elif fav_cover_spread_line < 0:
+                		fav_cover_spread_decimal_odds = (100/abs(fav_cover_spread_line))+1
                 	else:
                 		st.error('Odds Invalid')
 
                         #AWAY SPREAD LINE
-                	if not_cover_spread_line > 0:
-                		not_cover_spread_decimal_odds = (not_cover_spread_line/100)+1
-                	elif not_cover_spread_line < 0:
-                		not_cover_spread_decimal_odds = (100/abs(not_cover_spread_line))+1
+                	if ud_cover_spread_line > 0:
+                		ud_cover_spread_decimal_odds = (ud_cover_spread_line/100)+1
+                	elif ud_cover_spread_line < 0:
+                		ud_cover_spread_decimal_odds = (100/abs(ud_cover_spread_line))+1
                 	else:
                 		st.error('Odds Invalid')
 
@@ -322,8 +327,8 @@ if option == 'Teams Model':
                 elif odds == "Decimal":
                         home_ml_decimal_odds = home_money_line
                         away_ml_decimal_odds = away_money_line
-                        cover_spread_decimal_odds = cover_spread_line
-                        not_cover_spread_decimal_odds = not_cover_spread_line                               
+                        fav_cover_spread_decimal_odds = fav_cover_spread_line
+                        ud_cover_spread_decimal_odds = ud_cover_spread_line                               
 
                 ######################################################################################################
                 #BOX SCORES CALCULATION
@@ -391,12 +396,12 @@ if option == 'Teams Model':
                 away_win_per = away_wins_count / num_simulations
 
                 #SPREAD COVERAGE COUNT
-                spread_covered_count = np.sum(spread > spread_selection)
-                spread_not_covered_count = np.sum(spread < spread_selection)
+                fav_cover_spread_count = np.sum(spread > spread_selection)
+                ud_cover_spread_count = np.sum(spread < spread_selection)
 
                 #SPREAD COVERAGE PERCENTAGE                
-                spread_covered_per = spread_covered_count / num_simulations
-                spread_not_covered_per = spread_not_covered_count / num_simulations
+                fav_cover_spread_per = fav_cover_spread_count / num_simulations
+                ud_cover_spread_per = ud_cover_spread_count / num_simulations
                 
                 ######################################################################################################
                 #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATION
@@ -408,14 +413,14 @@ if option == 'Teams Model':
                 away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
 
                 #EXPECTED VALUE SPREAD
-                spread_covered_expected_value = (spread_covered_per * cover_spread_decimal_odds) - (not_cover_spread_decimal_odds)
-                spread_not_covered_expected_value = (spread_not_covered_per * not_cover_spread_decimal_odds) - (cover_spread_decimal_odds)
+                fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
+                ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
 
                 #KELLY CRITERION
                 home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
                 away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
-                cover_spread_kelly = ((cover_spread_decimal_odds * spread_covered_per - spread_not_covered_per) / cover_spread_decimal_odds)
-                not_cover_spread_kelly = ((not_cover_spread_decimal_odds * spread_not_covered_per - spread_covered_per) / not_cover_spread_decimal_odds)
+                fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds * fav_cover_spread_per - ud_cover_spread_per) / fav_cover_spread_decimal_odds)
+                ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds * ud_cover_spread_per - fav_cover_spread_per) / ud_cover_spread_decimal_odds)
 
                 #OPTIMUM BETTING SIZES
                 optimum_home_kelly = 0.05 * home_team_kelly * bankroll
@@ -432,18 +437,18 @@ if option == 'Teams Model':
                         #EXPECTED VALUE CALCULATION
                         home_colour = "green" if home_expected_value >= 0 else "red"
                         away_colour = "green" if away_expected_value >= 0 else "red"
-                        cover_spread_colour = "green" if spread_covered_expected_value >= 0 else "red"
-                        not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 0 else "red"                        
+                        fav_cover_spread_colour = "green" if fav_cover_spread_expected_value >= 0 else "red"
+                        ud_cover_spread_colour = "green" if ud_cover_spread_expected_value >= 0 else "red"                        
 
                         #BET COLUMNS
-                        ml_spread_col1, ml_spread_col2: st.columns(2):
+                        ml_spread_col1, ml_spread_col2 = st.columns(2):
                         
                         #EV RESULTS
                         with ml_spread_col1:
                                 st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)
                                 st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
-                                st.markdown(f'Favorite Cover Spread EV: <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                        
-                                st.markdown(f'Underdog Spread EV: <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+                                st.markdown(f'Favorite Cover Spread EV: <span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                        
+                                st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
 
                         with ml_spread_col2:
                                 
@@ -535,16 +540,16 @@ if option == 'Teams Model':
                                 if st.session_state.append_db_fav_cov_bets_button_count > 0:
                                         bet_date = today
                                         prop_category = 'Spread'
-                                        player_team = home_team
+                                        player_team = fav_team
                                         prop_type = 'Spread'
-                                        prop = 'Moneyline'
-                                        over_under = 'Spread'
+                                        prop = spread_selection
+                                        over_under = 'Favorite'
                                         bet_wager = optimum_fav_cov_kelly
                                         bet_return = None
                                         result = None
                                         odds_type = 'Decimal'
-                                        odds = cover_spread_decimal_odds
-                                        calculated_edge = spread_covered_expected_value
+                                        odds = fav_cover_spread_decimal_odds
+                                        calculated_edge = fav_cover_spread_expected_value
                         
                                         bet_data = {
                                                     'Bet_Date': [bet_date],
@@ -562,7 +567,7 @@ if option == 'Teams Model':
                                                     }
                         
                                         bet_df = pd.DataFrame(bet_data)                         
-                                        st.write(f'Added {home_team} Spread') 
+                                        st.write(f'Added {fav_team} Spread') 
                         
                                 ######################################################################################
                                 #BUTTON #9 - ADD UNDERDOG COVER SPREAD TO DATABASE
@@ -574,16 +579,16 @@ if option == 'Teams Model':
                                 if st.session_state.append_db_ud_cov_bets_button_count > 0:
                                         bet_date = today
                                         prop_category = 'Spread'
-                                        player_team = home_team
-                                        prop_type = 'Moneyline'
-                                        prop = 'Moneyline'
-                                        over_under = 'Moneyline'
+                                        player_team = ud_team
+                                        prop_type = 'Spread'
+                                        prop = spread_selection
+                                        over_under = 'Underdog'
                                         bet_wager = optimum_ud_cov_kelly
                                         bet_return = None
                                         result = None
                                         odds_type = 'Decimal'
-                                        odds = not_cover_spread_decimal_odds
-                                        calculated_edge = spread_not_covered_expected_value
+                                        odds = ud_cover_spread_decimal_odds
+                                        calculated_edge = ud_cover_spread_expected_value
                         
                                         bet_data = {
                                                     'Bet_Date': [bet_date],
@@ -601,7 +606,7 @@ if option == 'Teams Model':
                                                     }
                         
                                         bet_df = pd.DataFrame(bet_data)                         
-                                        st.write(f'Added {home_team} Spread') 
+                                        st.write(f'Added {ud_team} Spread') 
                         
                         st.divider()  
                         
