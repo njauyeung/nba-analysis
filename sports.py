@@ -27,10 +27,14 @@ from names_props_list import *
 
 ######################################################################################################################
 ######################################################################################################################
-#OPTION MENU BAR
+#OPTIONS - MENU BAR & SELECTIONS
 ######################################################################################################################
 ######################################################################################################################
 
+#DATE
+today = dt.today().strftime('%m/%d/%Y')
+
+#MENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Research', 'Teams Model', 'Player Props'],
@@ -104,6 +108,10 @@ if option == 'Teams Model':
         #BUTTONS
         #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
         #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+        #BUTTON #6 - DATABASE - ADD AWAY MONEYLINE BET TO MODEL TRACKER
+        #BUTTON #7 - DATABASE - ADD HOME MONEYLINE BET TO MODEL TRACKER
+        #BUTTON #8 - DATABASE - ADD FAVORITE COVER BET TO MODEL TRACKER
+        #BUTTON #9 - DATABASE - ADD UNDERDOG COVER BET TO MODEL TRACKER
         ##############################################################################################################
 
         #BUTTON #1 - INITIALIZE SESSION STATE
@@ -112,8 +120,24 @@ if option == 'Teams Model':
 
         #BUTTON #2 - INITIALIZE SESSION STATE
         if 'db_pull_button_count' not in st.session_state:
-                st.session_state.db_pull_button_count = 0        
+                st.session_state.db_pull_button_count = 0 
 
+        #BUTTON #6 - INITIALIZE SESSION STATE
+        if 'append_db_away_ml_bets_button_count' not in st.session_state:
+                st.session_state.append_db_away_ml_bets_button_count = 0
+
+        #BUTTON #7 - INITIALIZE SESSION STATE
+        if 'append_db_home_ml_bets_button_count' not in st.session_state:
+                st.session_state.append_db_home_ml_bets_button_count = 0        
+
+        #BUTTON #8 - INITIALIZE SESSION STATE
+        if 'append_db_fav_cov_bets_button_count' not in st.session_state:
+                st.session_state.append_db_fav_cov_bets_button_count = 0         
+
+        #BUTTON #9 - INITIALIZE SESSION STATE
+        if 'append_db_ud_cov_bets_button_count' not in st.session_state:
+                st.session_state.append_db_ud_cov_bets_button_count = 0         
+        
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
@@ -387,17 +411,22 @@ if option == 'Teams Model':
                 spread_covered_expected_value = (spread_covered_per * cover_spread_decimal_odds) - (not_cover_spread_decimal_odds)
                 spread_not_covered_expected_value = (spread_not_covered_per * not_cover_spread_decimal_odds) - (cover_spread_decimal_odds)
 
-                #KELLY CRITERION - Divided by 4 For Optimal Betting Size
-                home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)/4
-                away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)/4
-                cover_spread_kelly = ((cover_spread_decimal_odds * spread_covered_per - spread_not_covered_per) / cover_spread_decimal_odds)/4
-                not_cover_spread_kelly = ((not_cover_spread_decimal_odds * spread_not_covered_per - spread_covered_per) / not_cover_spread_decimal_odds)/4
+                #KELLY CRITERION
+                home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
+                away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
+                cover_spread_kelly = ((cover_spread_decimal_odds * spread_covered_per - spread_not_covered_per) / cover_spread_decimal_odds)
+                not_cover_spread_kelly = ((not_cover_spread_decimal_odds * spread_not_covered_per - spread_covered_per) / not_cover_spread_decimal_odds)
+
+                #OPTIMUM BETTING SIZES
+                optimum_home_kelly = 0.05 * home_team_kelly * bankroll
+                optimum_away_kelly = 0.05 * away_team_kelly * bankroll
+                optimum_fav_cov_kelly = 0.05 * optimum_fav_cov_kelly * bankroll
+                optimum_ud_cov_kelly = 0.05 * optimum_ud_cov_kelly * bankroll
                 
                 ######################################################################################################
                 #RESULTS
                 ######################################################################################################  
-
-                #RESULTS
+                
                 with st.expander('Results'):
                         st.markdown('**EV: Higher is Better**')                        
                         #EXPECTED VALUE CALCULATION
@@ -406,11 +435,174 @@ if option == 'Teams Model':
                         cover_spread_colour = "green" if spread_covered_expected_value >= 0 else "red"
                         not_cover_spread_colour = "green" if spread_not_covered_expected_value >= 0 else "red"                        
 
-                        #MARKDOWN EFFICIENCIES
-                        st.markdown(f'{home_team} Money Line EV (Bet +ve Values): <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'{away_team} Money Line EV (Bet +ve Values): <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'Cover Spread EV (Bet +ve Values): <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                        
-                        st.markdown(f'Not Cover Spread EV (Bet +ve Values): <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+                        #BET COLUMNS
+                        ml_spread_col1, ml_spread_col2: st.columns(2):
+                        
+                        #EV RESULTS
+                        with ml_spread_col1:
+                                st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)
+                                st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
+                                st.markdown(f'Favorite Cover Spread EV: <span style="color:{cover_spread_colour};">{round(spread_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                        
+                                st.markdown(f'Underdog Spread EV: <span style="color:{not_cover_spread_colour};">{round(spread_not_covered_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+
+                        with ml_spread_col2:
+                                
+                                ######################################################################################
+                                #BUTTON #6 - ADD AWAY MONEYLINE BET TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Away ML Bet', on_click=append_db_away_ml_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_away_ml_bets_button_count > 0:
+                                        bet_date = today
+                                        prop_category = 'Moneyline'
+                                        player_team = away_team
+                                        prop_type = 'Moneyline'
+                                        prop = 'Moneyline'
+                                        over_under = 'Moneyline'
+                                        bet_wager = optimum_away_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = away_ml_decimal_odds
+                                        calculated_edge = away_expected_value
+                        
+                                        bet_data = {
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)                         
+                                        st.write(f'Added {away_team} Moneyline') 
+
+                                ######################################################################################
+                                #BUTTON #7 - ADD HOME MONEYLINE BET TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Home ML Bet', on_click=append_db_home_ml_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_home_ml_bets_button_count > 0:
+                                        bet_date = today
+                                        prop_category = 'Moneyline'
+                                        player_team = home_team
+                                        prop_type = 'Moneyline'
+                                        prop = 'Moneyline'
+                                        over_under = 'Moneyline'
+                                        bet_wager = optimum_home_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = home_ml_decimal_odds
+                                        calculated_edge = home_expected_value
+                        
+                                        bet_data = {
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)                         
+                                        st.write(f'Added {home_team} Moneyline') 
+
+                                ######################################################################################
+                                #BUTTON #8 - ADD FAVORITE COVER SPREAD BET TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Favorite Cover Bet', on_click=append_db_fav_cov_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_fav_cov_bets_button_count > 0:
+                                        bet_date = today
+                                        prop_category = 'Spread'
+                                        player_team = home_team
+                                        prop_type = 'Spread'
+                                        prop = 'Moneyline'
+                                        over_under = 'Spread'
+                                        bet_wager = optimum_fav_cov_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = cover_spread_decimal_odds
+                                        calculated_edge = spread_covered_expected_value
+                        
+                                        bet_data = {
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)                         
+                                        st.write(f'Added {home_team} Spread') 
+                        
+                                ######################################################################################
+                                #BUTTON #9 - ADD UNDERDOG COVER SPREAD TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Underdog Cover Bet', on_click=append_db_ud_cov_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_ud_cov_bets_button_count > 0:
+                                        bet_date = today
+                                        prop_category = 'Spread'
+                                        player_team = home_team
+                                        prop_type = 'Moneyline'
+                                        prop = 'Moneyline'
+                                        over_under = 'Moneyline'
+                                        bet_wager = optimum_ud_cov_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = not_cover_spread_decimal_odds
+                                        calculated_edge = spread_not_covered_expected_value
+                        
+                                        bet_data = {
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)                         
+                                        st.write(f'Added {home_team} Spread') 
+                        
                         st.divider()  
                         
                         #HOME TEAM STATS
@@ -436,10 +628,10 @@ if option == 'Teams Model':
                         
                         #KELLY CRITERION
                         st.markdown('**Kelly Criterion**')
-                        st.write(f'{home_team} Kelly Criterion: ${round(0.2 * home_team_kelly * bankroll, 2)}')
-                        st.write(f'{away_team} Kelly Criterion: ${round(0.2 * away_team_kelly * bankroll, 2)}')
-                        st.write(f'Cover Spread Kelly Criterion: ${round(0.2 * cover_spread_kelly * bankroll, 2)}')
-                        st.write(f'Not Cover Spread Kelly Criterion: ${round(0.2 * not_cover_spread_kelly * bankroll, 2)}')
+                        st.write(f'{home_team} Kelly Criterion: ${round(optimum_home_kelly, 2)}')
+                        st.write(f'{away_team} Kelly Criterion: ${round(optimum_away_kelly, 2)}')
+                        st.write(f'Cover Spread Kelly Criterion: ${round(optimum_fav_cov_kelly, 2)}')
+                        st.write(f'Not Cover Spread Kelly Criterion: ${round(optimum_ud_cov_kelly, 2)}')
                 
                 with st.expander('Team Tables'):
                         st.write('Home vs. Away Offensive Efficiency:')
@@ -955,7 +1147,7 @@ elif option == 'Player Props':
                         
                         #SESSION STATE
                         if st.session_state.append_db_over_bets_button_count > 0:
-                                bet_date = '12/30/2024'
+                                bet_date = today
                                 prop_category = 'Player Prop'
                                 player_team = selected_player
                                 prop_type = player_prop
@@ -984,7 +1176,6 @@ elif option == 'Player Props':
                                             }
                 
                                 bet_df = pd.DataFrame(bet_data)
-                                st.dataframe(bet_df)
                                 st.write(f'Added {selected_player} Over {selected_props} {player_prop}')  
 
                         ######################################################################################
@@ -995,7 +1186,7 @@ elif option == 'Player Props':
                         
                         #SESSION STATE
                         if st.session_state.append_db_under_bets_button_count > 0:
-                                bet_date = '12/30/2024'
+                                bet_date = today
                                 prop_category = 'Player Prop'
                                 player_team = selected_player
                                 prop_type = player_prop
@@ -1023,8 +1214,7 @@ elif option == 'Player Props':
                                             'Calculated_Edge': [calculated_edge]
                                             }
                 
-                                bet_df = pd.DataFrame(bet_data)
-                                st.dataframe(bet_df)                             
+                                bet_df = pd.DataFrame(bet_data)                         
                                 st.write(f'Added {selected_player} Under {selected_props} {player_prop}') 
                 
                 st.divider()
