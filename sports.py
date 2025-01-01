@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import numpy as np
 import pandas as pd
+import pytz
 import random
 import re
 import requests
@@ -32,8 +33,10 @@ from names_props_list import *
 ######################################################################################################################
 
 #DATE
-today = datetime.today().strftime('%m/%d/%Y')
-st.write(today)
+est = pytz.timezone('US/Eastern')
+utc_now = datetime.utcnow()
+est_now = utc_now.astimezone(est)
+today = est_now.strftime('%m/%d/%Y')
 
 #MENU BAR
 with st.sidebar:
