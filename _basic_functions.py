@@ -51,10 +51,17 @@ def append_db_table_rows(new_df: pd.DataFrame,
 
 ######################################################################################################
 
-#BUTTON FUNCTION - PULL DATA FROM API
-def api_pull_button():
-        st.session_state.api_pull_button_count += 1
-        st.session_state.db_pull_button_count = 0
+#BUTTON FUNCTION - PULL TEAMS DATA FROM API
+def teams_api_pull_button():
+        st.session_state.teams_api_pull_button_count += 1
+        st.session_state.teams_db_pull_button_count = 0
+
+######################################################################################################
+
+#BUTTON FUNCTION - PULL PLAYERS DATA FROM API
+def players_api_pull_button():
+        st.session_state.players_api_pull_button_count += 1
+        st.session_state.players_db_pull_button_count = 0
 
 ######################################################################################################
 
@@ -64,10 +71,17 @@ def append_db_tables_button():
 
 ######################################################################################################
 
-#BUTTON FUNCTION - PULL DATA FROM DATABASE
-def db_pull_button():
-        st.session_state.db_pull_button_count += 1
-        st.session_state.api_pull_button_count = 0
+#BUTTON FUNCTION - PULL TEAMS DATA FROM DATABASE
+def teams_db_pull_button():
+        st.session_state.teams_db_pull_button_count += 1
+        st.session_state.teams_api_pull_button_count = 0
+
+######################################################################################################
+
+#BUTTON FUNCTION - PULL TEAMS DATA FROM DATABASE
+def players_db_pull_button():
+        st.session_state.players_db_pull_button_count += 1
+        st.session_state.players_api_pull_button_count = 0
 
 ######################################################################################################
 
