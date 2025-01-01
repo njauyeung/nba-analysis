@@ -43,6 +43,12 @@ with st.sidebar:
 ######################################################################################################################
 ######################################################################################################################
 
+league_selection_dict = {
+                        'NBA': 'nba',
+                        'NCAAB': 'mbb'
+                        }
+
+
 if option == 'Research':       
         ######################################################################################################
         #BUTTON - APPEND DATA FROM API CALLS TO DATABASE
@@ -152,48 +158,49 @@ if option == 'Teams Model':
         #BUTTON #2 - INITIALIZE SESSION STATE
         if 'db_pull_button_count' not in st.session_state:
                 st.session_state.db_pull_button_count = 0        
-        
-        #CREATE THE COLUMNS AND BUTTONS
-        button_col1, button_col2 = st.columns(2)
 
-        with button_col1:
+        ##############################################################################################################
+        #INPUTS
+        ##############################################################################################################
+
+        with st.expander('Inputs'):
+                #COLUMNS AND BUTTONS
+                button_col1, button_col2 = st.columns(2)
+        
                 #BUTTON #1 - API - DATA PULL BUTTON
-                st.button('Pull API Data', on_click=api_pull_button)                     
-
-        with button_col2:
+                with button_col1:
+                        st.button('Pull API Data', on_click=api_pull_button) 
+                        
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
-                st.button('Pull DB Data', on_click=db_pull_button)
+                with button_col2:
+                        st.button('Pull DB Data', on_click=db_pull_button)
 
-        ##############################################################################################################
-        #BUTTON #1 - SESSION STATE
-        ##############################################################################################################
-        
-        if st.session_state.api_pull_button_count > 0:  
-                st.session_state.db_pull_button_count = 0
-                
-                ######################################################################################################
-                #INPUTS
-                ######################################################################################################
-                
-                with st.expander('Inputs'):                                  
-                        nba_ncaab = st.toggle('NBA or NCAAB')
+                #INPUT - COLUMNS
+                col1, col2 = st.columns(2)
+
+                #INPUT - NBA OR NCAAB
+                with col1:
+                        nba_ncaab = st.selectbox('NBA or NCAAB', options=list(league_selection_dict.keys()))
+                        
+                #INPUT - SEASON SELECTION
+                with col2:
                         season = st.number_input('Season', value=2025, step=1)
+                
+                ######################################################################################################
+                #BUTTON #1 - SESSION STATE - DATA PULL
+                ######################################################################################################
+        
+                if st.session_state.api_pull_button_count > 0:  
+                        st.session_state.db_pull_button_count = 0
+                        st.write('API Data Pulled')
+                                        
+                        #API - DATA PULL
+                        bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
+                                                    bb_teams_drop_cols=bb_teams_drop_cols,
+                                                    bb_col_headers=bb_col_headers,
+                                                    season=season)   
 
-                        #NCAAB - TEAMS DATA SELECTION
-                        if nba_ncaab:
-                                bb_results = get_teams_data(league_selection='mbb', 
-                                                            bb_teams_drop_cols=bb_teams_drop_cols,
-                                                            bb_col_headers=bb_col_headers,
-                                                            season=season)
-
-                        #NBA - TEAMS DATA SELECTION
-                        else:  
-                                bb_results = get_teams_data(league_selection='nba', 
-                                                            bb_teams_drop_cols=bb_teams_drop_cols,
-                                                            bb_col_headers=bb_col_headers,
-                                                            season=season)        
-
-                        #TEAMS RESULTS
+                        #DATA 
                         teams_list = bb_results['teams_list']
                         teams_df = bb_results['teams_df']
                         gamelog = bb_results['gamelogs']
@@ -205,70 +212,94 @@ if option == 'Teams Model':
                         df_home_def = bb_results['df_home_def']
                         df_away_def = bb_results['df_away_def']
                         df_home_off = bb_results['df_home_off']
-                        df_away_off = bb_results['df_away_off']                          
-                                           
-                        col1, col2 = st.columns(2)
-                        with col1:
-                                #ODDS SELECTION
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
-                                
-                                #HOME TEAM
-                                home_team = st.selectbox('Home Team:', teams_list)                         
-        
-                        with col2:
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-                                
-                                #AWAY TEAM
-                                away_team = st.selectbox('Away Team:', teams_list, index=1)
+                        df_away_off = bb_results['df_away_off']
+
+                ######################################################################################################
+                #BUTTON #2 - SESSION STATE
+                ######################################################################################################                
+
+                elif st.session_state.db_pull_button_count > 0:
+                        st.session_state.api_pull_button_count = 0
+                        st.write('Database Data Pulled')
                         
-                        if odds == "American":
-                                with col1:
-                                        home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
-                                        cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
-                                        
-                                with col2:
-                                        away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
-                                        not_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
-                                        
-                                #SPREAD SELECTION
-                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
+                        #INITIATE ENGINE
+                        engine = create_engine(db_url)
+
+                        #TABLE PULL FUNCTION
+                        table_names = [f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_gamelog_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_boxscore_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}',
+                                        ]
+
+                        #DATABASE - DATA PULL
+                        bb_results = get_db_table(table_names=table_names,
+                                                  engine=engine)
+
+                        teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                        teams_list = teams_df['Team_Name'].tolist()
+                        
+                        gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
         
-                        elif odds == "Decimal":
-                                with col1:
-                                        home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
-                                        cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
-                                        
-                                with col2:
-                                        away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
-                                        not_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
-                                        
-                                #SPREAD SELECTION
-                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
+                ######################################################################################################
+                #REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
 
-                        #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                        bankroll = float(st.text_input("Bankroll:", value="100"))                
+                with col1:
+                        #INPUT - ODDS SELECTION
+                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
+                        
+                        #INPUT - HOME TEAM
+                        home_team = st.selectbox('Home Team:', teams_list)                         
 
-        ##############################################################################################################
-        #BUTTON #2 - SESSION STATE
-        ##############################################################################################################
-        
-        elif st.session_state.db_pull_button_count > 0:
-                st.session_state.api_pull_button_count = 0
-                
-                #INITIATE ENGINE
-                engine = create_engine(db_url)
+                with col2:
+                        #INPUT - NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                        
+                        #INPUT - AWAY TEAM
+                        away_team = st.selectbox('Away Team:', teams_list, index=1)
 
-                table_names = ['nba_teams_table']
-                
-                results = get_db_table(table_names=table_names,
-                                       engine=engine)
+                #INPUT - ODDS - AMERICAN
+                if odds == "American":
+                        with col1:
+                                home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
+                                cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
+                                
+                        with col2:
+                                away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
+                                not_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
 
-                teams_df = results['nba_teams_table']
-            
+                #INPUT - ODDS - DECIMAL
+                elif odds == "Decimal":
+                        with col1:
+                                home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
+                                cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
+                                
+                        with col2:
+                                away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
+                                not_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
+                                
+                #INPUT - SPREAD SELECTION
+                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
 
-                
-
+                #INPUT - BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                bankroll = float(st.text_input("Bankroll:", value="100"))                
                 
                 ######################################################################################################
                 #ODDS CONVERSION
@@ -481,10 +512,7 @@ if option == 'Teams Model':
 
                 with st.expander('Simulation'):
                         st.write('Spread Simulation')
-                        st.dataframe(simulation_df)
-
-        else:
-                 st.warning(f"Pull API or Database Data")               
+                        st.dataframe(simulation_df)             
 
 ######################################################################################################################
 ######################################################################################################################
@@ -494,60 +522,147 @@ if option == 'Teams Model':
 
 elif option == 'Player Props':
         st.subheader(option)
-        
-        ######################################################################################################
+
+        ##############################################################################################################
+        #BUTTONS
+        #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
+        #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+        ##############################################################################################################
+
+        #BUTTON #1 - INITIALIZE SESSION STATE
+        if 'api_pull_button_count' not in st.session_state:
+                st.session_state.api_pull_button_count = 0
+
+        #BUTTON #2 - INITIALIZE SESSION STATE
+        if 'db_pull_button_count' not in st.session_state:
+                st.session_state.db_pull_button_count = 0        
+
+        ##############################################################################################################
         #INPUTS
-        ######################################################################################################
-                        
-        with st.expander('Inputs'):                 
-                #NCAAB OR NBA SELECTION               
-                nba_ncaab = st.toggle('NBA or NCAAB')
+        ##############################################################################################################
+
+        with st.expander('Inputs'):
+                #COLUMNS AND BUTTONS
+                button_col1, button_col2 = st.columns(2)
         
-                #SEASON SELECTION
-                season = st.number_input('Season', value=2025, step=1)
-
-                #NCAAB - TEAMS DATA SELECTION
-                if nba_ncaab:
-                        bb_results = get_teams_data(league_selection='mbb', 
-                                                    bb_teams_drop_cols=bb_teams_drop_cols,
-                                                    bb_col_headers=bb_col_headers,                                                            
-                                                    season=season)
+                #BUTTON #1 - API - DATA PULL BUTTON
+                with button_col1:
+                        st.button('Pull API Data', on_click=api_pull_button) 
                         
-                        bb_players_results = get_players_data(league_selection='mbb', 
-                                                              player_drop_cols=player_drop_cols,
-                                                              player_col_headers=player_col_headers,
-                                                              season=season)
+                #BUTTON #2 - DATABASE - DATA PULL BUTTON
+                with button_col2:
+                        st.button('Pull DB Data', on_click=db_pull_button)
 
-                #NBA - TEAMS DATA SELECTION
-                else:  
-                        bb_results = get_teams_data(league_selection='nba',
+                #INPUT - COLUMNS
+                col1, col2 = st.columns(2)
+
+                #INPUT - NBA OR NCAAB
+                with col1:
+                        nba_ncaab = st.selectbox('NBA or NCAAB', options=list(league_selection_dict.keys()))
+                        
+                #INPUT - SEASON SELECTION
+                with col2:
+                        season = st.number_input('Season', value=2025, step=1)
+                
+                ######################################################################################################
+                #BUTTON #1 - SESSION STATE - DATA PULL
+                ######################################################################################################
+        
+                if st.session_state.api_pull_button_count > 0:  
+                        st.session_state.db_pull_button_count = 0
+                        st.write('API Data Pulled')
+                                        
+                        #API - TEAMS DATA PULL
+                        bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
                                                     bb_teams_drop_cols=bb_teams_drop_cols,
                                                     bb_col_headers=bb_col_headers,
-                                                    season=season)  
-                        
-                        bb_players_results = get_players_data(league_selection='nba', 
+                                                    season=season)   
+
+                        #API - PLAYERS DATA PULL
+                        bb_players_results = get_players_data(league_selection=league_selection_dict[nba_ncaab], 
                                                               player_drop_cols=player_drop_cols,
-                                                              player_col_headers=player_col_headers,                                                                      
-                                                              season=season)
+                                                              player_col_headers=player_col_headers,
+                                                              season=season)                        
 
-                #TEAMS RESULTS
-                teams_list = bb_results['teams_list']
-                teams_df = bb_results['teams_df']
-                gamelog = bb_results['gamelogs']
-                box_scores = bb_results['boxscores']
-                avg_away_def = bb_results['avg_away_def']
-                avg_home_def = bb_results['avg_home_def']
-                avg_away_off = bb_results['avg_away_off']
-                avg_home_off = bb_results['avg_home_off']
-                df_home_def = bb_results['df_home_def']
-                df_away_def = bb_results['df_away_def']
-                df_home_off = bb_results['df_home_off']
-                df_away_off = bb_results['df_away_off']  
+                        #INJURIES DATA
+                        injury_report = get_injury_data()
+                        
+                        #TEAMS DATA 
+                        teams_list = bb_results['teams_list']
+                        teams_df = bb_results['teams_df']
+                        gamelog = bb_results['gamelogs']
+                        box_scores = bb_results['boxscores']
+                        avg_away_def = bb_results['avg_away_def']
+                        avg_home_def = bb_results['avg_home_def']
+                        avg_away_off = bb_results['avg_away_off']
+                        avg_home_off = bb_results['avg_home_off']
+                        df_home_def = bb_results['df_home_def']
+                        df_away_def = bb_results['df_away_def']
+                        df_home_off = bb_results['df_home_off']
+                        df_away_off = bb_results['df_away_off']
 
-                #PLAYERS RESULTS
-                players_stats = bb_players_results['players_stats']
-                players_roster = bb_players_results['players_roster']
-                players_list = bb_players_results['players_list']
+                        #PLAYERS DATA
+                        players_stats = bb_players_results['players_stats']
+                        players_roster = bb_players_results['players_roster']
+                        players_list = bb_players_results['players_list']
+                        
+                ######################################################################################################
+                #BUTTON #2 - SESSION STATE
+                ######################################################################################################                
+
+                elif st.session_state.db_pull_button_count > 0:
+                        st.session_state.api_pull_button_count = 0
+                        st.write('Database Data Pulled')
+                        
+                        #INITIATE ENGINE
+                        engine = create_engine(db_url)
+
+                        #TABLE PULL FUNCTION
+                        table_names = [#TEAMS TABLE NAMES
+                                       f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_gamelog_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_boxscore_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}',
+
+                                       #PLAYERS TABLE NAMES
+                                       f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_players_roster_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_injuries_{season}',
+                                        ]
+
+                        #DATABASE - DATA PULL
+                        bb_results = get_db_table(table_names=table_names,
+                                                  engine=engine)
+
+                        #INJURIES DATA
+                        injuries_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                        
+                        #TEAMS DATA
+                        teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                        teams_list = teams_df['Team_Name'].tolist()
+                        
+                        gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+        
+                        #PLAYERS DATA
+                        players_stats = bb_results['players_stats']
+                        players_roster = bb_results['players_roster']    
+                        players_list = players_roster['Player'].tolist()
                 
                 #COLUMNS
                 col1, col2 = st.columns(2)
@@ -600,7 +715,6 @@ elif option == 'Player Props':
                                 st.warning('Player has played < 15 games.')
 
                         #INJURY REPORT
-                        injury_report = get_injury_data()
                         injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
                                                column_name = 'Description', 
                                                delimiter = ' -'
