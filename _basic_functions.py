@@ -364,6 +364,21 @@ def get_injury_data():
 
 ######################################################################################################
 
+#FUNCTION TO GET LAST ID IN THE DATABASE
+def get_max_id(table_name: str,
+               id_column: str,
+               engine: Engine):
+                 
+        query = f'SELECT MAX({id_column}) FROM {table_name}'
+
+        with engine.connect() as connection:
+                result = connection.execute(text(query))
+                data = result.fetchone()
+
+        return data[0] if data[0] is not None else 0
+
+######################################################################################################
+
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
 @st.cache_data
 def get_players_data(league_selection, player_drop_cols, player_col_headers, season):
