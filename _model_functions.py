@@ -448,6 +448,11 @@ def scores_simulation(#UPLOAD FILES
         median_avg_away_off_df = calc_median_stats(df=avg_away_off, df_name='League Average Away Off', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
         median_avg_away_def_df = calc_median_stats(df=avg_away_def, df_name='League Average Away Def', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
 
+        median_avg_home_off_df['PTS/Poss'] = median_avg_home_off_df['PTS'] / median_avg_home_off_df['Possessions']
+        median_avg_home_def_df['PTS/Poss'] = median_avg_home_def_df['PTS'] / median_avg_home_def_df['Possessions']
+        median_avg_away_off_df['PTS/Poss'] = median_avg_away_off_df['PTS'] / median_avg_away_off_df['Possessions']
+        median_avg_away_def_df['PTS/Poss'] = median_avg_away_def_df['PTS'] / median_avg_away_def_df['Possessions']
+
         ######################################################################################################
         #LEAGUE AVERAGES - CALCULATION
         ######################################################################################################
@@ -536,7 +541,6 @@ def scores_simulation(#UPLOAD FILES
         away_off_array = np.array(away_off_pts_simulations)
         away_def_array = np.array(away_def_pts_simulations)
 
-        st.write(median_avg_home_off_df)
         #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY
         home_diametric_off_efficiency = (adj_home_off_eff * home_off_array - median_avg_home_off_df.iloc[0]['PTS/Poss']) + \
                                         (away_def_array - median_avg_away_def_df.iloc[0]['PTS/Poss'])
