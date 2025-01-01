@@ -33,6 +33,7 @@ from names_props_list import *
 
 #DATE
 today = datetime.today().strftime('%m/%d/%Y')
+st.write(today)
 
 #MENU BAR
 with st.sidebar:
