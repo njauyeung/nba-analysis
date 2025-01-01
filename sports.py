@@ -495,12 +495,12 @@ elif option == 'Player Props':
                 st.session_state.db_pull_button_count = 0        
 
         #BUTTON #4 - INITIALIZE SESSION STATE
-        if 'append_db_bets_over_button_count' not in st.session_state:
-                st.session_state.append_db_bets_over_button_count = 0
+        if 'append_db_over_bets_button_count' not in st.session_state:
+                st.session_state.append_db_over_bets_button_count = 0
 
         #BUTTON #5 - INITIALIZE SESSION STATE
-        if 'append_db_bets_under_button_count' not in st.session_state:
-                st.session_state.append_db_bets_under_button_count = 0        
+        if 'append_db_under_bets_button_count' not in st.session_state:
+                st.session_state.append_db_under_bets_button_count = 0        
 
         ##############################################################################################################
         #INPUTS
@@ -991,7 +991,7 @@ elif option == 'Player Props':
                         #BUTTON #5 - ADD UNDER TO DATABASE
                         ######################################################################################
                         
-                        st.button('Add Under Bet', on_click_append_db_under_bets_button)
+                        st.button('Add Under Bet', on_click=append_db_under_bets_button)
                         
                         #SESSION STATE
                         if st.session_state.append_db_under_bets_button_count > 0:
@@ -1026,7 +1026,6 @@ elif option == 'Player Props':
                                 bet_df = pd.DataFrame(bet_data)
                                 st.dataframe(bet_df)                             
                                 st.write(f'Added {selected_player} Under {selected_props} {player_prop}') 
-                        
                 
                 st.divider()
                 
