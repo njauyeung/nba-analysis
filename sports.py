@@ -114,12 +114,12 @@ if option == 'Teams Model':
         ##############################################################################################################
 
         #BUTTON #1 - INITIALIZE SESSION STATE
-        if 'api_pull_button_count' not in st.session_state:
-                st.session_state.api_pull_button_count = 0
+        if 'teams_api_pull_button_count' not in st.session_state:
+                st.session_state.teams_api_pull_button_count = 0
 
         #BUTTON #2 - INITIALIZE SESSION STATE
-        if 'db_pull_button_count' not in st.session_state:
-                st.session_state.db_pull_button_count = 0 
+        if 'teams_db_pull_button_count' not in st.session_state:
+                st.session_state.teams_db_pull_button_count = 0 
 
         #BUTTON #6 - INITIALIZE SESSION STATE
         if 'append_db_away_ml_bets_button_count' not in st.session_state:
@@ -147,11 +147,11 @@ if option == 'Teams Model':
         
                 #BUTTON #1 - API - DATA PULL BUTTON
                 with button_col1:
-                        st.button('Pull API Data', on_click=api_pull_button) 
+                        st.button('Pull API Data', on_click=teams_api_pull_button) 
                         
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
-                        st.button('Pull DB Data', on_click=db_pull_button)
+                        st.button('Pull DB Data', on_click=teams_db_pull_button)
 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -168,8 +168,8 @@ if option == 'Teams Model':
                 #BUTTON #1 - SESSION STATE - DATA PULL
                 ######################################################################################################
         
-                if st.session_state.api_pull_button_count > 0:  
-                        st.session_state.db_pull_button_count = 0
+                if st.session_state.teams_api_pull_button_count > 0:  
+                        st.session_state.teams_db_pull_button_count = 0
                         st.write('API Data Pulled')
                                         
                         #API - DATA PULL
@@ -196,8 +196,8 @@ if option == 'Teams Model':
                 #BUTTON #2 - SESSION STATE
                 ######################################################################################################                
 
-                elif st.session_state.db_pull_button_count > 0:
-                        st.session_state.api_pull_button_count = 0
+                elif st.session_state.teams_db_pull_button_count > 0:
+                        st.session_state.teams_api_pull_button_count = 0
                         st.write('Database Data Pulled')
 
                         #TABLE PULL FUNCTION
@@ -706,12 +706,12 @@ elif option == 'Player Props':
         ##############################################################################################################
 
         #BUTTON #1 - INITIALIZE SESSION STATE
-        if 'api_pull_button_count' not in st.session_state:
-                st.session_state.api_pull_button_count = 0
+        if 'players_api_pull_button_count' not in st.session_state:
+                st.session_state.players_api_pull_button_count = 0
 
         #BUTTON #2 - INITIALIZE SESSION STATE
-        if 'db_pull_button_count' not in st.session_state:
-                st.session_state.db_pull_button_count = 0        
+        if 'players_db_pull_button_count' not in st.session_state:
+                st.session_state.players_db_pull_button_count = 0        
 
         #BUTTON #4 - INITIALIZE SESSION STATE
         if 'append_db_over_bets_button_count' not in st.session_state:
@@ -731,11 +731,11 @@ elif option == 'Player Props':
         
                 #BUTTON #1 - API - DATA PULL BUTTON
                 with button_col1:
-                        st.button('Pull API Data', on_click=api_pull_button) 
+                        st.button('Pull API Data', on_click=players_api_pull_button) 
                         
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
-                        st.button('Pull DB Data', on_click=db_pull_button)
+                        st.button('Pull DB Data', on_click=players_db_pull_button)
 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -752,8 +752,8 @@ elif option == 'Player Props':
                 #BUTTON #1 - SESSION STATE - DATA PULL
                 ######################################################################################################
         
-                if st.session_state.api_pull_button_count > 0:  
-                        st.session_state.db_pull_button_count = 0
+                if st.session_state.players_api_pull_button_count > 0:  
+                        st.session_state.players_db_pull_button_count = 0
                         st.write('API Data Pulled')
                                         
                         #API - TEAMS DATA PULL
@@ -794,8 +794,8 @@ elif option == 'Player Props':
                 #BUTTON #2 - SESSION STATE
                 ######################################################################################################                
 
-                elif st.session_state.db_pull_button_count > 0:
-                        st.session_state.api_pull_button_count = 0
+                elif st.session_state.players_db_pull_button_count > 0:
+                        st.session_state.players_api_pull_button_count = 0
                         st.write('Database Data Pulled')
 
                         #TABLE PULL FUNCTION
