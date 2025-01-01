@@ -441,7 +441,7 @@ if option == 'Teams Model':
                         ud_cover_spread_colour = "green" if ud_cover_spread_expected_value >= 0 else "red"                        
 
                         #BET COLUMNS
-                        ml_spread_col1, ml_spread_col2 = st.columns(2):
+                        ml_spread_col1, ml_spread_col2 = st.columns(2)
                         
                         #EV RESULTS
                         with ml_spread_col1:
