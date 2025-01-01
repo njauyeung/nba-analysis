@@ -38,6 +38,9 @@ utc_now = datetime.utcnow()
 est_now = utc_now.astimezone(est)
 today = est_now.strftime('%m/%d/%Y')
 
+#INITIATE ENGINE
+engine = create_engine(db_url)
+
 #MENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
@@ -65,8 +68,6 @@ if option == 'Research':
 
         #DISPLAY OUTPUT FROM BUTTON CLICK
         if st.session_state.append_db_tables_button_count > 0:                
-                #INITIATE ENGINE
-                engine = create_engine(db_url)
 
                 #APPEND DB TABLE ROWS
                 success, rows_count, rows_appended = append_db_table_rows(new_df=teams_df,
@@ -198,9 +199,6 @@ if option == 'Teams Model':
                 elif st.session_state.db_pull_button_count > 0:
                         st.session_state.api_pull_button_count = 0
                         st.write('Database Data Pulled')
-                      
-                        #INITIATE ENGINE
-                        engine = create_engine(db_url)
 
                         #TABLE PULL FUNCTION
                         table_names = [f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
@@ -460,6 +458,7 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_away_ml_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Moneyline'
                                         player_team = away_team
@@ -473,7 +472,7 @@ if option == 'Teams Model':
                                         odds = away_ml_decimal_odds
                                         calculated_edge = away_expected_value
                         
-                                        bet_data = {
+                                        bet_data = {'ID': [id],
                                                     'Bet_Date': [bet_date],
                                                     'Prop_Category': [prop_category],
                                                     'Player_Team': [player_team],
@@ -490,7 +489,6 @@ if option == 'Teams Model':
                         
                                         bet_df = pd.DataFrame(bet_data)
 
-                                        engine = create_engine(db_url)
                                         append_db_table_rows(new_df=bet_df,
                                                              table_name='model_tracker',
                                                              engine=engine)
@@ -505,6 +503,7 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_home_ml_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Moneyline'
                                         player_team = home_team
@@ -518,7 +517,7 @@ if option == 'Teams Model':
                                         odds = home_ml_decimal_odds
                                         calculated_edge = home_expected_value
                         
-                                        bet_data = {
+                                        bet_data = {'ID': [id],
                                                     'Bet_Date': [bet_date],
                                                     'Prop_Category': [prop_category],
                                                     'Player_Team': [player_team],
@@ -535,7 +534,6 @@ if option == 'Teams Model':
                         
                                         bet_df = pd.DataFrame(bet_data)   
                                         
-                                        engine = create_engine(db_url)
                                         append_db_table_rows(new_df=bet_df,
                                                              table_name='model_tracker',
                                                              engine=engine)
@@ -550,6 +548,7 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_fav_cov_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Spread'
                                         player_team = fav_team
@@ -563,7 +562,7 @@ if option == 'Teams Model':
                                         odds = fav_cover_spread_decimal_odds
                                         calculated_edge = fav_cover_spread_expected_value
                         
-                                        bet_data = {
+                                        bet_data = {'ID': [id],
                                                     'Bet_Date': [bet_date],
                                                     'Prop_Category': [prop_category],
                                                     'Player_Team': [player_team],
@@ -580,7 +579,6 @@ if option == 'Teams Model':
                         
                                         bet_df = pd.DataFrame(bet_data)      
                                         
-                                        engine = create_engine(db_url)
                                         append_db_table_rows(new_df=bet_df,
                                                              table_name='model_tracker',
                                                              engine=engine)
@@ -595,6 +593,7 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_ud_cov_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Spread'
                                         player_team = ud_team
@@ -608,7 +607,7 @@ if option == 'Teams Model':
                                         odds = ud_cover_spread_decimal_odds
                                         calculated_edge = ud_cover_spread_expected_value
                         
-                                        bet_data = {
+                                        bet_data = {'ID': [id],
                                                     'Bet_Date': [bet_date],
                                                     'Prop_Category': [prop_category],
                                                     'Player_Team': [player_team],
@@ -625,7 +624,6 @@ if option == 'Teams Model':
                         
                                         bet_df = pd.DataFrame(bet_data)     
 
-                                        engine = create_engine(db_url)
                                         append_db_table_rows(new_df=bet_df,
                                                              table_name='model_tracker',
                                                              engine=engine)
@@ -799,9 +797,6 @@ elif option == 'Player Props':
                 elif st.session_state.db_pull_button_count > 0:
                         st.session_state.api_pull_button_count = 0
                         st.write('Database Data Pulled')
-                        
-                        #INITIATE ENGINE
-                        engine = create_engine(db_url)
 
                         #TABLE PULL FUNCTION
                         table_names = [#TEAMS TABLE NAMES
@@ -1176,6 +1171,7 @@ elif option == 'Player Props':
                         
                         #SESSION STATE
                         if st.session_state.append_db_over_bets_button_count > 0:
+                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                 bet_date = today
                                 prop_category = 'Player Prop'
                                 player_team = selected_player
@@ -1189,7 +1185,7 @@ elif option == 'Player Props':
                                 odds = over_line
                                 calculated_edge = over_expected_value
                 
-                                bet_data = {
+                                bet_data = {'ID': [id],
                                             'Bet_Date': [bet_date],
                                             'Prop_Category': [prop_category],
                                             'Player_Team': [player_team],
@@ -1206,7 +1202,6 @@ elif option == 'Player Props':
                 
                                 bet_df = pd.DataFrame(bet_data)
 
-                                engine = create_engine(db_url)
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
                                                      engine=engine)
@@ -1221,6 +1216,7 @@ elif option == 'Player Props':
                         
                         #SESSION STATE
                         if st.session_state.append_db_under_bets_button_count > 0:
+                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                 bet_date = today
                                 prop_category = 'Player Prop'
                                 player_team = selected_player
@@ -1234,7 +1230,7 @@ elif option == 'Player Props':
                                 odds = over_line
                                 calculated_edge = under_expected_value
                 
-                                bet_data = {
+                                bet_data = {'ID': [id],
                                             'Bet_Date': [bet_date],
                                             'Prop_Category': [prop_category],
                                             'Player_Team': [player_team],
@@ -1251,7 +1247,6 @@ elif option == 'Player Props':
                 
                                 bet_df = pd.DataFrame(bet_data)                     
 
-                                engine = create_engine(db_url)
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
                                                      engine=engine)
