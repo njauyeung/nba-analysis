@@ -32,7 +32,7 @@ from names_props_list import *
 ######################################################################################################################
 
 #DATE
-today = dt.today().strftime('%m/%d/%Y')
+today = datetime.today().strftime('%m/%d/%Y')
 
 #MENU BAR
 with st.sidebar:
