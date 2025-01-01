@@ -275,8 +275,10 @@ if option == 'Teams Model':
                                 ud_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
 
                 #INPUT - FAVORITE OR AWAY TEAM
+                with col1:
+                        fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])           
+                        
                 with col2:
-                        fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])
                         ud_team = st.selectbox('Underdog Team (+):', [away_team, home_team])
                                 
                 #INPUT - SPREAD SELECTION
