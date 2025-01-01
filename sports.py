@@ -91,51 +91,6 @@ if option == 'Research':
         if st.session_state.update_api_db_bets_button_count > 0:
                 st.write(f'Update DB Bet Table Button Clicked {st.session_state.update_api_db_bets_button_count} Times')
         
-        ######################################################################################################
-        #BUTTON - ADD BET TO TRACKER
-        ######################################################################################################
-                                                            
-        #INITIALIZE SESSION STATE        
-        if 'append_db_bets_button_count' not in st.session_state:
-                st.session_state.append_db_bets_button_count = 0
-
-        #CREATE BUTTON - FROM BASIC FUNCTION BUTTON
-        st.button('Add DB Bet', on_click=append_db_bets_button)
-        
-        #DISPLAY OUTPUT FROM BUTTON CLICK
-        if st.session_state.append_db_bets_button_count > 0:
-                bet_date = '12/30/2024'
-                prop_category = 'Player Prop'
-                player_team = 'Christian Braun'
-                prop_type = 'Rebounds'
-                prop = 1.5
-                over_under = 'Over'
-                bet_wager = 1.5
-                bet_return = None
-                result = None
-                odds_type = 'American'
-                odds = -140
-                calculated_edge = 14.5342
-
-                bet_data = {
-                            'Prop_Category': [prop_category],
-                            'Player_Team': [player_team],
-                            'Prop_Type': [prop_type],
-                            'Prop': [prop],
-                            'Over_Under': [over_under],
-                            'Bet_Wager': [bet_wager],
-                            'Bet_Return': [bet_return],
-                            'Result': [result],
-                            'Odds_Type': [odds_type],
-                            'Odds': [odds],
-                            'Calculated_Edge': [calculated_edge]
-                            }
-
-                bet_df = pd.DataFrame(bet_data)
-                st.dataframe(bet_df)
-                
-                st.write(f'Add DB Bet Button Clicked {st.session_state.append_db_bets_button_count} Times')
-        
 ######################################################################################################################
 ######################################################################################################################
 #TEAMS MODEL
@@ -527,6 +482,8 @@ elif option == 'Player Props':
         #BUTTONS
         #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
         #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+        #BUTTON #4 - DATABASE - ADD OVER BET TO MODEL TRACKER
+        #BUTTON #5 - DATABASE - ADD UNDER BET TO MODEL TRACKER
         ##############################################################################################################
 
         #BUTTON #1 - INITIALIZE SESSION STATE
@@ -536,6 +493,14 @@ elif option == 'Player Props':
         #BUTTON #2 - INITIALIZE SESSION STATE
         if 'db_pull_button_count' not in st.session_state:
                 st.session_state.db_pull_button_count = 0        
+
+        #BUTTON #4 - INITIALIZE SESSION STATE
+        if 'append_db_bets_over_button_count' not in st.session_state:
+                st.session_state.append_db_bets_over_button_count = 0
+
+        #BUTTON #5 - INITIALIZE SESSION STATE
+        if 'append_db_bets_under_button_count' not in st.session_state:
+                st.session_state.append_db_bets_under_button_count = 0        
 
         ##############################################################################################################
         #INPUTS
@@ -938,9 +903,10 @@ elif option == 'Player Props':
         elif odds == "Decimal":
                 ol_decimal_odds = over_line
         
-        #KELLY CRITERION - Over Odds (Divided by 4 For Optimal Betting Size)
-        kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)/4
+        #KELLY CRITERION - OVER ODDS
+        kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)
         over_expected_value = (over_per * ol_decimal_odds) - (under_per)
+        optimum_over_kelly = 0.05 * kelly_criterion_over * bankroll
         
         #EXPECTED VALUE OF BETS - Converting Under Odds
         if odds == "American":
@@ -954,25 +920,113 @@ elif option == 'Player Props':
         elif odds == "Decimal":
                 ul_decimal_odds = under_line
         
-        #KELLY CRITERION - Under Odds (Divided by 4 For Optimal Betting Size)
-        kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)/4
+        #KELLY CRITERION
+        kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)
         under_expected_value = (under_per * ul_decimal_odds) - (over_per)
+        optimum_under_kelly = 0.05 * kelly_criterion_under * bankroll
         
         ######################################################################################################  
         #RESULTS
         ######################################################################################################  
         
         with st.expander('Results'):
-                st.markdown('**EV: Higher is Better**')
+                st.markdown('**EV**')
                 #CONDITIONAL FORMATTING FOR THE COLOURS
                 over_colour = "green" if over_expected_value >= 0 else "red"
                 under_colour = "green" if under_expected_value >= 0 else "red"
 
+                #BET COLUMNS
+                bet_col1, bet_col2 = st.columns(2)
+
                 #MARKDOWN OF THE COLOURS
-                st.markdown(f'Over Expected Value (Bet +ve Values): <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
-                            unsafe_allow_html=True)
-                st.markdown(f'Under Expected Value (Bet +ve Values): <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
-                            unsafe_allow_html=True)
+                with bet_col1:
+                        st.markdown(f'Over EV: <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
+                                    unsafe_allow_html=True)
+                        st.markdown(f'Under EV: <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                    unsafe_allow_html=True)
+
+                with bet_col2:
+                        
+                        ######################################################################################
+                        #BUTTON #4 - ADD OVER TO DATABASE
+                        ######################################################################################
+                        
+                        st.button('Add Over Bet', on_click=append_db_over_bets_button)
+                        
+                        #SESSION STATE
+                        if st.session_state.append_db_over_bets_button_count > 0:
+                                bet_date = '12/30/2024'
+                                prop_category = 'Player Prop'
+                                player_team = selected_player
+                                prop_type = player_prop
+                                prop = selected_props
+                                over_under = 'Over'
+                                bet_wager = optimum_over_kelly
+                                bet_return = None
+                                result = None
+                                odds_type = odds
+                                odds = over_line
+                                calculated_edge = over_expected_value
+                
+                                bet_data = {
+                                            'Bet_Date': [bet_date],
+                                            'Prop_Category': [prop_category],
+                                            'Player_Team': [player_team],
+                                            'Prop_Type': [prop_type],
+                                            'Prop': [prop],
+                                            'Over_Under': [over_under],
+                                            'Bet_Wager': [bet_wager],
+                                            'Bet_Return': [bet_return],
+                                            'Result': [result],
+                                            'Odds_Type': [odds_type],
+                                            'Odds': [odds],
+                                            'Calculated_Edge': [calculated_edge]
+                                            }
+                
+                                bet_df = pd.DataFrame(bet_data)
+                                st.dataframe(bet_df)
+                                st.write(f'Added {selected_player} Over {selected_props} {player_prop}')  
+
+                        ######################################################################################
+                        #BUTTON #5 - ADD UNDER TO DATABASE
+                        ######################################################################################
+                        
+                        st.button('Add Under Bet', on_click_append_db_under_bets_button)
+                        
+                        #SESSION STATE
+                        if st.session_state.append_db_under_bets_button_count > 0:
+                                bet_date = '12/30/2024'
+                                prop_category = 'Player Prop'
+                                player_team = selected_player
+                                prop_type = player_prop
+                                prop = selected_props
+                                over_under = 'Under'
+                                bet_wager = optimum_under_kelly
+                                bet_return = None
+                                result = None
+                                odds_type = odds
+                                odds = over_line
+                                calculated_edge = under_expected_value
+                
+                                bet_data = {
+                                            'Bet_Date': [bet_date],
+                                            'Prop_Category': [prop_category],
+                                            'Player_Team': [player_team],
+                                            'Prop_Type': [prop_type],
+                                            'Prop': [prop],
+                                            'Over_Under': [over_under],
+                                            'Bet_Wager': [bet_wager],
+                                            'Bet_Return': [bet_return],
+                                            'Result': [result],
+                                            'Odds_Type': [odds_type],
+                                            'Odds': [odds],
+                                            'Calculated_Edge': [calculated_edge]
+                                            }
+                
+                                bet_df = pd.DataFrame(bet_data)
+                                st.dataframe(bet_df)                             
+                                st.write(f'Added {selected_player} Under {selected_props} {player_prop}') 
+                        
                 
                 st.divider()
                 
@@ -987,8 +1041,8 @@ elif option == 'Player Props':
                 st.divider()  
                 
                 st.markdown('**Kelly Criterion**')
-                st.write(f"Kelly Criterion Over: ${round(0.2 * kelly_criterion_over * bankroll, 2)}")
-                st.write(f"Kelly Criterion Under: ${round(0.2 * kelly_criterion_under * bankroll, 2)}")
+                st.write(f"Kelly Criterion Over: ${round(optimum_over_kelly, 2)}")
+                st.write(f"Kelly Criterion Under: ${round(optimum_under_kelly, 2)}")
                 st.divider()
                 
                 st.markdown('**Pace**')
