@@ -204,7 +204,7 @@ if option == 'Teams Model':
                 elif st.session_state.db_pull_button_count > 0:
                         st.session_state.api_pull_button_count = 0
                         st.write('Database Data Pulled')
-                        
+                      
                         #INITIATE ENGINE
                         engine = create_engine(db_url)
 
@@ -494,7 +494,13 @@ if option == 'Teams Model':
                                                     'Calculated_Edge': [calculated_edge]
                                                     }
                         
-                                        bet_df = pd.DataFrame(bet_data)                         
+                                        bet_df = pd.DataFrame(bet_data)
+
+                                        engine = create_engine(db_url)
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             engine=engine)
+ 
                                         st.write(f'Added {away_team} Moneyline') 
 
                                 ######################################################################################
@@ -533,7 +539,13 @@ if option == 'Teams Model':
                                                     'Calculated_Edge': [calculated_edge]
                                                     }
                         
-                                        bet_df = pd.DataFrame(bet_data)                         
+                                        bet_df = pd.DataFrame(bet_data)   
+                                        
+                                        engine = create_engine(db_url)
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             engine=engine)
+                                        
                                         st.write(f'Added {home_team} Moneyline') 
 
                                 ######################################################################################
@@ -572,7 +584,13 @@ if option == 'Teams Model':
                                                     'Calculated_Edge': [calculated_edge]
                                                     }
                         
-                                        bet_df = pd.DataFrame(bet_data)                         
+                                        bet_df = pd.DataFrame(bet_data)      
+                                        
+                                        engine = create_engine(db_url)
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             engine=engine)
+                                        
                                         st.write(f'Added {fav_team} Spread') 
                         
                                 ######################################################################################
@@ -611,7 +629,13 @@ if option == 'Teams Model':
                                                     'Calculated_Edge': [calculated_edge]
                                                     }
                         
-                                        bet_df = pd.DataFrame(bet_data)                         
+                                        bet_df = pd.DataFrame(bet_data)     
+
+                                        engine = create_engine(db_url)
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             engine=engine)
+                                        
                                         st.write(f'Added {ud_team} Spread') 
                         
                         st.divider()  
@@ -1187,6 +1211,12 @@ elif option == 'Player Props':
                                             }
                 
                                 bet_df = pd.DataFrame(bet_data)
+
+                                engine = create_engine(db_url)
+                                append_db_table_rows(new_df=bet_df,
+                                                     table_name='model_tracker',
+                                                     engine=engine)
+                                
                                 st.write(f'Added {selected_player} Over {selected_props} {player_prop}')  
 
                         ######################################################################################
@@ -1225,7 +1255,13 @@ elif option == 'Player Props':
                                             'Calculated_Edge': [calculated_edge]
                                             }
                 
-                                bet_df = pd.DataFrame(bet_data)                         
+                                bet_df = pd.DataFrame(bet_data)                     
+
+                                engine = create_engine(db_url)
+                                append_db_table_rows(new_df=bet_df,
+                                                     table_name='model_tracker',
+                                                     engine=engine)
+                                
                                 st.write(f'Added {selected_player} Under {selected_props} {player_prop}') 
                 
                 st.divider()
