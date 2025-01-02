@@ -683,6 +683,29 @@ def replace_col_names(df, replace_dict):
 
 ######################################################################################################
 
+#REPLACE DATABASE TABLE
+def replace_db_table(new_df: pd.DataFrame,
+                     table_name: str,
+                     engine: Engine):
+                       
+        #DROP EXISTING TABLE IF IT EXISTS
+        query = text(f'DROP TABLE IF EXISTS {table_name}')
+        connection.execute(query)
+
+        #REPLACE WITH NEW DATAFRAME
+        new_df.to_sql(name=table_name, con=engine, if_exists='replace', index=False)
+
+######################################################################################################
+
+#REPLACE MULTIPLE EXISTING DATABASE TABLES
+def replace_multiple_db_tables(table_dict: dict,
+                               engine: Engine):
+                                 
+        for table_name, df in table_dict.items():
+                replace_db_table(df, table_name, engine)
+          
+######################################################################################################
+
 #SEARCH WORD IN DATAFRAME
 @st.cache_data
 def search_dataframe(df, column_name, word):
