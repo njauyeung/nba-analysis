@@ -6,6 +6,7 @@ from io import BytesIO
 from names_props_list import *
 import numpy as np
 import pandas as pd
+import plotly.express as px
 import requests
 from scipy.stats import zscore
 import sportsdataverse as sdv
@@ -48,6 +49,45 @@ def append_db_table_rows(new_df: pd.DataFrame,
         except Exception as e:
                 st.write(f'Error executing query: {e}')
                 return False, 0, pd.DataFrame()
+
+######################################################################################################
+
+#BAR CHART VISUALIZATION
+def bar_chart_visualization(df: pd.DataFrame,
+                            x_column: str,
+                            y_column: str,
+                            chart_title: str,
+                            x_column_name: str,
+                            y_column_name: str):
+                              
+        #BAR CHART FIGURE
+        fig = px.bar(df, 
+                     x=x_column, 
+                     y=y_column, 
+                     title=chart_title, 
+                     labels={x_column: x_column_name,
+                             y_column: y_column_name})
+
+        return fig
+
+######################################################################################################
+
+#PIE CHART VISUALIZATION - BINARY COUNT
+def pie_chart_visualization(df: pd.DataFrame,
+                            column_name: str,
+                            chart_title: str):
+
+        #NEW DATAFRAME WITH BINARY COUNT
+        binary_counts = df[column_name].value_counts().reset_index()
+        binary_counts.columns = ['Outcome', 'Count']
+
+        #PIE CHART FIGURE
+        fig = px.pie(binary_counts,
+                     values='Count',
+                     names='Outcome',
+                     title=chart_title)
+
+        return fig
 
 ######################################################################################################
 
