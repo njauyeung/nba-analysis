@@ -58,40 +58,110 @@ with st.sidebar:
 if option == 'Dashboard':       
         st.subheader(option)
 
-        #MODEL TRACKER QUERY
+        ##############################################################################################################
+        #MODEL TRACKER - QUERY
+        ##############################################################################################################
+        
         query = 'SELECT * FROM model_tracker'
         model_tracker = execute_query(query=query, engine=engine)
         st.dataframe(model_tracker)
-
-        #MODEL TRACKER PIVOT TABLE
-        model_tracker_pt = pd.pivot_table(df=model_tracker,
-                                          index=[],
-                                          values=[],
-                                          aggfunc='sum').reset_index()
-
+        
         #AVERAGE STATISTICS
         with st.expander('Statistics'):
-                st.divider()
+                
+                ######################################################################################################
                 #WIN/LOSS RATIO
+                ######################################################################################################
+                
+                win_count = model_tracker[model_tracker['Result'] == 'WON'].count()
+                loss_count = model_tracker[model_tracker['Result'] == 'LOST'].count()
+                win_loss_ratio = round((win_count / loss_count), 4) * 100
+                win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
+                st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span>', unsafe_allow_html=True)
+                st.markdown(f'**Wins:** {win_count}')
+                st.markdown(f'**Losses:** {loss_count}')
+
+                st.divider()
+
+                ######################################################################################################
                 #NET RETURN
+                ######################################################################################################
 
-                #AVERAGE WAGER
+                total_wagers = model_tracker['Bet_Wager'].sum()
+                total_returns = model_tracker['Bet_Return'].sum()
+                net_returns = total_returns - total_wagers
+                net_returns_colour = 'green' if net_returns >= 0 else 'red'
 
-                #AVERAGE RETURN
+                st.markdown(f'**Net Returns:** <span style="color:{net_returns_colour};">{net_returns}</span>', unsafe_allow_html=True)
+                st.markdown(f'**Total Wagers:** {total_wagers}')
+                st.markdown(f'**Total Returns:** {total_returns}')
 
-                #AVERAGE EDGE
+                st.divider()
+        
+                ######################################################################################################
+                #AVERAGE WAGER / AVERAGE RETURN / AVERAGE EDGE
+                ######################################################################################################
 
+                average_wager = model_tracker['Bet_Wager'].mean()
+                average_return = model_tracker['Bet_Return'].mean()
+                average_edge = model_tracker['Calculated_Edge'].mean()
+
+                st.markdown(f'**Average Wager:** {average_wager}')
+                st.markdown(f'**Average Return:** {average_return}')
+                st.markdown(f'**Average Edge:** {average_edge}')
+
+                st.divider()
+
+        #GROUP-TYPE STATISTICS
         with st.expander('Group-Type Statistics'):
+                
+                ######################################################################################################
                 #WIN $ BY PROP TYPE
+                ######################################################################################################
 
+                prop_type_sum_pt = pd.pivot_table(df=model_tracker,
+                                                  index=['Prop_Type'],
+                                                  values=['Bet_Wager', 'Bet_Return'],
+                                                  aggfunc='sum').reset_index()
+        
+                st.dataframe(prop_type_sum_pt)
+
+                st.divider()
+                
+                ######################################################################################################
                 #WIN % BY PROP TYPE
+                ######################################################################################################
 
+                prop_type_count_pt = pd.pivot_table(df=model_tracker,
+                                                    index=['Prop_Type'],
+                                                    values=['Result'],
+                                                    aggfunc='count').reset_index()
+        
+                st.dataframe(prop_type_count_pt)
+
+                st.divider()
+                
+                ######################################################################################################
                 #WIN $ BY OVER/UNDER
+                ######################################################################################################
 
+                over_under_sum_pt = pd.pivot_table(df=model_tracker,
+                                                   index=[''],
+                                                   values=[''],
+                                                   aggfunc='sum').reset_index()
+
+                st.divider()
+                
+                ######################################################################################################
                 #WIN % BY OVER/UNDER
+                ######################################################################################################
 
+                st.divider()
+                
+                ######################################################################################################
                 #CALCULATED EDGE BY PROP TYPE
+                ######################################################################################################
 
                 st.divider()
         
