@@ -1000,8 +1000,13 @@ elif option == 'Player Props':
                                                               player_col_headers=player_col_headers,
                                                               season=season)                        
 
-                        #INJURIES DATA
-                        injury_report = get_injury_data()
+                        if league_selection == 'NBA':
+                                #INJURIES DATA
+                                injury_report = get_injury_data()
+
+                        else:
+                                #INJURIES DATA
+                                injuries_report = pd.DataFrame()
                         
                         #TEAMS DATA 
                         teams_list = bb_results['teams_list']
