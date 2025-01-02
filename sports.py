@@ -85,8 +85,8 @@ if option == 'Dashboard':
                 st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span> %', unsafe_allow_html=True)
 
                 #WIN/LOSS DATAFRAME
-                win_loss_data = {'Outcome': ['Win_Count', 'Loss_Count'],
-                                 'Count': [win_count, loss_count]
+                win_loss_data = {'Win_Count': [win_count],
+                                 'Loss_Count': [loss_count]
                                  }
 
                 win_loss_df = pd.DataFrame(win_loss_data)
