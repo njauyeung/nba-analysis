@@ -74,15 +74,23 @@ def bar_chart_visualization(df: pd.DataFrame,
 
 #PIE CHART VISUALIZATION - BINARY COUNT
 def pie_chart_visualization(df: pd.DataFrame,
-                            column_name: str,
+                            win_column: str,
+                            loss_column: str,
                             chart_title: str):
 
-        #NEW DATAFRAME WITH BINARY COUNT
-        binary_counts = df[column_name].value_counts().reset_index()
-        binary_counts.columns = ['Outcome', 'Count']
+        #TOTAL WIN AND LOSS COUNTS
+        total_win_count = df[win_column].sum()
+        total_loss_column = df[loss_column].sum()
+
+        #CREATE DATAFRAME FOR THE PIE CHART
+        data = {'Outcome': ['Win', 'Loss'],
+                'Count': [total_win_count, total_loss_count]
+               }
+
+        pie_chart_df = pd.DataFrame(data)
 
         #PIE CHART FIGURE
-        fig = px.pie(binary_counts,
+        fig = px.pie(pie_chart_df,
                      values='Count',
                      names='Outcome',
                      title=chart_title)
