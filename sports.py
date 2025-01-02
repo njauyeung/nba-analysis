@@ -64,7 +64,10 @@ if option == 'Dashboard':
         
         model_tracker = select_table(table_name='model_tracker', engine=engine)
         model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
-        st.dataframe(model_tracker)
+
+        #TOTAL STATISTICS TABLE
+        with st.expander('Total Model Tracker'):
+                st.dataframe(model_tracker)
         
         #AVERAGE STATISTICS
         with st.expander('Statistics'):
@@ -82,18 +85,6 @@ if option == 'Dashboard':
                 st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span> %', unsafe_allow_html=True)
                 st.markdown(f'**Wins:** {win_count}')
                 st.markdown(f'**Losses:** {loss_count}')
-
-                #WIN/LOSS PIE CHART
-                win_loss_df = {'Outcome': ['Win', 'Loss'],
-                               'Count': [win_count, loss_count]
-                               }
-                
-                win_loss_fig = pie_chart_visualization(df=win_loss_df,
-                                                       win_column='Win',
-                                                       loss_column='Loss',
-                                                       chart_title='Win/Loss Ratio')
-
-                st.write(win_loss_fig)
 
                 st.divider()
 
