@@ -61,9 +61,14 @@ if option == 'Dashboard':
         #MODEL TRACKER QUERY
         query = 'SELECT * FROM model_tracker'
         model_tracker = execute_query(query=query, engine=engine)
-
         st.dataframe(model_tracker)
-        
+
+        #MODEL TRACKER PIVOT TABLE
+        model_tracker_pt = pd.pivot_table(df=model_tracker,
+                                          index=[],
+                                          values=[],
+                                          aggfunc='sum').reset_index()
+
         #AVERAGE STATISTICS
         with st.expander('Statistics'):
                 st.divider()
