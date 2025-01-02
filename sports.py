@@ -182,11 +182,11 @@ if option == 'Dashboard':
 
                 #VISUALIZATION FIG
                 over_under_sum_fig = bar_chart_visualization(df=over_under_sum_pt,
-                                                             y_column='Prop_Type',
+                                                             y_column='Over_Under',
                                                              x_column='Net_Return',
                                                              chart_title='Net Return by Over/Under',
-                                                             y_column_name='Prop Type',
-                                                             x_column_name='Over/Under')
+                                                             y_column_name='Over/Under',
+                                                             x_column_name='Net Return')
                 
                 st.markdown('**Over-Under - Win $**')
                 st.write(over_under_sum_fig)
