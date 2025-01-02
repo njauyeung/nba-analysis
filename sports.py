@@ -63,6 +63,7 @@ if option == 'Dashboard':
         ##############################################################################################################
         
         model_tracker = select_table(table_name='model_tracker', engine=engine)
+        model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
         st.dataframe(model_tracker)
         
         #AVERAGE STATISTICS
@@ -89,7 +90,7 @@ if option == 'Dashboard':
 
                 total_wagers = model_tracker['Bet_Wager'].sum()
                 total_returns = model_tracker['Bet_Return'].sum()
-                net_returns = round((total_returns - total_wagers), 2)
+                net_returns = round((model_tracker['Net_Return'].sum()), 2)
                 net_returns_colour = 'green' if net_returns >= 0 else 'red'
 
                 st.markdown(f'**Net Returns:** <span style="color:{net_returns_colour};">{net_returns}</span>', unsafe_allow_html=True)
@@ -117,10 +118,9 @@ if option == 'Dashboard':
                 #WIN $ BY PROP TYPE
                 ######################################################################################################
 
-                st.write(type(model_tracker))
                 prop_type_sum_pt = pd.pivot_table(df=model_tracker,
                                                   index=['Prop_Type'],
-                                                  values=['Bet_Wager', 'Bet_Return'],
+                                                  values=['Net_Return'],
                                                   aggfunc='sum').reset_index()
         
                 st.dataframe(prop_type_sum_pt)
