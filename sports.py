@@ -77,7 +77,7 @@ if option == 'Dashboard':
                 win_loss_ratio = round((win_count / (win_count + loss_count)), 2) * 100
                 win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
-                st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span>%', unsafe_allow_html=True)
+                st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span> %', unsafe_allow_html=True)
                 st.markdown(f'**Wins:** {win_count}')
                 st.markdown(f'**Losses:** {loss_count}')
 
@@ -117,6 +117,7 @@ if option == 'Dashboard':
                 #WIN $ BY PROP TYPE
                 ######################################################################################################
 
+                st.write(type(model_tracker))
                 prop_type_sum_pt = pd.pivot_table(df=model_tracker,
                                                   index=['Prop_Type'],
                                                   values=['Bet_Wager', 'Bet_Return'],
