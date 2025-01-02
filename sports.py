@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import numpy as np
 import pandas as pd
+import plotly.express as px
 import pytz
 import random
 import re
@@ -56,6 +57,36 @@ with st.sidebar:
 
 if option == 'Dashboard':       
         st.subheader(option)
+
+        #MODEL TRACKER QUERY
+        query = text('SELECT * FROM model_tracker')
+        model_tracker = execute_query(query=query, engine=engine)
+        
+        #AVERAGE STATISTICS
+        with st.expander('Statistics'):
+                #WIN/LOSS RATIO
+
+                #NET RETURN
+
+                #AVERAGE WAGER
+
+                #AVERAGE RETURN
+
+                #AVERAGE EDGE
+
+        with st.expander('Group-Type Statistics'):
+                #WIN $ BY PROP TYPE
+
+                #WIN % BY PROP TYPE
+
+                #WIN $ BY OVER/UNDER
+
+                #WIN % BY OVER/UNDER
+
+                #CALCULATED EDGE BY PROP TYPE
+
+        #STATISTICS FOR 
+                st.divider()
         
 ######################################################################################################################
 ######################################################################################################################
