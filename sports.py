@@ -1134,88 +1134,88 @@ elif option == 'Player Props':
         #TRY/EXCEPT STATEMENT IF DATA NOT PULLED
         try:
                 
-                        ######################################################################################################
-                        #REMAINING INPUTS - CALCULATIONS
-                        ###################################################################################################### 
-                
-                        #COLUMNS
-                        col1, col2 = st.columns(2)
+                ######################################################################################################
+                #REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
         
-                        with col1:
-                                #ODDS TYPE
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
-                                
-                                #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox("Player Prop:", props)
-                                
-                                #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
-                                selected_player = st.selectbox('Select Player:', players_list)
-                                selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
-                                selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
-                                
-                                #PROP LINES
-                                try:
-                                        selected_props = float(st.text_input("Player Prop Line:", value="10"))
-                                except:
-                                        st.error('Player Prop Inputted Invalid')
-        
-                        with col2:   
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-        
-                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))
-                                
-                                #TEAM
-                                team = selected_player_stats_df['Team_Name'].iloc[-1]
-                                st.write("Team:")
-                                st.write(team) 
-        
-                                #OPPONENT
-                                opponent = st.selectbox("Opponent:", teams_list)
-                                
-                                #HOME OR AWAY TEAM
-                                home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
-                                if home_or_away == 'Home':
-                                        home_team = team
-                                        away_team = opponent
-                                elif home_or_away == 'Away':
-                                        home_team = opponent
-                                        away_team = team
-        
-                                #WARNING TAGS
-                                #TOTAL GAMES PLAYED < 15
-                                if len(selected_player_stats_df) < 15:
-                                        st.warning('Player has played < 15 games.')
-        
-                                #INJURY REPORT
-                                injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                                                       column_name = 'Description', 
-                                                       delimiter = ' -'
-                                                      )
-                                
-                                #INJURY TAG                        
-                                injury_tag = search_and_return(df = injury_report, 
-                                                               search_column = 'Player',
-                                                               search_value = selected_player,
-                                                               return_column = 'Injury Tag'
-                                                              )
-                                if injury_tag is not None:
-                                        st.warning(f'Injury: {injury_tag}')
-        
-                                else:
-                                        st.info(f'Injury: {injury_tag}')
+                #COLUMNS
+                col1, col2 = st.columns(2)
+
+                with col1:
+                        #ODDS TYPE
+                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         
-                        #ODDS SELECTION
-                        if odds == "American":
-                                with col1:
-                                        over_line = int(st.number_input("Over Odds:", value=100))
-                                        under_line = int(st.number_input("Under Odds:", value=100))
-                                
-                        elif odds == "Decimal":
-                                with col1:
-                                        over_line = float(st.number_input("Over Odds:", value=1.1))
-                                        under_line = float(st.number_input("Under Odds:", value=2.1))
+                        #PLAYER PROPS SELECTION
+                        player_prop = st.selectbox("Player Prop:", props)
+                        
+                        #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
+                        selected_player = st.selectbox('Select Player:', players_list)
+                        selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
+                        selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
+                        
+                        #PROP LINES
+                        try:
+                                selected_props = float(st.text_input("Player Prop Line:", value="10"))
+                        except:
+                                st.error('Player Prop Inputted Invalid')
+
+                with col2:   
+                        #NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+
+                        #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                        bankroll = float(st.text_input("Bankroll:", value="100"))
+                        
+                        #TEAM
+                        team = selected_player_stats_df['Team_Name'].iloc[-1]
+                        st.write("Team:")
+                        st.write(team) 
+
+                        #OPPONENT
+                        opponent = st.selectbox("Opponent:", teams_list)
+                        
+                        #HOME OR AWAY TEAM
+                        home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
+                        if home_or_away == 'Home':
+                                home_team = team
+                                away_team = opponent
+                        elif home_or_away == 'Away':
+                                home_team = opponent
+                                away_team = team
+
+                        #WARNING TAGS
+                        #TOTAL GAMES PLAYED < 15
+                        if len(selected_player_stats_df) < 15:
+                                st.warning('Player has played < 15 games.')
+
+                        #INJURY REPORT
+                        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
+                                               column_name = 'Description', 
+                                               delimiter = ' -'
+                                              )
+                        
+                        #INJURY TAG                        
+                        injury_tag = search_and_return(df = injury_report, 
+                                                       search_column = 'Player',
+                                                       search_value = selected_player,
+                                                       return_column = 'Injury Tag'
+                                                      )
+                        if injury_tag is not None:
+                                st.warning(f'Injury: {injury_tag}')
+
+                        else:
+                                st.info(f'Injury: {injury_tag}')
+                
+                #ODDS SELECTION
+                if odds == "American":
+                        with col1:
+                                over_line = int(st.number_input("Over Odds:", value=100))
+                                under_line = int(st.number_input("Under Odds:", value=100))
+                        
+                elif odds == "Decimal":
+                        with col1:
+                                over_line = float(st.number_input("Over Odds:", value=1.1))
+                                under_line = float(st.number_input("Under Odds:", value=2.1))
         
                 ######################################################################################################
                 #BOX SCORES CALCULATION
