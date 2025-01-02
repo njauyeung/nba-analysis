@@ -117,8 +117,8 @@ if option == 'Dashboard':
                 st.markdown(f'**Average Return:** {round(average_return, 4)}')
                 st.markdown(f'**Average Edge:** {round(average_edge, 4)}')
 
-        #GROUP-TYPE STATISTICS
-        with st.expander('Advanced Statistics'):
+        #ADVANCED STATISTICS - $
+        with st.expander('Advanced Statistics - $'):
                 
                 ######################################################################################################
                 #WIN $ BY PROP TYPE
@@ -141,40 +141,6 @@ if option == 'Dashboard':
                 st.markdown('**Prop Type - Win $**')
                 st.write(prop_type_sum_fig)                
                 st.dataframe(prop_type_sum_pt)
-
-                st.divider()
-                
-                ######################################################################################################
-                #WIN % BY PROP TYPE
-                ######################################################################################################
-
-                #PIVOT TABLE - WINS
-                prop_type_win_count_pt = pd.pivot_table(data=model_tracker,
-                                                        index=['Prop_Type'],
-                                                        values=['Result'],
-                                                        aggfunc=lambda x: (x == 'WON').sum()).reset_index()
-                #PIVOT TABLE - LOSSES
-                prop_type_loss_count_pt = pd.pivot_table(data=model_tracker,
-                                                         index=['Prop_Type'],
-                                                         values=['Result'],
-                                                         aggfunc=lambda x: (x == 'LOST').sum()).reset_index()
-
-                #RENAME COLUMNS
-                prop_type_win_count_pt.columns = ['Prop_Type', 'Win_Count']
-                prop_type_loss_count_pt.columns = ['Prop_Type', 'Loss_Count']
-
-                #PIVOT TABLE - MERGED
-                prop_type_count_pt = pd.merge(prop_type_win_count_pt, prop_type_loss_count_pt, on='Prop_Type', how='outer')
-
-                #VISUALIZATION FIG
-                prop_type_win_loss_fig = pie_chart_visualization(df=prop_type_count_pt,
-                                                                 win_column='Win_Count',
-                                                                 loss_column='Loss_Count',
-                                                                 chart_title='Prop Type Win/Loss Ratio')
-
-                st.markdown('**Prop Type - Win %**')
-                st.write(prop_type_win_loss_fig)                
-                st.dataframe(prop_type_count_pt)
 
                 st.divider()
 
@@ -223,6 +189,43 @@ if option == 'Dashboard':
                 st.markdown('**Over-Under - Win $**')
                 st.write(over_under_sum_fig)
                 st.dataframe(over_under_sum_pt)
+
+                st.divider()
+
+        #ADVANCED STATISTICS - %
+        with st.expander('Advanced Statistics - %'):
+                
+                ######################################################################################################
+                #WIN % BY PROP TYPE
+                ######################################################################################################
+
+                #PIVOT TABLE - WINS
+                prop_type_win_count_pt = pd.pivot_table(data=model_tracker,
+                                                        index=['Prop_Type'],
+                                                        values=['Result'],
+                                                        aggfunc=lambda x: (x == 'WON').sum()).reset_index()
+                #PIVOT TABLE - LOSSES
+                prop_type_loss_count_pt = pd.pivot_table(data=model_tracker,
+                                                         index=['Prop_Type'],
+                                                         values=['Result'],
+                                                         aggfunc=lambda x: (x == 'LOST').sum()).reset_index()
+
+                #RENAME COLUMNS
+                prop_type_win_count_pt.columns = ['Prop_Type', 'Win_Count']
+                prop_type_loss_count_pt.columns = ['Prop_Type', 'Loss_Count']
+
+                #PIVOT TABLE - MERGED
+                prop_type_count_pt = pd.merge(prop_type_win_count_pt, prop_type_loss_count_pt, on='Prop_Type', how='outer')
+
+                #VISUALIZATION FIG
+                prop_type_win_loss_fig = pie_chart_visualization(df=prop_type_count_pt,
+                                                                 win_column='Win_Count',
+                                                                 loss_column='Loss_Count',
+                                                                 chart_title='Prop Type Win/Loss Ratio')
+
+                st.markdown('**Prop Type - Win %**')
+                st.write(prop_type_win_loss_fig)                
+                st.dataframe(prop_type_count_pt)
 
                 st.divider()
                 
