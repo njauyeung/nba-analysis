@@ -47,7 +47,7 @@ with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Dashboard', 'Teams Model', 'Player Props'],
         icons = ['database-fill-gear', 'boxes', 'person'],
-        default_index=2)
+        default_index=0)
 
 ######################################################################################################################
 ######################################################################################################################
@@ -178,15 +178,13 @@ if option == 'Dashboard':
                                                    values=['Bet_Wager', 'Bet_Return', 'Net_Return'],
                                                    aggfunc='sum').reset_index()
 
-                st.dataframe(over_under_sum_pt)
-
                 #VISUALIZATION FIG
                 over_under_sum_fig = bar_chart_visualization(df=over_under_sum_pt,
-                                                             y_column='Over_Under',
-                                                             x_column='Net_Return',
+                                                             x_column='Over_Under',
+                                                             y_column='Net_Return',
                                                              chart_title='Net Return by Over/Under',
-                                                             y_column_name='Over/Under',
-                                                             x_column_name='Net Return')
+                                                             x_column_name='Over/Under',
+                                                             y_column_name='Net Return')
                 
                 st.markdown('**Over-Under - Win $**')
                 st.write(over_under_sum_fig)
@@ -219,6 +217,8 @@ if option == 'Dashboard':
                 #PIVOT TABLE - MERGED
                 prop_type_count_pt = pd.merge(prop_type_win_count_pt, prop_type_loss_count_pt, on='Prop_Type', how='outer')
 
+                st.dataframe(prop_type_count_pt)
+                
                 #VISUALIZATION FIG
                 prop_type_win_loss_fig = pie_chart_visualization(df=prop_type_count_pt,
                                                                  win_column='Win_Count',
