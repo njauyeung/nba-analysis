@@ -1,6 +1,7 @@
 beautifulsoup4
 numpy
 pandas
+plotly
 psycopg2-binary
 pytz
 requests
