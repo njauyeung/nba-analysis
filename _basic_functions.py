@@ -69,7 +69,7 @@ def bar_chart_visualization(df: pd.DataFrame,
                              y_column: y_column_name})
 
         return fig
-
+                    
 ######################################################################################################
 
 #PIE CHART VISUALIZATION - BINARY COUNT
@@ -292,6 +292,7 @@ def combine_game_id(df,
 ######################################################################################################
 
 #CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
+@st.cache_resource
 def execute_query(query: str, 
                   engine: Engine,
                   params: dict = None):
