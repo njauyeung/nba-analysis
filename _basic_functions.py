@@ -690,10 +690,13 @@ def replace_db_table(new_df: pd.DataFrame,
                        
         #DROP EXISTING TABLE IF IT EXISTS
         query = text(f'DROP TABLE IF EXISTS {table_name}')
-        connection.execute(query)
 
-        #REPLACE WITH NEW DATAFRAME
-        new_df.to_sql(name=table_name, con=engine, if_exists='replace', index=False)
+        #PERFORM THE DROP WITH THE ENGINE
+        with engine.connect() as connection:                
+                connection.execute(query)
+
+                #REPLACE WITH NEW DATAFRAME
+                new_df.to_sql(name=table_name, con=engine, if_exists='replace', index=False)
 
 ######################################################################################################
 
