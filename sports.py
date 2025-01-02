@@ -78,7 +78,7 @@ if option == 'Dashboard':
 
                 win_count = model_tracker[model_tracker['Result'] == 'WON']['Result'].count()
                 loss_count = model_tracker[model_tracker['Result'] == 'LOST']['Result'].count()
-                win_loss_ratio = round((win_count / (win_count + loss_count)), 2) * 100
+                win_loss_ratio = round((win_count / (win_count + loss_count)), 4) * 100
                 win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
                 #WIN/LOSS RATIO
@@ -95,7 +95,7 @@ if option == 'Dashboard':
                 win_loss_fig = pie_chart_visualization(df=win_loss_df,
                                                        win_column='Win_Count',
                                                        loss_column='Loss_Count',
-                                                       chart_title='Win/Loss Ratio')
+                                                       chart_title='')
 
                 st.write(win_loss_fig)
 
