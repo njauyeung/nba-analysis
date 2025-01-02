@@ -150,6 +150,9 @@ if option == 'Dashboard':
                                                             chart_title='Net Return by Prop Type',
                                                             y_column_name='Prop Type',
                                                             x_column_name='Net Return')
+
+                #SET INDEX OF PROP TYPE SUM PT
+                prop_type_sum_pt.set_index('Prop_Type', inplace=True)
                 
                 st.write(prop_type_sum_fig)                
                 st.dataframe(prop_type_sum_pt)
@@ -174,8 +177,7 @@ if option == 'Dashboard':
                                                                  y_column_name='Prop Type',
                                                                  x_column_name='Calculated Edge')
                  
-                st.write(prop_type_avg_edge_fig)
-                st.dataframe(prop_type_avg_edge_pt)                 
+                st.write(prop_type_avg_edge_fig)               
                 
                 st.divider()
                 
