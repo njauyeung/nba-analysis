@@ -62,12 +62,8 @@ if option == 'Dashboard':
         #MODEL TRACKER - QUERY
         ##############################################################################################################
         
-        query = 'SELECT * FROM model_tracker'
-        model_tracker = execute_query(query=query, engine=engine)
-        st.write(type(model_tracker))
+        model_tracker = select_table(table_name='model_tracker', engine=engine)
         st.dataframe(model_tracker)
-
-        st.write(model_tracker.columns())
         
         #AVERAGE STATISTICS
         with st.expander('Statistics'):
@@ -76,9 +72,8 @@ if option == 'Dashboard':
                 #WIN/LOSS RATIO
                 ######################################################################################################
 
-                result_counts = model_tracker['Result'].value_counts()
-                win_count = result_counts.get('WON', 0)
-                loss_count = result_counts.get('LOST', 0)
+                win_count = model_tracker[model_tracker['Results'] == 'WON'].count()
+                loss_count = model_tracker[model_tracker['Results'] == 'LOST'].count()
                 win_loss_ratio = round((win_count / loss_count), 4) * 100
                 win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
