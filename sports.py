@@ -64,6 +64,7 @@ if option == 'Dashboard':
         
         #AVERAGE STATISTICS
         with st.expander('Statistics'):
+                st.divider()
                 #WIN/LOSS RATIO
 
                 #NET RETURN
@@ -85,7 +86,6 @@ if option == 'Dashboard':
 
                 #CALCULATED EDGE BY PROP TYPE
 
-        #STATISTICS FOR 
                 st.divider()
         
 ######################################################################################################################
