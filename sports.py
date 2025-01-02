@@ -118,11 +118,12 @@ if option == 'Dashboard':
                 #WIN $ BY PROP TYPE
                 ######################################################################################################
 
-                prop_type_sum_pt = pd.pivot_table(df=model_tracker,
+                prop_type_sum_pt = pd.pivot_table(data=model_tracker,
                                                   index=['Prop_Type'],
-                                                  values=['Net_Return'],
+                                                  values=['Bet_Wager', 'Bet_Return', 'Net_Return'],
                                                   aggfunc='sum').reset_index()
-        
+
+                st.markdown('**Prop Type - Win $**')
                 st.dataframe(prop_type_sum_pt)
 
                 st.divider()
@@ -131,23 +132,41 @@ if option == 'Dashboard':
                 #WIN % BY PROP TYPE
                 ######################################################################################################
 
-                prop_type_count_pt = pd.pivot_table(df=model_tracker,
+                prop_type_count_pt = pd.pivot_table(data=model_tracker,
                                                     index=['Prop_Type'],
                                                     values=['Result'],
                                                     aggfunc='count').reset_index()
-        
+
+                st.markdown('**Prop Type - Win %**')
                 st.dataframe(prop_type_count_pt)
 
+                st.divider()
+
+                ######################################################################################################
+                #CALCULATED EDGE BY PROP TYPE
+                ######################################################################################################
+
+                prop_type_avg_edge_pt = pd.pivot_table(data=model_tracker,
+                                                       index=['Prop_Type'],
+                                                       values=['Result'],
+                                                       aggfunc='mean').reset_index()
+
+                st.write('**Prop Type - Average Calculated Edge**')
+                st.dataframe(prop_type_avg_edge_pt)                
+                
                 st.divider()
                 
                 ######################################################################################################
                 #WIN $ BY OVER/UNDER
                 ######################################################################################################
 
-                over_under_sum_pt = pd.pivot_table(df=model_tracker,
-                                                   index=[''],
-                                                   values=[''],
+                over_under_sum_pt = pd.pivot_table(data=model_tracker,
+                                                   index=['Over_Under'],
+                                                   values=['Bet_Wager', 'Bet_Return', 'Net_Return'],
                                                    aggfunc='sum').reset_index()
+
+                st.markdown('**Over-Under - Win $**')
+                st.dataframe(over_under_sum_pt)
 
                 st.divider()
                 
@@ -155,13 +174,13 @@ if option == 'Dashboard':
                 #WIN % BY OVER/UNDER
                 ######################################################################################################
 
-                st.divider()
-                
-                ######################################################################################################
-                #CALCULATED EDGE BY PROP TYPE
-                ######################################################################################################
+                over_under_count_pt = pd.pivot_table(data=model_tracker,
+                                                     index=['Over_Under'],
+                                                     values=['Result'],
+                                                     aggfunc='count').reset_index()
 
-                st.divider()
+                st.markdown('**Over-Under - Win %**')
+                st.dataframe(over_under_count_pt)
         
 ######################################################################################################################
 ######################################################################################################################
