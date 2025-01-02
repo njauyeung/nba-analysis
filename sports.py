@@ -64,6 +64,7 @@ if option == 'Dashboard':
         
         query = 'SELECT * FROM model_tracker'
         model_tracker = execute_query(query=query, engine=engine)
+        st.write(type(model_tracker))
         st.dataframe(model_tracker)
 
         st.write(model_tracker.columns())
