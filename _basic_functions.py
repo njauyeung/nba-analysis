@@ -80,7 +80,7 @@ def pie_chart_visualization(df: pd.DataFrame,
 
         #TOTAL WIN AND LOSS COUNTS
         total_win_count = df[win_column].sum()
-        total_loss_column = df[loss_column].sum()
+        total_loss_count = df[loss_column].sum()
 
         #CREATE DATAFRAME FOR THE PIE CHART
         data = {'Outcome': ['Win', 'Loss'],
