@@ -59,8 +59,10 @@ if option == 'Dashboard':
         st.subheader(option)
 
         #MODEL TRACKER QUERY
-        query = text('SELECT * FROM model_tracker')
+        query = 'SELECT * FROM model_tracker'
         model_tracker = execute_query(query=query, engine=engine)
+
+        st.dataframe(model_tracker)
         
         #AVERAGE STATISTICS
         with st.expander('Statistics'):
