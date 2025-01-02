@@ -44,55 +44,18 @@ engine = create_engine(db_url)
 #MENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Research', 'Teams Model', 'Player Props'],
+        options = ['Dashboard', 'Teams Model', 'Player Props'],
         icons = ['database-fill-gear', 'boxes', 'person'],
         default_index=2)
 
 ######################################################################################################################
 ######################################################################################################################
-#RESEARCH & TESTING
+#DASHBOARD
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Research':       
-        ######################################################################################################
-        #BUTTON - APPEND DATA FROM API CALLS TO DATABASE
-        ######################################################################################################
-
-        #INITIALIZE SESSION STATE        
-        if 'append_db_tables_button_count' not in st.session_state:
-                st.session_state.append_db_tables_button_count = 0
-
-        #CREATE BUTTON - FROM BASIC FUNCTION BUTTON
-        st.button('Append DB Data', on_click=append_db_tables_button)
-
-        #DISPLAY OUTPUT FROM BUTTON CLICK
-        if st.session_state.append_db_tables_button_count > 0:                
-
-                #APPEND DB TABLE ROWS
-                success, rows_count, rows_appended = append_db_table_rows(new_df=teams_df,
-                                                                          table_name='nba_teams_table',
-                                                                          engine=engine)
-
-                if success:
-                        st.write(f'{rows_count} rows appended to nba_teams_table')
-                else:
-                        st.write('Failed to Append Rows to nba_teams_table')
-        
-        ######################################################################################################
-        #BUTTON - UPDATE DATA FROM LATEST API CALL FOR BET TRACKER TO CONFIRM IF WON OR LOST & PAYOUT
-        ######################################################################################################
-
-        #INITIALIZE SESSION STATE        
-        if 'update_api_db_bets_button_count' not in st.session_state:
-                st.session_state.update_api_db_bets_button_count = 0
-                
-        #CREATE BUTTON - FROM BASIC FUNCTION BUTTON
-        st.button('Update DB Bet Table', on_click=update_api_db_bets_button)
-
-        #DISPLAY OUTPUT FROM BUTTON CLICK
-        if st.session_state.update_api_db_bets_button_count > 0:
-                st.write(f'Update DB Bet Table Button Clicked {st.session_state.update_api_db_bets_button_count} Times')
+if option == 'Dashboard':       
+        st.subheader(option)
         
 ######################################################################################################################
 ######################################################################################################################
@@ -143,15 +106,15 @@ if option == 'Teams Model':
 
         with st.expander('Inputs'):
                 #COLUMNS AND BUTTONS
-                button_col1, button_col2 = st.columns(2)
+                button_col1, button_col2, button_col3 = st.columns(3)
         
                 #BUTTON #1 - API - DATA PULL BUTTON
                 with button_col1:
-                        st.button('Pull API Data', on_click=teams_api_pull_button) 
+                        st.button('Pull API', on_click=teams_api_pull_button) 
                         
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
-                        st.button('Pull DB Data', on_click=teams_db_pull_button)
+                        st.button('Pull DB', on_click=teams_db_pull_button)
 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -191,34 +154,42 @@ if option == 'Teams Model':
                         df_away_def = bb_results['df_away_def']
                         df_home_off = bb_results['df_home_off']
                         df_away_off = bb_results['df_away_off']
-                        
+
                         #APPEND ROWS FROM API PULL TO DATABASE
-                        append_db_table_rows(new_df=teams_df, 
-                                             table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
-                                             engine=engine)
-                        
-                        append_db_table_rows(new_df=gamelog, 
-                                             table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
-                                             engine=engine)
-                        
-                        append_db_table_rows(new_df=box_scores, 
-                                             table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
-                                             engine=engine)
+                        try:
+                                
+                                append_db_table_rows(new_df=teams_df, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
+                                                     engine=engine)
+                                
+                                append_db_table_rows(new_df=gamelog, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                                     engine=engine)
+                                
+                                append_db_table_rows(new_df=box_scores, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                                     engine=engine)
+        
+        
+                                #REPLACE DATABASE TABLES FROM API PULL
+                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off, 
+                                                        }
+                                
+                                replace_multiple_db_tables(table_dict=replacement_db_tables, 
+                                                           engine=engine)
 
+                        except Exception as e:
+                                st.error(f'Error Updating Database: {e}')
 
-                        #REPLACE DATABASE TABLES FROM API PULL
-                        replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
-                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off, 
-                                                }
-                        
-                        replace_multiple_db_tables(table_dict=replacement_db_tables, 
-                                                   engine=engine)
+                        #UPDATE BETS RESULTS FROM API PULL
+                        update_bets_results(api_df=box_scores, engine=engine)
                         
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -755,15 +726,15 @@ elif option == 'Player Props':
 
         with st.expander('Inputs'):
                 #COLUMNS AND BUTTONS
-                button_col1, button_col2 = st.columns(2)
+                button_col1, button_col2, button_col3 = st.columns(3)
         
                 #BUTTON #1 - API - DATA PULL BUTTON
                 with button_col1:
-                        st.button('Pull API Data', on_click=players_api_pull_button) 
+                        st.button('Pull API', on_click=players_api_pull_button) 
                         
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
-                        st.button('Pull DB Data', on_click=players_db_pull_button)
+                        st.button('Pull DB', on_click=players_db_pull_button)
 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -818,42 +789,57 @@ elif option == 'Player Props':
                         players_roster = bb_players_results['players_roster']
                         players_list = bb_players_results['players_list']
 
-                        #APPEND ROWS FROM API PULL TO DATABASE
-                        append_db_table_rows(new_df=teams_df, 
-                                             table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
-                                             engine=engine)
-                        
-                        append_db_table_rows(new_df=gamelog, 
-                                             table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
-                                             engine=engine)
-                        
-                        append_db_table_rows(new_df=box_scores, 
-                                             table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
-                                             engine=engine)
+                        try:
+                                #APPEND ROWS FROM API PULL TO DATABASE
+                                append_db_table_rows(new_df=teams_df, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
+                                                     engine=engine)
+                                
+                                append_db_table_rows(new_df=gamelog, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                                     engine=engine)
+                                
+                                append_db_table_rows(new_df=box_scores, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                                     engine=engine)
+        
+                                append_db_table_rows(new_df=players_stats, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
+                                                     engine=engine)
+        
+                                #REPLACE DATABASE TABLES FROM API PULL
+                                replacement_db_tables = {#TEAM STATISTICS
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off,
+        
+                                                        #PLAYER STATISTICS
+                                                        f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': players_roster,
+                                                        f'{league_selection_dict[nba_ncaab]}_injuries_{season}': injury_report,
+                                                        }
+                                
+                                replace_multiple_db_tables(table_dict=replacement_db_tables, 
+                                                           engine=engine)
 
-                        append_db_table_rows(new_df=players_stats, 
-                                             table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
-                                             engine=engine)
+                        except Exception as e:
+                                st.error(f'Error Executing Query: {e}')
 
-                        #REPLACE DATABASE TABLES FROM API PULL
-                        replacement_db_tables = {#TEAM STATISTICS
-                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
-                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
-                                                 f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off,
-
-                                                #PLAYER STATISTICS
-                                                f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': players_roster,
-                                                f'{league_selection_dict[nba_ncaab]}_injuries_{season}': injury_report,
-                                                }
-                        
-                        replace_multiple_db_tables(table_dict=replacement_db_tables, 
-                                                   engine=engine)
-                        
+                        #UPDATE BETS RESULTS FROM API PULL
+                        with button_col3:
+                                #BUTTON 3
+                                st.button('Update DB Bets', on_click=players_api_pull_button) 
+                                
+                                if st.session_state.players_api_pull_button_count > 0:  
+                                        st.session_state.players_db_pull_button_count = 0    
+                                        
+                                        update_bets_results(api_df=box_scores, engine=engine)
+                                        update_bets_results(api_df=players_stats, engine=engine)
+                
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
                 ######################################################################################################                
