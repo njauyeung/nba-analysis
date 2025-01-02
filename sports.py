@@ -178,6 +178,8 @@ if option == 'Dashboard':
                                                    values=['Bet_Wager', 'Bet_Return', 'Net_Return'],
                                                    aggfunc='sum').reset_index()
 
+                st.dataframe(over_under_sum_pt)
+
                 #VISUALIZATION FIG
                 over_under_sum_fig = bar_chart_visualization(df=over_under_sum_pt,
                                                              y_column='Prop_Type',
