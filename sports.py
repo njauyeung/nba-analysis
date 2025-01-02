@@ -124,11 +124,11 @@ if option == 'Dashboard':
                                                   aggfunc='sum').reset_index()
 
                 prop_type_sum_fig = bar_chart_visualization(df=prop_type_sum_pt,
-                                                            x_column='Prop_Type',
-                                                            y_column='Net_Return',
+                                                            y_column='Prop_Type',
+                                                            x_column='Net_Return',
                                                             chart_title='Net Return by Prop Type',
-                                                            x_column_name='Prop Type',
-                                                            y_column_name='Net Return')
+                                                            y_column_name='Prop Type',
+                                                            x_column_name='Net Return')
                 
                 st.markdown('**Prop Type - Win $**')
                 st.dataframe(prop_type_sum_pt)
@@ -176,11 +176,11 @@ if option == 'Dashboard':
                                                        aggfunc='mean').reset_index()
 
                 prop_type_avg_edge_fig = bar_chart_visualization(df=prop_type_avg_edge_pt,
-                                                                 x_column='Prop_Type',
-                                                                 y_column='Calculated_Edge',
+                                                                 y_column='Prop_Type',
+                                                                 x_column='Calculated_Edge',
                                                                  chart_title='Avg Calculated Edge by Prop Type',
-                                                                 x_column_name='Prop Type',
-                                                                 y_column_name='Calculated Edge')
+                                                                 y_column_name='Prop Type',
+                                                                 x_column_name='Calculated Edge')
                 
                 st.write('**Prop Type - Average Calculated Edge**')
                 st.dataframe(prop_type_avg_edge_pt)      
@@ -198,11 +198,11 @@ if option == 'Dashboard':
                                                    aggfunc='sum').reset_index()
 
                 over_under_sum_fig = bar_chart_visualization(df=over_under_sum_pt,
-                                                             x_column='Prop_Type',
-                                                             y_column='Net_Return',
+                                                             y_column='Prop_Type',
+                                                             x_column='Net_Return',
                                                              chart_title='Net Return by Over/Under',
-                                                             x_column_name='Prop Type',
-                                                             y_column_name='Over/Under')
+                                                             y_column_name='Prop Type',
+                                                             x_column_name='Over/Under')
                 
                 st.markdown('**Over-Under - Win $**')
                 st.dataframe(over_under_sum_pt)
