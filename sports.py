@@ -74,11 +74,10 @@ if option == 'Dashboard':
 
                 win_count = model_tracker[model_tracker['Result'] == 'WON']['Result'].count()
                 loss_count = model_tracker[model_tracker['Result'] == 'LOST']['Result'].count()
-                win_loss_ratio = round((win_count / loss_count), 4)
-                st.write(win_loss_ratio)
+                win_loss_ratio = round((win_count / (win_count + loss_count)), 4) * 100
                 win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
-                st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span>', unsafe_allow_html=True)
+                st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span>%', unsafe_allow_html=True)
                 st.markdown(f'**Wins:** {win_count}')
                 st.markdown(f'**Losses:** {loss_count}')
 
@@ -90,12 +89,12 @@ if option == 'Dashboard':
 
                 total_wagers = model_tracker['Bet_Wager'].sum()
                 total_returns = model_tracker['Bet_Return'].sum()
-                net_returns = total_returns - total_wagers
+                net_returns = round((total_returns - total_wagers), 2)
                 net_returns_colour = 'green' if net_returns >= 0 else 'red'
 
                 st.markdown(f'**Net Returns:** <span style="color:{net_returns_colour};">{net_returns}</span>', unsafe_allow_html=True)
-                st.markdown(f'**Total Wagers:** {total_wagers}')
-                st.markdown(f'**Total Returns:** {total_returns}')
+                st.markdown(f'**Total Wagers:** {round(total_wagers, 2)}')
+                st.markdown(f'**Total Returns:** {round(total_returns, 2)}')
 
                 st.divider()
         
@@ -107,11 +106,9 @@ if option == 'Dashboard':
                 average_return = model_tracker['Bet_Return'].mean()
                 average_edge = model_tracker['Calculated_Edge'].mean()
 
-                st.markdown(f'**Average Wager:** {average_wager}')
-                st.markdown(f'**Average Return:** {average_return}')
-                st.markdown(f'**Average Edge:** {average_edge}')
-
-                st.divider()
+                st.markdown(f'**Average Wager:** {round(average_wager, 4)}')
+                st.markdown(f'**Average Return:** {round(average_return, 4)}')
+                st.markdown(f'**Average Edge:** {round(average_edge, 4)}')
 
         #GROUP-TYPE STATISTICS
         with st.expander('Group-Type Statistics'):
