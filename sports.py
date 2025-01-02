@@ -74,7 +74,7 @@ if option == 'Dashboard':
 
                 win_count = model_tracker[model_tracker['Result'] == 'WON']['Result'].count()
                 loss_count = model_tracker[model_tracker['Result'] == 'LOST']['Result'].count()
-                win_loss_ratio = round((win_count / (win_count + loss_count)), 4) * 100
+                win_loss_ratio = round((win_count / (win_count + loss_count)), 2) * 100
                 win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
                 st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span>%', unsafe_allow_html=True)
