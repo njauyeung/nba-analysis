@@ -90,6 +90,7 @@ if option == 'Dashboard':
                                  }
 
                 win_loss_df = pd.DataFrame(win_loss_data)
+                st.dataframe(win_loss_df)
                 
                 #VISUALIZATION FIG
                 win_loss_fig = pie_chart_visualization(df=win_loss_df,
