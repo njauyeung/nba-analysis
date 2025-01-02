@@ -291,6 +291,24 @@ def combine_game_id(df,
 
 ######################################################################################################
 
+#SELECT TABLE FROM DATABASE
+def select_table(table_name: str,
+                 engine: Engine):
+        #QUERY
+        query = text(f'SELECT * FROM {table_name}')
+                
+        #PULL TABLE
+        with engine.connect() as connection:
+                result = connection.execute(query)
+                rows = result.fetchall()
+                column_names = result.keys()
+
+        df = pd.DataFrame(rows, columns=column_names)
+
+        return df
+
+######################################################################################################
+
 #CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
 def execute_query(query: str, 
                   engine: Engine,
