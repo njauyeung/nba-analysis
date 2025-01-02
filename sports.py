@@ -65,6 +65,8 @@ if option == 'Dashboard':
         query = 'SELECT * FROM model_tracker'
         model_tracker = execute_query(query=query, engine=engine)
         st.dataframe(model_tracker)
+
+        st.dataframe(model_tracker['Result'])
         
         #AVERAGE STATISTICS
         with st.expander('Statistics'):
