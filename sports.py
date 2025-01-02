@@ -85,9 +85,11 @@ if option == 'Dashboard':
                 st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span> %', unsafe_allow_html=True)
 
                 #WIN/LOSS DATAFRAME
-                win_loss_df = {'Outcome': ['Win_Count', 'Loss_Count'],
-                               'Count': [win_count, loss_count]
-                              }
+                win_loss_data = {'Outcome': ['Win_Count', 'Loss_Count'],
+                                 'Count': [win_count, loss_count]
+                                 }
+
+                win_loss_df = pd.DataFrame(win_loss_data)
                 
                 #VISUALIZATION FIG
                 win_loss_fig = pie_chart_visualization(df=win_loss_df,
