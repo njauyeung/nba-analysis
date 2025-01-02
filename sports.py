@@ -83,8 +83,6 @@ if option == 'Dashboard':
 
                 #WIN/LOSS RATIO
                 st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span> %', unsafe_allow_html=True)
-                st.markdown(f'**Wins:** {win_count}')
-                st.markdown(f'**Losses:** {loss_count}')
 
                 #WIN/LOSS DATAFRAME
                 win_loss_df = {'Outcome': ['Win_Count', 'Loss_Count'],
@@ -92,14 +90,13 @@ if option == 'Dashboard':
                               }
                 
                 #VISUALIZATION FIG
-                win_loss_fig = pie_chart_visualization(df=win_los_fig,
+                win_loss_fig = pie_chart_visualization(df=win_loss_df,
                                                        win_column='Win_Count',
                                                        loss_column='Loss_Count',
                                                        chart_title='Win/Loss Ratio')
 
                 st.write(win_loss_fig)
 
-                
                 st.divider()
 
                 ######################################################################################################
