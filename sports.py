@@ -70,6 +70,7 @@ if option == 'Teams Model':
         #BUTTONS
         #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
         #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+        #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
         #BUTTON #6 - DATABASE - ADD AWAY MONEYLINE BET TO MODEL TRACKER
         #BUTTON #7 - DATABASE - ADD HOME MONEYLINE BET TO MODEL TRACKER
         #BUTTON #8 - DATABASE - ADD FAVORITE COVER BET TO MODEL TRACKER
@@ -84,6 +85,10 @@ if option == 'Teams Model':
         if 'teams_db_pull_button_count' not in st.session_state:
                 st.session_state.teams_db_pull_button_count = 0 
 
+        #BUTTON #3 - INITIALIZE SESSION STATE
+        if 'update_api_db_bets_button_count' not in st.session_state:
+                st.session_state.update_api_db_bets_button_count = 0
+        
         #BUTTON #6 - INITIALIZE SESSION STATE
         if 'append_db_away_ml_bets_button_count' not in st.session_state:
                 st.session_state.append_db_away_ml_bets_button_count = 0
@@ -98,7 +103,7 @@ if option == 'Teams Model':
 
         #BUTTON #9 - INITIALIZE SESSION STATE
         if 'append_db_ud_cov_bets_button_count' not in st.session_state:
-                st.session_state.append_db_ud_cov_bets_button_count = 0         
+                st.session_state.append_db_ud_cov_bets_button_count = 0       
         
         ##############################################################################################################
         #INPUTS
@@ -133,7 +138,7 @@ if option == 'Teams Model':
         
                 if st.session_state.teams_api_pull_button_count > 0:  
                         st.session_state.teams_db_pull_button_count = 0
-                        st.write('API Data Pulled')
+                        st.success('API Data Pulled')
                                         
                         #API - DATA PULL
                         bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
@@ -189,7 +194,16 @@ if option == 'Teams Model':
                                 st.error(f'Error Updating Database: {e}')
 
                         #UPDATE BETS RESULTS FROM API PULL
-                        update_bets_results(api_df=box_scores, engine=engine)
+                        with button_col3:
+                                #BUTTON #3 - UPDATE BETS FROM API PULL
+                                st.button('Update DB Bets', on_click=update_api_db_bets_button) 
+
+                                #SESSION STATE
+                                if st.session_state.update_api_db_bets_button_count > 0:
+                                        update_bets_results(api_df=box_scores, engine=engine)
+                                        update_bets_results(api_df=players_stats, engine=engine)
+
+                                        st.success('Bets Updated')
                         
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -197,7 +211,7 @@ if option == 'Teams Model':
 
                 elif st.session_state.teams_db_pull_button_count > 0:
                         st.session_state.teams_api_pull_button_count = 0
-                        st.write('Database Data Pulled')
+                        st.success('Database Data Pulled')
 
                         #TABLE PULL FUNCTION
                         table_names = [f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
@@ -700,6 +714,7 @@ elif option == 'Player Props':
         #BUTTONS
         #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
         #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+        #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
         #BUTTON #4 - DATABASE - ADD OVER BET TO MODEL TRACKER
         #BUTTON #5 - DATABASE - ADD UNDER BET TO MODEL TRACKER
         ##############################################################################################################
@@ -712,6 +727,10 @@ elif option == 'Player Props':
         if 'players_db_pull_button_count' not in st.session_state:
                 st.session_state.players_db_pull_button_count = 0        
 
+        #BUTTON #3 - INITIALIZE SESSION STATE
+        if 'update_api_db_bets_button_count' not in st.session_state:
+                st.session_state.update_api_db_bets_button_count = 0
+        
         #BUTTON #4 - INITIALIZE SESSION STATE
         if 'append_db_over_bets_button_count' not in st.session_state:
                 st.session_state.append_db_over_bets_button_count = 0
@@ -719,7 +738,7 @@ elif option == 'Player Props':
         #BUTTON #5 - INITIALIZE SESSION STATE
         if 'append_db_under_bets_button_count' not in st.session_state:
                 st.session_state.append_db_under_bets_button_count = 0        
-
+        
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
@@ -753,7 +772,7 @@ elif option == 'Player Props':
         
                 if st.session_state.players_api_pull_button_count > 0:  
                         st.session_state.players_db_pull_button_count = 0
-                        st.write('API Data Pulled')
+                        st.success('API Data Pulled')
                                         
                         #API - TEAMS DATA PULL
                         bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
@@ -831,14 +850,15 @@ elif option == 'Player Props':
 
                         #UPDATE BETS RESULTS FROM API PULL
                         with button_col3:
-                                #BUTTON 3
-                                st.button('Update DB Bets', on_click=players_api_pull_button) 
-                                
-                                if st.session_state.players_api_pull_button_count > 0:  
-                                        st.session_state.players_db_pull_button_count = 0    
-                                        
+                                #BUTTON #3 - UPDATE BETS FROM API PULL
+                                st.button('Update DB Bets', on_click=update_api_db_bets_button) 
+
+                                #SESSION STATE
+                                if st.session_state.update_api_db_bets_button_count > 0:
                                         update_bets_results(api_df=box_scores, engine=engine)
                                         update_bets_results(api_df=players_stats, engine=engine)
+
+                                        st.success('Bets Updated')
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -846,7 +866,7 @@ elif option == 'Player Props':
 
                 elif st.session_state.players_db_pull_button_count > 0:
                         st.session_state.players_api_pull_button_count = 0
-                        st.write('Database Data Pulled')
+                        st.success('Database Data Pulled')
 
                         #TABLE PULL FUNCTION
                         table_names = [#TEAMS TABLE NAMES
