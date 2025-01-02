@@ -70,7 +70,7 @@ if option == 'Dashboard':
                 st.dataframe(model_tracker)
         
         #AVERAGE STATISTICS
-        with st.expander('Statistics'):
+        with st.expander('Basic Statistics'):
                 
                 ######################################################################################################
                 #WIN/LOSS RATIO
@@ -118,7 +118,7 @@ if option == 'Dashboard':
                 st.markdown(f'**Average Edge:** {round(average_edge, 4)}')
 
         #GROUP-TYPE STATISTICS
-        with st.expander('Group-Type Statistics'):
+        with st.expander('Advanced Statistics'):
                 
                 ######################################################################################################
                 #WIN $ BY PROP TYPE
