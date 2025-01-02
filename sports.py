@@ -204,39 +204,22 @@ if option == 'Teams Model':
                         append_db_table_rows(new_df=box_scores, 
                                              table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
                                              engine=engine)
-                        
-                        replace_db_table(new_df=avg_away_def, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}', 
-                                         engine=engine)
-                        
-                        replace_db_table(new_df=avg_home_def, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}', 
-                                         engine=engine)
-                        
-                        replace_db_table(new_df=avg_away_off, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}', 
-                                         engine=engine)
-                        
-                        replace_db_table(new_df=avg_home_off, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}', 
-                                         engine=engine)
-                        
-                        replace_db_table(new_df=df_home_def, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}', 
-                                         engine=engine)
-                        
-                        replace_db_table(new_df=df_home_off, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}', 
-                                         engine=engine)  
-                        
-                        replace_db_table(new_df=df_away_def, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}', 
-                                         engine=engine)
-                        
-                        replace_db_table(new_df=df_away_off, 
-                                         table_name=f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}', 
-                                         engine=engine)                
 
+
+                        #REPLACE DATABASE TABLES FROM API PULL
+                        replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
+                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off, 
+                                                }
+                        
+                        replace_multiple_db_tables(table_dict=replacement_db_tables, 
+                                                   engine=engine)
+                        
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
                 ######################################################################################################                
@@ -834,6 +817,42 @@ elif option == 'Player Props':
                         players_stats = bb_players_results['players_stats']
                         players_roster = bb_players_results['players_roster']
                         players_list = bb_players_results['players_list']
+
+                        #APPEND ROWS FROM API PULL TO DATABASE
+                        append_db_table_rows(new_df=teams_df, 
+                                             table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
+                                             engine=engine)
+                        
+                        append_db_table_rows(new_df=gamelog, 
+                                             table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                             engine=engine)
+                        
+                        append_db_table_rows(new_df=box_scores, 
+                                             table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                             engine=engine)
+
+                        append_db_table_rows(new_df=players_stats, 
+                                             table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
+                                             engine=engine)
+
+                        #REPLACE DATABASE TABLES FROM API PULL
+                        replacement_db_tables = {#TEAM STATISTICS
+                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
+                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
+                                                 f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off,
+
+                                                #PLAYER STATISTICS
+                                                f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': players_roster,
+                                                f'{league_selection_dict[nba_ncaab]}_injuries_{season}': injury_report,
+                                                }
+                        
+                        replace_multiple_db_tables(table_dict=replacement_db_tables, 
+                                                   engine=engine)
                         
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
