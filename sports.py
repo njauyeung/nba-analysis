@@ -78,9 +78,22 @@ if option == 'Dashboard':
                 win_loss_ratio = round((win_count / (win_count + loss_count)), 2) * 100
                 win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
+                #WIN/LOSS RATIO
                 st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span> %', unsafe_allow_html=True)
                 st.markdown(f'**Wins:** {win_count}')
                 st.markdown(f'**Losses:** {loss_count}')
+
+                #WIN/LOSS PIE CHART
+                win_loss_df = {'Outcome': ['Win', 'Loss'],
+                               'Count': [win_count, loss_count]
+                               }
+                
+                win_loss_fig = pie_chart_visualization(df=win_loss_df,
+                                                       win_column='Win',
+                                                       loss_column='Loss',
+                                                       chart_title='Win/Loss Ratio')
+
+                st.write(win_loss_fig)
 
                 st.divider()
 
@@ -93,6 +106,7 @@ if option == 'Dashboard':
                 net_returns = round((model_tracker['Net_Return'].sum()), 2)
                 net_returns_colour = 'green' if net_returns >= 0 else 'red'
 
+                #TOTAL RETURNS
                 st.markdown(f'**Net Returns:** <span style="color:{net_returns_colour};">{net_returns}</span>', unsafe_allow_html=True)
                 st.markdown(f'**Total Wagers:** {round(total_wagers, 2)}')
                 st.markdown(f'**Total Returns:** {round(total_returns, 2)}')
@@ -107,6 +121,7 @@ if option == 'Dashboard':
                 average_return = model_tracker['Bet_Return'].mean()
                 average_edge = model_tracker['Calculated_Edge'].mean()
 
+                #AVERAGES
                 st.markdown(f'**Average Wager:** {round(average_wager, 4)}')
                 st.markdown(f'**Average Return:** {round(average_return, 4)}')
                 st.markdown(f'**Average Edge:** {round(average_edge, 4)}')
@@ -118,11 +133,13 @@ if option == 'Dashboard':
                 #WIN $ BY PROP TYPE
                 ######################################################################################################
 
+                #PIVOT TABLE
                 prop_type_sum_pt = pd.pivot_table(data=model_tracker,
                                                   index=['Prop_Type'],
                                                   values=['Bet_Wager', 'Bet_Return', 'Net_Return'],
                                                   aggfunc='sum').reset_index()
 
+                #VISUALIZATION FIG
                 prop_type_sum_fig = bar_chart_visualization(df=prop_type_sum_pt,
                                                             y_column='Prop_Type',
                                                             x_column='Net_Return',
@@ -131,8 +148,8 @@ if option == 'Dashboard':
                                                             x_column_name='Net Return')
                 
                 st.markdown('**Prop Type - Win $**')
+                st.write(prop_type_sum_fig)                
                 st.dataframe(prop_type_sum_pt)
-                st.write(prop_type_sum_fig)
 
                 st.divider()
                 
@@ -140,11 +157,12 @@ if option == 'Dashboard':
                 #WIN % BY PROP TYPE
                 ######################################################################################################
 
+                #PIVOT TABLE - WINS
                 prop_type_win_count_pt = pd.pivot_table(data=model_tracker,
                                                         index=['Prop_Type'],
                                                         values=['Result'],
                                                         aggfunc=lambda x: (x == 'WON').sum()).reset_index()
-
+                #PIVOT TABLE - LOSSES
                 prop_type_loss_count_pt = pd.pivot_table(data=model_tracker,
                                                          index=['Prop_Type'],
                                                          values=['Result'],
@@ -153,16 +171,19 @@ if option == 'Dashboard':
                 #RENAME COLUMNS
                 prop_type_win_count_pt.columns = ['Prop_Type', 'Win_Count']
                 prop_type_loss_count_pt.columns = ['Prop_Type', 'Loss_Count']
-                
+
+                #PIVOT TABLE - MERGED
                 prop_type_count_pt = pd.merge(prop_type_win_count_pt, prop_type_loss_count_pt, on='Prop_Type', how='outer')
-                
+
+                #VISUALIZATION FIG
                 prop_type_win_loss_fig = pie_chart_visualization(df=prop_type_count_pt,
-                                                                 column_name='Result',
+                                                                 win_column='Win_Count',
+                                                                 loss_column='Loss_Count',
                                                                  chart_title='Prop Type Win/Loss Ratio')
 
                 st.markdown('**Prop Type - Win %**')
+                st.write(prop_type_win_loss_fig)                
                 st.dataframe(prop_type_count_pt)
-                st.write(prop_type_win_loss_fig)
 
                 st.divider()
 
@@ -170,11 +191,13 @@ if option == 'Dashboard':
                 #CALCULATED EDGE BY PROP TYPE
                 ######################################################################################################
 
+                #PIVOT TABLE
                 prop_type_avg_edge_pt = pd.pivot_table(data=model_tracker,
                                                        index=['Prop_Type'],
                                                        values=['Calculated_Edge'],
                                                        aggfunc='mean').reset_index()
 
+                #VISUALIZATION FIG
                 prop_type_avg_edge_fig = bar_chart_visualization(df=prop_type_avg_edge_pt,
                                                                  y_column='Prop_Type',
                                                                  x_column='Calculated_Edge',
@@ -182,9 +205,9 @@ if option == 'Dashboard':
                                                                  y_column_name='Prop Type',
                                                                  x_column_name='Calculated Edge')
                 
-                st.write('**Prop Type - Average Calculated Edge**')
-                st.dataframe(prop_type_avg_edge_pt)      
+                st.write('**Prop Type - Average Calculated Edge**')     
                 st.write(prop_type_avg_edge_fig)
+                st.dataframe(prop_type_avg_edge_pt)                 
                 
                 st.divider()
                 
@@ -192,11 +215,13 @@ if option == 'Dashboard':
                 #WIN $ BY OVER/UNDER
                 ######################################################################################################
 
+                #PIVOT TABLE
                 over_under_sum_pt = pd.pivot_table(data=model_tracker,
                                                    index=['Over_Under'],
                                                    values=['Bet_Wager', 'Bet_Return', 'Net_Return'],
                                                    aggfunc='sum').reset_index()
 
+                #VISUALIZATION FIG
                 over_under_sum_fig = bar_chart_visualization(df=over_under_sum_pt,
                                                              y_column='Prop_Type',
                                                              x_column='Net_Return',
@@ -205,8 +230,8 @@ if option == 'Dashboard':
                                                              x_column_name='Over/Under')
                 
                 st.markdown('**Over-Under - Win $**')
-                st.dataframe(over_under_sum_pt)
                 st.write(over_under_sum_fig)
+                st.dataframe(over_under_sum_pt)
 
                 st.divider()
                 
@@ -214,11 +239,13 @@ if option == 'Dashboard':
                 #WIN % BY OVER/UNDER
                 ######################################################################################################
 
+                #PIVOT TABLE - WINS
                 over_under_win_count_pt = pd.pivot_table(data=model_tracker,
                                                          index=['Over_Under'],
                                                          values=['Result'],
                                                          aggfunc=lambda x: (x == 'WON').sum()).reset_index()
-
+                
+                #PIVOT TABLE - LOSS
                 over_under_loss_count_pt = pd.pivot_table(data=model_tracker,
                                                           index=['Over_Under'],
                                                           values=['Result'],
@@ -226,17 +253,20 @@ if option == 'Dashboard':
 
                 #RENAME COLUMNS
                 over_under_win_count_pt.columns = ['Over_Under', 'Win_Count']
-                over_under_loss_count_pt.columns = ['Over_Under', 'Win_Count']
+                over_under_loss_count_pt.columns = ['Over_Under', 'Loss_Count']
 
+                #PIVOT TABLE - MERGED
                 over_under_count_pt = pd.merge(over_under_win_count_pt, over_under_loss_count_pt, on='Over_Under', how='outer')
 
+                #VISUALIZATION FIG
                 over_under_win_loss_fig = pie_chart_visualization(df=over_under_count_pt,
-                                                                  column_name='Result',
-                                                                  chart_title='Prop Type Win/Loss Ratio')
-
+                                                                  win_column='Win_Count',
+                                                                  loss_column='Loss_Count',
+                                                                  chart_title='Over-Under Win/Loss Ratio')
+                                    
                 st.markdown('**Over-Under - Win %**')
-                st.dataframe(over_under_count_pt)
                 st.write(over_under_win_loss_fig)
+                st.dataframe(over_under_count_pt)
         
 ######################################################################################################################
 ######################################################################################################################
