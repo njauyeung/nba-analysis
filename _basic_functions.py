@@ -52,6 +52,22 @@ def append_db_table_rows(new_df: pd.DataFrame,
 
 ######################################################################################################
 
+#DATABASE FUNCTION - SET ID COLUMN
+def set_id_column_table(table_name: str,
+                        column_name: str,
+                        new_id_value: str,
+                        engine: Engine
+                       ):
+
+        #QUERY
+        query = text(f'UPDATE {table_name} SET {column_name} = :new_id_value;')
+
+        #ESTABLISH AND CLOSE CONNECTION
+        with engine.connect() as connection:
+                connection.execute(query, {'new_id_value': new_id_value})
+
+######################################################################################################
+
 #BAR CHART VISUALIZATION
 def bar_chart_visualization(df: pd.DataFrame,
                             x_column: str,
