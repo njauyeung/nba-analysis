@@ -137,8 +137,6 @@ def replace_db_table(new_df: pd.DataFrame,
 
 ######################################################################################################
 
-data_dict = {'database_table_1': {'dataframe_table_1': 'key_column_1'}}
-
 #REPLACE MULTIPLE EXISTING DATABASE TABLES
 def replace_multiple_db_tables(table_dict: dict,
                                engine: Engine):
