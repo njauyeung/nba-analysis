@@ -47,7 +47,7 @@ with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Teams Model', 'Player Props', 'Dashboard'],
         icons = ['boxes', 'person', 'database-fill-gear'],
-        default_index=0)
+        default_index=2)
         
 ######################################################################################################################
 ######################################################################################################################
