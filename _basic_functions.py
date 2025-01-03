@@ -22,8 +22,7 @@ import zipfile
 #DATABASE FUNCTION - SET ID COLUMN
 def set_id_column_table(table_name: str,
                         column_name: str,
-                        engine: Engine
-                       ):
+                        engine: Engine):
 
         try:
                 #QUERY
@@ -48,8 +47,7 @@ def set_id_column_table(table_name: str,
 def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
                          engine: Engine,
-                         column_name: str,
-                        ):
+                         column_name: str):
                                  
         try:
                 #CHECK IF TABLE EXISTS
@@ -59,15 +57,15 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         db_df = pd.read_sql_table(table_name, con=engine)
 
                         #CHECK IF THE ID COLUMN IS ALREADY SET IN THE DATABASE
-                        if id_column_name in db_df.columns:
+                        pk_columns = [col["name"] for col in inspector.get_pk_constraint(table_name)["constrained_columns"]]
+                        if column_name not in pk_columns:
+                                #SET ID COLUMN AS THE PRIMARY KEY IF NOT ALREADY SET
                                 if db_df[id_column_name].isnull().any()
 
                                 #SET THE ID COLuMN IF ANY NULL VALUES EXIST
                                 set_id_column_table(table_name=table_name,
-                                                    column_name=id_column_name,
-                                                    new_id_value=default_id_value,
-                                                    engine=engine
-                                                   )
+                                                    column_name=column_name,
+                                                    engine=engine)
                   
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
                         new_rows_df = new_df[~new_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
@@ -86,9 +84,7 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         #SET THE ID COLUMN
                         set_id_column_table(table_name=table_name,
                                             column_name=id_column_name,
-                                            new_id_value=default_id_value,
-                                            engine=engine
-                                           )
+                                            engine=engine)
                         
                         return True, len(new_df), new_df
                   
@@ -122,25 +118,20 @@ def execute_query(query: str,
 def replace_db_table(new_df: pd.DataFrame,
                      table_name: str,
                      engine: Engine,
-                     id_column_name: str,
-                     default_id_value: str
-                    ):
+                     column_name: str):
 
         try:
                 #REPLACE WITH NEW DATAFRAME
                 new_df.to_sql(name=table_name, con=engine, if_exists='replace', index=False)
 
                 #SET ID COLUMN QUERY
-                set_id_query = text(f'UPDATE {table_name} SET {id_column_name} =:new_id_value')
-                
-                #PERFORM THE DROP WITH THE ENGINE
-                with engine.connect() as connection:                
-                        connection.execute(set_id_query, {'new_id_value': default_id_value})
+                set_id_column_table(table_name=table_name,
+                                    column_name=column_name,
+                                    engine=engine)
 
                 return True
                 
         except Exception as e:
-                
                 st.error(f'Error Executing Query: {e}')
                 return False
         
