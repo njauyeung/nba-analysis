@@ -77,8 +77,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         fatigue_impact = fatigue_effects[stat]
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df[stat] * (1 - fatigue_impact)) / \
                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
-                        injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
+                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
                 else:
                         selected_player_stats_df[f'{stat}/Min'] = selected_player_stats_df[stat] / selected_player_stats_df['MP']                 
                 
@@ -89,13 +90,15 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                          selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
                                                          selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
                                                          (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
-                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                          injury_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                          injury_df['TRB'] * (1 - fatigue_effects['TRB'])   
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
+                                                  injury_df['AST'] * (1 - fatigue_effects['AST']) + \
+                                                  injury_df['TRB'] * (1 - fatigue_effects['TRB'])   
+                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP']) 
                 else:        
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['AST'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']
-                        injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
 
         #POINTS/ASSISTS
         elif stat == 'PTS_AST':
@@ -103,12 +106,14 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                          selected_player_stats_df['AST'] * (1 - fatigue_effects['AST'])) / \
                                                          (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
-                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                          injury_df['AST'] * (1 - fatigue_effects['AST'])
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
+                                                  injury_df['AST'] * (1 - fatigue_effects['AST'])
+                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
                 else:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['AST']) / selected_player_stats_df['MP']
-                        injury_df[stat] = injury_df['PTS'] + injury_df['AST']
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['PTS'] + injury_df['AST']
                                     
         #ASSISTS/REBOUNDS
         elif stat == 'AST_TRB':
@@ -116,38 +121,44 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
                                                          selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
                                                          (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))     
-                        injury_df[stat] = injury_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                          injury_df['TRB'] * (1 - fatigue_effects['TRB']) 
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['AST'] * (1 - fatigue_effects['AST']) + \
+                                                  injury_df['TRB'] * (1 - fatigue_effects['TRB']) 
+                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
                 else:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']     
-                        injury_df[stat] = injury_df['AST'] + injury_df['TRB']
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['AST'] + injury_df['TRB']
                                     
         #POINTS/REBOUNDS
         elif stat == 'PTS_TRB':
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                          selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))       
-                        injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                          injury_df['TRB'] * (1 - fatigue_effects['TRB'])
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
+                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))   
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
+                                                  injury_df['TRB'] * (1 - fatigue_effects['TRB'])
+                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
                 else:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']   
-                        injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
 
         #STEALS/BLOCKS
         elif stat == 'STL_BLK':
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] * (1 - fatigue_effects['STL']) + \
                                                          selected_player_stats_df['BLK'] * (1 - fatigue_effects['BLK'])) / \
-                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))        
-                        injury_df[stat] = injury_df['STL'] * (1 - fatigue_effects['STL']) + \
-                                          injury_df['BLK'] * (1 - fatigue_effects['BLK'])  
-                        injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
+                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))  
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['STL'] * (1 - fatigue_effects['STL']) + \
+                                                  injury_df['BLK'] * (1 - fatigue_effects['BLK'])  
+                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
                 else:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] + selected_player_stats_df['BLK']) / selected_player_stats_df['MP']       
-                        injury_df[stat] = injury_df['STL'] + injury_df['BLK']      
+                        if not injury_df.empty:
+                                injury_df[stat] = injury_df['STL'] + injury_df['BLK']      
                                     
         ######################################################################################################
         #FOUL-OUT PERCENTAGE - CALCULATION
@@ -199,36 +210,50 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
         ######################################################################################################
 
-        #MEDIAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
-        injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP']
-        injury_std_min = std_min
-
-        #MEDIAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
-        injury_median_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
-        injury_median_stat_min = injury_median_stat / injury_median_min
-        injury_std_stat_min = std_stat_min
-                                    
-        #SIMULATION
-        injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
-        injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_median_stat_min, scale=injury_std_stat_min, size=num_simulations))
+        if not injury_df.empty:
+                #MEDIAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
+                injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP']
+                injury_std_min = std_min
+        
+                #MEDIAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
+                injury_median_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
+                injury_median_stat_min = injury_median_stat / injury_median_min
+                injury_std_stat_min = std_stat_min
+                                            
+                #SIMULATION
+                injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
+                injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_median_stat_min, scale=injury_std_stat_min, size=num_simulations))
                                     
         ######################################################################################################
         #WEIGHTED-AVERAGE OF MINUTES & STAT/MIN INCLUDING FOUL-OUT PERCENTAGE
         ######################################################################################################                                    
 
         #MINUTES WEIGHTING
-        minutes_weighted_simulations = (1 - foul_out_percentage) * (
-                                       (1 - last_three_weighting - injury_weighting) * minutes_simulations + 
-                                        last_three_weighting * minutes_last3_simulations +
-                                        injury_weighting * injury_minutes_simulations
-                                       )
-                                    
-        #STAT/MIN WEIGHTING - (1 - FOUL-OUT PERCENTAGE) x WEIGHTED MINUTES (REGULAR, LAST-3, INJURIES)        
-        stat_min_weighted_simulations = (1 - foul_out_percentage) * (
-                                        (1 - last_three_weighting - injury_weighting) * stat_min_simulations + 
-                                         last_three_weighting * stat_min_last3_simulations +
-                                         injury_weighting * injury_stat_min_simulations
-                                        )
+        if not injury_df.empty:
+                minutes_weighted_simulations = (1 - foul_out_percentage) * (
+                                               (1 - last_three_weighting - injury_weighting) * minutes_simulations + 
+                                                last_three_weighting * minutes_last3_simulations +
+                                                injury_weighting * injury_minutes_simulations
+                                               )
+                                            
+                #STAT/MIN WEIGHTING - (1 - FOUL-OUT PERCENTAGE) x WEIGHTED MINUTES (REGULAR, LAST-3, INJURIES)        
+                stat_min_weighted_simulations = (1 - foul_out_percentage) * (
+                                                (1 - last_three_weighting - injury_weighting) * stat_min_simulations + 
+                                                 last_three_weighting * stat_min_last3_simulations +
+                                                 injury_weighting * injury_stat_min_simulations
+                                                )
+
+        else:
+                minutes_weighted_simulations = (1 - foul_out_percentage) * (
+                                               (1 - last_three_weighting) * minutes_simulations + 
+                                                last_three_weighting * minutes_last3_simulations
+                                               )
+                                            
+                #STAT/MIN WEIGHTING - (1 - FOUL-OUT PERCENTAGE) x WEIGHTED MINUTES (REGULAR, LAST-3, INJURIES)        
+                stat_min_weighted_simulations = (1 - foul_out_percentage) * (
+                                                (1 - last_three_weighting) * stat_min_simulations + 
+                                                 last_three_weighting * stat_min_last3_simulations +
+                                                )                
         
         #CONVERT TO ARRAYS FOR ELEMENT-WISE MULTIPLICATION
         minutes_array = np.array(minutes_weighted_simulations)
