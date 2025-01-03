@@ -19,10 +19,29 @@ import zipfile
 # DATABASE FUNCTIONS
 ######################################################################################################
 
+#DATABASE FUNCTION - SET ID COLUMN
+def set_id_column_table(table_name: str,
+                        column_name: str,
+                        new_id_value: str,
+                        engine: Engine
+                       ):
+
+        #QUERY
+        query = text(f'UPDATE {table_name} SET {column_name} = :new_id_value;')
+
+        #ESTABLISH AND CLOSE CONNECTION
+        with engine.connect() as connection:
+                connection.execute(query, {'new_id_value': new_id_value})
+
+######################################################################################################
+
 #DATABASE FUNCTION - APPEND ROWS TO TABLE (ST.CACHE_DATA UNAVAILABLE)
 def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
-                         engine: Engine):
+                         engine: Engine,
+                         id_column_name: str,
+                         default_id_value: str
+                        ):
                                  
         try:
                 #CHECK IF TABLE EXISTS
@@ -31,6 +50,17 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         #TABLE EXISTS - FETCH EXISTING DATA
                         db_df = pd.read_sql_table(table_name, con=engine)
 
+                        #CHECK IF THE ID COLUMN IS ALREADY SET IN THE DATABASE
+                        if id_column_name in db_df.columns:
+                                if db_df[id_column_name].isnull().any()
+
+                                #SET THE ID COLuMN IF ANY NULL VALUES EXIST
+                                set_id_column_table(table_name=table_name,
+                                                    column_name=id_column_name,
+                                                    new_id_value=default_id_value,
+                                                    engine=engine
+                                                   )
+                  
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
                         new_rows_df = new_df[~new_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
 
@@ -44,6 +74,14 @@ def append_db_table_rows(new_df: pd.DataFrame,
                 else:
                         #TABLE DOES NOT EXIST - CREATE NEW TABLE
                         new_df.to_sql(table_name, con=engine, if_exists='fail', index=False)
+
+                        #SET THE ID COLUMN
+                        set_id_column_table(table_name=table_name,
+                                            column_name=id_column_name,
+                                            new_id_value=default_id_value,
+                                            engine=engine
+                                           )
+                        
                         return True, len(new_df), new_df
                   
         except Exception as e:
@@ -75,17 +113,29 @@ def execute_query(query: str,
 #REPLACE DATABASE TABLE
 def replace_db_table(new_df: pd.DataFrame,
                      table_name: str,
-                     engine: Engine):
-                       
-        #DROP EXISTING TABLE IF IT EXISTS
-        query = text(f'DROP TABLE IF EXISTS {table_name}')
+                     engine: Engine,
+                     id_column_name: str,
+                     default_id_value: str
+                    ):
 
-        #PERFORM THE DROP WITH THE ENGINE
-        with engine.connect() as connection:                
-                connection.execute(query)
-
+        try:
                 #REPLACE WITH NEW DATAFRAME
                 new_df.to_sql(name=table_name, con=engine, if_exists='replace', index=False)
+
+                #SET ID COLUMN QUERY
+                set_id_query = text(f'UPDATE {table_name} SET {id_column_name} =:new_id_value')
+                
+                #PERFORM THE DROP WITH THE ENGINE
+                with engine.connect() as connection:                
+                        connection.execute(set_id_query, {'new_id_value': default_id_value})
+
+                return True
+                
+        except Exception as e:
+                
+                st.error(f'Error Executing Query: {e}')
+                return False
+        
 
 ######################################################################################################
 
@@ -104,22 +154,6 @@ def select_table(table_name: str,
         df = pd.DataFrame(rows, columns=column_names)
 
         return df
-
-######################################################################################################
-
-#DATABASE FUNCTION - SET ID COLUMN
-def set_id_column_table(table_name: str,
-                        column_name: str,
-                        new_id_value: str,
-                        engine: Engine
-                       ):
-
-        #QUERY
-        query = text(f'UPDATE {table_name} SET {column_name} = :new_id_value;')
-
-        #ESTABLISH AND CLOSE CONNECTION
-        with engine.connect() as connection:
-                connection.execute(query, {'new_id_value': new_id_value})
 
 ######################################################################################################
 
