@@ -21,14 +21,14 @@ import zipfile
 
 #DATABASE FUNCTION - SET ID COLUMN
 def set_id_column_table(table_name: str,
-                        column_name: str,
+                        key_column_name: str,
                         engine: Engine):
 
         try:
                 #QUERY
                 alter_query = text(f"""
                                     ALTER TABLE {table_name}
-                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ({column_name});
+                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ({key_column_name});
                                     """)
         
                 #ESTABLISH AND CLOSE CONNECTION
@@ -47,7 +47,7 @@ def set_id_column_table(table_name: str,
 def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
                          engine: Engine,
-                         column_name: str):
+                         key_column_name: str):
                                  
         try:
                 #CHECK IF TABLE EXISTS
@@ -58,13 +58,13 @@ def append_db_table_rows(new_df: pd.DataFrame,
 
                         #CHECK IF THE ID COLUMN IS ALREADY SET IN THE DATABASE
                         pk_columns = [col["name"] for col in inspector.get_pk_constraint(table_name)["constrained_columns"]]
-                        if column_name not in pk_columns:
+                        if key_column_name not in pk_columns:
                                 #SET ID COLUMN AS THE PRIMARY KEY IF NOT ALREADY SET
-                                if db_df[id_column_name].isnull().any()
+                                if db_df[key_column_name].isnull().any()
 
                                 #SET THE ID COLuMN IF ANY NULL VALUES EXIST
                                 set_id_column_table(table_name=table_name,
-                                                    column_name=column_name,
+                                                    key_column_name=key_column_name,
                                                     engine=engine)
                   
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
@@ -83,7 +83,7 @@ def append_db_table_rows(new_df: pd.DataFrame,
 
                         #SET THE ID COLUMN
                         set_id_column_table(table_name=table_name,
-                                            column_name=id_column_name,
+                                            key_column_name=key_column_name,
                                             engine=engine)
                         
                         return True, len(new_df), new_df
@@ -118,7 +118,7 @@ def execute_query(query: str,
 def replace_db_table(new_df: pd.DataFrame,
                      table_name: str,
                      engine: Engine,
-                     column_name: str):
+                     key_column_name: str):
 
         try:
                 #REPLACE WITH NEW DATAFRAME
@@ -126,7 +126,7 @@ def replace_db_table(new_df: pd.DataFrame,
 
                 #SET ID COLUMN QUERY
                 set_id_column_table(table_name=table_name,
-                                    column_name=column_name,
+                                    key_column_name=key_column_name,
                                     engine=engine)
 
                 return True
@@ -134,7 +134,32 @@ def replace_db_table(new_df: pd.DataFrame,
         except Exception as e:
                 st.error(f'Error Executing Query: {e}')
                 return False
-        
+
+######################################################################################################
+
+data_dict = {'database_table_1': {'dataframe_table_1': 'key_column_1'}}
+
+#REPLACE MULTIPLE EXISTING DATABASE TABLES
+def replace_multiple_db_tables(table_dict: dict,
+                               engine: Engine):
+
+        results = {}
+
+        for db_table, inner_dict in table_dict.items():
+                try:
+                        #EXTRACT DATAFRAME AND KEY COLUMN NAME
+                        for dataframe_name, key_column in inner_dict.items():
+                                new_df = globals().get(dataframe_name)
+
+                        replace_db_table(new_df=df, 
+                                         table_name=table_name, 
+                                         key_column_name=key_column,
+                                         engine=engine)
+                        
+                except Exception as e:
+                        results[db_table] = False
+                        
+        return results
 
 ######################################################################################################
 
@@ -975,15 +1000,6 @@ def replace_names(df, column_name, replace_dict):
 def replace_col_names(df, replace_dict):
         df.rename(columns=replace_dict, inplace=True)
         return df
-
-######################################################################################################
-
-#REPLACE MULTIPLE EXISTING DATABASE TABLES
-def replace_multiple_db_tables(table_dict: dict,
-                               engine: Engine):
-                                 
-        for table_name, df in table_dict.items():
-                replace_db_table(df, table_name, engine)
           
 ######################################################################################################
 
