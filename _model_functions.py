@@ -230,29 +230,29 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #MINUTES WEIGHTING
         if not injury_df.empty:
-                minutes_weighted_simulations = (1 - foul_out_percentage) * ( \
-                                               (1 - last_three_weighting - injury_weighting) * minutes_simulations + \
-                                                last_three_weighting * minutes_last3_simulations + \
-                                                injury_weighting * injury_minutes_simulations \
+                minutes_weighted_simulations = (1 - foul_out_percentage) * ( 
+                                               (1 - last_three_weighting - injury_weighting) * minutes_simulations + 
+                                                last_three_weighting * minutes_last3_simulations + 
+                                                injury_weighting * injury_minutes_simulations 
                                                )
                                             
                 #STAT/MIN WEIGHTING - (1 - FOUL-OUT PERCENTAGE) x WEIGHTED MINUTES (REGULAR, LAST-3, INJURIES)        
-                stat_min_weighted_simulations = (1 - foul_out_percentage) * ( \
-                                                (1 - last_three_weighting - injury_weighting) * stat_min_simulations + \
-                                                 last_three_weighting * stat_min_last3_simulations + \
-                                                 injury_weighting * injury_stat_min_simulations \
+                stat_min_weighted_simulations = (1 - foul_out_percentage) * ( 
+                                                (1 - last_three_weighting - injury_weighting) * stat_min_simulations + 
+                                                 last_three_weighting * stat_min_last3_simulations + 
+                                                 injury_weighting * injury_stat_min_simulations 
                                                 )
 
         else:
-                minutes_weighted_simulations = (1 - foul_out_percentage) * ( \
-                                               (1 - last_three_weighting) * minutes_simulations + \
-                                                last_three_weighting * minutes_last3_simulations \
+                minutes_weighted_simulations = (1 - foul_out_percentage) * ( 
+                                               (1 - last_three_weighting) * minutes_simulations + 
+                                                last_three_weighting * minutes_last3_simulations 
                                                )
                                             
                 #STAT/MIN WEIGHTING - (1 - FOUL-OUT PERCENTAGE) x WEIGHTED MINUTES (REGULAR, LAST-3, INJURIES)        
-                stat_min_weighted_simulations = (1 - foul_out_percentage) * ( \
-                                                (1 - last_three_weighting) * stat_min_simulations + \
-                                                 last_three_weighting * stat_min_last3_simulations + \
+                stat_min_weighted_simulations = (1 - foul_out_percentage) * ( 
+                                                (1 - last_three_weighting) * stat_min_simulations + 
+                                                 last_three_weighting * stat_min_last3_simulations
                                                 )                
         
         #CONVERT TO ARRAYS FOR ELEMENT-WISE MULTIPLICATION
