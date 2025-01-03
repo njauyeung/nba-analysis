@@ -25,14 +25,22 @@ def set_id_column_table(table_name: str,
                         engine: Engine
                        ):
 
-        #QUERY
-        query = text(f'''ALTER TABLE {table_name}
-                         ADD CONSTRAINT {table_name}_pk PRIMARY KEY ({column_name});)
-                         ''')
+        try:
+                #QUERY
+                alter_query = text(f"""
+                                    ALTER TABLE {table_name}
+                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ({column_name});
+                                    """)
+        
+                #ESTABLISH AND CLOSE CONNECTION
+                with engine.connect() as connection:
+                        connection.execute(query, {'new_id_value': new_id_value})
 
-        #ESTABLISH AND CLOSE CONNECTION
-        with engine.connect() as connection:
-                connection.execute(query, {'new_id_value': new_id_value})
+                return True
+
+        except Exception as e:
+                st.warning(f'Error Executing Query: {e}')
+                return False
 
 ######################################################################################################
 
@@ -40,8 +48,7 @@ def set_id_column_table(table_name: str,
 def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
                          engine: Engine,
-                         id_column_name: str,
-                         default_id_value: str
+                         column_name: str,
                         ):
                                  
         try:
