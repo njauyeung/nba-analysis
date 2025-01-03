@@ -1003,7 +1003,10 @@ elif option == 'Player Props':
                         if league_selection == 'NBA':
                                 #INJURIES DATA
                                 injury_report = get_injury_data()
-                                injury_report = replace_col_names(df=injury_roster, replace_dict=player_names_replacement_dict)
+                                
+                                injury_report = replace_names(df=injury_roster, 
+                                                              column_name='Player', 
+                                                              replace_dict=player_names_replacement_dict):
 
                         else:
                                 #INJURIES DATA
