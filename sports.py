@@ -168,17 +168,16 @@ if option == 'Teams Model':
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
                                                      key_column_name='Game_ID',
                                                      engine=engine)
-        
-        
+                                
                                 #REPLACE DATABASE TABLES FROM API PULL
-                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off, 
+                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {avg_away_def: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {avg_home_def: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {avg_away_off: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {avg_home_off: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {df_home_def: 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {df_away_def: 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {df_home_off: 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {df_away_off: 'Game_ID'}, 
                                                         }
                                 
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
@@ -844,19 +843,19 @@ elif option == 'Player Props':
         
                                 #REPLACE DATABASE TABLES FROM API PULL
                                 replacement_db_tables = {#TEAM STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': avg_away_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': avg_home_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': avg_away_off,
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': avg_home_off,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': df_home_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': df_away_def,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': df_home_off,
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': df_away_off,
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {avg_away_def: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {avg_home_def: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {avg_away_off: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {avg_home_off: 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {df_home_def: 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {df_away_def: 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {df_home_off: 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {df_away_off: 'Game_ID'}, 
         
-                                                        #PLAYER STATISTICS
-                                                        f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': players_roster,
-                                                        f'{league_selection_dict[nba_ncaab]}_injuries_{season}': injury_report,
-                                                        }
+                                                         #PLAYER STATISTICS
+                                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {players_roster: 'Player_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {injury_report: 'Player'},
+                                                         }
                                 
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
                                                            engine=engine)
