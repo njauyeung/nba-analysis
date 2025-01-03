@@ -156,14 +156,17 @@ if option == 'Teams Model':
                                 
                                 append_db_table_rows(new_df=teams_df, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
+                                                     key_column_name='Team_ID',                                                     
                                                      engine=engine)
                                 
                                 append_db_table_rows(new_df=gamelog, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                                     key_column_name='Game_ID',                                                     
                                                      engine=engine)
                                 
                                 append_db_table_rows(new_df=box_scores, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                                     key_column_name='Game_ID',
                                                      engine=engine)
         
         
@@ -501,6 +504,7 @@ if option == 'Teams Model':
 
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
+                                                     key_column_name='ID',
                                                      engine=engine)
 
                                 st.write(f'Added {away_team} Moneyline') 
@@ -546,6 +550,7 @@ if option == 'Teams Model':
                                 
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
+                                                     key_column_name='ID',
                                                      engine=engine)
                                 
                                 st.write(f'Added {home_team} Moneyline') 
@@ -591,6 +596,7 @@ if option == 'Teams Model':
                                 
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
+                                                     key_column_name='ID',
                                                      engine=engine)
                                 
                                 st.write(f'Added {fav_team} Spread') 
@@ -636,6 +642,7 @@ if option == 'Teams Model':
 
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
+                                                     key_column_name='ID',
                                                      engine=engine)
                                 
                                 st.write(f'Added {ud_team} Spread') 
@@ -816,19 +823,23 @@ elif option == 'Player Props':
                         try:
                                 #APPEND ROWS FROM API PULL TO DATABASE
                                 append_db_table_rows(new_df=teams_df, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
+                                                     key_column_name='Team_ID',
                                                      engine=engine)
                                 
                                 append_db_table_rows(new_df=gamelog, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                                     key_column_name='Game_ID',
                                                      engine=engine)
                                 
                                 append_db_table_rows(new_df=box_scores, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                                     key_column_name='Game_ID',
                                                      engine=engine)
         
                                 append_db_table_rows(new_df=players_stats, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
+                                                     key_column_name='Game_ID',
                                                      engine=engine)
         
                                 #REPLACE DATABASE TABLES FROM API PULL
@@ -1294,6 +1305,7 @@ elif option == 'Player Props':
 
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
+                                                     key_column_name='ID',
                                                      engine=engine)
                                 
                                 st.write(f'Added {selected_player} Over {selected_props} {player_prop}')  
@@ -1339,6 +1351,7 @@ elif option == 'Player Props':
 
                                 append_db_table_rows(new_df=bet_df,
                                                      table_name='model_tracker',
+                                                     key_column_name='ID',
                                                      engine=engine)
                                 
                                 st.write(f'Added {selected_player} Under {selected_props} {player_prop}') 
