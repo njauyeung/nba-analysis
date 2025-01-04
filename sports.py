@@ -855,8 +855,8 @@ elif option == 'Player Props':
                                                          f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe_name': df_away_off, 'key_column': 'Game_ID'}, 
         
                                                          #PLAYER STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {players_roster: 'Player_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {injury_report: 'Player'},
+                                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe_name': players_roster, 'key_column': 'Player_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe_name': injury_report, 'key_column': 'Player'},
                                                          }
                                 
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
