@@ -60,12 +60,12 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         pk_columns = [col["name"] for col in inspector.get_pk_constraint(table_name)["constrained_columns"]]
                         if key_column_name not in pk_columns:
                                 #SET ID COLUMN AS THE PRIMARY KEY IF NOT ALREADY SET
-                                if db_df[key_column_name].isnull().any()
+                                if db_df[key_column_name].isnull().any():
 
-                                #SET THE ID COLuMN IF ANY NULL VALUES EXIST
-                                set_id_column_table(table_name=table_name,
-                                                    key_column_name=key_column_name,
-                                                    engine=engine)
+                                        #SET THE ID COLuMN IF ANY NULL VALUES EXIST
+                                        set_id_column_table(table_name=table_name,
+                                                            key_column_name=key_column_name,
+                                                            engine=engine)
                   
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
                         new_rows_df = new_df[~new_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
