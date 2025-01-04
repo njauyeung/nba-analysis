@@ -663,7 +663,7 @@ def get_db_table(table_names: list,
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
 @st.cache_data
-def get_injury_data():
+def get_injury_data(player_roster: pd.DataFrame):
         #BASKETBALL REFERENCE WEB SCRAPING URL
         injury_url = 'https://www.basketball-reference.com/friv/injuries.fcgi'
 
@@ -689,10 +689,11 @@ def get_injury_data():
         #CONVERT TO A DATAFRAME
         injury_df = pd.DataFrame(injury_data)
 
-        #CONVERT THE DATE COLUMN TO DATETIME FORMAT
-        injury_df['Date'] = pd.to_datetime(injury_df['Date'], format='%a, %b %d, %Y')
+        #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
+        injury_df = injury_df.merger(player_roster[['Player', 'Player_ID']], on='Player', how='left')
 
-        #FORMAT THE DATE COLUMN TO DD/MM/YY
+        #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
+        injury_df['Date'] = pd.to_datetime(injury_df['Date'], format='%a, %b %d, %Y')
         injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')                
         
         return injury_df
