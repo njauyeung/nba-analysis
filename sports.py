@@ -171,14 +171,14 @@ if option == 'Teams Model':
                                                      engine=engine)
                                 
                                 #REPLACE DATABASE TABLES FROM API PULL
-                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe_name': avg_away_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe_name': avg_home_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe_name': avg_away_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe_name': avg_home_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe_name': df_home_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe_name': df_away_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe_name': df_home_off, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe_name': df_away_off, 'key_column': 'Game_ID'}, 
+                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
                                                         }
                                 
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
@@ -845,18 +845,18 @@ elif option == 'Player Props':
         
                                 #REPLACE DATABASE TABLES FROM API PULL
                                 replacement_db_tables = {#TEAM STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe_name': avg_away_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe_name': avg_home_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe_name': avg_away_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe_name': avg_home_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe_name': df_home_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe_name': df_away_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe_name': df_home_off, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe_name': df_away_off, 'key_column': 'Game_ID'}, 
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
         
                                                          #PLAYER STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe_name': players_roster, 'key_column': 'Player_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe_name': injury_report, 'key_column': 'Player'},
+                                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe': players_roster, 'key_column': 'Player_ID'},
+                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe': injury_report, 'key_column': 'Player'},
                                                          }
                                 
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
