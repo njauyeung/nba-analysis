@@ -151,9 +151,7 @@ def replace_multiple_db_tables(table_dict: dict,
                         key_column_name = table_info['key_column']
 
                         st.write(f'Processing table_name: {table_name}')
-                        st.write(f'Processing table_info: {table_info}')
-                        new_df = pd.DataFrame(new_df)
-                        st.dataframe(f'{new_df}')
+                        st.dataframe(new_df)
 
                         #REPLACE THE DATABASE TABLE
                         replace_db_table(new_df=new_df, 
