@@ -140,7 +140,6 @@ def replace_db_table(new_df: pd.DataFrame,
 
 #REPLACE MULTIPLE EXISTING DATABASE TABLES
 def replace_multiple_db_tables(table_dict: dict,
-                               dataframes: dict,
                                engine: Engine):
 
         results = {}
@@ -148,11 +147,8 @@ def replace_multiple_db_tables(table_dict: dict,
         for table_name, table_info in table_dict.items():
                 try:
                         #EXTRACT DATAFRAME AND KEY COLUMN NAME
-                        dataframe_name = table_info['dataframe_name']
+                        new_df = table_info['dataframe_name']
                         key_column_name = table_info['key_column']
-
-                        #FETCH DATAFRAME FROM THE DICTIONARY
-                        new_df = dataframes[dataframe_name]
 
                         #REPLACE THE DATABASE TABLE
                         replace_db_table(new_df=df, 
