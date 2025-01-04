@@ -20,30 +20,6 @@ import zipfile
 # DATABASE FUNCTIONS
 ######################################################################################################
 
-#DATABASE FUNCTION - SET ID COLUMN
-def set_id_column_table(table_name: str,
-                        key_column_name: str,
-                        engine: Engine):
-
-        try:
-                #QUERY
-                alter_query = text(f'''
-                                    ALTER TABLE {table_name}
-                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ("{key_column_name}");
-                                    ''')
-
-                #ESTABLISH AND CLOSE CONNECTION
-                with engine.connect() as connection:
-                        connection.execute(alter_query)
-
-                return True
-
-        except Exception as e:
-                st.warning(f'Error Executing Query - set_id_column_table: {e}')
-                return False
-
-######################################################################################################
-
 #DATABASE FUNCTION - APPEND ROWS TO TABLE (ST.CACHE_DATA UNAVAILABLE)
 def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
@@ -183,6 +159,30 @@ def select_table(table_name: str,
         df = pd.DataFrame(rows, columns=column_names)
 
         return df
+
+######################################################################################################
+
+#DATABASE FUNCTION - SET ID COLUMN
+def set_id_column_table(table_name: str,
+                        key_column_name: str,
+                        engine: Engine):
+
+        try:
+                #QUERY
+                alter_query = text(f'''
+                                    ALTER TABLE {table_name}
+                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ("{key_column_name}");
+                                    ''')
+
+                #ESTABLISH AND CLOSE CONNECTION
+                with engine.connect() as connection:
+                        connection.execute(alter_query)
+
+                return True
+
+        except Exception as e:
+                st.warning(f'Error Executing Query - set_id_column_table: {e}')
+                return False
 
 ######################################################################################################
 
