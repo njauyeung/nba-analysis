@@ -45,16 +45,8 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
                         new_rows_df = new_df[~new_df[key_column_name].isin(db_df[key_column_name])]
 
-                        st.write(f'Apending Table {table_name} w/ Key Column ID: {key_column_name}')
-                        st.write('DB Dataframe')
-                        st.dataframe(db_df)
-
-                        st.write('New API Dataframe')
-                        st.dataframe(new_df)
-
-                        st.write('Appended Rows')
+                        st.write(f'Apending Table Rows {table_name} w/ Key Column ID: {key_column_name}')
                         st.dataframe(new_rows_df)
-
                         st.divider()
 
                         #APPEND NEW ROWS TO THE TABLE
