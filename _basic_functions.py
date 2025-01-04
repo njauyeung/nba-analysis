@@ -32,8 +32,6 @@ def set_id_column_table(table_name: str,
                                     ADD CONSTRAINT {table_name}_pk PRIMARY KEY ("{key_column_name}");
                                     ''')
 
-                st.write(f'Executing set_id_column_table Query for table {table_name} with {key_column_name} as key. Query is {alter_query}')
-                
                 #ESTABLISH AND CLOSE CONNECTION
                 with engine.connect() as connection:
                         connection.execute(alter_query)
@@ -72,6 +70,8 @@ def append_db_table_rows(new_df: pd.DataFrame,
                   
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
                         new_rows_df = new_df[~new_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
+
+                        st.dataframe(new_rows_df)
 
                         #APPEND NEW ROWS TO THE TABLE
                         if not new_rows_df.empty:
