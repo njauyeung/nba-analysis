@@ -184,7 +184,8 @@ if option == 'Teams Model':
                                                            engine=engine)
 
                         except Exception as e:
-                                st.error(f'Error Updating Database: {e}')
+                                error_message = traceback.format_exc()
+                                st.error(f'Error Updating Database: {e} - {error_message}')
 
                         #UPDATE BETS RESULTS FROM API PULL
                         with button_col3:
