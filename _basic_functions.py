@@ -34,12 +34,12 @@ def set_id_column_table(table_name: str,
         
                 #ESTABLISH AND CLOSE CONNECTION
                 with engine.connect() as connection:
-                        connection.execute(alter_query, {'new_id_value': new_id_value})
+                        connection.execute(alter_query)
 
                 return True
 
         except Exception as e:
-                st.warning(f'Error Executing Query: {e}')
+                st.warning(f'Error Executing Query - set_id_column_table: {e}')
                 return False
 
 ######################################################################################################
@@ -90,7 +90,7 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         return True, len(new_df), new_df
                   
         except Exception as e:
-                st.write(f'Error executing query: {e}')
+                st.write(f'Error Executing Query - append_db_table_rows: {e}')
                 return False, 0, pd.DataFrame()
 
 ######################################################################################################
@@ -110,7 +110,7 @@ def execute_query(query: str,
                                 return result.fetchall()
 
         except Exception as e:
-                st.write(f'Error executing query: {e}')
+                st.error(f'Error Executing Query - execute_query: {e}')
                 return None
 
 ######################################################################################################
@@ -133,7 +133,7 @@ def replace_db_table(new_df: pd.DataFrame,
                 return True
                 
         except Exception as e:
-                st.error(f'Error Executing Query: {e}')
+                st.error(f'Error Executing Query - replace_db_table: {e}')
                 return False
 
 ######################################################################################################
@@ -159,7 +159,7 @@ def replace_multiple_db_tables(table_dict: dict,
                         results[table_name] = True
                         
                 except Exception as e:
-                        st.error(f'Error Replacing Table {table_name}: {e}')
+                        st.error(f'Error Replacing Table {table_name} - replace_multiple_db_tables: {e}')
                         results[table_name] = False
                         
         return results
@@ -331,7 +331,7 @@ def update_bets_results(engine: Engine, api_df: pd.DataFrame):
                         st.write('Bets Updated Successfully')
 
         except Exception as e:
-                st.write(f'Error executing query: {e}')
+                st.write(f'Error Executing Query - update_bet_results: {e}')
 
 ######################################################################################################
 ######################################################################################################
