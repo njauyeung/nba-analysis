@@ -690,7 +690,7 @@ def get_injury_data(players_roster: pd.DataFrame):
         injury_df = pd.DataFrame(injury_data)
 
         #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
-        injury_df = injury_df.merger(players_roster[['Player', 'Player_ID']], on='Player', how='left')
+        injury_df = injury_df.merge(players_roster[['Player', 'Player_ID']], on='Player', how='left')
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
         injury_df['Date'] = pd.to_datetime(injury_df['Date'], format='%a, %b %d, %Y')
