@@ -171,7 +171,7 @@ if option == 'Teams Model':
                                                      engine=engine)
                                 
                                 #REPLACE DATABASE TABLES FROM API PULL
-                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {avg_away_def: 'Team_ID'},
+                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe_name': avg_away_def, 'key_column': 'Team_ID'},
                                                          f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {avg_home_def: 'Team_ID'},
                                                          f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {avg_away_off: 'Team_ID'},
                                                          f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {avg_home_off: 'Team_ID'},
