@@ -27,10 +27,10 @@ def set_id_column_table(table_name: str,
 
         try:
                 #QUERY
-                alter_query = text(f"""
+                alter_query = text(f'''
                                     ALTER TABLE {table_name}
-                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ({key_column_name});
-                                    """)
+                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ("{key_column_name}");
+                                    ''')
         
                 #ESTABLISH AND CLOSE CONNECTION
                 with engine.connect() as connection:
