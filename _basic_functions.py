@@ -34,7 +34,7 @@ def set_id_column_table(table_name: str,
         
                 #ESTABLISH AND CLOSE CONNECTION
                 with engine.connect() as connection:
-                        connection.execute(query, {'new_id_value': new_id_value})
+                        connection.execute(alter_query, {'new_id_value': new_id_value})
 
                 return True
 
