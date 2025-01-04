@@ -1,6 +1,6 @@
 #LIBRARIES
 from bs4 import BeautifulSoup
-from datetime import datetime, timedelta
+from  datetime import datetime, timedelta
 import datetime as dt
 import json
 import numpy as np
@@ -36,7 +36,7 @@ from names_props_list import *
 
 #DATE
 est = pytz.timezone('US/Eastern')
-utc_now = datetime.utcnow()
+utc_now = datetime.now(dt.timezone.utc)
 est_now = utc_now.astimezone(est)
 today = est_now.strftime('%m/%d/%Y')
 
