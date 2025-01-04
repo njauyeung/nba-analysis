@@ -31,8 +31,6 @@ def set_id_column_table(table_name: str,
                                     ALTER TABLE {table_name}
                                     ADD CONSTRAINT {table_name}_pk PRIMARY KEY ("{key_column_name}");
                                     ''')
-
-                st.write(f'Executing Query {alter_query}')
         
                 #ESTABLISH AND CLOSE CONNECTION
                 with engine.connect() as connection:
@@ -149,11 +147,10 @@ def replace_multiple_db_tables(table_dict: dict,
         for table_name, table_info in table_dict.items():
                 try:
                         #EXTRACT DATAFRAME AND KEY COLUMN NAME
-                        new_df = table_info['dataframe_name']
+                        new_df = table_info['dataframe']
                         key_column_name = table_info['key_column']
 
                         st.dataframe(f'{new_df}')
-                        st.write(f'{key_column_name}')
 
                         #REPLACE THE DATABASE TABLE
                         replace_db_table(new_df=new_df, 
