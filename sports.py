@@ -810,8 +810,8 @@ elif option == 'Player Props':
                         players_list = bb_players_results['players_list']
 
 
-                        #INJURIES DATA
-                        if league_selection == 'NBA':
+                        #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
+                        if nba_ncaab == 'NBA':
                                 injury_report = get_injury_data(players_roster=players_roster)
                                 injury_report = replace_names(df=injury_roster, 
                                                               column_name='Player', 
