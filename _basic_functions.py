@@ -140,22 +140,30 @@ def replace_db_table(new_df: pd.DataFrame,
 
 #REPLACE MULTIPLE EXISTING DATABASE TABLES
 def replace_multiple_db_tables(table_dict: dict,
+                               dataframes: dict,
                                engine: Engine):
 
         results = {}
 
-        for db_table, inner_dict in table_dict.items():
+        for table_name, table_info in table_dict.items():
                 try:
                         #EXTRACT DATAFRAME AND KEY COLUMN NAME
-                        for dataframe_name, key_column in inner_dict.items():
-                                new_df = globals().get(dataframe_name)
+                        dataframe_name = table_info['dataframe_name']
+                        key_column_name = table_info['key_column']
 
+                        #FETCH DATAFRAME FROM THE DICTIONARY
+                        new_df = dataframes[dataframe_name]
+
+                        #REPLACE THE DATABASE TABLE
                         replace_db_table(new_df=df, 
                                          table_name=table_name, 
                                          key_column_name=key_column,
                                          engine=engine)
+
+                        results[table_name] = True
                         
                 except Exception as e:
+                        st.error(f'Error Replacing Table {table_name}: {e}')
                         results[db_table] = False
                         
         return results
