@@ -689,6 +689,11 @@ def get_injury_data(players_roster: pd.DataFrame):
         #CONVERT TO A DATAFRAME
         injury_df = pd.DataFrame(injury_data)
 
+        #REPLACE NAMES IN INJURY DATAFRAME TO MATCH SPORTSDATAVERSE API
+        injury_df = replace_names(df=injury_df, 
+                                  column_name='Player', 
+                                  replace_dict=player_names_replacement_dict)
+  
         #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
         injury_df = injury_df.merge(players_roster[['Player', 'Player_ID']], on='Player', how='left')
 
