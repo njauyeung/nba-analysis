@@ -45,10 +45,6 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
                         new_rows_df = new_df[~new_df[key_column_name].isin(db_df[key_column_name])]
 
-                        st.write(f'Apending Table Rows {table_name} w/ Key Column ID: {key_column_name}')
-                        st.dataframe(new_rows_df)
-                        st.divider()
-
                         #APPEND NEW ROWS TO THE TABLE
                         if not new_rows_df.empty:
                                 new_rows_df.to_sql(table_name, con=engine, if_exists='append', index=False)
