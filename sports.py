@@ -813,10 +813,7 @@ elif option == 'Player Props':
                         #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
                         if nba_ncaab == 'NBA':
                                 injury_report = get_injury_data(players_roster=players_roster)
-                                injury_report = replace_names(df=injury_report, 
-                                                              column_name='Player', 
-                                                              replace_dict=player_names_replacement_dict)
-
+                                
                         else:
                                 #INJURIES DATA
                                 injury_report = pd.DataFrame()
