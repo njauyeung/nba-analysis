@@ -31,6 +31,8 @@ def set_id_column_table(table_name: str,
                                     ALTER TABLE {table_name}
                                     ADD CONSTRAINT {table_name}_pk PRIMARY KEY ("{key_column_name}");
                                     ''')
+
+                st.write(f'Executing Query {alter_query}')
         
                 #ESTABLISH AND CLOSE CONNECTION
                 with engine.connect() as connection:
