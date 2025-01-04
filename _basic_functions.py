@@ -157,7 +157,7 @@ def replace_multiple_db_tables(table_dict: dict,
                         #REPLACE THE DATABASE TABLE
                         replace_db_table(new_df=df, 
                                          table_name=table_name, 
-                                         key_column_name=key_column,
+                                         key_column_name=key_column_name,
                                          engine=engine)
 
                         results[table_name] = True
