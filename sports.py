@@ -789,18 +789,6 @@ elif option == 'Player Props':
                                                               player_drop_cols=player_drop_cols,
                                                               player_col_headers=player_col_headers,
                                                               season=season)                        
-
-                        if league_selection == 'NBA':
-                                #INJURIES DATA
-                                injury_report = get_injury_data()
-                                
-                                injury_report = replace_names(df=injury_roster, 
-                                                              column_name='Player', 
-                                                              replace_dict=player_names_replacement_dict)
-
-                        else:
-                                #INJURIES DATA
-                                injury_report = pd.DataFrame()
                         
                         #TEAMS DATA 
                         teams_list = bb_results['teams_list']
@@ -821,6 +809,18 @@ elif option == 'Player Props':
                         players_roster = bb_players_results['players_roster']
                         players_list = bb_players_results['players_list']
 
+
+                        #INJURIES DATA
+                        if league_selection == 'NBA':
+                                injury_report = get_injury_data(players_roster=players_roster)
+                                injury_report = replace_names(df=injury_roster, 
+                                                              column_name='Player', 
+                                                              replace_dict=player_names_replacement_dict)
+
+                        else:
+                                #INJURIES DATA
+                                injury_report = pd.DataFrame()
+                        
                         try:
                                 #APPEND ROWS FROM API PULL TO DATABASE
                                 append_db_table_rows(new_df=teams_df, 
