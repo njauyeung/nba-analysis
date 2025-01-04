@@ -33,19 +33,17 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         #TABLE EXISTS - FETCH EXISTING DATA
                         db_df = pd.read_sql_table(table_name, con=engine)
 
-                        #CHECK IF THE ID COLUMN IS ALREADY SET IN THE DATABASE
-                        pk_columns = [col["name"] for col in inspector.get_pk_constraint(table_name)["constrained_columns"]]
-                        if key_column_name not in pk_columns:
-                                #SET ID COLUMN AS THE PRIMARY KEY IF NOT ALREADY SET
-                                if db_df[key_column_name].isnull().any():
+                        #CHECK IF THE ID COLUMN EXISTS/IS CORRECT
+                        pk_columns = inspector.get_pk_constraint(table_name)['constrained_columns']
 
-                                        #SET THE ID COLuMN IF ANY NULL VALUES EXIST
-                                        set_id_column_table(table_name=table_name,
-                                                            key_column_name=key_column_name,
-                                                            engine=engine)
+                        if not pk_columns or key_column_name not in pk_columns:
+                                #SET THE ID COLuMN IF NO KEY COLUMN
+                                set_id_column_table(table_name=table_name,
+                                                    key_column_name=key_column_name,
+                                                    engine=engine)
                   
                         #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
-                        new_rows_df = new_df[~new_df.apply(tuple, 1).isin(db_df.apply(tuple, 1))]
+                        new_rows_df = new_df[~new_df[key_column_name].isin(db_df[key_column_name])]
 
                         st.write(f'Apending Table {table_name} w/ Key Column ID: {key_column_name}')
                         st.write('DB Dataframe')
