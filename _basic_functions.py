@@ -160,7 +160,7 @@ def replace_multiple_db_tables(table_dict: dict,
                         
                 except Exception as e:
                         st.error(f'Error Replacing Table {table_name}: {e}')
-                        results[db_table] = False
+                        results[table_name] = False
                         
         return results
 
