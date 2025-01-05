@@ -215,7 +215,7 @@ def update_bets_results(engine: Engine, api_df: pd.DataFrame):
         ######################################################################################################
         # DEFINE QUERY FOR RESULT
         ######################################################################################################
-        query = f'SELECT * FROM model_tracker WHERE Bet_Return IS NULL'
+        query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
 
         try:
                 with engine.connect() as connection:
