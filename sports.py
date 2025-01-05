@@ -1399,7 +1399,7 @@ elif option == 'Player Props':
                 st.dataframe(player_stats)
                 
         with st.expander('Simulation'):
-                final_adj_stats_df = pd.DataFrame(final_game_simulation_array, columns=[f'{player_prop} Adj', player_prop, 'Min', 'Home Pts', 'Away Pts'])
+                final_adj_stats_df = pd.DataFrame(final_game_simulation_array, columns=[f'{player_prop} Adj', 'Min', f'{player_prop}/Min', 'Home Pts', 'Away Pts'])
                 final_adj_stats_df_sample = final_adj_stats_df.head(100)
                 st.dataframe(final_adj_stats_df_sample)   
 
