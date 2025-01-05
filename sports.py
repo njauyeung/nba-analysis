@@ -49,7 +49,16 @@ with st.sidebar:
         options = ['Teams Model', 'Player Props', 'Dashboard'],
         icons = ['boxes', 'person', 'database-fill-gear'],
         default_index=2)
-        
+
+
+#ALL PLAYERS ROSTER
+all_players = sdv.nba_commonallplayers(is_only_current_season=0,
+                                       league_id='00',
+                                       season=2025)
+
+st.dataframe(all_players)
+
+
 ######################################################################################################################
 ######################################################################################################################
 #TEAMS MODEL
