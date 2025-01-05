@@ -443,7 +443,7 @@ if option == 'Teams Model':
         ######################################################################################################  
         
         with st.expander('Results'):
-                st.markdown('**EV: Higher is Better**')                        
+                st.markdown('**EV**')                        
                 #EXPECTED VALUE CALCULATION
                 home_colour = "green" if home_expected_value >= 0 else "red"
                 away_colour = "green" if away_expected_value >= 0 else "red"
@@ -454,213 +454,217 @@ if option == 'Teams Model':
                 ml_spread_col1, ml_spread_col2 = st.columns(2)
                 
                 #MARKDOWN EV - MONEYLINE HOME
-                with ml_spread_col1:
-                        st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)                      
-                        st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
-
-                with ml_spread_col2:
+                with st.container():
+                        with ml_spread_col1:
+                                st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)                      
+                                st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+        
+                        with ml_spread_col2:
+                                
+                                ######################################################################################
+                                #BUTTON #6 - ADD AWAY MONEYLINE BET TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Away ML Bet', on_click=append_db_away_ml_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_away_ml_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                        bet_date = today
+                                        prop_category = 'Moneyline'
+                                        player_team = away_team
+                                        prop_type = 'Moneyline'
+                                        prop = 'Moneyline'
+                                        over_under = 'Moneyline'
+                                        bet_wager = optimum_away_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = away_ml_decimal_odds
+                                        calculated_edge = away_expected_value
                         
-                        ######################################################################################
-                        #BUTTON #6 - ADD AWAY MONEYLINE BET TO DATABASE
-                        ######################################################################################
+                                        bet_data = {'ID': [id],
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
                         
-                        st.button('Add Away ML Bet', on_click=append_db_away_ml_bets_button)
-                        
-                        #SESSION STATE
-                        if st.session_state.append_db_away_ml_bets_button_count > 0:
-                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                bet_date = today
-                                prop_category = 'Moneyline'
-                                player_team = away_team
-                                prop_type = 'Moneyline'
-                                prop = 'Moneyline'
-                                over_under = 'Moneyline'
-                                bet_wager = optimum_away_kelly
-                                bet_return = None
-                                result = None
-                                odds_type = 'Decimal'
-                                odds = away_ml_decimal_odds
-                                calculated_edge = away_expected_value
-                
-                                bet_data = {'ID': [id],
-                                            'Bet_Date': [bet_date],
-                                            'Prop_Category': [prop_category],
-                                            'Player_Team': [player_team],
-                                            'Prop_Type': [prop_type],
-                                            'Prop': [prop],
-                                            'Over_Under': [over_under],
-                                            'Bet_Wager': [bet_wager],
-                                            'Bet_Return': [bet_return],
-                                            'Result': [result],
-                                            'Odds_Type': [odds_type],
-                                            'Odds': [odds],
-                                            'Calculated_Edge': [calculated_edge]
-                                            }
-                
-                                bet_df = pd.DataFrame(bet_data)
-
-                                append_db_table_rows(new_df=bet_df,
-                                                     table_name='model_tracker',
-                                                     key_column_name='ID',
-                                                     engine=engine)
-
-                                st.success(f'Added {away_team} Moneyline') 
+                                        bet_df = pd.DataFrame(bet_data)
+        
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             key_column_name='ID',
+                                                             engine=engine)
+        
+                                        st.success(f'Added {away_team} Moneyline') 
 
                 #MARKDOWN EV - MONEYLINE AWAY
-                with ml_spread_col1:
-                        st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
-
-                with ml_spread_col2:
-                        
-                        ######################################################################################
-                        #BUTTON #7 - ADD HOME MONEYLINE BET TO DATABASE
-                        ######################################################################################
-                        
-                        st.button('Add Home ML Bet', on_click=append_db_home_ml_bets_button)
-                        
-                        #SESSION STATE
-                        if st.session_state.append_db_home_ml_bets_button_count > 0:
-                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                bet_date = today
-                                prop_category = 'Moneyline'
-                                player_team = home_team
-                                prop_type = 'Moneyline'
-                                prop = 'Moneyline'
-                                over_under = 'Moneyline'
-                                bet_wager = optimum_home_kelly
-                                bet_return = None
-                                result = None
-                                odds_type = 'Decimal'
-                                odds = home_ml_decimal_odds
-                                calculated_edge = home_expected_value
-                
-                                bet_data = {'ID': [id],
-                                            'Bet_Date': [bet_date],
-                                            'Prop_Category': [prop_category],
-                                            'Player_Team': [player_team],
-                                            'Prop_Type': [prop_type],
-                                            'Prop': [prop],
-                                            'Over_Under': [over_under],
-                                            'Bet_Wager': [bet_wager],
-                                            'Bet_Return': [bet_return],
-                                            'Result': [result],
-                                            'Odds_Type': [odds_type],
-                                            'Odds': [odds],
-                                            'Calculated_Edge': [calculated_edge]
-                                            }
-                
-                                bet_df = pd.DataFrame(bet_data)   
+                with st.container():
+                        with ml_spread_col1:
+                                st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
+        
+                        with ml_spread_col2:
                                 
-                                append_db_table_rows(new_df=bet_df,
-                                                     table_name='model_tracker',
-                                                     key_column_name='ID',
-                                                     engine=engine)
+                                ######################################################################################
+                                #BUTTON #7 - ADD HOME MONEYLINE BET TO DATABASE
+                                ######################################################################################
                                 
-                                st.success(f'Added {home_team} Moneyline') 
+                                st.button('Add Home ML Bet', on_click=append_db_home_ml_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_home_ml_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                        bet_date = today
+                                        prop_category = 'Moneyline'
+                                        player_team = home_team
+                                        prop_type = 'Moneyline'
+                                        prop = 'Moneyline'
+                                        over_under = 'Moneyline'
+                                        bet_wager = optimum_home_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = home_ml_decimal_odds
+                                        calculated_edge = home_expected_value
+                        
+                                        bet_data = {'ID': [id],
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)   
+                                        
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             key_column_name='ID',
+                                                             engine=engine)
+                                        
+                                        st.success(f'Added {home_team} Moneyline') 
                                 
                 #MARKDOWN EV - FAVORITE SPREAD
-                with ml_spread_col1:
-                        st.markdown(f'Favorite Cover Spread EV: <span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)  
-
-                with ml_spread_col2:
-                        
-                        ######################################################################################
-                        #BUTTON #8 - ADD FAVORITE COVER SPREAD BET TO DATABASE
-                        ######################################################################################
-                        
-                        st.button('Add Favorite Cover Bet', on_click=append_db_fav_cov_bets_button)
-                        
-                        #SESSION STATE
-                        if st.session_state.append_db_fav_cov_bets_button_count > 0:
-                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                bet_date = today
-                                prop_category = 'Spread'
-                                player_team = fav_team
-                                prop_type = 'Spread'
-                                prop = spread_selection
-                                over_under = 'Favorite'
-                                bet_wager = optimum_fav_cov_kelly
-                                bet_return = None
-                                result = None
-                                odds_type = 'Decimal'
-                                odds = fav_cover_spread_decimal_odds
-                                calculated_edge = fav_cover_spread_expected_value
-                
-                                bet_data = {'ID': [id],
-                                            'Bet_Date': [bet_date],
-                                            'Prop_Category': [prop_category],
-                                            'Player_Team': [player_team],
-                                            'Prop_Type': [prop_type],
-                                            'Prop': [prop],
-                                            'Over_Under': [over_under],
-                                            'Bet_Wager': [bet_wager],
-                                            'Bet_Return': [bet_return],
-                                            'Result': [result],
-                                            'Odds_Type': [odds_type],
-                                            'Odds': [odds],
-                                            'Calculated_Edge': [calculated_edge]
-                                            }
-                
-                                bet_df = pd.DataFrame(bet_data)      
+                with st.container():
+                        with ml_spread_col1:
+                                st.markdown(f'Favorite Cover Spread EV: <span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)  
+        
+                        with ml_spread_col2:
                                 
-                                append_db_table_rows(new_df=bet_df,
-                                                     table_name='model_tracker',
-                                                     key_column_name='ID',
-                                                     engine=engine)
+                                ######################################################################################
+                                #BUTTON #8 - ADD FAVORITE COVER SPREAD BET TO DATABASE
+                                ######################################################################################
                                 
-                                st.success(f'Added {fav_team} Spread') 
+                                st.button('Add Favorite Cover Bet', on_click=append_db_fav_cov_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_fav_cov_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                        bet_date = today
+                                        prop_category = 'Spread'
+                                        player_team = fav_team
+                                        prop_type = 'Spread'
+                                        prop = spread_selection
+                                        over_under = 'Favorite'
+                                        bet_wager = optimum_fav_cov_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = fav_cover_spread_decimal_odds
+                                        calculated_edge = fav_cover_spread_expected_value
+                        
+                                        bet_data = {'ID': [id],
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)      
+                                        
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             key_column_name='ID',
+                                                             engine=engine)
+                                        
+                                        st.success(f'Added {fav_team} Spread') 
 
                 #MARKDOWN EV - UNDERDOG SPREAD
-                with ml_spread_col1:                   
-                        st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
-
-                with ml_spread_col2:            
-                        
-                        ######################################################################################
-                        #BUTTON #9 - ADD UNDERDOG COVER SPREAD TO DATABASE
-                        ######################################################################################
-                        
-                        st.button('Add Underdog Cover Bet', on_click=append_db_ud_cov_bets_button)
-                        
-                        #SESSION STATE
-                        if st.session_state.append_db_ud_cov_bets_button_count > 0:
-                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                bet_date = today
-                                prop_category = 'Spread'
-                                player_team = ud_team
-                                prop_type = 'Spread'
-                                prop = spread_selection
-                                over_under = 'Underdog'
-                                bet_wager = optimum_ud_cov_kelly
-                                bet_return = None
-                                result = None
-                                odds_type = 'Decimal'
-                                odds = ud_cover_spread_decimal_odds
-                                calculated_edge = ud_cover_spread_expected_value
-                
-                                bet_data = {'ID': [id],
-                                            'Bet_Date': [bet_date],
-                                            'Prop_Category': [prop_category],
-                                            'Player_Team': [player_team],
-                                            'Prop_Type': [prop_type],
-                                            'Prop': [prop],
-                                            'Over_Under': [over_under],
-                                            'Bet_Wager': [bet_wager],
-                                            'Bet_Return': [bet_return],
-                                            'Result': [result],
-                                            'Odds_Type': [odds_type],
-                                            'Odds': [odds],
-                                            'Calculated_Edge': [calculated_edge]
-                                            }
-                
-                                bet_df = pd.DataFrame(bet_data)     
-
-                                append_db_table_rows(new_df=bet_df,
-                                                     table_name='model_tracker',
-                                                     key_column_name='ID',
-                                                     engine=engine)
+                with st.container():
+                        with ml_spread_col1:                   
+                                st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+        
+                        with ml_spread_col2:            
                                 
-                                st.success(f'Added {ud_team} Spread') 
+                                ######################################################################################
+                                #BUTTON #9 - ADD UNDERDOG COVER SPREAD TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Underdog Cover Bet', on_click=append_db_ud_cov_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_ud_cov_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                        bet_date = today
+                                        prop_category = 'Spread'
+                                        player_team = ud_team
+                                        prop_type = 'Spread'
+                                        prop = spread_selection
+                                        over_under = 'Underdog'
+                                        bet_wager = optimum_ud_cov_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = ud_cover_spread_decimal_odds
+                                        calculated_edge = ud_cover_spread_expected_value
+                        
+                                        bet_data = {'ID': [id],
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)     
+        
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             key_column_name='ID',
+                                                             engine=engine)
+                                        
+                                        st.success(f'Added {ud_team} Spread') 
                 
                 st.divider()  
                 
@@ -1268,110 +1272,112 @@ elif option == 'Player Props':
                 bet_col1, bet_col2 = st.columns(2)
 
                 #MARKDOWN EV - OVER
-                with bet_col1:
-                        st.markdown(f'Over EV: <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
-                                    unsafe_allow_html=True)
-
-                with bet_col2:
-                        
-                        ######################################################################################
-                        #BUTTON #4 - ADD OVER TO DATABASE
-                        ######################################################################################
-                        
-                        st.button('Add Over Bet', on_click=append_db_over_bets_button)
-                        
-                        #SESSION STATE
-                        if st.session_state.append_db_over_bets_button_count > 0:
-                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                bet_date = today
-                                prop_category = 'Player Prop'
-                                player_team = selected_player
-                                prop_type = player_prop
-                                prop = selected_props
-                                over_under = 'Over'
-                                bet_wager = optimum_over_kelly
-                                bet_return = None
-                                result = None
-                                odds_type = odds
-                                odds = over_line
-                                calculated_edge = over_expected_value
-                
-                                bet_data = {'ID': [id],
-                                            'Bet_Date': [bet_date],
-                                            'Prop_Category': [prop_category],
-                                            'Player_Team': [player_team],
-                                            'Prop_Type': [prop_type],
-                                            'Prop': [prop],
-                                            'Over_Under': [over_under],
-                                            'Bet_Wager': [bet_wager],
-                                            'Bet_Return': [bet_return],
-                                            'Result': [result],
-                                            'Odds_Type': [odds_type],
-                                            'Odds': [odds],
-                                            'Calculated_Edge': [calculated_edge]
-                                            }
-                
-                                bet_df = pd.DataFrame(bet_data)
-
-                                append_db_table_rows(new_df=bet_df,
-                                                     table_name='model_tracker',
-                                                     key_column_name='ID',
-                                                     engine=engine)
+                with st.container():
+                        with bet_col1:
+                                st.markdown(f'Over EV: <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
+                                            unsafe_allow_html=True)
+        
+                        with bet_col2:
                                 
-                                st.success(f'Added {selected_player} Over {selected_props} {player_prop}')  
+                                ######################################################################################
+                                #BUTTON #4 - ADD OVER TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Over Bet', on_click=append_db_over_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_over_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                        bet_date = today
+                                        prop_category = 'Player Prop'
+                                        player_team = selected_player
+                                        prop_type = player_prop
+                                        prop = selected_props
+                                        over_under = 'Over'
+                                        bet_wager = optimum_over_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = odds
+                                        odds = over_line
+                                        calculated_edge = over_expected_value
+                        
+                                        bet_data = {'ID': [id],
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)
+        
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             key_column_name='ID',
+                                                             engine=engine)
+                                        
+                                        st.success(f'Added {selected_player} Over {selected_props} {player_prop}')  
                                 
                 #MARKDOWN EV - UNDER
-                with bet_col1:
-                        st.markdown(f'Under EV: <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
-                                    unsafe_allow_html=True)
-
-                with bet_col2:
-                        
-                        ######################################################################################
-                        #BUTTON #5 - ADD UNDER TO DATABASE
-                        ######################################################################################
-                        
-                        st.button('Add Under Bet', on_click=append_db_under_bets_button)
-                        
-                        #SESSION STATE
-                        if st.session_state.append_db_under_bets_button_count > 0:
-                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                bet_date = today
-                                prop_category = 'Player Prop'
-                                player_team = selected_player
-                                prop_type = player_prop
-                                prop = selected_props
-                                over_under = 'Under'
-                                bet_wager = optimum_under_kelly
-                                bet_return = None
-                                result = None
-                                odds_type = odds
-                                odds = over_line
-                                calculated_edge = under_expected_value
-                
-                                bet_data = {'ID': [id],
-                                            'Bet_Date': [bet_date],
-                                            'Prop_Category': [prop_category],
-                                            'Player_Team': [player_team],
-                                            'Prop_Type': [prop_type],
-                                            'Prop': [prop],
-                                            'Over_Under': [over_under],
-                                            'Bet_Wager': [bet_wager],
-                                            'Bet_Return': [bet_return],
-                                            'Result': [result],
-                                            'Odds_Type': [odds_type],
-                                            'Odds': [odds],
-                                            'Calculated_Edge': [calculated_edge]
-                                            }
-                
-                                bet_df = pd.DataFrame(bet_data)                     
-
-                                append_db_table_rows(new_df=bet_df,
-                                                     table_name='model_tracker',
-                                                     key_column_name='ID',
-                                                     engine=engine)
+                with st.container():
+                        with bet_col1:
+                                st.markdown(f'Under EV: <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                            unsafe_allow_html=True)
+        
+                        with bet_col2:
                                 
-                                st.success(f'Added {selected_player} Under {selected_props} {player_prop}') 
+                                ######################################################################################
+                                #BUTTON #5 - ADD UNDER TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Under Bet', on_click=append_db_under_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_under_bets_button_count > 0:
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                        bet_date = today
+                                        prop_category = 'Player Prop'
+                                        player_team = selected_player
+                                        prop_type = player_prop
+                                        prop = selected_props
+                                        over_under = 'Under'
+                                        bet_wager = optimum_under_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = odds
+                                        odds = over_line
+                                        calculated_edge = under_expected_value
+                        
+                                        bet_data = {'ID': [id],
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)                     
+        
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             key_column_name='ID',
+                                                             engine=engine)
+                                        
+                                        st.success(f'Added {selected_player} Under {selected_props} {player_prop}') 
                 
                 st.divider()
                 
