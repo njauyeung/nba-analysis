@@ -455,6 +455,7 @@ player_names_replacement_dict = {#EUROPEAN PLAYERS
                                 'Nikola Jokić': 'Nikola Jokic',
                                 'Jusuf Nurkić': 'Jusuf Nurkic',
                                 'Nikola Jović': 'Nikola Jovic',
+                                'Nikola Topić': 'Nikola Topic',
                                 'Vasilije Micić': 'Vasilije Micic',
                                 'Karlo Matković': 'Karlo Matkovic',
                                 'Nikola Vucevic': 'Nikola Vucevic',
@@ -501,22 +502,17 @@ player_names_replacement_dict = {#EUROPEAN PLAYERS
                                 'Dereck Lively': 'Dereck Lively II',
 
                                 #INITIAL PLAYERS
-                                'PJ Hall': 'P.J. Hall',
-                                'PJ Dozier': 'P.J. Dozier',
                                 'JD Davison': 'J.D. Davison',
                                 'PJ Tucker': 'P.J. Tucker',
-                                'KJ Martin': 'K.J. Martin',
                                 'DJ Steward': 'D.J. Steward',
                                 'CJ McCollum': 'C.J. McCollum',
                                 'Isaiah Stewart': 'Isaiah Stewart II',
                                 'Marvin Bagley': 'Marvin Bagley III',        
                                 'KJ Simpson': 'K.J. Simpson',
-                                'AJ Johnson': 'A.J. Johnson',  
+                                'AJ Johnson': 'A.J. Johnson',
                                 'JT Thor': 'J.T. Thor',
-                                'RJ Barrett': 'R.J. Barrett',
         
                                 #REMAINING PLAYERS        
-                                'Moritz Wagner': 'Mo Wagner',
                                 'Herbert Jones': 'Herb Jones',
                                 "Jae'Sean Tate": "Jae'sean Tate",
                                 'Nic Claxton': 'Nicolas Claxton',
@@ -526,4 +522,5 @@ player_names_replacement_dict = {#EUROPEAN PLAYERS
                                 'Moussa Diabaté': 'Moussa Diabate',
                                 'Tidjane Salaün': 'Tidjane Salaun',
                                 'Carlton Carrington': 'Bub Carington',
+                                "Jae'sean Tate": "Jae'Sean Tate",
                                 }
