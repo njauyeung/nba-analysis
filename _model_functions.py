@@ -44,10 +44,13 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
                (selected_player_stats_df['FGM'] * 2) + \
                (selected_player_stats_df['3PM'] * 1.5) + \
-               (selected_player_stats_df['FTM'] * 0.5) + \
+               (selected_player_stats_df['FTM'] * 0.5) - \
 
                #NEGATIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-               (selected_player_stats_df['PTS']
+               (selected_player_stats_df['3PA'] - selected_player_stats_df['3PM']) - \
+               (selected_player_stats_df['FTA'] - selected_player_stats_df['FTM']) - \
+               selected_player_stats_df['TOV']) / \
+                              
                
                                     
         ######################################################################################################
