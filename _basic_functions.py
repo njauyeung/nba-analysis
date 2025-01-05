@@ -743,9 +743,16 @@ def get_players_data(league_selection, player_drop_cols, player_col_headers, sea
         players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
         players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
 
+        #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
+        players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
+  
         #PLAYERS DATAFRAME
-        players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
-        players_roster = players_roster.drop_duplicates()
+        players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot', 'Game_Date']]
+
+        #PLAYERS DATAFRAME - KEEP ONLY THE MOST RECENT ROW FOR EACH PLAYER
+        players_roster = players_roster.sort_values(by=['Player_ID', 'Game_Date'], ascending=[True, False]) #SORT PLAYER_ID & GAME_DATE DESCENDING
+        players_roster = players_roster.drop_duplicates(subset='Player_ID', keep='first')
+        players_roster = players_roster.drop(columns=['Game_Date'])
         
         #PLAYERS LISTING
         players_list = players_roster['Player'].tolist()
