@@ -89,6 +89,34 @@ def execute_query(query: str,
 
 ######################################################################################################
 
+#DATABASE FUNCTION - PULL DATA FROM TABLE (ST.CACHE_DATA UNAVAILABLE)
+def get_db_table(table_names: list,
+                 engine: Engine):
+                   
+        #INITIALIZE EMPTY DICTIONARY TO STORE THE TABLES
+        tables_data = {}
+                   
+        for table_name in table_names:
+                #SET THE QUERY
+                query = f'SELECT * FROM {table_name}'
+                                 
+                try:
+                        with engine.connect() as connection:
+                                result = connection.execute(text(query))
+                                if result.returns_rows:
+                                        data = result.fetchall()
+                                        columns = result.keys()
+                                        df = pd.DataFrame(data, columns=columns)
+                                        tables_data[table_name] = df
+                                  
+                except Exception as e:
+                        st.write(f'Error executing query: {e}')
+                        tables_data[table_name] = pd.DataFrame()
+
+        return tables_data
+
+######################################################################################################
+
 #REPLACE DATABASE TABLE
 def replace_db_table(new_df: pd.DataFrame,
                      table_name: str,
@@ -633,34 +661,6 @@ def general_position(pos):
 
 ######################################################################################################
 
-#DATABASE FUNCTION - PULL DATA FROM TABLE (ST.CACHE_DATA UNAVAILABLE)
-def get_db_table(table_names: list,
-                 engine: Engine):
-                   
-        #INITIALIZE EMPTY DICTIONARY TO STORE THE TABLES
-        tables_data = {}
-                   
-        for table_name in table_names:
-                #SET THE QUERY
-                query = f'SELECT * FROM {table_name}'
-                                 
-                try:
-                        with engine.connect() as connection:
-                                result = connection.execute(text(query))
-                                if result.returns_rows:
-                                        data = result.fetchall()
-                                        columns = result.keys()
-                                        df = pd.DataFrame(data, columns=columns)
-                                        tables_data[table_name] = df
-                                  
-                except Exception as e:
-                        st.write(f'Error executing query: {e}')
-                        tables_data[table_name] = pd.DataFrame()
-
-        return tables_data
-
-######################################################################################################
-
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
 @st.cache_data
 def get_injury_data(players_roster: pd.DataFrame):
@@ -731,6 +731,7 @@ def get_players_data(league_selection, player_drop_cols, player_col_headers, sea
 
         #PLAYER STATS DATAFRAME
         players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+        players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
 
         #PLAYERS DATAFRAME
         players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
