@@ -315,7 +315,29 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #COMBINING FINAL SIMULATION ARRAY
         pace_adj_array_reshaped = pace_adj_array.reshape(-1, 1)
         final_game_simulation_array = np.concatenate((pace_adj_array_reshaped, game_simulation_array), axis=1)
-                                    
+
+
+        st.write('Minutes Array')
+        st.write(minutes_array)
+        st.divider()
+
+        st.write('Stats/Min Array')
+        st.write(stat_min_array)
+        st.divider()
+
+        st.write('Game Simulation Array')
+        st.write(game_simulation_array)
+        st.divider()
+
+        st.write('Pace Adjusted Array')
+        st.write(pace_adj_array_reshaped)
+        st.divider()
+
+        st.write('Final Game Simulation Array')
+        st.write(final_game_simulation_array)
+        st.divider()                    
+
+                              
         #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
         result_dict = {
                         'count_above_threshold': count_above_threshold,
@@ -325,7 +347,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         'pace_adj_array': pace_adj_array,
                         'team_pace': pace_adj,
                         'final_game_simulation_array': final_game_simulation_array,
-                        'player_stats': selected_player_stats_df,                
+                        'players_stats': selected_player_stats_df,                
                         }
 
         return result_dict
@@ -582,53 +604,6 @@ def scores_simulation(#UPLOAD FILES
                                home_team_def_adj.iloc[0]['Possessions'] + \
                                away_team_off_adj.iloc[0]['Possessions'] + \
                                away_team_def_adj.iloc[0]['Possessions']) / 4
-
-        st.write('Average Possessions')
-        st.write(average_possessions)
-        st.divider()
-
-        st.write('Adj Home Off Eff')
-        st.write(adj_home_off_eff)
-        st.divider()
-
-        st.write('Adj Away Off Eff')
-        st.write(adj_away_off_eff)
-        st.divider()
-
-        st.write('Home Off Array')
-        st.write(home_off_array)
-        st.divider()
-
-        st.write('Away Off Array')
-        st.write(away_off_array)
-        st.divider()
-
-        st.write('Home Def Array')
-        st.write(home_def_array)
-        st.divider()
-
-        st.write('Away Def Array')
-        st.write(away_def_array)
-        st.divider()
-
-        st.write('Median Avg Home Off')
-        st.write(median_avg_home_off_df)
-        st.write('Median Avg Home Def')
-        st.write(median_avg_home_def_df)
-        st.write('Median Avg Away Off')
-        st.write(median_avg_away_off_df)
-        st.write('Median Avg Away Def')
-        st.write(median_avg_away_def_df)
-        st.divider()
-                        
-        st.write('Home Diametric Offensive Efficiency')
-        st.write('Home Calculation: (Adj Home Off Eff * Home Off Array - Median Avg Home Off PTS/Poss) + (Away Def Array - Median Avg Away Def PTS/Poss)')
-        st.write(home_diametric_off_efficiency)
-        st.divider()
-
-        st.write('Away Diametric Offensive Efficiency')
-        st.write('Away Calculation: (Adj Away Off Eff * Away Off Array - Median Avg Away Off PTS/Poss) + (Home Def Array - Median Avg Away Def PTS/Poss)')
-        st.write(away_diametric_off_efficiency)
                               
         #EXPECTED OUTCOME FROM STATISTICS (POINTS & SPREAD)
         home_total_pts_array = home_diametric_off_efficiency * average_possessions
