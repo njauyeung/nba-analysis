@@ -347,7 +347,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         'pace_adj_array': pace_adj_array,
                         'team_pace': pace_adj,
                         'final_game_simulation_array': final_game_simulation_array,
-                        'players_stats': selected_player_stats_df,                
+                        'player_stats': selected_player_stats_df,                
                         }
 
         return result_dict
