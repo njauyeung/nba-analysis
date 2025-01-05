@@ -32,6 +32,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             selected_props: str 
                             ):
 
+        #LEAGUE ADJUSTED PER
+        league_adj_per = unadj_per * league_avg_per  
+                              
         ######################################################################################################
         #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
         ###################################################################################################### 
@@ -69,15 +72,14 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
 
         #LEAGUE AVERAGE PACE
-        league_avg_away_pace = (avg_away_off_Adj['Possessions'].median() + avg_home_def_adj['Possessions'])/2
-        league_avg_home_pace = (avg_home_off_adj['Possessions'].median() + avg_away_def_adj['Possessions'])/2
+        league_avg_away_pace = (avg_away_off_Adj['Possessions'].median() + avg_home_def_adj['Possessions'].median())/2
+        league_avg_home_pace = (avg_home_off_adj['Possessions'].median() + avg_away_def_adj['Possessions'].median())/2
 
-        #PACE ADJUSTED PLAYER EFFICIENCY RATING (PER)
+        #PACE ADJUSTMENT
         if home_or_away == 'Home':
-                league_adj_per = unadj_per * league_avg_per               
-                pace_adj = home_team_pace * league_adj_per
+                pace_adj = home_team_pace / league_avg_home_pace
         elif home_or_away == 'Away':
-                pace_adj = away_team_pace * league_adj_per
+                pace_adj = away_team_pace / league_avg_away_pace
                                     
         ######################################################################################################
         #FATIGUE FACTOR - CALCULATION
