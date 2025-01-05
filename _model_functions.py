@@ -70,9 +70,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #PACE ADJUSTED PLAYER EFFICIENCY RATING (PER)
         if home_or_away == 'Home':
-                pace_adj = home_team_pace * unadj_per
+                league_adj_per = unadj_per * league_avg_per               
+                pace_adj = home_team_pace * league_adj_per
         elif home_or_away == 'Away':
-                pace_adj = away_team_pace * unadj_per
+                pace_adj = away_team_pace * league_adj_per
                                     
         ######################################################################################################
         #FATIGUE FACTOR - CALCULATION
