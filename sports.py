@@ -52,9 +52,7 @@ with st.sidebar:
 
 
 #ALL PLAYERS ROSTER
-all_players = sdv.nba_commonallplayers(is_only_current_season=0,
-                                       league_id='00',
-                                       season=2025)
+all_players = sdv.nba.nba_game_rosters(game_id=401307514)
 
 st.dataframe(all_players)
 
