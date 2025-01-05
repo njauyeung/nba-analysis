@@ -717,7 +717,9 @@ def get_injury_data(players_roster: pd.DataFrame):
   
         #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
         injury_df = injury_df.merge(players_roster[['Player', 'Player_ID']], on='Player', how='left')
-
+  
+        st.dataframe(injury_df)
+  
         #SEARCH NONE/NA VALUES IN PLAYER_ID COLUMN
         missing_player_ids = injury_df['Player_ID'].isna()
   
@@ -727,6 +729,8 @@ def get_injury_data(players_roster: pd.DataFrame):
 
         #ASSIGN UNIQUE IDs TO MISSING PLAYER_ID VALUES
         injury_df.loc[missing_player_ids], 'Player_ID'] = unique_ids
+
+        st.dataframe(injury_df)
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
         injury_df['Date'] = pd.to_datetime(injury_df['Date'], format='%a, %b %d, %Y')
