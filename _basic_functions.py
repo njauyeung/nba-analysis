@@ -21,7 +21,7 @@ import zipfile
 def get_league_players(season):
         all_players = commonallplayers.CommonAllPlayers(is_only_current_season=1, season=season)
         all_players_df = all_players.get_data_frames()[0]
-        return active_players_df
+        return all_players_df
 
 ######################################################################################################
 # DATABASE FUNCTIONS
