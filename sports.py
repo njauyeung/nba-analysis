@@ -837,7 +837,7 @@ elif option == 'Player Props':
         
                                 append_db_table_rows(new_df=players_stats, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
-                                                     key_column_name='Game_ID',
+                                                     key_column_name='Game_ID_Player_ID',
                                                      engine=engine)
         
                                 #REPLACE DATABASE TABLES FROM API PULL
