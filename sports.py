@@ -197,8 +197,6 @@ if option == 'Teams Model':
                                 if st.session_state.update_api_db_bets_button_count > 0:
                                         update_bets_results(api_df=box_scores, engine=engine)
                                         update_bets_results(api_df=players_stats, engine=engine)
-
-                                        st.success('Bets Updated')
                         
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
