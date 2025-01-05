@@ -225,139 +225,140 @@ def update_bets_results(engine: Engine, api_df: pd.DataFrame):
                         db_df = pd.DataFrame(data, columns=columns)
 
                         if db_df.empty:
-                                st.write('Bets Fully Updated')
+                                st.success('No New Bets')
                                 return
 
-                        # DETERMINE IF BET WAS WON OR LOST
-                        for idx, row in db_df.iterrows():
-                                ######################################################################################################
-                                # LOCATE THE SPECIFIC PROP TO SEARCH A MATCH
-                                ######################################################################################################
-                                prop_category = row['Prop_Category']
-                                player_team = row['Player_Team']
-                                prop_type = row['Prop_Type']
-                                prop = float(row['Prop'])
-                                over_under = row['Over_Under']
-                                bet_date = row['Bet_Date']
-
-                                ######################################################################################################
-                                # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
-                                ######################################################################################################
-
-                                # PLAYER PROP CATEGORY
-                                if prop_category == 'Player Prop':
-                                        # MATCH DATAFRAME
-                                        match = api_df[(api_df['Player'] == player_team) &
-                                                       (api_df['Game_Date'] == bet_date)]
-
-                                        # PROP TYPE - PTS
-                                        if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
-                                                actual_value = float(match.iloc[0][prop_type])
-
-                                        # PROP TYPE - STL_BLK
-                                        elif prop_type == 'STL_BLK':
-                                                actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
-
-                                        # PROP TYPE - PTS_AST_TRB
-                                        elif prop_type == 'PTS_AST_TRB':
-                                                actual_value = (float(match.iloc[0]['PTS']) +
-                                                                float(match.iloc[0]['AST']) +
-                                                                float(match.iloc[0]['TRB']))
-
-                                        # SKIP IF PROP TYPE NOT RECOGNIZED
-                                        else:
-                                                continue
-
-                                        # CALCULATE IF W/L BET
-                                        if (over_under == 'Over' and actual_value > prop) or (over_under == 'Under' and actual_value < prop):
-                                                db_df.at[idx, 'Result'] = 'WON'
-                                        else:
-                                                db_df.at[idx, 'Result'] = 'LOST'
-
-                                # MONEYLINE OR SPREAD CATEGORY
-                                elif prop_category in ('Moneyline', 'Spread'):
-                                        # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME
-                                        match = api_df[(api_df['Team_Name'] == player_team) &
-                                                       (api_df['Game_Date'] == bet_date)]
-
-                                        # MATCH DATAFRAME - TEAM NAME IN OPP_TEAM_NAME
-                                        if match.empty:
-                                                match = api_df[(api_df['Opp_Team_Name'] == player_team) &
+                        else:
+                                # DETERMINE IF BET WAS WON OR LOST
+                                for idx, row in db_df.iterrows():
+                                        ######################################################################################################
+                                        # LOCATE THE SPECIFIC PROP TO SEARCH A MATCH
+                                        ######################################################################################################
+                                        prop_category = row['Prop_Category']
+                                        player_team = row['Player_Team']
+                                        prop_type = row['Prop_Type']
+                                        prop = float(row['Prop'])
+                                        over_under = row['Over_Under']
+                                        bet_date = row['Bet_Date']
+        
+                                        ######################################################################################################
+                                        # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
+                                        ######################################################################################################
+        
+                                        # PLAYER PROP CATEGORY
+                                        if prop_category == 'Player Prop':
+                                                # MATCH DATAFRAME
+                                                match = api_df[(api_df['Player'] == player_team) &
                                                                (api_df['Game_Date'] == bet_date)]
-
-                                        # PROP TYPE - MONEYLINE
-                                        if prop_type == 'Moneyline':
-                                                actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
-
-                                                if (match.iloc[0]['Team_Name'] == player_team and actual_value > 0) or (
-                                                        match.iloc[0]['Opp_Team_Name'] == player_team and actual_value < 0):
-                                                        db_df.at[idx, 'Result'] = 'WON'
+        
+                                                # PROP TYPE - PTS
+                                                if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
+                                                        actual_value = float(match.iloc[0][prop_type])
+        
+                                                # PROP TYPE - STL_BLK
+                                                elif prop_type == 'STL_BLK':
+                                                        actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
+        
+                                                # PROP TYPE - PTS_AST_TRB
+                                                elif prop_type == 'PTS_AST_TRB':
+                                                        actual_value = (float(match.iloc[0]['PTS']) +
+                                                                        float(match.iloc[0]['AST']) +
+                                                                        float(match.iloc[0]['TRB']))
+        
+                                                # SKIP IF PROP TYPE NOT RECOGNIZED
                                                 else:
-                                                        db_df.at[idx, 'Result'] = 'LOST'
-
-                                        # PROP TYPE - SPREAD
-                                        elif prop_type == 'Spread':
-                                                if match.iloc[0]['Team_Name'] == player_team:
-                                                        if over_under == 'Favorite':
-                                                                actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
-                                                        elif over_under == 'Underdog':
-                                                                actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
-
-                                                elif match.iloc[0]['Opp_Team_Name'] == player_team:
-                                                        if over_under == 'Favorite':
-                                                                actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
-                                                        elif over_under == 'Underdog':
-                                                                actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
-
+                                                        continue
+        
                                                 # CALCULATE IF W/L BET
-                                                if (over_under == 'Favorite' and actual_value > prop) or (
-                                                        over_under == 'Underdog' and actual_value < prop):
+                                                if (over_under == 'Over' and actual_value > prop) or (over_under == 'Under' and actual_value < prop):
                                                         db_df.at[idx, 'Result'] = 'WON'
                                                 else:
                                                         db_df.at[idx, 'Result'] = 'LOST'
-
-                                        else:
+        
+                                        # MONEYLINE OR SPREAD CATEGORY
+                                        elif prop_category in ('Moneyline', 'Spread'):
+                                                # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME
+                                                match = api_df[(api_df['Team_Name'] == player_team) &
+                                                               (api_df['Game_Date'] == bet_date)]
+        
+                                                # MATCH DATAFRAME - TEAM NAME IN OPP_TEAM_NAME
+                                                if match.empty:
+                                                        match = api_df[(api_df['Opp_Team_Name'] == player_team) &
+                                                                       (api_df['Game_Date'] == bet_date)]
+        
+                                                # PROP TYPE - MONEYLINE
+                                                if prop_type == 'Moneyline':
+                                                        actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
+        
+                                                        if (match.iloc[0]['Team_Name'] == player_team and actual_value > 0) or (
+                                                                match.iloc[0]['Opp_Team_Name'] == player_team and actual_value < 0):
+                                                                db_df.at[idx, 'Result'] = 'WON'
+                                                        else:
+                                                                db_df.at[idx, 'Result'] = 'LOST'
+        
+                                                # PROP TYPE - SPREAD
+                                                elif prop_type == 'Spread':
+                                                        if match.iloc[0]['Team_Name'] == player_team:
+                                                                if over_under == 'Favorite':
+                                                                        actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
+                                                                elif over_under == 'Underdog':
+                                                                        actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
+        
+                                                        elif match.iloc[0]['Opp_Team_Name'] == player_team:
+                                                                if over_under == 'Favorite':
+                                                                        actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
+                                                                elif over_under == 'Underdog':
+                                                                        actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
+        
+                                                        # CALCULATE IF W/L BET
+                                                        if (over_under == 'Favorite' and actual_value > prop) or (
+                                                                over_under == 'Underdog' and actual_value < prop):
+                                                                db_df.at[idx, 'Result'] = 'WON'
+                                                        else:
+                                                                db_df.at[idx, 'Result'] = 'LOST'
+        
+                                                else:
+                                                        continue
+        
+                                        # NO MATCH FOUND
+                                        if match.empty:
                                                 continue
-
-                                # NO MATCH FOUND
-                                if match.empty:
-                                        continue
-
-                                # CALCULATE RETURN BASED ON WAGER AND ODDS
-                                wager = float(row['Bet_Wager'])
-                                odds = float(row['Odds'])
-                                odds_type = row['Odds_Type']
-
+        
+                                        # CALCULATE RETURN BASED ON WAGER AND ODDS
+                                        wager = float(row['Bet_Wager'])
+                                        odds = float(row['Odds'])
+                                        odds_type = row['Odds_Type']
+        
+                                        ######################################################################################################
+                                        # AMERICAN VS DECIMAL ODDS - CALCULATION
+                                        ######################################################################################################
+        
+                                        # AMERICAN ODDS
+                                        if odds_type == 'American':
+                                                if odds > 0:
+                                                        bet_return = wager * (odds / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
+                                                else:
+                                                        bet_return = wager / (abs(odds) / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
+        
+                                        # DECIMAL ODDS
+                                        elif odds_type == 'Decimal':
+                                                bet_return = wager * odds if db_df.at[idx, 'Result'] == 'WON' else 0
+        
+                                        # SETTING THE BET RETURN
+                                        db_df.at[idx, 'Bet_Return'] = bet_return
+        
                                 ######################################################################################################
-                                # AMERICAN VS DECIMAL ODDS - CALCULATION
+                                # UPDATE MODIFIED ROWS IN THE DATABASE
                                 ######################################################################################################
-
-                                # AMERICAN ODDS
-                                if odds_type == 'American':
-                                        if odds > 0:
-                                                bet_return = wager * (odds / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
-                                        else:
-                                                bet_return = wager / (abs(odds) / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
-
-                                # DECIMAL ODDS
-                                elif odds_type == 'Decimal':
-                                        bet_return = wager * odds if db_df.at[idx, 'Result'] == 'WON' else 0
-
-                                # SETTING THE BET RETURN
-                                db_df.at[idx, 'Bet_Return'] = bet_return
-
-                        ######################################################################################################
-                        # UPDATE MODIFIED ROWS IN THE DATABASE
-                        ######################################################################################################
-                        for idx, row in db_df.iterrows():
-                                update_query = text(
-                                        'UPDATE model_tracker SET Bet_Return = :bet_return, Result = :result WHERE id = :id')
-                                connection.execute(update_query, bet_return=row['Bet_Return'], result=row['Result'], id=row['id'])
-
-                        st.write('Bets Updated Successfully')
+                                for idx, row in db_df.iterrows():
+                                        update_query = text(
+                                                'UPDATE model_tracker SET Bet_Return = :bet_return, Result = :result WHERE id = :id')
+                                        connection.execute(update_query, bet_return=row['Bet_Return'], result=row['Result'], id=row['id'])
+        
+                                st.success('Bets Updated')
 
         except Exception as e:
-                st.write(f'Error Executing Query - update_bet_results: {e}')
+                st.warning(f'Error Executing Query - update_bet_results: {e}')
 
 ######################################################################################################
 ######################################################################################################
