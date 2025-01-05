@@ -35,7 +35,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
         #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
         ###################################################################################################### 
-        st.dataframe(selected_player_stats_df)
+                              
         unadj_per = (
                       #POSITIVE STATISTICS - RAW
                       (selected_player_stats_df['PTS'] + \
@@ -45,13 +45,13 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                       selected_player_stats_df['BLK']) + \
       
                      #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-                     (selected_player_stats_df['FGM'] * 2) + \
+                     (selected_player_stats_df['FG'] * 2) + \
                      (selected_player_stats_df['3PM'] * 1.5) + \
-                     (selected_player_stats_df['FTM'] * 0.5) - \
+                     (selected_player_stats_df['FT'] * 0.5) - \
       
                      #NEGATIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
                      (selected_player_stats_df['3PA'] - selected_player_stats_df['3PM']) - \
-                     (selected_player_stats_df['FTA'] - selected_player_stats_df['FTM']) - \
+                     (selected_player_stats_df['FTA'] - selected_player_stats_df['FT']) - \
                      selected_player_stats_df['TOV'] \
                      
                      #DIVIDED BY MINUTES PLAYED
