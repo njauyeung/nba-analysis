@@ -548,7 +548,7 @@ def scores_simulation(#UPLOAD FILES
                                 
         #TRY/EXCEPT BLOCK SO SAME TEAM IS NOT SELECTED
         try:
-                #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY
+                #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY - PTS/POSSESSION
                 home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_pts_poss, scale=home_off_std_dev_pts_poss, size=num_simulations))
                 home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_pts_poss, scale=home_def_std_dev_pts_poss, size=num_simulations))
                 away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_pts_poss, scale=away_off_std_dev_pts_poss, size=num_simulations))
@@ -560,18 +560,18 @@ def scores_simulation(#UPLOAD FILES
         #ARRAY MULTIPLICATION IN MONTE CARLO SIMULATION - CALCULATION
         ######################################################################################################
                                 
-        #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION
+        #CONVERT THE ARRAYS TO NUMPY ARRAYS FOR ELEMENT-WISE MULTIPLICATION - PTS/POSSESSION
         home_off_array = np.array(home_off_pts_simulations)
         home_def_array = np.array(home_def_pts_simulations)
         away_off_array = np.array(away_off_pts_simulations)
         away_def_array = np.array(away_def_pts_simulations)
 
         #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY
-        home_diametric_off_efficiency = (adj_home_off_eff * home_off_array - median_avg_home_off_df.iloc[0]['PTS/Poss']) + \
-                                        (away_def_array - median_avg_away_def_df.iloc[0]['PTS/Poss'])
+        home_diametric_off_efficiency = (adj_home_off_eff * home_off_array / median_avg_home_off_df.iloc[0]['PTS/Poss']) * \
+                                        (away_def_array / median_avg_away_def_df.iloc[0]['PTS/Poss'])
                               
-        away_diametric_off_efficiency = (adj_away_off_eff * away_off_array - median_avg_away_off_df.iloc[0]['PTS/Poss']) + \
-                                        (home_def_array - median_avg_home_def_df.iloc[0]['PTS/Poss'])
+        away_diametric_off_efficiency = (adj_away_off_eff * away_off_array / median_avg_away_off_df.iloc[0]['PTS/Poss']) * \
+                                        (home_def_array / median_avg_home_def_df.iloc[0]['PTS/Poss'])
                               
         #AVERAGE DIAMETRIC OFFENSIVE EFFICIENCY
         average_home_diametric_off_efficiency = np.median(home_diametric_off_efficiency)
