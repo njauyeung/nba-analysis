@@ -853,7 +853,7 @@ elif option == 'Player Props':
         
                                                          #PLAYER STATISTICS
                                                          f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe': players_roster, 'key_column': 'Player_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe': injury_report, 'key_column': 'Player'},
+                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe': injury_report, 'key_column': 'Player_ID'},
                                                          }
                                 
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
@@ -986,7 +986,7 @@ elif option == 'Player Props':
                                         st.warning('Player has played < 15 games.')
         
                                 #INJURY REPORT
-                                if not injury_report.empty():
+                                if not injury_report.empty:
                                         injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
                                                                column_name = 'Description', 
                                                                delimiter = ' -'
@@ -1105,7 +1105,7 @@ elif option == 'Player Props':
         #INJURIES - DEFINED VARIABLES
         ###################################################################################################### 
 
-        if not injury_report.empty():
+        if not injury_report.empty:
                 #HOME TEAM - ROSTERS AND INJURY REPORT
                 home_roster = players_roster[players_roster['Team_Name'] == home_team]
                 home_injury_report = injury_report[injury_report['Team'] == home_team]
@@ -1388,7 +1388,7 @@ elif option == 'Player Props':
                 st.write(f'Average Spread: {round(average_spread,2)}')
                 st.divider()     
 
-        if not injury_report.empty():
+        if not injury_report.empty:
                 with st.expander('Injury Report'):
                         st.markdown('**Player Team**')
                         st.dataframe(home_injured)
