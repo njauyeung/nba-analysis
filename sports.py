@@ -50,16 +50,6 @@ with st.sidebar:
         icons = ['boxes', 'person', 'database-fill-gear'],
         default_index=2)
 
-
-#ALL PLAYERS ROSTER
-all_players = get_league_players(season='2024-25')
-
-st.dataframe(all_players)
-
-rosters_df = sdv.nba.nba_rosters(season='2024-25')
-st.dataframe(rosters_df)
-
-
 ######################################################################################################################
 ######################################################################################################################
 #TEAMS MODEL
