@@ -33,28 +33,30 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             ):
 
         ######################################################################################################
-        #PLAYER EFFICIENCY RATING (PER) - CALCULATION
+        #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
         ###################################################################################################### 
                                     
-        per = ((#POSITIVE STATISTICS - RAW
-                selected_player_stats_df['PTS'] + selected_player_stats_df['TRB'] + \
-                selected_player_stats_df['AST'] + selected_player_stats_df['STL'] + \
-                selected_player_stats_df['BLK']) + \
-
-               #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-               (selected_player_stats_df['FGM'] * 2) + \
-               (selected_player_stats_df['3PM'] * 1.5) + \
-               (selected_player_stats_df['FTM'] * 0.5) - \
-
-               #NEGATIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-               (selected_player_stats_df['3PA'] - selected_player_stats_df['3PM']) - \
-               (selected_player_stats_df['FTA'] - selected_player_stats_df['FTM']) - \
-               selected_player_stats_df['TOV']) / \
-                              
-               
-                                    
+        unadj_per = ((#POSITIVE STATISTICS - RAW
+                      selected_player_stats_df['PTS'] + selected_player_stats_df['TRB'] + \
+                      selected_player_stats_df['AST'] + selected_player_stats_df['STL'] + \
+                      selected_player_stats_df['BLK']) + \
+      
+                     #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
+                     (selected_player_stats_df['FGM'] * 2) + \
+                     (selected_player_stats_df['3PM'] * 1.5) + \
+                     (selected_player_stats_df['FTM'] * 0.5) - \
+      
+                     #NEGATIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
+                     (selected_player_stats_df['3PA'] - selected_player_stats_df['3PM']) - \
+                     (selected_player_stats_df['FTA'] - selected_player_stats_df['FTM']) - \
+                     selected_player_stats_df['TOV']) / \
+                     
+                     #DIVIDED BY MINUTES PLAYED
+                     selected_player_stats_df['MP']
+                     )
+                             
         ######################################################################################################
-        #PACE - CALCULATION
+        #PACE & PACE-ADJUSTED PER - CALCULATION
         ######################################################################################################  
                                            
         home_team_row_off = avg_home_off_adj[avg_home_off_adj['Team_Name'] == home_team].iloc[0]
@@ -66,11 +68,11 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         home_team_pace = (home_team_row_off['Possessions'] + away_team_row_def['Possessions'])/2
         away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
 
-        #DEFINING PACE ADJUSTED PER (PLAYER EFFICIENCY RATING)
+        #PACE ADJUSTED PLAYER EFFICIENCY RATING (PER)
         if home_or_away == 'Home':
-                pace_adj = home_team_pace
+                pace_adj = home_team_pace * unadj_per
         elif home_or_away == 'Away':
-                pace_adj = away_team_pace
+                pace_adj = away_team_pace * unadj_per
                                     
         ######################################################################################################
         #FATIGUE FACTOR - CALCULATION
@@ -369,6 +371,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         'count_below_threshold': count_below_threshold,
                         'stat_median': stat_median,
                         'min_median': min_median,
+                        'pace_adj_per': pace_adj,
                         'pace_adj_array': pace_adj_array,
                         'team_pace': pace_adj,
                         'final_game_simulation_array': final_game_simulation_array,
