@@ -17,12 +17,6 @@ import streamlit as st
 import traceback
 import zipfile
 
-#GET LEAGUE PLAYERS FOR SELECTED SEASON FROM NBA_API
-def get_league_players(season):
-        all_players = commonallplayers.CommonAllPlayers(is_only_current_season=1, season=season)
-        all_players_df = all_players.get_data_frames()[0]
-        return all_players_df
-
 ######################################################################################################
 # DATABASE FUNCTIONS
 ######################################################################################################
@@ -724,6 +718,15 @@ def get_max_id(table_name: str,
                 data = result.fetchone()
 
         return data[0] if data[0] is not None else 0
+
+######################################################################################################
+
+#GET LEAGUE PLAYERS FOR SELECTED SEASON FROM NBA_API
+@st.cache_data
+def get_league_players(season):
+        all_players = commonallplayers.CommonAllPlayers(is_only_current_season=1, season=season)
+        all_players_df = all_players.get_data_frames()[0]
+        return all_players_df
 
 ######################################################################################################
 
