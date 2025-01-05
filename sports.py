@@ -922,8 +922,8 @@ elif option == 'Player Props':
                         df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
         
                         #PLAYERS DATA
-                        players_stats = bb_results['players_stats']
-                        players_roster = bb_results['players_roster']    
+                        players_stats = bb_results[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
+                        players_roster = bb_results[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
                         players_list = players_roster['Player'].tolist()
 
                 #TRY/EXCEPT STATEMENT IF DATA NOT PULLED
