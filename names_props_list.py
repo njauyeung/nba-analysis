@@ -448,7 +448,10 @@ nba_team_cd = {'MIN':'Minnesota Timberwolves',
 # NBA PLAYERS - REPLACEMENT DICT
 ######################################################################################################
 
-player_names_replacement_dict = {#ACCENTED PLAYERS
+player_names_replacement_dict = { 
+                                  #################################################
+                                  #ACCENTED PLAYERS
+                                  #################################################
                                   'Armel Traoré': 'Armel Traore',
                                   'Bogdan Bogdanović': 'Bogdan Bogdanovic',
                                   'Bojan Bogdanović': 'Bojan Bogdanovic',
@@ -465,73 +468,97 @@ player_names_replacement_dict = {#ACCENTED PLAYERS
                                   'Nikola Jović': 'Nikola Jovic',
                                   'Nikola Topić': 'Nikola Topic',
                                   'Nikola Vucevic': 'Nikola Vucevic',
+                                  'Skal Labissière': 'Skal Labissiere',
                                   'Tidjane Salaün': 'Tidjane Salaun',
                                   'Vasilije Micić': 'Vasilije Micic',
                                   'Vlatko Čančar': 'Vlatko Cancar',
-                              
+
+                                  #################################################
                                   # JR. & SR. PLAYERS
-                                  'Andre Jackson, Jr.': 'Andre Jackson Jr.',
-                                  'B.J. Boston, Jr.': 'Brandon Boston',
-                                  'Bruce Brown, Jr.': 'Bruce Brown',
-                                  'Craig Porter, Jr.': 'Craig Porter Jr.',
+                                  #################################################
+                                  'Andre Jackson': 'Andre Jackson Jr.',
+                                  'Bruce Brown Jr.': 'Bruce Brown',
+                                  'Craig Porter': 'Craig Porter Jr.',
+                                  'David Duke': 'David Duke Jr.',
                                   'Derrick Jones': 'Derrick Jones Jr.',
-                                  'Gary Trent, Jr.': 'Gary Trent Jr.',
-                                  'Jaime Jaquez, Jr.': 'Jaime Jaquez Jr.',
-                                  'Jabari Smith, Jr.': 'Jabari Smith Jr.',
-                                  'Jaren Jackson, Jr': 'Jaren Jackson Jr.',
+                                  'Gary Trent': 'Gary Trent Jr.',  
+                                  'Jabari Smith': 'Jabari Smith Jr.',
+                                  'Jaime Jaquez': 'Jaime Jaquez Jr.',
+                                  'Jaren Jackson': 'Jaren Jackson Jr.',
                                   'Jeff Dowtin': 'Jeff Dowtin Jr.',
-                                  'Kelly Oubre, Jr.': 'Kelly Oubre Jr.',
-                                  'Kevin McCullar': 'Kevin McCullar Jr.',
-                                  'Kevin Porter, Jr.': 'Kevin Porter Jr.',
-                                  'Larry Nance, Jr.': 'Larry Nance Jr.',
-                                  'Michael Porter, Jr.': 'Michael Porter Jr.',
-                                  'Nate Williams, Jr.': 'Nate Williams',
-                                  'Nick Smith, Jr.': 'Nick Smith Jr.',
-                                  'Patrick Baldwin, Jr.': 'Patrick Baldwin Jr.',
-                                  'Paul Reed, Jr.': 'Paul Reed',
-                                  'Scottie Pippen, Jr.': 'Scottie Pippen Jr.',
-                                  'Terrence Shannon, Jr.': 'Terrence Shannon Jr.',
+                                  'Kelly Oubre': 'Kelly Oubre Jr.',
+                                  'Kevin Porter': 'Kevin Porter Jr.',
+                                  'Larry Nance': 'Larry Nance Jr.',
+                                  'Michael Porter': 'Michael Porter Jr.',
+                                  'Nick Smith': 'Nick Smith Jr.',
+                                  'Patrick Baldwin': 'Patrick Baldwin Jr.',
+                                  'Scottie Pippen': 'Scottie Pippen Jr.',
+                                  'Terence Shannon': 'Terence Shannon Jr.',
                                   'Tim Hardaway': 'Tim Hardaway Jr.',
-                                  'TyTy Washington, Jr.': 'TyTy Washington Jr.',
-                                  'Vincent Williams, Jr.': 'Vince Williams Jr.',
-                                  'Wendell Carter, Jr.': 'Wendell Carter Jr.',
-                                  'Wendell Moore, Jr.': 'Wendell Moore Jr.',
-                                  'Xavier Tillman, Sr.': 'Xavier Tillman',
-                              
+                                  'TyTy Washington': 'TyTy Washington Jr.',
+                                  'Vince Williams': 'Vince Williams Jr.',
+                                  'Wendell Carter': 'Wendell Carter Jr.',
+                                  'Wendell Moore': 'Wendell Moore Jr.',
+        
+                                  #################################################
                                   # III PLAYERS
+                                  #################################################
                                   'Dereck Lively': 'Dereck Lively II',
                                   'Gary Payton': 'Gary Payton II',
-                                  'Isaiah Stewart II': 'Isaiah Stewart',
                                   'Lindy Waters': 'Lindy Waters III',
                                   'Marvin Bagley': 'Marvin Bagley III',
-                                  'Robert Williams': 'Robert Williams III',
+                                  'Ricky Council': 'Ricky Council IV',
+                                  'Robert Williams': 'Robert Williams III',        
                                   'Ron Holland': 'Ronald Holland II',
                                   'Trey Jemison': 'Trey Jemison III',
                                   'Trey Murphy': 'Trey Murphy III',
-                              
+
+                                  #################################################
                                   # INITIAL PLAYERS
-                                  'A.J. Green': 'AJ Green',
+                                  #################################################
                                   'A.J. Johnson': 'AJ Johnson',
+        
+                                  #################################################
+                                  # REMAINING PLAYERS
+                                  #################################################
+                                  'Alex Sarr': 'Alexandre Sarr',
+                                  'Bub Carrington': 'Carlton Carrington',
+                                  'Cameron Christie': 'Cam Christie',
+                                  'Cui Yongxi': 'Yongxi Cui',
+                                  'Dariq-Miller Whitehead': 'Dariq Whitehead',
+                                  'Mohamed Bamba': 'Mo Bamba',
+                                  'Isiah Crawford': 'Isaiah Crawford',
+
+                                  #################################################
+                                  #TBD - PRECATIONARY CHANGES
+                                  #################################################
+                                  # TBD - JR. & SR. PLAYERS
+                                  'B.J. Boston, Jr.': 'Brandon Boston',
+                                  'Dennis Smith': 'Dennis Smith Jr.',
+                                  'Kevin McCullar': 'Kevin McCullar Jr.',
+                                  'Nate Williams Jr.': 'Nate Williams',      
+                                  'Paul Reed Jr.': 'Paul Reed', 
+
+                                  # TBD - INITIAL PLAYERS
+                                  'A.J. Green': 'AJ Green',
                                   'C.J. McCollum': 'CJ McCollum',
                                   'J.D. Davison': 'JD Davison',
                                   'J.T. Thor': 'JT Thor',
                                   'K.J. Martin': 'KJ Martin',
                                   'K.J. Simpson': 'KJ Simpson',
                                   'P.J. Hall': 'PJ Hall',
+                                  'P.J. Tucker': 'PJ Tucker',
                                   'R.J. Barrett': 'RJ Barrett',
-                              
-                                  # REMAINING PLAYERS
-                                  'Alex Sarr': 'Alexandre Sarr',
-                                  'Bub Carrington': 'Carlton Carrington',
-                                  'Cameron Christie': 'Cam Christie',
-                                  'Cui Yongxi': 'Yongxi Cui',
-                                  'Dariq-Miller Whitehead': 'Dariq Whitehead',
-                                  'DJ Steward': 'D.J. Steward',
-                                  'G.G. Jackson': 'G.G. Jackson II',
-                                  'Herb Jones': 'Herbert Jones',
+                                  'D.J. Steward': 'DJ Steward',
+
+                                  # TBD - III PLAYERS
+                                  'Isaiah Stewart II': 'Isaiah Stewart',
+                                  'G.G. Jackson': 'GG Jackson II',   
+
+                                  # TBD - REMAINING PLAYERS
+                                  'Herb Jones': 'Herbert Jones',    
+                                  'Cam Parker': 'Cameron Parker',
                                   'James Huff': 'Jay Huff',
                                   'Moe Wagner': 'Mortiz Wagner',
-                                  'Mohamed Bamba': 'Mo Bamba',
-                                  'Nicolas Claxton': 'Nic Claxton',
-                                  'PJ Tucker': 'P.J. Tucker',     
+                                  'Nicolas Claxton': 'Nic Claxton',  
                                 }
