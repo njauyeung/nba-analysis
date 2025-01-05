@@ -1,4 +1,5 @@
 beautifulsoup4
+nba_api
 numpy
 pandas
 plotly
