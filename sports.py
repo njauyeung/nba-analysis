@@ -904,7 +904,7 @@ elif option == 'Player Props':
                                                   engine=engine)
 
                         #INJURIES DATA
-                        injuries_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                        injury_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
                         
                         #TEAMS DATA
                         teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
@@ -1015,7 +1015,6 @@ elif option == 'Player Props':
                                         
                 except NameError as e:
                         st.warning('Pull Data:')
-                        st.error(e)
                         st.stop()
         
         ######################################################################################################
