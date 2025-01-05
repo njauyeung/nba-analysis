@@ -64,7 +64,6 @@ def append_db_table_rows(new_df: pd.DataFrame,
                         return True, len(new_df), new_df
                   
         except Exception as e:
-                st.write(f'Error Executing Query - append_db_table_rows: {e}')
                 return False, 0, pd.DataFrame()
 
 ######################################################################################################
