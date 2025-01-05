@@ -718,17 +718,15 @@ def get_injury_data(players_roster: pd.DataFrame):
         #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
         injury_df = injury_df.merge(players_roster[['Player', 'Player_ID']], on='Player', how='left')
   
-        st.dataframe(injury_df)
-  
         #SEARCH NONE/NA VALUES IN PLAYER_ID COLUMN
         missing_player_ids = injury_df['Player_ID'].isna()
   
         #UNIQUE IDENTIFIER FOR NONE PLAYER_ID VALUES
         start_id = 1000001
-        unique_ids = np.arrange(start_id, start_id + missing_player_ids.sum())
+        unique_ids = np.arange(start_id, start_id + missing_player_ids.sum())
 
         #ASSIGN UNIQUE IDs TO MISSING PLAYER_ID VALUES
-        injury_df.loc[missing_player_ids], 'Player_ID'] = unique_ids
+        injury_df.loc[missing_player_ids, 'Player_ID'] = unique_ids
 
         st.dataframe(injury_df)
 
