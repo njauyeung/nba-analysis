@@ -1014,7 +1014,8 @@ elif option == 'Player Props':
                                         under_line = float(st.number_input("Under Odds:", value=2.1))
                                         
                 except NameError as e:
-                        st.warning('Pull Data')
+                        st.warning('Pull Data:')
+                        st.error(e)
                         st.stop()
         
         ######################################################################################################
