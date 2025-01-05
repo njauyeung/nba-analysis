@@ -35,7 +35,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
         #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
         ###################################################################################################### 
-                                    
+        st.dataframe(selected_player_stats_df)
         unadj_per = (
                       #POSITIVE STATISTICS - RAW
                       (selected_player_stats_df['PTS'] + \
