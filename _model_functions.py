@@ -31,17 +31,16 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             selected_player: str,
                             selected_props: str 
                             ):
-
-        #LEAGUE ADJUSTED PER
-        league_adj_per = unadj_per * league_avg_per  
                               
         ######################################################################################################
         #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
         ###################################################################################################### 
                                     
         unadj_per = ((#POSITIVE STATISTICS - RAW
-                      selected_player_stats_df['PTS'] + selected_player_stats_df['TRB'] + \
-                      selected_player_stats_df['AST'] + selected_player_stats_df['STL'] + \
+                      selected_player_stats_df['PTS'] + \
+                      selected_player_stats_df['TRB'] + \
+                      selected_player_stats_df['AST'] + \
+                      selected_player_stats_df['STL'] + \
                       selected_player_stats_df['BLK']) + \
       
                      #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
@@ -55,9 +54,11 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                      selected_player_stats_df['TOV']) / \
                      
                      #DIVIDED BY MINUTES PLAYED
-                     selected_player_stats_df['MP'] \
-                     )
-                             
+                     selected_player_stats_df['MP'])
+
+        #LEAGUE ADJUSTED PER
+        league_adj_per = unadj_per * league_avg_per
+                              
         ######################################################################################################
         #PACE & PACE-ADJUSTED PER - CALCULATION
         ######################################################################################################  
