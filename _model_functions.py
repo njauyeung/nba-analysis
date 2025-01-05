@@ -55,7 +55,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                      selected_player_stats_df['TOV']) / \
                      
                      #DIVIDED BY MINUTES PLAYED
-                     selected_player_stats_df['MP']
+                     selected_player_stats_df['MP'] \
                      )
                              
         ######################################################################################################
