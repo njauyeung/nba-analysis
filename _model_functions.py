@@ -74,9 +74,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
 
         #LEAGUE AVERAGE PACE
-        league_avg_away_pace = (avg_away_off_Adj['Possessions'].median() + avg_home_def_adj['Possessions'].median())/2
         league_avg_home_pace = (avg_home_off_adj['Possessions'].median() + avg_away_def_adj['Possessions'].median())/2
-
+        league_avg_away_pace = (avg_away_off_adj['Possessions'].median() + avg_home_def_adj['Possessions'].median())/2
+                              
         #PACE ADJUSTMENT
         if home_or_away == 'Home':
                 pace_adj = home_team_pace / league_avg_home_pace
