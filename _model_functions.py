@@ -346,11 +346,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #COMBINING FINAL SIMULATION ARRAY
         pace_adj_array_reshaped = pace_adj_array.reshape(-1, 1)
-        final_game_simulation_array = np.concatenate((pace_adj_array_reshaped, game_simulation_array), axis=1)                     
-
-        st.write('Final Game Simulation Array')
-        st.write(final_game_simulation_array)
-        st.divider()             
+        final_game_simulation_array = np.concatenate((pace_adj_array_reshaped, game_simulation_array), axis=1)                              
                               
         #RESULT DICT - STORING RESULTS IN DICTIONARY FOR EASY CALLING
         result_dict = {
