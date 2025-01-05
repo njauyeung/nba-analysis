@@ -1098,7 +1098,7 @@ def search_and_return(df: pd.DataFrame,
 
 #UPLOAD FILE FUNCTION
 @st.cache_data
-def upload_file(file_data: io.BytesIO):
+def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
 
