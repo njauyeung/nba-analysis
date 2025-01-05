@@ -453,11 +453,9 @@ if option == 'Teams Model':
                 #BET COLUMNS
                 ml_spread_col1, ml_spread_col2 = st.columns(2)
                 
-                #EV RESULTS
+                #MARKDOWN EV - MONEYLINE HOME
                 with ml_spread_col1:
-                        st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
-                        st.markdown(f'Favorite Cover Spread EV: <span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                        
+                        st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)                      
                         st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
 
                 with ml_spread_col2:
@@ -506,8 +504,14 @@ if option == 'Teams Model':
                                                      key_column_name='ID',
                                                      engine=engine)
 
-                                st.write(f'Added {away_team} Moneyline') 
+                                st.success(f'Added {away_team} Moneyline') 
 
+                #MARKDOWN EV - MONEYLINE AWAY
+                with ml_spread_col1:
+                        st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
+
+                with ml_spread_col2:
+                        
                         ######################################################################################
                         #BUTTON #7 - ADD HOME MONEYLINE BET TO DATABASE
                         ######################################################################################
@@ -552,8 +556,14 @@ if option == 'Teams Model':
                                                      key_column_name='ID',
                                                      engine=engine)
                                 
-                                st.write(f'Added {home_team} Moneyline') 
+                                st.success(f'Added {home_team} Moneyline') 
+                                
+                #MARKDOWN EV - FAVORITE SPREAD
+                with ml_spread_col1:
+                        st.markdown(f'Favorite Cover Spread EV: <span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)  
 
+                with ml_spread_col2:
+                        
                         ######################################################################################
                         #BUTTON #8 - ADD FAVORITE COVER SPREAD BET TO DATABASE
                         ######################################################################################
@@ -598,8 +608,14 @@ if option == 'Teams Model':
                                                      key_column_name='ID',
                                                      engine=engine)
                                 
-                                st.write(f'Added {fav_team} Spread') 
-                
+                                st.success(f'Added {fav_team} Spread') 
+
+                #MARKDOWN EV - UNDERDOG SPREAD
+                with ml_spread_col1:                   
+                        st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+
+                with ml_spread_col2:            
+                        
                         ######################################################################################
                         #BUTTON #9 - ADD UNDERDOG COVER SPREAD TO DATABASE
                         ######################################################################################
@@ -644,7 +660,7 @@ if option == 'Teams Model':
                                                      key_column_name='ID',
                                                      engine=engine)
                                 
-                                st.write(f'Added {ud_team} Spread') 
+                                st.success(f'Added {ud_team} Spread') 
                 
                 st.divider()  
                 
@@ -1251,11 +1267,9 @@ elif option == 'Player Props':
                 #BET COLUMNS
                 bet_col1, bet_col2 = st.columns(2)
 
-                #MARKDOWN OF THE COLOURS
+                #MARKDOWN EV - OVER
                 with bet_col1:
                         st.markdown(f'Over EV: <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
-                                    unsafe_allow_html=True)
-                        st.markdown(f'Under EV: <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
                                     unsafe_allow_html=True)
 
                 with bet_col2:
@@ -1304,8 +1318,15 @@ elif option == 'Player Props':
                                                      key_column_name='ID',
                                                      engine=engine)
                                 
-                                st.write(f'Added {selected_player} Over {selected_props} {player_prop}')  
+                                st.success(f'Added {selected_player} Over {selected_props} {player_prop}')  
+                                
+                #MARKDOWN EV - UNDER
+                with bet_col1:
+                        st.markdown(f'Under EV: <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                    unsafe_allow_html=True)
 
+                with bet_col2:
+                        
                         ######################################################################################
                         #BUTTON #5 - ADD UNDER TO DATABASE
                         ######################################################################################
@@ -1350,7 +1371,7 @@ elif option == 'Player Props':
                                                      key_column_name='ID',
                                                      engine=engine)
                                 
-                                st.write(f'Added {selected_player} Under {selected_props} {player_prop}') 
+                                st.success(f'Added {selected_player} Under {selected_props} {player_prop}') 
                 
                 st.divider()
                 
