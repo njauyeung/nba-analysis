@@ -33,6 +33,24 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             ):
 
         ######################################################################################################
+        #PLAYER EFFICIENCY RATING (PER) - CALCULATION
+        ###################################################################################################### 
+                                    
+        per = ((#POSITIVE STATISTICS - RAW
+                selected_player_stats_df['PTS'] + selected_player_stats_df['TRB'] + \
+                selected_player_stats_df['AST'] + selected_player_stats_df['STL'] + \
+                selected_player_stats_df['BLK']) + \
+
+               #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
+               (selected_player_stats_df['FGM'] * 2) + \
+               (selected_player_stats_df['3PM'] * 1.5) + \
+               (selected_player_stats_df['FTM'] * 0.5) + \
+
+               #NEGATIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
+               (selected_player_stats_df['PTS']
+               
+                                    
+        ######################################################################################################
         #PACE - CALCULATION
         ######################################################################################################  
                                            
@@ -45,7 +63,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         home_team_pace = (home_team_row_off['Possessions'] + away_team_row_def['Possessions'])/2
         away_team_pace = (away_team_row_off['Possessions'] + home_team_row_def['Possessions'])/2
 
-        #DEFINING PACE
+        #DEFINING PACE ADJUSTED PER (PLAYER EFFICIENCY RATING)
         if home_or_away == 'Home':
                 pace_adj = home_team_pace
         elif home_or_away == 'Away':
@@ -321,6 +339,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         st.write(minutes_array)
         st.divider()
 
+        st.write('Pace Adj')
+        st.write(pace_adj)
+        st.divider()
+                              
         st.write('Stats/Min Array')
         st.write(stat_min_array)
         st.divider()
