@@ -240,13 +240,13 @@ def update_bets_results(engine: Engine,
                         data = result.fetchall()
                         columns = result.keys()
                         db_df = pd.DataFrame(data, columns=columns)
-
-                        st.dataframe(db_df)
                   
                         if db_df.empty:
                                 st.success('No New Bets')
                                 return
-
+                        st.dataframe(db_df)
+                        st.dataframe(api_df)
+                  
                         else:
                                 # DETERMINE IF BET WAS WON OR LOST
                                 for idx, row in db_df.iterrows():
