@@ -168,19 +168,13 @@ def update_bets_results(engine: Engine,
                                 # UPDATE MODIFIED ROWS IN THE DATABASE
                                 ######################################################################################################
                                 for idx, row in db_df.iterrows():
-                                        update_query = text('UPDATE model_tracker SET "Bet_Return" = :bet_return, "Result" = :result WHERE "ID" = :id')
-
-                                        st.write(row['Bet_Return'])
-                                        st.write(row['Result'])
-                                        st.write(row['ID'])
-                                  
-                                        update_params = {
-                                                          'bet_return': row['Bet_Return'],
-                                                          'result': row['Result'],
-                                                          'id': row['ID']
-                                                          }
-                                  
-                                        connection.execute(update_query, **update_params)
+                                        update_query = text(f'''
+                                                            UPDATE model_tracker 
+                                                            SET "Bet_Return" = {row['Bet_Return']}, "Result" = {row['Result']} 
+                                                            WHERE "ID" = {row['ID']}
+                                                            ''')  
+                                        st.write(update_query)
+                                        connection.execute(update_query)
         
                                 st.success('Bets Updated')
 
