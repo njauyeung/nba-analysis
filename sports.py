@@ -479,8 +479,8 @@ if option == 'Teams Model':
                                         prop_category = 'Moneyline'
                                         player_team = home_team
                                         prop_type = 'Moneyline'
-                                        prop = 'Moneyline'
-                                        over_under = 'Moneyline'
+                                        prop = 1
+                                        over_under = away_team
                                         bet_wager = optimum_home_kelly
                                         bet_return = None
                                         result = None
@@ -540,8 +540,8 @@ if option == 'Teams Model':
                                         prop_category = 'Moneyline'
                                         player_team = away_team
                                         prop_type = 'Moneyline'
-                                        prop = 'Moneyline'
-                                        over_under = 'Moneyline'
+                                        prop = 1
+                                        over_under = home_team
                                         bet_wager = optimum_away_kelly
                                         bet_return = None
                                         result = None
