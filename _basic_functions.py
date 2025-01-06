@@ -23,8 +23,8 @@ import zipfile
 
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L
 def update_bets_results(engine: Engine, 
-                        player_api_df: Optional[pd.DataFrame] = None,
-                        team_api_df: Optional[pd.DataFrame] = None,
+                        player_api_df: pd.DataFrame = None,
+                        team_api_df: pd.DataFrame = None,
                         ):
                           
         ######################################################################################################
