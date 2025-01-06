@@ -117,6 +117,21 @@ def get_db_table(table_names: list,
 
 ######################################################################################################
 
+#FUNCTION TO GET LAST ID IN THE DATABASE
+def get_max_id(table_name: str,
+               id_column: str,
+               engine: Engine):
+                 
+        query = f'SELECT MAX("{id_column}") FROM {table_name}'
+
+        with engine.connect() as connection:
+                result = connection.execute(text(query))
+                data = result.fetchone()
+
+        return data[0] if data[0] is not None else 0
+
+######################################################################################################
+
 #REPLACE DATABASE TABLE
 def replace_db_table(new_df: pd.DataFrame,
                      table_name: str,
@@ -733,21 +748,6 @@ def get_injury_data(players_roster: pd.DataFrame):
         injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')                
         
         return injury_df
-
-######################################################################################################
-
-#FUNCTION TO GET LAST ID IN THE DATABASE
-def get_max_id(table_name: str,
-               id_column: str,
-               engine: Engine):
-                 
-        query = f'SELECT MAX({id_column}) FROM {table_name}'
-
-        with engine.connect() as connection:
-                result = connection.execute(text(query))
-                data = result.fetchone()
-
-        return data[0] if data[0] is not None else 0
 
 ######################################################################################################
 
