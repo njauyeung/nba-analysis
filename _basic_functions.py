@@ -302,7 +302,8 @@ def update_bets_results(engine: Engine,
                                                 if match.empty:
                                                         match = api_df[(api_df['Opp_Team_Name'] == player_team) &
                                                                        (api_df['Game_Date'] == bet_date)]
-        
+                                                st.dataframe(match)
+                                          
                                                 # PROP TYPE - MONEYLINE
                                                 if prop_type == 'Moneyline':
                                                         actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
