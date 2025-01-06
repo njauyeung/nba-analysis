@@ -468,6 +468,10 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_away_ml_bets_button_count > 0:
+                                        st.session_state.append_db_home_ml_bets_button_count = 0
+                                        st.session_state.append_db_fav_cov_bets_button_count = 0
+                                        st.session_state.append_db_ud_cov_bets_button_count = 0
+                                        
                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Moneyline'
@@ -521,6 +525,10 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_home_ml_bets_button_count > 0:
+                                        st.session_state.append_db_away_ml_bets_button_count = 0
+                                        st.session_state.append_db_fav_cov_bets_button_count = 0
+                                        st.session_state.append_db_ud_cov_bets_button_count = 0
+                                        
                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Moneyline'
@@ -574,6 +582,10 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_fav_cov_bets_button_count > 0:
+                                        st.session_state.append_db_away_ml_bets_button_count = 0
+                                        st.session_state.append_db_home_ml_bets_button_count = 0
+                                        st.session_state.append_db_ud_cov_bets_button_count = 0
+                                        
                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Spread'
@@ -627,6 +639,10 @@ if option == 'Teams Model':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_ud_cov_bets_button_count > 0:
+                                        st.session_state.append_db_away_ml_bets_button_count = 0
+                                        st.session_state.append_db_home_ml_bets_button_count = 0
+                                        st.session_state.append_db_fav_cov_bets_button_count = 0
+                                        
                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Spread'
@@ -1286,6 +1302,8 @@ elif option == 'Player Props':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_over_bets_button_count > 0:
+                                        st.session_state.append_db_under_bets_button_count = 0
+                                        
                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Player Prop'
@@ -1340,6 +1358,8 @@ elif option == 'Player Props':
                                 
                                 #SESSION STATE
                                 if st.session_state.append_db_under_bets_button_count > 0:
+                                        st.session_state.append_db_over_bets_button_count = 0
+                                        
                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                         bet_date = today
                                         prop_category = 'Player Prop'
