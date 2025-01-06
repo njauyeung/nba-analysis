@@ -510,6 +510,9 @@ if option == 'Teams Model':
         
                                         st.success(f'Added {away_team} Moneyline') 
 
+                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                        st.session_state.append_db_away_ml_bets_button_count = 0
+
                 #MARKDOWN EV - MONEYLINE AWAY
                 with st.container():
                         with ml_spread_col1:
@@ -565,7 +568,10 @@ if option == 'Teams Model':
                                                              key_column_name='ID',
                                                              engine=engine)
                                         
-                                        st.success(f'Added {home_team} Moneyline') 
+                                        st.success(f'Added {home_team} Moneyline')
+
+                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                        st.session_state.append_db_home_ml_bets_button_count = 0
                                 
                 #MARKDOWN EV - FAVORITE SPREAD
                 with st.container():
@@ -624,6 +630,9 @@ if option == 'Teams Model':
                                         
                                         st.success(f'Added {fav_team} Spread') 
 
+                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                        st.session_state.append_db_fav_cov_bets_button_count = 0
+
                 #MARKDOWN EV - UNDERDOG SPREAD
                 with st.container():
                         with ml_spread_col1:                   
@@ -680,6 +689,9 @@ if option == 'Teams Model':
                                                              engine=engine)
                                         
                                         st.success(f'Added {ud_team} Spread') 
+
+                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                        st.session_state.append_db_ud_cov_bets_button_count = 0
                 
                 st.divider()  
                 
@@ -1341,6 +1353,9 @@ elif option == 'Player Props':
                                                              engine=engine)
                                         
                                         st.success(f'Added {selected_player} Over {selected_props} {player_prop}')  
+
+                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                        st.session_state.append_db_over_bets_button_count = 0
                                 
                 #MARKDOWN EV - UNDER
                 with st.container():
@@ -1397,6 +1412,9 @@ elif option == 'Player Props':
                                                              engine=engine)
                                         
                                         st.success(f'Added {selected_player} Under {selected_props} {player_prop}') 
+
+                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                        st.session_state.append_db_under_bets_button_count = 0
                 
                 st.divider()
                 
