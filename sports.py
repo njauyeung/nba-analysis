@@ -38,7 +38,7 @@ from names_props_list import *
 est = pytz.timezone('US/Eastern')
 utc_now = datetime.now(dt.timezone.utc)
 est_now = utc_now.astimezone(est)
-today = est_now.strftime('%m/%d/%Y')
+today = est_now.strftime('%Y-%m-%d')
 
 #INITIATE ENGINE
 engine = create_engine(db_url)
