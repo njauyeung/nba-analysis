@@ -50,12 +50,16 @@ def update_bets_results(engine: Engine,
                                         ######################################################################################################
                                         # LOCATE THE SPECIFIC PROP TO SEARCH A MATCH
                                         ######################################################################################################
+                                  
                                         prop_category = row['Prop_Category']
                                         player_team = row['Player_Team']
                                         prop_type = row['Prop_Type']
                                         prop = float(row['Prop'])
                                         over_under = row['Over_Under']
                                         bet_date = row['Bet_Date']
+
+                                        #CONVERT BET DATE TO DATE
+                                        bet_date = datetime.strptime(bet_date, '%Y-%m-%d').date()
         
                                         ######################################################################################################
                                         # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
