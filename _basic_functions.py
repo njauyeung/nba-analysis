@@ -23,7 +23,9 @@ import zipfile
 
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L
 def update_bets_results(engine: Engine, 
-                        api_df: pd.DataFrame):
+                        player_api_df: Optional[pd.DataFrame] = None,
+                        team_api_df: Optional[pd.DataFrame] = None,
+                        ):
                           
         ######################################################################################################
         # DEFINE QUERY FOR RESULT
@@ -36,9 +38,6 @@ def update_bets_results(engine: Engine,
                         data = result.fetchall()
                         columns = result.keys()
                         db_df = pd.DataFrame(data, columns=columns)
-
-                        st.dataframe(db_df)
-                        st.dataframe(api_df)
                   
                         if db_df.empty:
                                 st.success('No New Bets')
@@ -66,10 +65,10 @@ def update_bets_results(engine: Engine,
                                         ######################################################################################################
         
                                         # PLAYER PROP CATEGORY
-                                        if prop_category == 'Player Prop':
+                                        if prop_category == 'Player Prop' and player_api_df is not None:
                                                 # MATCH DATAFRAME
-                                                match = api_df[(api_df['Player'] == player_team) &
-                                                               (api_df['Game_Date'] == bet_date)]
+                                                match = player_api_df[(player_api_df['Player'] == player_team) &
+                                                               (player_api_df['Game_Date'] == bet_date)]
         
                                                 # PROP TYPE - PTS
                                                 if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
@@ -96,10 +95,10 @@ def update_bets_results(engine: Engine,
                                                         db_df.at[idx, 'Result'] = 'LOST'
         
                                         # MONEYLINE OR SPREAD CATEGORY
-                                        elif prop_category in ('Moneyline', 'Spread'):                                          
+                                        elif prop_category in ('Moneyline', 'Spread') and team_api_df is not None:                                          
                                                 # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME OR OPP_TEAM_NAME
-                                                match = api_df[((api_df['Team_Name'] == player_team) | (api_df['Opp_Team_Name'] == player_team)) &
-                                                               (api_df['Game_Date'] == bet_date)]
+                                                match = team_api_df[((team_api_df['Team_Name'] == player_team) | (team_api_df['Opp_Team_Name'] == player_team)) &
+                                                               (team_api_df['Game_Date'] == bet_date)]
         
                                                 st.dataframe(match)
                                           
