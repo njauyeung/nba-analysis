@@ -172,8 +172,17 @@ def update_bets_results(engine: Engine,
                                                             SET "Bet_Return" = {row['Bet_Return']}, "Result" = '{row['Result']}'
                                                             WHERE "ID" = {row['ID']}
                                                             """)  
-                                        st.write(db_df['ID'].iloc[0])
-                                        st.write(type(db_df['ID'].iloc[0]))
+
+                                        st.write(type(row['Bet_Return'])
+                                        st.write(row['Bet_Return')
+                                        st.write(type(db_df['Bet_Return'].iloc[0]))
+                                        st.write(db_df['Bet_Return'].iloc[0])
+                                                 
+                                        st.write(type(row['Result'])
+                                        st.write(row['Result'])
+                                        st.write(type(db_df['Result'].iloc[0]))
+                                        st.write(db_df['Result'].iloc[0])
+                                                 
                                         st.write(update_query)
                                         connection.execute(update_query)
         
