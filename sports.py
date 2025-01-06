@@ -41,7 +41,8 @@ est_now = utc_now.astimezone(est)
 today = est_now.strftime('%Y-%m-%d')
 
 #TEST TO REMOVE
-today = datetime.strftime('%2025-%01-%03')
+today_date_test = datetime(2025, 1, 3)
+today = today_date_test.strftime('%Y-%m-%d')
 
 #INITIATE ENGINE
 engine = create_engine(db_url)
