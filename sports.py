@@ -199,7 +199,7 @@ if option == 'Teams Model':
 
                                 #SESSION STATE
                                 if st.session_state.update_api_db_bets_button_count > 0:
-                                        update_bets_results(api_df=box_scores, engine=engine)
+                                        update_bets_results(team_api_df=box_scores, engine=engine)
                                         
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.update_api_db_bets_button_count = 0
@@ -926,8 +926,9 @@ elif option == 'Player Props':
 
                                 #SESSION STATE
                                 if st.session_state.update_api_db_bets_button_count > 0:
-                                        update_bets_results(api_df=box_scores, engine=engine)
-                                        update_bets_results(api_df=players_stats, engine=engine)
+                                        update_bets_results(team_api_df=box_scores, 
+                                                            player_api_df=players_stats,
+                                                            engine=engine)
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.update_api_db_bets_button_count = 0
