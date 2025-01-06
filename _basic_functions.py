@@ -477,36 +477,50 @@ def update_api_db_bets_button():
 #BUTTON FUNCTION - ADD OVER BET TO DATABASE BETTING TRACKER
 def append_db_over_bets_button():
         st.session_state.append_db_over_bets_button_count += 1
+        st.session_state.append_db_under_bets_button_count = 0
 
 ######################################################################################################
 
 #BUTTON FUNCTION - ADD UNDER BET TO DATABASE BETTING TRACKER
 def append_db_under_bets_button():
         st.session_state.append_db_under_bets_button_count += 1
+        st.session_state.append_db_over_bets_button_count = 0
 
 ######################################################################################################
 
 #BUTTON FUNCTION - ADD AWAY MONEYLINE BET TO DATABASE BETTING TRACKER
 def append_db_away_ml_bets_button():
         st.session_state.append_db_away_ml_bets_button_count += 1
+        st.session_state.append_db_ud_cov_bets_button_count = 0
+        st.session_state.append_db_home_ml_bets_button_count = 0
+        st.session_state.append_db_fav_cov_bets_button_count = 0
 
 ######################################################################################################
 
 #BUTTON FUNCTION - ADD HOME MONEYLINE BET TO DATABASE BETTING TRACKER
 def append_db_home_ml_bets_button():
         st.session_state.append_db_home_ml_bets_button_count += 1
+        st.session_state.append_db_ud_cov_bets_button_count = 0
+        st.session_state.append_db_away_ml_bets_button_count = 0
+        st.session_state.append_db_fav_cov_bets_button_count = 0
 
 ######################################################################################################
 
 #BUTTON FUNCTION - ADD FAVORITE COVER BET TO DATABASE BETTING TRACKER
 def append_db_fav_cov_bets_button():
         st.session_state.append_db_fav_cov_bets_button_count += 1
-
+        st.session_state.append_db_ud_cov_bets_button_count = 0
+        st.session_state.append_db_away_ml_bets_button_count = 0
+        st.session_state.append_db_home_ml_bets_button_count = 0
+        
 ######################################################################################################
 
 #BUTTON FUNCTION - ADD UNDERDOG COVER BET TO DATABASE BETTING TRACKER
 def append_db_ud_cov_bets_button():
         st.session_state.append_db_ud_cov_bets_button_count += 1
+        st.session_state.append_db_away_ml_bets_button_count = 0
+        st.session_state.append_db_home_ml_bets_button_count = 0
+        st.session_state.append_db_fav_cov_bets_button_count = 0
 
 ######################################################################################################
 ######################################################################################################
