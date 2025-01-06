@@ -456,8 +456,7 @@ if option == 'Teams Model':
                 #MARKDOWN EV - MONEYLINE HOME
                 with st.container():
                         with ml_spread_col1:
-                                st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)                      
-                                st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+                                st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)                                                 
         
                         with ml_spread_col2:
                                 
