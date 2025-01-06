@@ -453,7 +453,7 @@ if option == 'Teams Model':
                 ud_cover_spread_colour = "green" if ud_cover_spread_expected_value >= 0 else "red"                        
 
                 #BET COLUMNS
-                ml_spread_col1, ml_spread_col2 = st.columns(2)
+                ml_spread_col1, ml_spread_col2, ml_spread_col3 = st.columns(3)
 
                 #MARKDOWN EV - MONEYLINE HOME
                 with st.container():
@@ -509,8 +509,9 @@ if option == 'Teams Model':
                                                              table_name='model_tracker',
                                                              key_column_name='ID',
                                                              engine=engine)
-                                        
-                                        st.success(f'Added {home_team} Moneyline')
+
+                                        with ml_spread_col3:
+                                                st.success(f'Added {home_team} Moneyline')
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_home_ml_bets_button_count = 0
@@ -569,8 +570,9 @@ if option == 'Teams Model':
                                                              table_name='model_tracker',
                                                              key_column_name='ID',
                                                              engine=engine)
-        
-                                        st.success(f'Added {away_team} Moneyline') 
+
+                                        with ml_spread_col3:
+                                                st.success(f'Added {away_team} Moneyline') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_away_ml_bets_button_count = 0
@@ -629,8 +631,9 @@ if option == 'Teams Model':
                                                              table_name='model_tracker',
                                                              key_column_name='ID',
                                                              engine=engine)
-                                        
-                                        st.success(f'Added {fav_team} Spread') 
+
+                                        with ml_spread_col3:
+                                                st.success(f'Added {fav_team} Spread') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_fav_cov_bets_button_count = 0
@@ -689,8 +692,9 @@ if option == 'Teams Model':
                                                              table_name='model_tracker',
                                                              key_column_name='ID',
                                                              engine=engine)
-                                        
-                                        st.success(f'Added {ud_team} Spread') 
+
+                                        with ml_spread_col3:
+                                                st.success(f'Added {ud_team} Spread') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_ud_cov_bets_button_count = 0
@@ -1298,7 +1302,7 @@ elif option == 'Player Props':
                 under_colour = "green" if under_expected_value >= 0 else "red"
 
                 #BET COLUMNS
-                bet_col1, bet_col2 = st.columns(2)
+                bet_col1, bet_col2, bet_col3 = st.columns(3)
 
                 #MARKDOWN EV - OVER
                 with st.container():
@@ -1354,7 +1358,8 @@ elif option == 'Player Props':
                                                              key_column_name='ID',
                                                              engine=engine)
                                         
-                                        st.success(f'Added {selected_player} Over {selected_props} {player_prop}')  
+                                        with bet_col3:
+                                                st.success(f'Added {selected_player} Over {selected_props} {player_prop}')  
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_over_bets_button_count = 0
@@ -1413,7 +1418,8 @@ elif option == 'Player Props':
                                                              key_column_name='ID',
                                                              engine=engine)
                                         
-                                        st.success(f'Added {selected_player} Under {selected_props} {player_prop}') 
+                                        with bet_col3:
+                                                st.success(f'Added {selected_player} Under {selected_props} {player_prop}') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_under_bets_button_count = 0
