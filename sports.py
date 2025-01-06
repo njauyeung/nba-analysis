@@ -40,6 +40,9 @@ utc_now = datetime.now(dt.timezone.utc)
 est_now = utc_now.astimezone(est)
 today = est_now.strftime('%Y-%m-%d')
 
+#TEST TO REMOVE
+today = datetime.strftime('%2025-%01-%03')
+
 #INITIATE ENGINE
 engine = create_engine(db_url)
 
@@ -511,7 +514,7 @@ if option == 'Teams Model':
                                                              engine=engine)
 
                                         with ml_spread_col3:
-                                                st.success(f'Added {home_team} Moneyline')
+                                                st.success(f'Added {home_team} ML')
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_home_ml_bets_button_count = 0
@@ -572,7 +575,7 @@ if option == 'Teams Model':
                                                              engine=engine)
 
                                         with ml_spread_col3:
-                                                st.success(f'Added {away_team} Moneyline') 
+                                                st.success(f'Added {away_team} ML') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_away_ml_bets_button_count = 0
