@@ -257,7 +257,14 @@ if option == 'Teams Model':
                                 
                                 #INPUT - AWAY TEAM
                                 away_team = st.selectbox('Away Team:', teams_list, index=1)
-        
+
+                        #INPUT - FAVORITE OR AWAY TEAM
+                        with col1:
+                                fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])           
+                                
+                        with col2:
+                                ud_team = st.selectbox('Underdog Team (+):', [away_team, home_team])
+                        
                         #INPUT - ODDS - AMERICAN
                         if odds == "American":
                                 with col1:
@@ -278,18 +285,13 @@ if option == 'Teams Model':
                                         away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
                                         ud_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
         
-                        #INPUT - FAVORITE OR AWAY TEAM
-                        with col1:
-                                fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])           
+                        with col1:     
+                                #INPUT - SPREAD SELECTION
+                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
                                 
                         with col2:
-                                ud_team = st.selectbox('Underdog Team (+):', [away_team, home_team])
-                                        
-                        #INPUT - SPREAD SELECTION
-                        spread_selection = float(st.number_input("Points Spread:", value=1.5))  
-        
-                        #INPUT - BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                        bankroll = float(st.text_input("Bankroll:", value="100"))                
+                                #INPUT - BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                                bankroll = float(st.text_input("Bankroll:", value="100"))                
                         
                         ######################################################################################################
                         #ODDS CONVERSION
@@ -452,68 +454,8 @@ if option == 'Teams Model':
 
                 #BET COLUMNS
                 ml_spread_col1, ml_spread_col2 = st.columns(2)
-                
+
                 #MARKDOWN EV - MONEYLINE HOME
-                with st.container():
-                        with ml_spread_col1:
-                                st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)                                                 
-        
-                        with ml_spread_col2:
-                                
-                                ######################################################################################
-                                #BUTTON #6 - ADD AWAY MONEYLINE BET TO DATABASE
-                                ######################################################################################
-                                
-                                st.button('Add Away ML Bet', on_click=append_db_away_ml_bets_button)
-                                
-                                #SESSION STATE
-                                if st.session_state.append_db_away_ml_bets_button_count > 0:
-                                        st.session_state.append_db_home_ml_bets_button_count = 0
-                                        st.session_state.append_db_fav_cov_bets_button_count = 0
-                                        st.session_state.append_db_ud_cov_bets_button_count = 0
-                                        
-                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                        bet_date = today
-                                        prop_category = 'Moneyline'
-                                        player_team = away_team
-                                        prop_type = 'Moneyline'
-                                        prop = 'Moneyline'
-                                        over_under = 'Moneyline'
-                                        bet_wager = optimum_away_kelly
-                                        bet_return = None
-                                        result = None
-                                        odds_type = 'Decimal'
-                                        odds = away_ml_decimal_odds
-                                        calculated_edge = away_expected_value
-                        
-                                        bet_data = {'ID': [id],
-                                                    'Bet_Date': [bet_date],
-                                                    'Prop_Category': [prop_category],
-                                                    'Player_Team': [player_team],
-                                                    'Prop_Type': [prop_type],
-                                                    'Prop': [prop],
-                                                    'Over_Under': [over_under],
-                                                    'Bet_Wager': [bet_wager],
-                                                    'Bet_Return': [bet_return],
-                                                    'Result': [result],
-                                                    'Odds_Type': [odds_type],
-                                                    'Odds': [odds],
-                                                    'Calculated_Edge': [calculated_edge]
-                                                    }
-                        
-                                        bet_df = pd.DataFrame(bet_data)
-        
-                                        append_db_table_rows(new_df=bet_df,
-                                                             table_name='model_tracker',
-                                                             key_column_name='ID',
-                                                             engine=engine)
-        
-                                        st.success(f'Added {away_team} Moneyline') 
-
-                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                        st.session_state.append_db_away_ml_bets_button_count = 0
-
-                #MARKDOWN EV - MONEYLINE AWAY
                 with st.container():
                         with ml_spread_col1:
                                 st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)
@@ -572,6 +514,66 @@ if option == 'Teams Model':
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_home_ml_bets_button_count = 0
+                
+                #MARKDOWN EV - MONEYLINE AWAY
+                with st.container():
+                        with ml_spread_col1:
+                                st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)                                                 
+        
+                        with ml_spread_col2:
+                                
+                                ######################################################################################
+                                #BUTTON #6 - ADD AWAY MONEYLINE BET TO DATABASE
+                                ######################################################################################
+                                
+                                st.button('Add Away ML Bet', on_click=append_db_away_ml_bets_button)
+                                
+                                #SESSION STATE
+                                if st.session_state.append_db_away_ml_bets_button_count > 0:
+                                        st.session_state.append_db_home_ml_bets_button_count = 0
+                                        st.session_state.append_db_fav_cov_bets_button_count = 0
+                                        st.session_state.append_db_ud_cov_bets_button_count = 0
+                                        
+                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                        bet_date = today
+                                        prop_category = 'Moneyline'
+                                        player_team = away_team
+                                        prop_type = 'Moneyline'
+                                        prop = 'Moneyline'
+                                        over_under = 'Moneyline'
+                                        bet_wager = optimum_away_kelly
+                                        bet_return = None
+                                        result = None
+                                        odds_type = 'Decimal'
+                                        odds = away_ml_decimal_odds
+                                        calculated_edge = away_expected_value
+                        
+                                        bet_data = {'ID': [id],
+                                                    'Bet_Date': [bet_date],
+                                                    'Prop_Category': [prop_category],
+                                                    'Player_Team': [player_team],
+                                                    'Prop_Type': [prop_type],
+                                                    'Prop': [prop],
+                                                    'Over_Under': [over_under],
+                                                    'Bet_Wager': [bet_wager],
+                                                    'Bet_Return': [bet_return],
+                                                    'Result': [result],
+                                                    'Odds_Type': [odds_type],
+                                                    'Odds': [odds],
+                                                    'Calculated_Edge': [calculated_edge]
+                                                    }
+                        
+                                        bet_df = pd.DataFrame(bet_data)
+        
+                                        append_db_table_rows(new_df=bet_df,
+                                                             table_name='model_tracker',
+                                                             key_column_name='ID',
+                                                             engine=engine)
+        
+                                        st.success(f'Added {away_team} Moneyline') 
+
+                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                        st.session_state.append_db_away_ml_bets_button_count = 0
                                 
                 #MARKDOWN EV - FAVORITE SPREAD
                 with st.container():
