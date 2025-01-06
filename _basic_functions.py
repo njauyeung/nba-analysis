@@ -93,12 +93,14 @@ def update_bets_results(engine: Engine,
         
                                         # MONEYLINE OR SPREAD CATEGORY
                                         elif prop_category in ('Moneyline', 'Spread'):
+                                                st.write(player_team)
+                                                st.write(bet_date)
+                                          
                                                 # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME OR OPP_TEAM_NAME
                                                 match = api_df[((api_df['Team_Name'] == player_team) | (api_df['Opp_Team_Name'] == player_team)) &
                                                                (api_df['Game_Date'] == bet_date)]
         
                                                 st.dataframe(match)
-                                                st.write(match.empty)
                                           
                                                 # PROP TYPE - MONEYLINE
                                                 if prop_type == 'Moneyline':
