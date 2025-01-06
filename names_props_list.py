@@ -345,68 +345,28 @@ bb_off_def_rename_dict = {
 ######################################################################################################
 
 rename_dict = {
-        'GP': 'G',
-        'MPG': 'MP',
-        'PPG': 'PTS',
-        'FGM': 'FG',
-        'FGA': 'FGA',
-        'FG%': 'FG%',
-        '3P': '3PM',
-        '3PA': '3PA',
-        '3P%': '3P%',
-        'FTM': 'FT',
-        'FTA': 'FTA',
-        'FT%': 'FT%',
-        'ORB': 'ORB',
-        'DRB': 'DRB',
-        'RPG': 'TRB',
-        'APG': 'AST',
-        'SPG': 'STL',
-        'BPG': 'BLK',
-        'TOV': 'TOV',
-        'PF': 'PF',
-        'Opp_3P': 'Opp_3PM'
-        }
-
-######################################################################################################
-# TEAM STATS - RENAME LIST
-######################################################################################################
-
-team_stats_columns = ['Tm_PTS', 
-                      'Opp_PTS', 
-                      'FG', 
-                      'FGA', 
-                      'FG%', 
-                      '3PM', 
-                      '3PA', 
-                      '3P%', 
-                      'FT', 
-                      'FTA', 
-                      'FT%', 
-                      'ORB', 
-                      'TRB', 
-                      'AST', 
-                      'STL', 
-                      'BLK', 
-                      'TOV', 
-                      'PF', 
-                      'Opp_FG', 
-                      'Opp_FGA', 
-                      'Opp_FG%', 
-                      'Opp_3PM', 
-                      'Opp_3PA', 
-                      'Opp_3P%', 
-                      'Opp_FT', 
-                      'Opp_FTA', 
-                      'Opp_FT%', 
-                      'Opp_ORB', 
-                      'Opp_TRB', 
-                      'Opp_AST', 
-                      'Opp_STL', 
-                      'Opp_BLK', 
-                      'Opp_TOV', 
-                      'Opp_PF'
-                        ]
+                'GP': 'G',
+                'MPG': 'MP',
+                'PPG': 'PTS',
+                'FGM': 'FG',
+                'FGA': 'FGA',
+                'FG%': 'FG%',
+                '3P': '3PM',
+                '3PA': '3PA',
+                '3P%': '3P%',
+                'FTM': 'FT',
+                'FTA': 'FTA',
+                'FT%': 'FT%',
+                'ORB': 'ORB',
+                'DRB': 'DRB',
+                'RPG': 'TRB',
+                'APG': 'AST',
+                'SPG': 'STL',
+                'BPG': 'BLK',
+                'TOV': 'TOV',
+                'PF': 'PF',
+                'Opp_3P': 'Opp_3PM'
+                }
 
 ######################################################################################################
 # OBTAIN TEAM STATS FUNCTION - LIST COLUMNS
