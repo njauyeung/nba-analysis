@@ -376,6 +376,7 @@ def update_bets_results(engine: Engine,
 
         except Exception as e:
                 st.warning(f'Error Executing Query - update_bet_results: {e}')
+                st.exception(e)
 
 ######################################################################################################
 ######################################################################################################
