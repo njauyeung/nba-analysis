@@ -241,6 +241,8 @@ def update_bets_results(engine: Engine,
                         columns = result.keys()
                         db_df = pd.DataFrame(data, columns=columns)
 
+                        st.dataframe(db_df)
+                  
                         if db_df.empty:
                                 st.success('No New Bets')
                                 return
