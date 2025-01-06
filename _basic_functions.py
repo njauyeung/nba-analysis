@@ -96,14 +96,7 @@ def update_bets_results(engine: Engine,
                                                         db_df.at[idx, 'Result'] = 'LOST'
         
                                         # MONEYLINE OR SPREAD CATEGORY
-                                        elif prop_category in ('Moneyline', 'Spread'):
-                                                st.write(player_team)
-                                                st.write(type(bet_date))
-                                                st.write(bet_date)
-
-                                                st.write(type(api_df['Game_Date'].iloc[0]))
-                                                st.write(api_df['Game_Date'].iloc[0])
-                                          
+                                        elif prop_category in ('Moneyline', 'Spread'):                                          
                                                 # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME OR OPP_TEAM_NAME
                                                 match = api_df[((api_df['Team_Name'] == player_team) | (api_df['Opp_Team_Name'] == player_team)) &
                                                                (api_df['Game_Date'] == bet_date)]
@@ -175,9 +168,8 @@ def update_bets_results(engine: Engine,
                                 # UPDATE MODIFIED ROWS IN THE DATABASE
                                 ######################################################################################################
                                 for idx, row in db_df.iterrows():
-                                        update_query = text(
-                                                'UPDATE model_tracker SET Bet_Return = :bet_return, Result = :result WHERE id = :id')
-                                        connection.execute(update_query, bet_return=row['Bet_Return'], result=row['Result'], id=row['id'])
+                                        update_query = text('UPDATE model_tracker SET "Bet_Return" = :bet_return, "Result" = :result WHERE "ID" = :id')
+                                        connection.execute(update_query, bet_return=row['Bet_Return'], result=row['Result'], id=row['ID'])
         
                                 st.success('Bets Updated')
 
