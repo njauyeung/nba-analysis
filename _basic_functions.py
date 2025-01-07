@@ -21,11 +21,10 @@ import zipfile
 # DATABASE FUNCTIONS
 ######################################################################################################
 
-# FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L
-def update_bets_results(engine: Engine, 
-                        player_api_df: pd.DataFrame = None,
-                        team_api_df: pd.DataFrame = None,
-                        ):
+# FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
+def update_teams_bets_results(engine: Engine, 
+                              team_api_df: pd.DataFrame,
+                              ):
                           
         ######################################################################################################
         # DEFINE QUERY FOR RESULT
@@ -33,7 +32,7 @@ def update_bets_results(engine: Engine,
         query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
                           
         try:
-                with engine.begin() as connection:
+                with engine.connect() as connection:
                         result = connection.execute(text(query))
                         data = result.fetchall()
                         columns = result.keys()
@@ -179,6 +178,7 @@ def update_bets_results(engine: Engine,
                                                             """)  
                                   
                                         connection.execute(update_query)
+                                        connection.commit()
         
                                 st.success('Bets Updated')
 
