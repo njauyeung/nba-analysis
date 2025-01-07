@@ -69,7 +69,7 @@ def update_bets_results(engine: Engine,
 
                                 # SKIP IF PROP TYPE NOT RECOGNIZED
                                 else:
-                                        continue
+                                    continue
                                 if over_under == 'Over' and actual_value > prop or over_under == 'Under' and actual_value < prop:
                                     return 'WON'
                                 else:
