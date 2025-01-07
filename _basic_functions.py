@@ -73,9 +73,7 @@ def update_bets_results(engine: Engine,
                                               
                                                 # MATCH DATAFRAME
                                                 match = player_api_df[(player_api_df['Player'] == player_team) &
-                                                               (player_api_df['Game_Date'] == bet_date)]
-                                          
-                                                st.dataframe(match)        
+                                                               (player_api_df['Game_Date'] == bet_date)]       
                                           
                                                 # PROP TYPE - PTS
                                                 if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
@@ -90,10 +88,6 @@ def update_bets_results(engine: Engine,
                                                         actual_value = (float(match.iloc[0]['PTS']) +
                                                                         float(match.iloc[0]['AST']) +
                                                                         float(match.iloc[0]['TRB']))
-        
-                                                # SKIP IF PROP TYPE NOT RECOGNIZED
-                                                else:
-                                                        continue
         
                                                 # CALCULATE IF W/L BET
                                                 if (over_under == 'Over' and actual_value > prop) or (over_under == 'Under' and actual_value < prop):
@@ -138,12 +132,9 @@ def update_bets_results(engine: Engine,
                                                         else:
                                                                 db_df.at[idx, 'Result'] = 'LOST'
         
-                                                else:
-                                                        continue
-        
                                                 # NO MATCH FOUND
                                                 if match.empty:
-                                                        continue
+                                                        st.warning('Match Not Found - Check Date')
         
                                         # CALCULATE RETURN BASED ON WAGER AND ODDS
                                         wager = float(row['Bet_Wager'])
