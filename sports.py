@@ -531,7 +531,7 @@ if option == 'Teams Model':
                                                                      engine=engine)
         
                                                 with ml_spread_col3:
-                                                        st.success(f'Added {home_team} ML')
+                                                        st.success(f'Added {home_team} ML Bet')
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_home_ml_bets_button_count = 0
@@ -596,7 +596,7 @@ if option == 'Teams Model':
                                                                      engine=engine)
         
                                                 with ml_spread_col3:
-                                                        st.success(f'Added {away_team} ML') 
+                                                        st.success(f'Added {away_team} ML Bet') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_away_ml_bets_button_count = 0
@@ -661,7 +661,7 @@ if option == 'Teams Model':
                                                                      engine=engine)
         
                                                 with ml_spread_col3:
-                                                        st.success(f'Added {fav_team} Spread') 
+                                                        st.success(f'Added {fav_team} Spread Bet') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_fav_cov_bets_button_count = 0
@@ -726,7 +726,7 @@ if option == 'Teams Model':
                                                                      engine=engine)
         
                                                 with ml_spread_col3:
-                                                        st.success(f'Added {ud_team} Spread') 
+                                                        st.success(f'Added {ud_team} Spread Bet') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_ud_cov_bets_button_count = 0
@@ -1400,7 +1400,7 @@ elif option == 'Player Props':
                                                                      engine=engine)
                                                 
                                                 with bet_col3:
-                                                        st.success(f'Added {selected_player} Over {selected_props} {player_prop}')  
+                                                        st.success(f'Added {selected_player} Over {selected_props} {player_prop} Bet')  
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_over_bets_button_count = 0
@@ -1464,7 +1464,7 @@ elif option == 'Player Props':
                                                                      engine=engine)
                                                 
                                                 with bet_col3:
-                                                        st.success(f'Added {selected_player} Under {selected_props} {player_prop}') 
+                                                        st.success(f'Added {selected_player} Under {selected_props} {player_prop} Bet') 
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.append_db_under_bets_button_count = 0
