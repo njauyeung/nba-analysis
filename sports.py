@@ -221,19 +221,24 @@ if option == 'Teams Model':
                         st.session_state.teams_data = bb_results
                         st.session_state.players_api_pull_button_count = 0
 
-                #ACCESS SESSION STATE - TEAMS DATA
-                teams_list = st.session_state.teams_data['teams_list']
-                teams_df = st.session_state.teams_data['teams_df']
-                gamelog = st.session_state.teams_data['gamelogs']
-                box_scores = st.session_state.teams_data['boxscores']
-                avg_away_def = st.session_state.teams_data['avg_away_def']
-                avg_home_def = st.session_state.teams_data['avg_home_def']
-                avg_away_off = st.session_state.teams_data['avg_away_off']
-                avg_home_off = st.session_state.teams_data['avg_home_off']
-                df_home_def = st.session_state.teams_data['df_home_def']
-                df_away_def = st.session_state.teams_data['df_away_def']
-                df_home_off = st.session_state.teams_data['df_home_off']
-                df_away_off = st.session_state.teams_data['df_away_off']
+                try:
+                        #ACCESS SESSION STATE - TEAMS DATA
+                        teams_list = st.session_state.teams_data['teams_list']
+                        teams_df = st.session_state.teams_data['teams_df']
+                        gamelog = st.session_state.teams_data['gamelogs']
+                        box_scores = st.session_state.teams_data['boxscores']
+                        avg_away_def = st.session_state.teams_data['avg_away_def']
+                        avg_home_def = st.session_state.teams_data['avg_home_def']
+                        avg_away_off = st.session_state.teams_data['avg_away_off']
+                        avg_home_off = st.session_state.teams_data['avg_home_off']
+                        df_home_def = st.session_state.teams_data['df_home_def']
+                        df_away_def = st.session_state.teams_data['df_away_def']
+                        df_home_off = st.session_state.teams_data['df_home_off']
+                        df_away_off = st.session_state.teams_data['df_away_off']
+                        
+                except NameError as e:
+                        st.warning('Pull Data')
+                        st.stop()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -277,21 +282,26 @@ if option == 'Teams Model':
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.database_data = bb_results
                         st.session_state.players_db_pull_button_count = 0
-                
-                #ACCESS SESSION STATE - TEAMS DATA
-                teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
-                teams_list = teams_df['Team_Name'].tolist()
-                
-                gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-                avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-                avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-                avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-                avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-                df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-                df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-                df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-                df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+
+                try:
+                        #ACCESS SESSION STATE - TEAMS DATA
+                        teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                        teams_list = teams_df['Team_Name'].tolist()
+                        
+                        gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+                        
+                except NameError as e:
+                        st.warning('Pull Data')
+                        st.stop()
 
                 ######################################################################################################
                 #BUTTON #3 - SESSION STATE
@@ -302,116 +312,104 @@ if option == 'Teams Model':
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                         st.session_state.update_api_db_bets_button_count = 0
-
-                else:
-                        st.warning('Pull API Boxscores First')
                 
                 ######################################################################################################
-                #TRY/EXCEPT STATEMENT IF DATA NOT PULLED
-                ######################################################################################################
-                try:
+                #REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
                 
-                        ######################################################################################################
-                        #REMAINING INPUTS - CALCULATIONS
-                        ###################################################################################################### 
+                with col1:
+                        #INPUT - ODDS SELECTION
+                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
                         
-                        with col1:
-                                #INPUT - ODDS SELECTION
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
-                                
-                                #INPUT - HOME TEAM
-                                home_team = st.selectbox('Home Team:', teams_list)
-        
-                        with col2:
-                                #INPUT - NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-                                
-                                #INPUT - AWAY TEAM
-                                away_team = st.selectbox('Away Team:', teams_list, index=1)
+                        #INPUT - HOME TEAM
+                        home_team = st.selectbox('Home Team:', teams_list)
 
-                        #INPUT - FAVORITE OR AWAY TEAM
-                        with col1:
-                                fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])           
-                                
-                        with col2:
-                                ud_team = st.selectbox('Underdog Team (+):', [away_team, home_team])
+                with col2:
+                        #INPUT - NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
                         
-                        #INPUT - ODDS - AMERICAN
-                        if odds == "American":
-                                with col1:
-                                        home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
-                                        fav_cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
-                                        
-                                with col2:
-                                        away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
-                                        ud_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
-        
-                        #INPUT - ODDS - DECIMAL
-                        elif odds == "Decimal":
-                                with col1:
-                                        home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
-                                        fav_cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
-                                        
-                                with col2:
-                                        away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
-                                        ud_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
-        
-                        with col1:     
-                                #INPUT - SPREAD SELECTION
-                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
-                                
-                        with col2:
-                                #INPUT - BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))                
-                        
-                        ######################################################################################################
-                        #ODDS CONVERSION
-                        ######################################################################################################
-        
-                        #AMERICAN ODDS
-                        if odds == "American":
-                                #HOME MONEY LINE
-                        	if home_money_line > 0:
-                        		home_ml_decimal_odds = (home_money_line/100)+1
-                        	elif home_money_line < 0:
-                        		home_ml_decimal_odds = (100/abs(home_money_line))+1
-                        	else:
-                        		st.error('Odds Invalid')
-        
-                                #AWAY MONEY LINE
-                        	if away_money_line > 0:
-                        		away_ml_decimal_odds = (away_money_line/100)+1
-                        	elif away_money_line < 0:
-                        		away_ml_decimal_odds = (100/abs(away_money_line))+1
-                        	else:
-                        		st.error('Odds Invalid')
-        
-                                #HOME SPREAD LINE
-                        	if fav_cover_spread_line > 0:
-                        		fav_cover_spread_decimal_odds = (fav_cover_spread_line/100)+1
-                        	elif fav_cover_spread_line < 0:
-                        		fav_cover_spread_decimal_odds = (100/abs(fav_cover_spread_line))+1
-                        	else:
-                        		st.error('Odds Invalid')
-        
-                                #AWAY SPREAD LINE
-                        	if ud_cover_spread_line > 0:
-                        		ud_cover_spread_decimal_odds = (ud_cover_spread_line/100)+1
-                        	elif ud_cover_spread_line < 0:
-                        		ud_cover_spread_decimal_odds = (100/abs(ud_cover_spread_line))+1
-                        	else:
-                        		st.error('Odds Invalid')
-        
-                        #DECIMAL ODDS
-                        elif odds == "Decimal":
-                                home_ml_decimal_odds = home_money_line
-                                away_ml_decimal_odds = away_money_line
-                                fav_cover_spread_decimal_odds = fav_cover_spread_line
-                                ud_cover_spread_decimal_odds = ud_cover_spread_line    
+                        #INPUT - AWAY TEAM
+                        away_team = st.selectbox('Away Team:', teams_list, index=1)
 
-                except NameError as e:
-                        st.warning('Pull Data')
-                        st.stop()
+                #INPUT - FAVORITE OR AWAY TEAM
+                with col1:
+                        fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])           
+                        
+                with col2:
+                        ud_team = st.selectbox('Underdog Team (+):', [away_team, home_team])
+                
+                #INPUT - ODDS - AMERICAN
+                if odds == "American":
+                        with col1:
+                                home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
+                                fav_cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
+                                
+                        with col2:
+                                away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
+                                ud_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
+
+                #INPUT - ODDS - DECIMAL
+                elif odds == "Decimal":
+                        with col1:
+                                home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
+                                fav_cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
+                                
+                        with col2:
+                                away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
+                                ud_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
+
+                with col1:     
+                        #INPUT - SPREAD SELECTION
+                        spread_selection = float(st.number_input("Points Spread:", value=1.5))  
+                        
+                with col2:
+                        #INPUT - BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                        bankroll = float(st.text_input("Bankroll:", value="100"))                
+                
+                ######################################################################################################
+                #ODDS CONVERSION
+                ######################################################################################################
+
+                #AMERICAN ODDS
+                if odds == "American":
+                        #HOME MONEY LINE
+                        if home_money_line > 0:
+                                home_ml_decimal_odds = (home_money_line/100)+1
+                        elif home_money_line < 0:
+                                home_ml_decimal_odds = (100/abs(home_money_line))+1
+                        else:
+                                st.error('Odds Invalid')
+
+                        #AWAY MONEY LINE
+                        if away_money_line > 0:
+                                away_ml_decimal_odds = (away_money_line/100)+1
+                        elif away_money_line < 0:
+                                away_ml_decimal_odds = (100/abs(away_money_line))+1
+                        else:
+                                st.error('Odds Invalid')
+
+                        #HOME SPREAD LINE
+                        if fav_cover_spread_line > 0:
+                                fav_cover_spread_decimal_odds = (fav_cover_spread_line/100)+1
+                        elif fav_cover_spread_line < 0:
+                                fav_cover_spread_decimal_odds = (100/abs(fav_cover_spread_line))+1
+                        else:
+                                st.error('Odds Invalid')
+
+                        #AWAY SPREAD LINE
+                        if ud_cover_spread_line > 0:
+                                ud_cover_spread_decimal_odds = (ud_cover_spread_line/100)+1
+                        elif ud_cover_spread_line < 0:
+                                ud_cover_spread_decimal_odds = (100/abs(ud_cover_spread_line))+1
+                        else:
+                                st.error('Odds Invalid')
+
+                #DECIMAL ODDS
+                elif odds == "Decimal":
+                        home_ml_decimal_odds = home_money_line
+                        away_ml_decimal_odds = away_money_line
+                        fav_cover_spread_decimal_odds = fav_cover_spread_line
+                        ud_cover_spread_decimal_odds = ud_cover_spread_line    
         
         ######################################################################################################
         #BOX SCORES CALCULATION
@@ -1029,27 +1027,32 @@ elif option == 'Player Props':
                         st.session_state.injury_data = injury_report
                         st.session_state.players_api_pull_button_count = 0
 
-                #ACCESS SESSION STATE - TEAMS DATA
-                teams_list = st.session_state.teams_data['teams_list']
-                teams_df = st.session_state.teams_data['teams_df']
-                gamelog = st.session_state.teams_data['gamelogs']
-                box_scores = st.session_state.teams_data['boxscores']
-                avg_away_def = st.session_state.teams_data['avg_away_def']
-                avg_home_def = st.session_state.teams_data['avg_home_def']
-                avg_away_off = st.session_state.teams_data['avg_away_off']
-                avg_home_off = st.session_state.teams_data['avg_home_off']
-                df_home_def = st.session_state.teams_data['df_home_def']
-                df_away_def = st.session_state.teams_data['df_away_def']
-                df_home_off = st.session_state.teams_data['df_home_off']
-                df_away_off = st.session_state.teams_data['df_away_off']
-                
-                #ACCESS SESSION STATE - PLAYERS DATA
-                players_stats = st.session_state.players_data['players_stats']
-                players_roster = st.session_state.players_data['players_roster']
-                players_list = st.session_state.players_data['players_list']
+                try:
+                        #ACCESS SESSION STATE - TEAMS DATA
+                        teams_list = st.session_state.teams_data['teams_list']
+                        teams_df = st.session_state.teams_data['teams_df']
+                        gamelog = st.session_state.teams_data['gamelogs']
+                        box_scores = st.session_state.teams_data['boxscores']
+                        avg_away_def = st.session_state.teams_data['avg_away_def']
+                        avg_home_def = st.session_state.teams_data['avg_home_def']
+                        avg_away_off = st.session_state.teams_data['avg_away_off']
+                        avg_home_off = st.session_state.teams_data['avg_home_off']
+                        df_home_def = st.session_state.teams_data['df_home_def']
+                        df_away_def = st.session_state.teams_data['df_away_def']
+                        df_home_off = st.session_state.teams_data['df_home_off']
+                        df_away_off = st.session_state.teams_data['df_away_off']
+                        
+                        #ACCESS SESSION STATE - PLAYERS DATA
+                        players_stats = st.session_state.players_data['players_stats']
+                        players_roster = st.session_state.players_data['players_roster']
+                        players_list = st.session_state.players_data['players_list']
+        
+                        #ACCESS SESSION STATE - INJURY DATA
+                        injury_report = st.session_state.injury_data
 
-                #ACCESS SESSION STATE - INJURY DATA
-                injury_report = st.session_state.injury_data
+                except NameError as e:
+                        st.warning('Pull Data')
+                        st.stop()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -1108,29 +1111,34 @@ elif option == 'Player Props':
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.database_data = bb_results
                         st.session_state.players_db_pull_button_count = 0
-                
-                #ACCESS SESSION STATE - TEAMS DATA
-                teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
-                teams_list = teams_df['Team_Name'].tolist()
-                
-                gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-                avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-                avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-                avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-                avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-                df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-                df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-                df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-                df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
 
-                #ACCESS SESSION STATE - PLAYERS DATA
-                players_stats = bb_results[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
-                players_roster = bb_results[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
-                players_list = players_roster['Player'].tolist()
-                
-                #ACCESS SESSION STATE - INJURIES DATA
-                injury_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                try:
+                        #ACCESS SESSION STATE - TEAMS DATA
+                        teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                        teams_list = teams_df['Team_Name'].tolist()
+                        
+                        gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+        
+                        #ACCESS SESSION STATE - PLAYERS DATA
+                        players_stats = bb_results[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
+                        players_roster = bb_results[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
+                        players_list = players_roster['Player'].tolist()
+                        
+                        #ACCESS SESSION STATE - INJURIES DATA
+                        injury_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                        
+                except NameError as e:
+                        st.warning('Pull Data')
+                        st.stop()
 
                 ######################################################################################################
                 #BUTTON #3 - SESSION STATE
@@ -1141,102 +1149,90 @@ elif option == 'Player Props':
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                         st.session_state.update_api_db_bets_button_count = 0
+                
+                ######################################################################################################
+                #REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
+        
+                #COLUMNS
+                col1, col2 = st.columns(2)
 
-                else:
-                        st.warning('Pull API Boxscores First')
-                
-                ######################################################################################################
-                #TRY/EXCEPT STATEMENT IF DATA NOT PULLED
-                ######################################################################################################
-                try:
-                
-                        ######################################################################################################
-                        #REMAINING INPUTS - CALCULATIONS
-                        ###################################################################################################### 
-                
-                        #COLUMNS
-                        col1, col2 = st.columns(2)
-        
-                        with col1:
-                                #ODDS TYPE
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
-                                
-                                #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox("Player Prop:", props)
-                                
-                                #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
-                                selected_player = st.selectbox('Select Player:', players_list)
-                                selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
-                                selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
-                                
-                                #PROP LINES
-                                try:
-                                        selected_props = float(st.text_input("Player Prop Line:", value="10"))
-                                except:
-                                        st.error('Player Prop Inputted Invalid')
-        
-                        with col2:   
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-        
-                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))
-                                
-                                #TEAM
-                                team = selected_player_stats_df['Team_Name'].iloc[-1]
-                                st.write("Team:")
-                                st.write(team) 
-        
-                                #OPPONENT
-                                opponent = st.selectbox("Opponent:", teams_list)
-                                
-                                #HOME OR AWAY TEAM
-                                home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
-                                if home_or_away == 'Home':
-                                        home_team = team
-                                        away_team = opponent
-                                elif home_or_away == 'Away':
-                                        home_team = opponent
-                                        away_team = team
-        
-                                #WARNING TAGS
-                                #TOTAL GAMES PLAYED < 15
-                                if len(selected_player_stats_df) < 15:
-                                        st.warning('Player has played < 15 games.')
-        
-                                #INJURY REPORT
-                                if not injury_report.empty:
-                                        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                                                               column_name = 'Description', 
-                                                               delimiter = ' -'
-                                                              )
-                                        
-                                        #INJURY TAG                        
-                                        injury_tag = search_and_return(df = injury_report, 
-                                                                       search_column = 'Player',
-                                                                       search_value = selected_player,
-                                                                       return_column = 'Injury Tag'
-                                                                      )
-                                        if injury_tag is not None:
-                                                st.warning(f'Injury: {injury_tag}')
-                
-                                        else:
-                                                st.info(f'Injury: {injury_tag}')
+                with col1:
+                        #ODDS TYPE
+                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                         
-                        #ODDS SELECTION
-                        if odds == "American":
-                                with col1:
-                                        over_line = int(st.number_input("Over Odds:", value=100))
-                                        under_line = int(st.number_input("Under Odds:", value=100))
+                        #PLAYER PROPS SELECTION
+                        player_prop = st.selectbox("Player Prop:", props)
+                        
+                        #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
+                        selected_player = st.selectbox('Select Player:', players_list)
+                        selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
+                        selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
+                        
+                        #PROP LINES
+                        try:
+                                selected_props = float(st.text_input("Player Prop Line:", value="10"))
+                        except:
+                                st.error('Player Prop Inputted Invalid')
+
+                with col2:   
+                        #NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+
+                        #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                        bankroll = float(st.text_input("Bankroll:", value="100"))
+                        
+                        #TEAM
+                        team = selected_player_stats_df['Team_Name'].iloc[-1]
+                        st.write("Team:")
+                        st.write(team) 
+
+                        #OPPONENT
+                        opponent = st.selectbox("Opponent:", teams_list)
+                        
+                        #HOME OR AWAY TEAM
+                        home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
+                        if home_or_away == 'Home':
+                                home_team = team
+                                away_team = opponent
+                        elif home_or_away == 'Away':
+                                home_team = opponent
+                                away_team = team
+
+                        #WARNING TAGS
+                        #TOTAL GAMES PLAYED < 15
+                        if len(selected_player_stats_df) < 15:
+                                st.warning('Player has played < 15 games.')
+
+                        #INJURY REPORT
+                        if not injury_report.empty:
+                                injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
+                                                       column_name = 'Description', 
+                                                       delimiter = ' -'
+                                                      )
                                 
-                        elif odds == "Decimal":
-                                with col1:
-                                        over_line = float(st.number_input("Over Odds:", value=1.1))
-                                        under_line = float(st.number_input("Under Odds:", value=2.1))
-                                        
-                except NameError as e:
-                        st.warning('Pull Data')
-                        st.stop()
+                                #INJURY TAG                        
+                                injury_tag = search_and_return(df = injury_report, 
+                                                               search_column = 'Player',
+                                                               search_value = selected_player,
+                                                               return_column = 'Injury Tag'
+                                                              )
+                                if injury_tag is not None:
+                                        st.warning(f'Injury: {injury_tag}')
+        
+                                else:
+                                        st.info(f'Injury: {injury_tag}')
+                
+                #ODDS SELECTION
+                if odds == "American":
+                        with col1:
+                                over_line = int(st.number_input("Over Odds:", value=100))
+                                under_line = int(st.number_input("Under Odds:", value=100))
+                        
+                elif odds == "Decimal":
+                        with col1:
+                                over_line = float(st.number_input("Over Odds:", value=1.1))
+                                under_line = float(st.number_input("Under Odds:", value=2.1))
         
         ######################################################################################################
         #BOX SCORES CALCULATION
