@@ -22,10 +22,10 @@ import zipfile
 ######################################################################################################
 
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
-def update_teams_bets_results(engine: Engine, 
-                              player_api_df: pd.DataFrame = None,
-                              team_api_df: pd.DataFrame = None,
-                              ):
+def update_bets_results(engine: Engine, 
+                        player_api_df: pd.DataFrame = None,
+                        team_api_df: pd.DataFrame = None,
+                        ):
                           
         ######################################################################################################
         # DEFINE QUERY FOR RESULT
