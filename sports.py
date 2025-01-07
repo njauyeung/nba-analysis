@@ -894,9 +894,7 @@ elif option == 'Player Props':
                                                                       player_col_headers=player_col_headers,
                                                                       season=season)                        
 
-                                #STORING THE RESULTS IN SESSION STATE TO AVOID REPEATED API PULLS
-                                st.session_state.teams_data = bb_results
-                                st.session_state.players_data = bb_players_results
+
                                 
                                 #TEAMS DATA 
                                 teams_list = bb_results['teams_list']
