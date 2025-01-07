@@ -881,7 +881,7 @@ elif option == 'Player Props':
                             
                         #CHECK IF THE API PULL IS IN THE CURRENT SESSION STATE TO PREVENT REPEATED API PULLS
                         if st.session_state.teams_data is None or st.session_state.players_data is None:
-                        
+                                st.write('Pulling API')
                                 #API - TEAMS DATA PULL
                                 bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
                                                             bb_teams_drop_cols=bb_teams_drop_cols,
