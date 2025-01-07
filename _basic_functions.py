@@ -235,7 +235,7 @@ def execute_query(query: str,
                   params: dict = None):
 
         try:
-                with engine.connect() as connection:
+                with engine.begin() as connection:
                         #EXECUTE THE QUERY
                         result = connection.execute(text(query), params or {})
 
@@ -374,7 +374,7 @@ def set_id_column_table(table_name: str,
                                     ''')
 
                 #ESTABLISH AND CLOSE CONNECTION
-                with engine.connect() as connection:
+                with engine.begin() as connection:
                         connection.execute(alter_query)
 
                 return True
