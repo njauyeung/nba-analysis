@@ -31,8 +31,6 @@ def update_bets_results(engine: Engine,
         # DEFINE QUERY FOR RESULT
         ######################################################################################################
         query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
-
-        st.dataframe(player_api_df)
                           
         try:
                 with engine.begin() as connection:
