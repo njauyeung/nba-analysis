@@ -964,9 +964,6 @@ elif option == 'Player Props':
                                 except Exception as e:
                                         st.error(f'Error Executing Query: {e}')
 
-                                #RESET BUTTON COUNT TO ALLOW FOR SUBSEQUENT ACTIONS
-                                st.session_state.players_api_pull_button_count = 0
-
                         #UPDATE BETS RESULTS FROM API PULL
                         with button_col3:
                                 #BUTTON #3 - UPDATE BETS FROM API PULL
