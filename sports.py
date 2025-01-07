@@ -453,7 +453,7 @@ if option == 'Teams Model':
                         df_home_off = st.session_state.teams_data['df_home_off']
                         df_away_off = st.session_state.teams_data['df_away_off']
                         
-                except NameError as e:
+                except (NameError, TypeError) as e:
                         st.warning('Pull Data')
                         st.stop()
                 
@@ -516,7 +516,7 @@ if option == 'Teams Model':
                         df_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
                         df_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
                         
-                except NameError as e:
+                except (NameError, TypeError) as e:
                         st.warning('Pull Data')
                         st.stop()
 
@@ -1269,7 +1269,7 @@ elif option == 'Player Props':
                         #ACCESS SESSION STATE - INJURY DATA
                         injury_report = st.session_state.injury_data
 
-                except NameError as e:
+                except (NameError, TypeError) as e:
                         st.warning('Pull Data')
                         st.stop()
                 
@@ -1355,7 +1355,7 @@ elif option == 'Player Props':
                         #ACCESS SESSION STATE - INJURIES DATA
                         injury_report = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
                         
-                except NameError as e:
+                except (NameError, TypeError) as e:
                         st.warning('Pull Data')
                         st.stop()
 
