@@ -21,118 +21,6 @@ import zipfile
 # DATABASE FUNCTIONS
 ######################################################################################################
 
-def update_bets_results(engine: Engine, 
-                        player_api_df: pd.DataFrame = None,
-                        team_api_df: pd.DataFrame = None,
-                        ):
-                          
-        ######################################################################################################
-        # DEFINE QUERY FOR RESULT
-        ######################################################################################################
-        query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
-                          
-        try:
-                with engine.begin() as connection:
-                        result = connection.execute(text(query))
-                        data = result.fetchall()
-                        columns = result.keys()
-                        db_df = pd.DataFrame(data, columns=columns)
-                  
-                        if db_df.empty:
-                                st.success('No New Bets')
-                                return
-
-                        # Convert 'Game_Date' column to date for both player and team dataframes
-                        if player_api_df is not None:
-                                player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
-
-                        # Process bets for 'Player Prop' or 'Moneyline' categories
-                        def calculate_result(row, prop_category, player_team, prop_type, prop, over_under, bet_date):
-                            if prop_category == 'Player Prop' and player_api_df is not None:
-                                match = player_api_df[(player_api_df['Player'] == player_team) & (player_api_df['Game_Date'] == bet_date)]
-                                if match.empty:
-                                    return None
-                                # Calculate actual value based on prop_type
-                                # PROP TYPE - PTS
-                                if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
-                                        actual_value = float(match.iloc[0][prop_type])
-
-                                # PROP TYPE - STL_BLK
-                                elif prop_type == 'STL_BLK':
-                                        actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
-
-                                # PROP TYPE - PTS_AST_TRB
-                                elif prop_type == 'PTS_AST_TRB':
-                                        actual_value = (float(match.iloc[0]['PTS']) +
-                                                        float(match.iloc[0]['AST']) +
-                                                        float(match.iloc[0]['TRB']))
-
-                                if over_under == 'Over' and actual_value > prop or over_under == 'Under' and actual_value < prop:
-                                    return 'WON'
-                                else:
-                                    return 'LOST'
-
-                            elif prop_category in ('Moneyline', 'Spread') and team_api_df is not None:
-                                match = team_api_df[((team_api_df['Team_Name'] == player_team) | (team_api_df['Opp_Team_Name'] == player_team)) & 
-                                                     (team_api_df['Game_Date'] == bet_date)]
-                                if match.empty:
-                                    return None
-                                # Logic for Moneyline and Spread categories
-                                actual_value = match.iloc[0]['PTS'] - match.iloc[0]['Opp_PTS']
-                                if (player_team == match.iloc[0]['Team_Name'] and actual_value > 0) or \
-                                   (player_team == match.iloc[0]['Opp_Team_Name'] and actual_value < 0):
-                                    return 'WON'
-                                else:
-                                    return 'LOST'
-
-                            return None  # If no match found
-
-                        # Vectorized approach for calculating results
-                        db_df['Result'] = db_df.apply(
-                            lambda row: calculate_result(
-                                row, row['Prop_Category'], row['Player_Team'], row['Prop_Type'],
-                                float(row['Prop']), row['Over_Under'], datetime.strptime(row['Bet_Date'], '%Y-%m-%d').date()
-                            ), axis=1
-                        )
-
-                        # Calculate 'Bet_Return' based on results
-                        def calculate_bet_return(row):
-                            if row['Result'] == 'WON':
-                                wager = float(row['Bet_Wager'])
-                                odds = float(row['Odds'])
-                                odds_type = row['Odds_Type']
-                                if odds_type == 'American':
-                                    if odds > 0:
-                                        return wager * (odds / 100)
-                                    else:
-                                        return wager / (abs(odds) / 100)
-                                elif odds_type == 'Decimal':
-                                    return wager * odds
-                            return 0  # Lost bet
-
-                        db_df['Bet_Return'] = db_df.apply(calculate_bet_return, axis=1)
-
-                        ######################################################################################################
-                        # UPDATE MODIFIED ROWS IN THE DATABASE USING BATCH UPDATE
-                        ######################################################################################################
-                        st.write(db_df)
-                        for idx, row in db_df.iterrows():
-                            # Ensure proper string formatting for each row
-                            update_query = f"""
-                                UPDATE model_tracker
-                                SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
-                                WHERE "ID" = {int(row["ID"])}
-                            """
-                            # Execute the query for each row
-                            connection.execute(text(update_query))
-
-                        st.success('Bets Updated')
-
-        except Exception as e:
-                st.warning(f'Error Executing Query - update_bet_results: {e}')
-                st.exception(e)
-
-
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
 def update_teams_bets_results(engine: Engine, 
                               player_api_df: pd.DataFrame = None,
@@ -908,37 +796,38 @@ def get_players_data(league_selection: str,
                      player_drop_cols: list, 
                      player_col_headers: list, 
                      season: int):
-                       
-        #LEAGUE SELECTION
-        if league_selection == 'mbb':
-                players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
-        elif league_selection == 'nba':
-                players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
 
-        #PLAYER STATS DATAFRAME
-        players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
-        players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
-
-        #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
-        players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
-  
-        #PLAYERS DATAFRAME
-        players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot', 'Game_Date']]
-
-        #PLAYERS DATAFRAME - KEEP ONLY THE MOST RECENT ROW FOR EACH PLAYER
-        players_roster = players_roster.sort_values(by=['Player_ID', 'Game_Date'], ascending=[True, False]) #SORT PLAYER_ID & GAME_DATE DESCENDING
-        players_roster = players_roster.drop_duplicates(subset='Player_ID', keep='first')
-        players_roster = players_roster.drop(columns=['Game_Date'])
+        if 'players_data' not in st.session_state:
+                #LEAGUE SELECTION
+                if league_selection == 'mbb':
+                        players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
+                elif league_selection == 'nba':
+                        players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
         
-        #PLAYERS LISTING
-        players_list = players_roster['Player'].tolist()
+                #PLAYER STATS DATAFRAME
+                players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+                players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
+        
+                #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
+                players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
+          
+                #PLAYERS DATAFRAME
+                players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot', 'Game_Date']]
+        
+                #PLAYERS DATAFRAME - KEEP ONLY THE MOST RECENT ROW FOR EACH PLAYER
+                players_roster = players_roster.sort_values(by=['Player_ID', 'Game_Date'], ascending=[True, False]) #SORT PLAYER_ID & GAME_DATE DESCENDING
+                players_roster = players_roster.drop_duplicates(subset='Player_ID', keep='first')
+                players_roster = players_roster.drop(columns=['Game_Date'])
+                
+                #PLAYERS LISTING
+                players_list = players_roster['Player'].tolist()
+        
+                st.session_state.players_data = {'players_stats': players_stats,
+                                                 'players_roster': players_roster,
+                                                 'players_list': players_list,
+                                                 }
 
-        results_dict = {'players_stats': players_stats,
-                        'players_roster': players_roster,
-                        'players_list': players_list,
-                        }
-
-        return results_dict
+        return st.session_state.players_data
 
 ######################################################################################################
 
