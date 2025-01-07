@@ -873,8 +873,14 @@ elif option == 'Player Props':
                 if st.session_state.players_api_pull_button_count > 0:  
                         st.session_state.players_db_pull_button_count = 0
 
+                        if 'teams_data' not in st.session_state:
+                                st.session_state.teams_data = None
+
+                        if 'players_data' not in st.session_State:
+                                st.session_state.players_data = None
+                            
                         #CHECK IF THE API PULL IS IN THE CURRENT SESSION STATE TO PREVENT REPEATED API PULLS
-                        if 'teams_data' not in st.session_state or 'players_data' not in st.session_state:
+                        if st.session_state.teams_data is None or st.session_state.players_data is None:
                         
                                 #API - TEAMS DATA PULL
                                 bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
@@ -964,6 +970,9 @@ elif option == 'Player Props':
                                 except Exception as e:
                                         st.error(f'Error Executing Query: {e}')
 
+                                #RESET BUTTON COUNT TO ALLOW FOR SUBSEQUENT ACTIONS
+                                st.session_state.players_api_pull_button_count = 0
+                                    
                         #UPDATE BETS RESULTS FROM API PULL
                         with button_col3:
                                 #BUTTON #3 - UPDATE BETS FROM API PULL
