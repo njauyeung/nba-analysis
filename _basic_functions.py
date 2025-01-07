@@ -115,6 +115,7 @@ def update_bets_results(engine: Engine,
                         ######################################################################################################
                         # UPDATE MODIFIED ROWS IN THE DATABASE USING BATCH UPDATE
                         ######################################################################################################
+                        st.write(db_df)
                         for idx, row in db_df.iterrows():
                             # Ensure proper string formatting for each row
                             update_query = f"""
