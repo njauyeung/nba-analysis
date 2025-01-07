@@ -141,9 +141,9 @@ def update_bets_results(engine: Engine,
                                                 else:
                                                         continue
         
-                                        # NO MATCH FOUND
-                                        if match.empty:
-                                                continue
+                                                # NO MATCH FOUND
+                                                if match.empty:
+                                                        continue
         
                                         # CALCULATE RETURN BASED ON WAGER AND ODDS
                                         wager = float(row['Bet_Wager'])
