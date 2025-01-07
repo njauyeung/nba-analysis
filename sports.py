@@ -49,7 +49,7 @@ engine = create_engine(db_url)
 
 #DISCLAIMER FOR BETS
 disclaimer = '''
-             DISCLAIMER:
+             **DISCLAIMER:**
              1. Only +ve EV Bets should be placed
              2. Only Same-Day Bets should be placed
              '''
