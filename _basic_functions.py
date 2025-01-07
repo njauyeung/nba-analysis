@@ -67,9 +67,6 @@ def update_bets_results(engine: Engine,
                                                         float(match.iloc[0]['AST']) +
                                                         float(match.iloc[0]['TRB']))
 
-                                # SKIP IF PROP TYPE NOT RECOGNIZED
-                                else:
-                                    continue
                                 if over_under == 'Over' and actual_value > prop or over_under == 'Under' and actual_value < prop:
                                     return 'WON'
                                 else:
