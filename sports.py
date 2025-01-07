@@ -1121,6 +1121,7 @@ elif option == 'Player Props':
                                         
                 except NameError as e:
                         st.warning('Pull Data')
+                        st.warning(e)
                         st.stop()
         
         ######################################################################################################
