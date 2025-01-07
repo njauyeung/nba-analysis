@@ -955,8 +955,7 @@ elif option == 'Player Props':
 
                                 #SESSION STATE
                                 if st.session_state.update_api_db_bets_button_count > 0:
-                                        update_bets_results(team_api_df=box_scores, 
-                                                            player_api_df=players_stats,
+                                        update_bets_results(player_api_df=players_stats,
                                                             engine=engine)
 
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
