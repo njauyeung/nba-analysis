@@ -876,7 +876,7 @@ elif option == 'Player Props':
                         if 'teams_data' not in st.session_state:
                                 st.session_state.teams_data = None
 
-                        if 'players_data' not in st.session_State:
+                        if 'players_data' not in st.session_state:
                                 st.session_state.players_data = None
                             
                         #CHECK IF THE API PULL IS IN THE CURRENT SESSION STATE TO PREVENT REPEATED API PULLS
