@@ -21,8 +21,14 @@ import zipfile
 # DATABASE FUNCTIONS
 ######################################################################################################
 
+# FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR PLAYER PROPS
+def update_players_bets_results(engine: Engine,
+                                player_api_df: pd.DataFrame
+                                ):
+
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
 def update_teams_bets_results(engine: Engine, 
+                              player_api_df: pd.DataFrame,
                               team_api_df: pd.DataFrame,
                               ):
                           
