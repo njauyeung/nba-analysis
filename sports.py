@@ -874,7 +874,7 @@ elif option == 'Player Props':
                         st.session_state.players_db_pull_button_count = 0
 
                         #CHECK IF THE API PULL IS IN THE CURRENT SESSION STATE TO PREVENT REPEATED API PULLS
-                        if 'players_teams_data' not in st.session_state:
+                        if 'teams_data' not in st.session_state or 'players_data' not in st.session_state:
                         
                                 #API - TEAMS DATA PULL
                                 bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
@@ -889,7 +889,8 @@ elif option == 'Player Props':
                                                                       season=season)                        
 
                                 #STORING THE RESULTS IN SESSION STATE TO AVOID REPEATED API PULLS
-                                st.session_state.teams_data = (bb_results, bb_players_results)
+                                st.session_state.teams_data = bb_results
+                                st.session_state.players_data = bb_players_results
                                 
                                 #TEAMS DATA 
                                 teams_list = bb_results['teams_list']
