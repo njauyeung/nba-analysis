@@ -49,9 +49,6 @@ def update_bets_results(engine: Engine,
                         if db_df.empty:
                                 st.success('No New Bets')
                                 return
-
-
-
                   
                         else:
                                 # DETERMINE IF BET WAS WON OR LOST
