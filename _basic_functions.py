@@ -752,6 +752,9 @@ def get_injury_data(players_roster: pd.DataFrame):
         #CONVERT TO A DATAFRAME
         injury_df = pd.DataFrame(injury_data)
 
+        #REPLACE DUPLICATE NAMES
+        injury_df = injury_df.drop_duplicates(subset='Player', keep='first')
+
         #REPLACE NAMES IN INJURY DATAFRAME TO MATCH SPORTSDATAVERSE API
         injury_df = replace_names(df=injury_df, 
                                   column_name='Player', 
