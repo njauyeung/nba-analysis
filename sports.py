@@ -838,6 +838,14 @@ elif option == 'Player Props':
         #BUTTON #5 - INITIALIZE SESSION STATE
         if 'append_db_under_bets_button_count' not in st.session_state:
                 st.session_state.append_db_under_bets_button_count = 0        
+
+        #INITIALIZE SESSION STATE FOR TEAMS API PULL
+        if 'teams_data' not in st.session_state:
+                st.session_state.teams_data = None
+
+        #INITIALIZE SESSION STATE FOR PLAYERS API PULL
+        if 'players_data' not in st.session_state:
+                st.session_state.players_data = None
         
         ##############################################################################################################
         #INPUTS
@@ -873,15 +881,11 @@ elif option == 'Player Props':
                 if st.session_state.players_api_pull_button_count > 0:  
                         st.session_state.players_db_pull_button_count = 0
 
-                        if 'teams_data' not in st.session_state:
-                                st.session_state.teams_data = None
 
-                        if 'players_data' not in st.session_state:
-                                st.session_state.players_data = None
                             
                         #CHECK IF THE API PULL IS IN THE CURRENT SESSION STATE TO PREVENT REPEATED API PULLS
                         if st.session_state.teams_data is None or st.session_state.players_data is None:
-                                st.write('Pulling API')
+                                    
                                 #API - TEAMS DATA PULL
                                 bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
                                                             bb_teams_drop_cols=bb_teams_drop_cols,
