@@ -53,13 +53,23 @@ def update_bets_results(engine: Engine,
                                 if match.empty:
                                     return None
                                 # Calculate actual value based on prop_type
-                                if prop_type == 'PTS':
-                                    actual_value = float(match.iloc[0]['PTS'])
-                                elif prop_type == 'TRB':
-                                    actual_value = float(match.iloc[0]['TRB'])
-                                elif prop_type == 'AST':
-                                    actual_value = float(match.iloc[0]['AST'])
-                                # Continue for other types (STL, BLK, etc.)
+                                # PROP TYPE - PTS
+                                if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
+                                        actual_value = float(match.iloc[0][prop_type])
+
+                                # PROP TYPE - STL_BLK
+                                elif prop_type == 'STL_BLK':
+                                        actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
+
+                                # PROP TYPE - PTS_AST_TRB
+                                elif prop_type == 'PTS_AST_TRB':
+                                        actual_value = (float(match.iloc[0]['PTS']) +
+                                                        float(match.iloc[0]['AST']) +
+                                                        float(match.iloc[0]['TRB']))
+
+                                # SKIP IF PROP TYPE NOT RECOGNIZED
+                                else:
+                                        continue
                                 if over_under == 'Over' and actual_value > prop or over_under == 'Under' and actual_value < prop:
                                     return 'WON'
                                 else:
@@ -132,9 +142,9 @@ def update_bets_results(engine: Engine,
 
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
 def update_teams_bets_results(engine: Engine, 
-                        player_api_df: pd.DataFrame = None
-                        team_api_df: pd.DataFrame = None,
-                        ):
+                              player_api_df: pd.DataFrame = None,
+                              team_api_df: pd.DataFrame = None,
+                              ):
                           
         ######################################################################################################
         # DEFINE QUERY FOR RESULT
