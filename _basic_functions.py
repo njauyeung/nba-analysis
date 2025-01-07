@@ -66,12 +66,13 @@ def update_bets_results(engine: Engine,
                                         st.dataframe(player_api_df)
                                         # PLAYER PROP CATEGORY
                                         if prop_category == 'Player Prop' and player_api_df is not None:
-                                                
-                                                st.dataframe(match)
+                                              
                                                 # MATCH DATAFRAME
                                                 match = player_api_df[(player_api_df['Player'] == player_team) &
                                                                (player_api_df['Game_Date'] == bet_date)]
-        
+                                          
+                                                st.dataframe(match)        
+                                          
                                                 # PROP TYPE - PTS
                                                 if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
                                                         actual_value = float(match.iloc[0][prop_type])
