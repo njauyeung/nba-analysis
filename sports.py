@@ -145,62 +145,71 @@ if option == 'Teams Model':
         
                 if st.session_state.teams_api_pull_button_count > 0:  
                         st.session_state.teams_db_pull_button_count = 0
+
+                        #CHECK IF THE API PULL IS IN THE CURRENT SESSION STATE TO PREVENT REPEATED API PULLS
+                        if 'teams_data' not in st.session_state:
+                        
+                                #API - DATA PULL
+                                bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
+                                                            bb_teams_drop_cols=bb_teams_drop_cols,
+                                                            bb_col_headers=bb_col_headers,
+                                                            season=season)   
+        
+                                #STORING THE RESULTS IN SESSION STATE TO AVOID REPEATED API PULLS
+                                st.session_state.teams_data = bb_results
+                                    
+                                #DATA 
+                                teams_list = bb_results['teams_list']
+                                teams_df = bb_results['teams_df']
+                                gamelog = bb_results['gamelogs']
+                                box_scores = bb_results['boxscores']
+                                avg_away_def = bb_results['avg_away_def']
+                                avg_home_def = bb_results['avg_home_def']
+                                avg_away_off = bb_results['avg_away_off']
+                                avg_home_off = bb_results['avg_home_off']
+                                df_home_def = bb_results['df_home_def']
+                                df_away_def = bb_results['df_away_def']
+                                df_home_off = bb_results['df_home_off']
+                                df_away_off = bb_results['df_away_off']
+
+                                #APPEND ROWS FROM API PULL TO DATABASE
+                                try:
                                         
-                        #API - DATA PULL
-                        bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
-                                                    bb_teams_drop_cols=bb_teams_drop_cols,
-                                                    bb_col_headers=bb_col_headers,
-                                                    season=season)   
+                                        append_db_table_rows(new_df=teams_df, 
+                                                             table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
+                                                             key_column_name='Team_ID',                                                     
+                                                             engine=engine)
+                                        
+                                        append_db_table_rows(new_df=gamelog, 
+                                                             table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                                             key_column_name='Game_ID',                                                     
+                                                             engine=engine)
+                                        
+                                        append_db_table_rows(new_df=box_scores, 
+                                                             table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                                             key_column_name='Game_ID',
+                                                             engine=engine)
+                                        
+                                        #REPLACE DATABASE TABLES FROM API PULL
+                                        replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
+                                                                }
+                                        
+                                        replace_multiple_db_tables(table_dict=replacement_db_tables, 
+                                                                   engine=engine)
 
-                        #DATA 
-                        teams_list = bb_results['teams_list']
-                        teams_df = bb_results['teams_df']
-                        gamelog = bb_results['gamelogs']
-                        box_scores = bb_results['boxscores']
-                        avg_away_def = bb_results['avg_away_def']
-                        avg_home_def = bb_results['avg_home_def']
-                        avg_away_off = bb_results['avg_away_off']
-                        avg_home_off = bb_results['avg_home_off']
-                        df_home_def = bb_results['df_home_def']
-                        df_away_def = bb_results['df_away_def']
-                        df_home_off = bb_results['df_home_off']
-                        df_away_off = bb_results['df_away_off']
+                                except Exception as e:
+                                        error_message = traceback.format_exc()
+                                        st.error(f'Error Updating Database: {e} - {error_message}')
 
-                        #APPEND ROWS FROM API PULL TO DATABASE
-                        try:
-                                
-                                append_db_table_rows(new_df=teams_df, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
-                                                     key_column_name='Team_ID',                                                     
-                                                     engine=engine)
-                                
-                                append_db_table_rows(new_df=gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
-                                                     key_column_name='Game_ID',                                                     
-                                                     engine=engine)
-                                
-                                append_db_table_rows(new_df=box_scores, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
-                                                     key_column_name='Game_ID',
-                                                     engine=engine)
-                                
-                                #REPLACE DATABASE TABLES FROM API PULL
-                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
-                                                        }
-                                
-                                replace_multiple_db_tables(table_dict=replacement_db_tables, 
-                                                           engine=engine)
-
-                        except Exception as e:
-                                error_message = traceback.format_exc()
-                                st.error(f'Error Updating Database: {e} - {error_message}')
+                                #RESET BUTTON COUNT TO ALLOW FOR SUBSEQUENT ACTIONS
+                                st.session_state.teams_api_pull_button_count = 0
 
                         #UPDATE BETS RESULTS FROM API PULL
                         with button_col3:
@@ -863,90 +872,99 @@ elif option == 'Player Props':
         
                 if st.session_state.players_api_pull_button_count > 0:  
                         st.session_state.players_db_pull_button_count = 0
+
+                        #CHECK IF THE API PULL IS IN THE CURRENT SESSION STATE TO PREVENT REPEATED API PULLS
+                        if 'players_teams_data' not in st.session_state:
+                        
+                                #API - TEAMS DATA PULL
+                                bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
+                                                            bb_teams_drop_cols=bb_teams_drop_cols,
+                                                            bb_col_headers=bb_col_headers,
+                                                            season=season)   
+        
+                                #API - PLAYERS DATA PULL
+                                bb_players_results = get_players_data(league_selection=league_selection_dict[nba_ncaab], 
+                                                                      player_drop_cols=player_drop_cols,
+                                                                      player_col_headers=player_col_headers,
+                                                                      season=season)                        
+
+                                #STORING THE RESULTS IN SESSION STATE TO AVOID REPEATED API PULLS
+                                st.session_state.teams_data = (bb_results, bb_players_results)
+                                
+                                #TEAMS DATA 
+                                teams_list = bb_results['teams_list']
+                                teams_df = bb_results['teams_df']
+                                gamelog = bb_results['gamelogs']
+                                box_scores = bb_results['boxscores']
+                                avg_away_def = bb_results['avg_away_def']
+                                avg_home_def = bb_results['avg_home_def']
+                                avg_away_off = bb_results['avg_away_off']
+                                avg_home_off = bb_results['avg_home_off']
+                                df_home_def = bb_results['df_home_def']
+                                df_away_def = bb_results['df_away_def']
+                                df_home_off = bb_results['df_home_off']
+                                df_away_off = bb_results['df_away_off']
+        
+                                #PLAYERS DATA
+                                players_stats = bb_players_results['players_stats']
+                                players_roster = bb_players_results['players_roster']
+                                players_list = bb_players_results['players_list']
+        
+        
+                                #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
+                                if nba_ncaab == 'NBA':
+                                        injury_report = get_injury_data(players_roster=players_roster)
                                         
-                        #API - TEAMS DATA PULL
-                        bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
-                                                    bb_teams_drop_cols=bb_teams_drop_cols,
-                                                    bb_col_headers=bb_col_headers,
-                                                    season=season)   
-
-                        #API - PLAYERS DATA PULL
-                        bb_players_results = get_players_data(league_selection=league_selection_dict[nba_ncaab], 
-                                                              player_drop_cols=player_drop_cols,
-                                                              player_col_headers=player_col_headers,
-                                                              season=season)                        
-                        
-                        #TEAMS DATA 
-                        teams_list = bb_results['teams_list']
-                        teams_df = bb_results['teams_df']
-                        gamelog = bb_results['gamelogs']
-                        box_scores = bb_results['boxscores']
-                        avg_away_def = bb_results['avg_away_def']
-                        avg_home_def = bb_results['avg_home_def']
-                        avg_away_off = bb_results['avg_away_off']
-                        avg_home_off = bb_results['avg_home_off']
-                        df_home_def = bb_results['df_home_def']
-                        df_away_def = bb_results['df_away_def']
-                        df_home_off = bb_results['df_home_off']
-                        df_away_off = bb_results['df_away_off']
-
-                        #PLAYERS DATA
-                        players_stats = bb_players_results['players_stats']
-                        players_roster = bb_players_results['players_roster']
-                        players_list = bb_players_results['players_list']
-
-
-                        #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
-                        if nba_ncaab == 'NBA':
-                                injury_report = get_injury_data(players_roster=players_roster)
+                                else:
+                                        #INJURIES DATA
+                                        injury_report = pd.DataFrame()
                                 
-                        else:
-                                #INJURIES DATA
-                                injury_report = pd.DataFrame()
-                        
-                        try:
-                                #APPEND ROWS FROM API PULL TO DATABASE
-                                append_db_table_rows(new_df=teams_df, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
-                                                     key_column_name='Team_ID',
-                                                     engine=engine)
-                                
-                                append_db_table_rows(new_df=gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
-                                                     key_column_name='Game_ID',
-                                                     engine=engine)
-                                
-                                append_db_table_rows(new_df=box_scores, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
-                                                     key_column_name='Game_ID',
-                                                     engine=engine)
-        
-                                append_db_table_rows(new_df=players_stats, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
-                                                     key_column_name='Game_ID_Player_ID',
-                                                     engine=engine)
-        
-                                #REPLACE DATABASE TABLES FROM API PULL
-                                replacement_db_tables = {#TEAM STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
-        
-                                                         #PLAYER STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe': players_roster, 'key_column': 'Player_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe': injury_report, 'key_column': 'Player_ID'},
-                                                         }
-                                
-                                replace_multiple_db_tables(table_dict=replacement_db_tables, 
-                                                           engine=engine)
+                                try:
+                                        #APPEND ROWS FROM API PULL TO DATABASE
+                                        append_db_table_rows(new_df=teams_df, 
+                                                             table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
+                                                             key_column_name='Team_ID',
+                                                             engine=engine)
+                                        
+                                        append_db_table_rows(new_df=gamelog, 
+                                                             table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                                             key_column_name='Game_ID',
+                                                             engine=engine)
+                                        
+                                        append_db_table_rows(new_df=box_scores, 
+                                                             table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                                             key_column_name='Game_ID',
+                                                             engine=engine)
+                
+                                        append_db_table_rows(new_df=players_stats, 
+                                                             table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
+                                                             key_column_name='Game_ID_Player_ID',
+                                                             engine=engine)
+                
+                                        #REPLACE DATABASE TABLES FROM API PULL
+                                        replacement_db_tables = {#TEAM STATISTICS
+                                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
+                
+                                                                 #PLAYER STATISTICS
+                                                                 f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe': players_roster, 'key_column': 'Player_ID'},
+                                                                 f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe': injury_report, 'key_column': 'Player_ID'},
+                                                                 }
+                                        
+                                        replace_multiple_db_tables(table_dict=replacement_db_tables, 
+                                                                   engine=engine)
 
-                        except Exception as e:
-                                st.error(f'Error Executing Query: {e}')
+                                except Exception as e:
+                                        st.error(f'Error Executing Query: {e}')
+
+                                #RESET BUTTON COUNT TO ALLOW FOR SUBSEQUENT ACTIONS
+                                st.session_state.players_api_pull_button_count = 0
 
                         #UPDATE BETS RESULTS FROM API PULL
                         with button_col3:
