@@ -846,6 +846,10 @@ elif option == 'Player Props':
         #INITIALIZE SESSION STATE FOR PLAYERS API PULL
         if 'players_data' not in st.session_state:
                 st.session_state.players_data = None
+
+        #INITIALIZE SESSION STATE FOR INJURIES API PULL  
+        if 'injury_data' not in st.session_state:
+                st.session_state.injury_data = None
         
         ##############################################################################################################
         #INPUTS
@@ -965,10 +969,30 @@ elif option == 'Player Props':
                         except Exception as e:
                                 st.error(f'Error Executing Query: {e}')
 
-                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                        #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
                         st.session_state.players_data = bb_players_results
+                        st.session_state.injury_data = injury_report
                         st.session_state.players_api_pull_button_count = 0
+
+                        #SESSION STATE - TEAMS DATA 
+                        teams_list = bb_results['teams_list']
+                        teams_df = bb_results['teams_df']
+                        gamelog = bb_results['gamelogs']
+                        box_scores = bb_results['boxscores']
+                        avg_away_def = bb_results['avg_away_def']
+                        avg_home_def = bb_results['avg_home_def']
+                        avg_away_off = bb_results['avg_away_off']
+                        avg_home_off = bb_results['avg_home_off']
+                        df_home_def = bb_results['df_home_def']
+                        df_away_def = bb_results['df_away_def']
+                        df_home_off = bb_results['df_home_off']
+                        df_away_off = bb_results['df_away_off']
+
+                        #SESSION STATE - PLAYERS DATA
+                        players_stats = bb_players_results['players_stats']
+                        players_roster = bb_players_results['players_roster']
+                        players_list = bb_players_results['players_list']
 
                         #UPDATE BETS RESULTS FROM API PULL
                         with button_col3:
