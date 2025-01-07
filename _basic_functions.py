@@ -33,7 +33,7 @@ def update_bets_results(engine: Engine,
         query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
 
         try:
-                with engine.connect() as connection:
+                with engine.begin() as connection:
                         result = connection.execute(text(query))
                         data = result.fetchall()
                         columns = result.keys()
@@ -170,11 +170,8 @@ def update_bets_results(engine: Engine,
                                                             SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
                                                             WHERE "ID" = {int(row["ID"])}
                                                             """)  
-
-                                        st.markdown(update_query)
                                   
                                         connection.execute(update_query)
-                                        connection.commit()
         
                                 st.success('Bets Updated')
 
