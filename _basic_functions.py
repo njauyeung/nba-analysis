@@ -21,16 +21,10 @@ import zipfile
 # DATABASE FUNCTIONS
 ######################################################################################################
 
-# FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR PLAYER PROPS
-def update_players_bets_results(engine: Engine,
-                                player_api_df: pd.DataFrame
-                                ):
-
-# FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
-def update_teams_bets_results(engine: Engine, 
-                              player_api_df: pd.DataFrame,
-                              team_api_df: pd.DataFrame,
-                              ):
+def update_bets_results(engine: Engine, 
+                        player_api_df: pd.DataFrame = None,
+                        team_api_df: pd.DataFrame = None,
+                        ):
                           
         ######################################################################################################
         # DEFINE QUERY FOR RESULT
@@ -38,7 +32,117 @@ def update_teams_bets_results(engine: Engine,
         query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
                           
         try:
-                with engine.connect() as connection:
+                with engine.begin() as connection:
+                        result = connection.execute(text(query))
+                        data = result.fetchall()
+                        columns = result.keys()
+                        db_df = pd.DataFrame(data, columns=columns)
+                  
+                        if db_df.empty:
+                                st.success('No New Bets')
+                                return
+
+                        # Convert 'Game_Date' column to date for both player and team dataframes
+                        if player_api_df is not None:
+                                player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
+
+                        # Process bets for 'Player Prop' or 'Moneyline' categories
+                        def calculate_result(row, prop_category, player_team, prop_type, prop, over_under, bet_date):
+                            if prop_category == 'Player Prop' and player_api_df is not None:
+                                match = player_api_df[(player_api_df['Player'] == player_team) & (player_api_df['Game_Date'] == bet_date)]
+                                if match.empty:
+                                    return None
+                                # Calculate actual value based on prop_type
+                                if prop_type == 'PTS':
+                                    actual_value = float(match.iloc[0]['PTS'])
+                                elif prop_type == 'TRB':
+                                    actual_value = float(match.iloc[0]['TRB'])
+                                elif prop_type == 'AST':
+                                    actual_value = float(match.iloc[0]['AST'])
+                                # Continue for other types (STL, BLK, etc.)
+                                if over_under == 'Over' and actual_value > prop or over_under == 'Under' and actual_value < prop:
+                                    return 'WON'
+                                else:
+                                    return 'LOST'
+
+                            elif prop_category in ('Moneyline', 'Spread') and team_api_df is not None:
+                                match = team_api_df[((team_api_df['Team_Name'] == player_team) | (team_api_df['Opp_Team_Name'] == player_team)) & 
+                                                     (team_api_df['Game_Date'] == bet_date)]
+                                if match.empty:
+                                    return None
+                                # Logic for Moneyline and Spread categories
+                                actual_value = match.iloc[0]['PTS'] - match.iloc[0]['Opp_PTS']
+                                if (player_team == match.iloc[0]['Team_Name'] and actual_value > 0) or \
+                                   (player_team == match.iloc[0]['Opp_Team_Name'] and actual_value < 0):
+                                    return 'WON'
+                                else:
+                                    return 'LOST'
+
+                            return None  # If no match found
+
+                        # Vectorized approach for calculating results
+                        db_df['Result'] = db_df.apply(
+                            lambda row: calculate_result(
+                                row, row['Prop_Category'], row['Player_Team'], row['Prop_Type'],
+                                float(row['Prop']), row['Over_Under'], datetime.strptime(row['Bet_Date'], '%Y-%m-%d').date()
+                            ), axis=1
+                        )
+
+                        # Calculate 'Bet_Return' based on results
+                        def calculate_bet_return(row):
+                            if row['Result'] == 'WON':
+                                wager = float(row['Bet_Wager'])
+                                odds = float(row['Odds'])
+                                odds_type = row['Odds_Type']
+                                if odds_type == 'American':
+                                    if odds > 0:
+                                        return wager * (odds / 100)
+                                    else:
+                                        return wager / (abs(odds) / 100)
+                                elif odds_type == 'Decimal':
+                                    return wager * odds
+                            return 0  # Lost bet
+
+                        db_df['Bet_Return'] = db_df.apply(calculate_bet_return, axis=1)
+
+                        ######################################################################################################
+                        # UPDATE MODIFIED ROWS IN THE DATABASE USING BATCH UPDATE
+                        ######################################################################################################
+                        update_query = """
+                            UPDATE model_tracker
+                            SET "Bet_Return" = :Bet_Return, "Result" = :Result
+                            WHERE "ID" = :ID
+                        """
+
+                        # Prepare data for bulk update
+                        update_data = db_df[['ID', 'Bet_Return', 'Result']].to_dict(orient='records')
+                        
+                        # Perform bulk update
+                        connection.execute(
+                            update_query,
+                            update_data
+                        )
+
+                        st.success('Bets Updated')
+
+        except Exception as e:
+                st.warning(f'Error Executing Query - update_bet_results: {e}')
+                st.exception(e)
+
+
+# FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
+def update_teams_bets_results(engine: Engine, 
+                        player_api_df: pd.DataFrame = None
+                        team_api_df: pd.DataFrame = None,
+                        ):
+                          
+        ######################################################################################################
+        # DEFINE QUERY FOR RESULT
+        ######################################################################################################
+        query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
+                          
+        try:
+                with engine.begin() as connection:
                         result = connection.execute(text(query))
                         data = result.fetchall()
                         columns = result.keys()
@@ -51,7 +155,7 @@ def update_teams_bets_results(engine: Engine,
                         #CONVERT THE GAME_DATE COLUMN TO DATE
                         if player_api_df is not None:
                                 player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
-                  
+                        
                         else:
                                 # DETERMINE IF BET WAS WON OR LOST
                                 for idx, row in db_df.iterrows():
@@ -184,7 +288,6 @@ def update_teams_bets_results(engine: Engine,
                                                             """)  
                                   
                                         connection.execute(update_query)
-                                        connection.commit()
         
                                 st.success('Bets Updated')
 
