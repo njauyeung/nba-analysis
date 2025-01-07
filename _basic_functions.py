@@ -99,8 +99,6 @@ def update_bets_results(engine: Engine,
                                                 # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME OR OPP_TEAM_NAME
                                                 match = team_api_df[((team_api_df['Team_Name'] == player_team) | (team_api_df['Opp_Team_Name'] == player_team)) &
                                                                (team_api_df['Game_Date'] == bet_date)]
-        
-                                                st.dataframe(match)
                                           
                                                 # PROP TYPE - MONEYLINE
                                                 if prop_type == 'Moneyline':
@@ -169,8 +167,8 @@ def update_bets_results(engine: Engine,
                                 for idx, row in db_df.iterrows():
                                         update_query = text(f"""
                                                             UPDATE model_tracker 
-                                                            SET "Bet_Return" = {row['Bet_Return']}, "Result" = '{row['Result']}'
-                                                            WHERE "ID" = {row['ID']}
+                                                            SET "Bet_Return" = {float(row['Bet_Return'])}, "Result" = '{str(row['Result'])}'
+                                                            WHERE "ID" = {int(row['ID'])}
                                                             """)  
                                         
                                         connection.execute(update_query)
