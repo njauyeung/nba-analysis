@@ -38,14 +38,10 @@ from names_props_list import *
 est = pytz.timezone('US/Eastern')
 utc_now = datetime.now(dt.timezone.utc)
 est_now = utc_now.astimezone(est)
-#today = est_now.strftime('%Y-%m-%d')
-#
-#TEST TO REMOVE
-today_date_test = datetime(2025, 1, 3)
-today = today_date_test.strftime('%Y-%m-%d')
+today = est_now.strftime('%Y-%m-%d')
 
-#INITIATE ENGINE
-engine = create_engine(db_url)
+#SET PAGE CONFIG
+st.set_page_config(layout='wide')
 
 #DISCLAIMER FOR BETS
 disclaimer = '''
@@ -53,6 +49,9 @@ disclaimer = '''
              1. Only +ve EV Bets should be placed
              2. Only Same-Day Bets should be placed
              '''
+
+#INITIATE ENGINE
+engine = create_engine(db_url)
 
 #MENU BAR
 with st.sidebar:
