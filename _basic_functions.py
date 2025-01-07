@@ -67,7 +67,9 @@ def update_bets_results(engine: Engine,
                                         ######################################################################################################
                                         # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
                                         ######################################################################################################
+                                  
                                         st.dataframe(player_api_df)
+                                  
                                         # PLAYER PROP CATEGORY
                                         if prop_category == 'Player Prop' and player_api_df is not None:
                                               
