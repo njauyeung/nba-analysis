@@ -74,13 +74,9 @@ def update_bets_results(engine: Engine,
                                                 # MATCH DATAFRAME
                                                 match = player_api_df[(player_api_df['Player'] == player_team) &
                                                                (player_api_df['Game_Date'] == bet_date)]       
-                                          
-                                                # PROP TYPE - PTS
-                                                if prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
-                                                        actual_value = float(match.iloc[0][prop_type])
-        
+
                                                 # PROP TYPE - STL_BLK
-                                                elif prop_type == 'STL_BLK':
+                                                if prop_type == 'STL_BLK':
                                                         actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
         
                                                 # PROP TYPE - PTS_AST_TRB
@@ -88,6 +84,25 @@ def update_bets_results(engine: Engine,
                                                         actual_value = (float(match.iloc[0]['PTS']) +
                                                                         float(match.iloc[0]['AST']) +
                                                                         float(match.iloc[0]['TRB']))
+
+                                                # PROP TYPE - PTS_AST
+                                                elif prop_type == 'PTS_AST':
+                                                        actual_value = (float(match.iloc[0]['PTS']) +
+                                                                        float(match.iloc[0]['AST']))
+                                                  
+                                                # PROP TYPE - AST_TRB
+                                                elif prop_type == 'AST_TRB':
+                                                        actual_value = (float(match.iloc[0]['AST']) +
+                                                                        float(match.iloc[0]['TRB']))
+                                                  
+                                                # PROP TYPE - PTS_TRB
+                                                elif prop_type == 'PTS_TRB':
+                                                        actual_value = (float(match.iloc[0]['PTS']) +
+                                                                        float(match.iloc[0]['TRB']))
+                                          
+                                                # PROP TYPE - PTS
+                                                elif prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
+                                                        actual_value = float(match.iloc[0][prop_type])
         
                                                 # CALCULATE IF W/L BET
                                                 if (over_under == 'Over' and actual_value > prop) or (over_under == 'Under' and actual_value < prop):
