@@ -798,6 +798,9 @@ if option == 'Teams Model':
 elif option == 'Player Props':
         st.subheader(option)
 
+        with st.container():
+                st.markdown(disclaimer)
+          
         ##############################################################################################################
         #BUTTONS
         #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
