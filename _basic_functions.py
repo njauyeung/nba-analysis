@@ -66,6 +66,13 @@ def update_bets_results(engine: Engine,
 
                                         #CONVERT BET DATE TO DATE
                                         bet_date = datetime.strptime(bet_date, '%Y-%m-%d').date()
+
+                                        st.write(prop_category)
+                                        st.write(player_team)
+                                        st.write(prop_type)
+                                        st.write(prop)
+                                        st.write(over_under)
+                                        st.write(bet_date)
         
                                         ######################################################################################################
                                         # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
