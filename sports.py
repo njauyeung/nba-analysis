@@ -1423,7 +1423,7 @@ elif option == 'Player Props':
                                 if st.session_state.append_db_under_bets_button_count > 0:
                                         st.session_state.append_db_over_bets_button_count = 0
 
-                                        if under_exepcted_value < 0:
+                                        if under_expected_value < 0:
                                                 st.warning(f'{selected_player} Under {prop_type} {prop} EV < 0 - Bet Not Added')
 
                                         else:
