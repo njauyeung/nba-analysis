@@ -32,6 +32,8 @@ def update_bets_results(engine: Engine,
         ######################################################################################################
         query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
 
+        st.dataframe(player_api_df)
+                          
         try:
                 with engine.begin() as connection:
                         result = connection.execute(text(query))
@@ -67,8 +69,6 @@ def update_bets_results(engine: Engine,
                                         ######################################################################################################
                                         # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
                                         ######################################################################################################
-                                  
-                                        st.dataframe(player_api_df)
                                   
                                         # PLAYER PROP CATEGORY
                                         if prop_category == 'Player Prop' and player_api_df is not None:
