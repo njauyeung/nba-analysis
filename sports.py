@@ -307,7 +307,10 @@ if option == 'Teams Model':
                 #BUTTON #3 - SESSION STATE
                 ######################################################################################################
 
-                if st.session_state.update_api_db_bets_button_count > 0 and box_scores is not None:
+                if (st.session_state.update_api_db_bets_button_count > 0 and 
+                    st.session_state.teams_api_pull_button_count > 0 and 
+                    box_scores is not None):
+                                
                         update_bets_results(team_api_df=box_scores, engine=engine)
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
@@ -1144,7 +1147,10 @@ elif option == 'Player Props':
                 #BUTTON #3 - SESSION STATE
                 ######################################################################################################
 
-                if st.session_state.update_api_db_bets_button_count > 0 and box_scores is not None:
+                if (st.session_state.update_api_db_bets_button_count > 0 and 
+                    st.session_state.teams_api_pull_button_count > 0 and 
+                    box_scores is not None):
+                                
                         update_bets_results(team_api_df=box_scores, engine=engine)
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
