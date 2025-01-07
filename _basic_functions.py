@@ -39,12 +39,9 @@ def update_bets_results(engine: Engine,
                         columns = result.keys()
                         db_df = pd.DataFrame(data, columns=columns)
                   
-                        st.dataframe(db_df)
-                  
                         #CONVERT THE GAME_DATE COLUMN TO DATE
                         if player_api_df is not None:
                                 player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
-                                st.dataframe(player_api_df)
                   
                         if db_df.empty:
                                 st.success('No New Bets')
@@ -66,13 +63,6 @@ def update_bets_results(engine: Engine,
 
                                         #CONVERT BET DATE TO DATE
                                         bet_date = datetime.strptime(bet_date, '%Y-%m-%d').date()
-
-                                        st.write(prop_category)
-                                        st.write(player_team)
-                                        st.write(prop_type)
-                                        st.write(prop)
-                                        st.write(over_under)
-                                        st.write(bet_date)
         
                                         ######################################################################################################
                                         # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
