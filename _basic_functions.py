@@ -38,14 +38,14 @@ def update_bets_results(engine: Engine,
                         data = result.fetchall()
                         columns = result.keys()
                         db_df = pd.DataFrame(data, columns=columns)
-                  
-                        if db_df.empty:
-                                st.success('No New Bets')
-                                return
 
                         #CONVERT THE GAME_DATE COLUMN TO DATE
                         if player_api_df is not None:
                                 player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
+                  
+                        if db_df.empty:
+                                st.success('No New Bets')
+                                return
                         
                         else:
                                 # DETERMINE IF BET WAS WON OR LOST
