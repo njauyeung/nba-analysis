@@ -165,12 +165,19 @@ def update_bets_results(engine: Engine,
                                 # UPDATE MODIFIED ROWS IN THE DATABASE
                                 ######################################################################################################
                                 for idx, row in db_df.iterrows():
+                                        pull_query = text(f'SELECT * FROM model_tracker WHERE "ID" = {int(row['ID'])}')
+                                        result = connection.execute(pull_query)
+                                        df_test = pd.DataFrame(result.fetchall(), columns=result.keys())
+                                        st.dataframe(df_test)
+                                  
                                         update_query = text(f"""
                                                             UPDATE model_tracker 
-                                                            SET "Bet_Return" = {float(row['Bet_Return'])}, "Result" = '{str(row['Result'])}'
-                                                            WHERE "ID" = {int(row['ID'])}
+                                                            SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
+                                                            WHERE "ID" = {int(row["ID"])}
                                                             """)  
-                                        
+
+                                        st.markdown(update_query)
+                                  
                                         connection.execute(update_query)
         
                                 st.success('Bets Updated')
