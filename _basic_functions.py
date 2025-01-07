@@ -115,20 +115,15 @@ def update_bets_results(engine: Engine,
                         ######################################################################################################
                         # UPDATE MODIFIED ROWS IN THE DATABASE USING BATCH UPDATE
                         ######################################################################################################
-                        update_query = """
-                            UPDATE model_tracker
-                            SET "Bet_Return" = :Bet_Return, "Result" = :Result
-                            WHERE "ID" = :ID
-                        """
-
-                        # Prepare data for bulk update
-                        update_data = db_df[['ID', 'Bet_Return', 'Result']].to_dict(orient='records')
-                        
-                        # Perform bulk update
-                        connection.execute(
-                            update_query,
-                            update_data
-                        )
+                        for idx, row in db_df.iterrows():
+                            # Ensure proper string formatting for each row
+                            update_query = f"""
+                                UPDATE model_tracker
+                                SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
+                                WHERE "ID" = {int(row["ID"])}
+                            """
+                            # Execute the query for each row
+                            connection.execute(text(update_query))
 
                         st.success('Bets Updated')
 
