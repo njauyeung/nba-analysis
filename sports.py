@@ -1148,7 +1148,7 @@ elif option == 'Player Props':
                 ######################################################################################################
 
                 if (st.session_state.update_api_db_bets_button_count > 0 and 
-                    st.session_state.teams_api_pull_button_count > 0 and 
+                    st.session_state.players_api_pull_button_count > 0 and 
                     box_scores is not None):
                                 
                         update_bets_results(team_api_df=box_scores, engine=engine)
