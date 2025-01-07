@@ -983,11 +983,11 @@ elif option == 'Player Props':
                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                         st.session_state.update_api_db_bets_button_count = 0
                                         
-                #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
-                st.session_state.teams_data = bb_results
-                st.session_state.players_data = bb_players_results
-                st.session_state.injury_data = injury_report
-                st.session_state.players_api_pull_button_count = 0
+                        #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
+                        st.session_state.teams_data = bb_results
+                        st.session_state.players_data = bb_players_results
+                        st.session_state.injury_data = injury_report
+                        st.session_state.players_api_pull_button_count = 0
 
                 #SESSION STATE - TEAMS DATA 
                 teams_list = bb_results['teams_list']
