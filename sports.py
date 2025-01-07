@@ -989,24 +989,27 @@ elif option == 'Player Props':
                         st.session_state.injury_data = injury_report
                         st.session_state.players_api_pull_button_count = 0
 
-                #SESSION STATE - TEAMS DATA 
-                teams_list = bb_results['teams_list']
-                teams_df = bb_results['teams_df']
-                gamelog = bb_results['gamelogs']
-                box_scores = bb_results['boxscores']
-                avg_away_def = bb_results['avg_away_def']
-                avg_home_def = bb_results['avg_home_def']
-                avg_away_off = bb_results['avg_away_off']
-                avg_home_off = bb_results['avg_home_off']
-                df_home_def = bb_results['df_home_def']
-                df_away_def = bb_results['df_away_def']
-                df_home_off = bb_results['df_home_off']
-                df_away_off = bb_results['df_away_off']
+                #ACCESS SESSION STATE - TEAMS DATA
+                teams_list = st.session_state.teams_data['teams_list']
+                teams_df = st.session_state.teams_data['teams_df']
+                gamelog = st.session_state.teams_data['gamelogs']
+                box_scores = st.session_state.teams_data['boxscores']
+                avg_away_def = st.session_state.teams_data['avg_away_def']
+                avg_home_def = st.session_state.teams_data['avg_home_def']
+                avg_away_off = st.session_state.teams_data['avg_away_off']
+                avg_home_off = st.session_state.teams_data['avg_home_off']
+                df_home_def = st.session_state.teams_data['df_home_def']
+                df_away_def = st.session_state.teams_data['df_away_def']
+                df_home_off = st.session_state.teams_data['df_home_off']
+                df_away_off = st.session_state.teams_data['df_away_off']
+                
+                #ACCESS SESSION STATE - PLAYERS DATA
+                players_stats = st.session_state.players_data['players_stats']
+                players_roster = st.session_state.players_data['players_roster']
+                players_list = st.session_state.players_data['players_list']
 
-                #SESSION STATE - PLAYERS DATA
-                players_stats = bb_players_results['players_stats']
-                players_roster = bb_players_results['players_roster']
-                players_list = bb_players_results['players_list']
+                #ACCESS SESSION STATE - INJURY DATA
+                injury_report = st.session_state.injury_data
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
