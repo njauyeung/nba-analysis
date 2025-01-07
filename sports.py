@@ -284,19 +284,19 @@ if option == 'Teams Model':
 
                 try:
                         #ACCESS SESSION STATE - TEAMS DATA
-                        teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                        teams_df = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
                         
-                        gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                        box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-                        avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-                        avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-                        avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-                        avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-                        df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-                        df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-                        df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-                        df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+                        gamelog = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
                         
                 except NameError as e:
                         st.warning('Pull Data')
@@ -1116,31 +1116,30 @@ elif option == 'Player Props':
 
                 try:
                         #ACCESS SESSION STATE - TEAMS DATA
-                        teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                        teams_df = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
                         
-                        gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                        box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-                        avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-                        avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-                        avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-                        avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-                        df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-                        df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-                        df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-                        df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+                        gamelog = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
         
                         #ACCESS SESSION STATE - PLAYERS DATA
-                        players_stats = bb_results[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
-                        players_roster = bb_results[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
+                        players_stats = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
+                        players_roster = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
                         players_list = players_roster['Player'].tolist()
                         
                         #ACCESS SESSION STATE - INJURIES DATA
-                        injury_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                        injury_report = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
                         
                 except NameError as e:
                         st.warning('Pull Data')
-                        st.warning(e)
                         st.stop()
 
                 ######################################################################################################
