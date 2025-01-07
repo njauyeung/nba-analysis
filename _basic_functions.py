@@ -46,7 +46,10 @@ def update_bets_results(engine: Engine,
                         if db_df.empty:
                                 st.success('No New Bets')
                                 return
-                        
+
+                        st.dataframe(db_df)
+                        st.dataframe(player_api_df)
+                  
                         else:
                                 # DETERMINE IF BET WAS WON OR LOST
                                 for idx, row in db_df.iterrows():
