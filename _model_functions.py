@@ -256,7 +256,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         if not injury_df.empty:
                 #MEDIAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
-                injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP']
+                injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP'].median()
                 injury_std_min = std_min
         
                 #MEDIAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
