@@ -38,24 +38,24 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                               
         unadj_per = (
                       #POSITIVE STATISTICS - RAW
-                      (selected_player_stats_df['PTS'] + \
-                      selected_player_stats_df['TRB'] + \
-                      selected_player_stats_df['AST'] + \
-                      selected_player_stats_df['STL'] + \
-                      selected_player_stats_df['BLK']) + \
+                      (selected_player_stats_df['PTS'].median() + \
+                      selected_player_stats_df['TRB'].median() + \
+                      selected_player_stats_df['AST'].median() + \
+                      selected_player_stats_df['STL'].median() + \
+                      selected_player_stats_df['BLK'].median()) + \
       
                      #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-                     (selected_player_stats_df['FG'] * 2) + \
-                     (selected_player_stats_df['3PM'] * 1.5) + \
-                     (selected_player_stats_df['FT'] * 0.5) - \
+                     (selected_player_stats_df['FG'].median() * 2) + \
+                     (selected_player_stats_df['3PM'].median() * 1.5) + \
+                     (selected_player_stats_df['FT'].median() * 0.5) - \
       
                      #NEGATIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-                     (selected_player_stats_df['3PA'] - selected_player_stats_df['3PM']) - \
-                     (selected_player_stats_df['FTA'] - selected_player_stats_df['FT']) - \
-                     selected_player_stats_df['TOV'] \
+                     (selected_player_stats_df['3PA'].median() - selected_player_stats_df['3PM'].median()) - \
+                     (selected_player_stats_df['FTA'].median() - selected_player_stats_df['FT'].median()) - \
+                     selected_player_stats_df['TOV'].median() \
                      
                      #DIVIDED BY MINUTES PLAYED
-                     ) / selected_player_stats_df['MP']
+                     ) / selected_player_stats_df['MP'].median()
 
         #LEAGUE ADJUSTED PER
         league_adj_per = unadj_per / league_avg_per
