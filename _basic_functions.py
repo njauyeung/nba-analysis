@@ -871,7 +871,7 @@ def get_players_data(league_selection: str,
                         'players_list': players_list,
                         }
 
-        return results_dict
+        return results_dict 
 
 ######################################################################################################
 
