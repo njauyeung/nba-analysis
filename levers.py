@@ -29,7 +29,9 @@ adj_ft_poss = 0.44
 ######################################################################################################
 #LEVER #3 - DECAY RATE - ALPHA & DECAY FACTOR
 # PLAYERS WITH HIGHER PER SHOULD EXPERIENCE LOWER DROP-OFF OF PERFORMANCE WHEN MINUTES EXCEED MEDIAN
-# CALCULATION: ALPHA = BASE_ALPHA * (1 - (LEAGUE ADJUSTED PER - 1) * DECAY_FACTOR)
+# ALPHA CALCULATION: ALPHA = BASE_ALPHA * (1 - (LEAGUE ADJUSTED PER - 1) * DECAY_FACTOR)
+# DECAY CALCULATION: SEE 'APPLY_DECAY' FUNCTION
+#                    STAT/MIN SIMULATIONS * 1 ^ (-ALPHA * (MINUTES SIMULATIONS - MEDIAN MINUTES))
 ######################################################################################################
 
 base_alpha = 0.05
