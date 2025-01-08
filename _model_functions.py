@@ -58,7 +58,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                      ) / selected_player_stats_df['MP']
 
         #LEAGUE ADJUSTED PER
-        league_adj_per = unadj_per * league_avg_per
+        league_adj_per = unadj_per / league_avg_per
                               
         ######################################################################################################
         #PACE & PACE-ADJUSTED PER - CALCULATION
@@ -221,6 +221,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #SIMULATION
         minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
         stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
+
+        #APPLY DECAY FACTOR FOR PLAYERS WITH PER
+        stat_min_simulations = apply_decay(stat_min_simulations=stat_min_simulations,
+                                           minutes_simulations=minutes_simulations,
+                                           mp_optimal=median_min,
+                                           alpha=alpha)
         
         ######################################################################################################
         # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEDIAN & STANDARD DEVIATION
@@ -358,7 +364,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         'pace_adj_array': pace_adj_array,
                         'team_pace': pace_adj,
                         'final_game_simulation_array': final_game_simulation_array,
-                        'player_stats': selected_player_stats_df,                
+                        'player_stats': selected_player_stats_df,     
+                        'league_adj_per': league_adj_per,
+                        'unadj_per': unadj_per
                         }
 
         return result_dict
@@ -368,12 +376,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 ######################################################################################################
 
 @st.cache_data
-def redistribute_stats(injury_df, 
-                       relevant_stats,
-                       player_column, 
-                       general_pos_column,
-                       stat_weights,
-                       injured_players):
+def redistribute_stats(injury_df: pd.DataFrame, 
+                       relevant_stats: list,
+                       player_column: str, 
+                       general_pos_column: str,
+                       stat_weights: float,
+                       injured_players: list):
 
         #GENERALIZED POSITIONS FOR STAT WEIGHTS
         injury_df['General_Pos'] = injury_df[general_pos_column].apply(general_position)
