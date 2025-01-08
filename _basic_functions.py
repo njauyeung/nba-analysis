@@ -548,7 +548,7 @@ def append_db_ud_cov_bets_button():
 ######################################################################################################
 
 #APPLY EXPONENTIAL DECAY OF STATISTICS BEYOND A THRESHOLD
-@st_cache_data
+@st.cache_data
 def apply_decay(stat_min_simulations: np.array,
                 minutes_simulations: np.array,
                 mp_optimal: float,
