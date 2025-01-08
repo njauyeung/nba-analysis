@@ -547,18 +547,26 @@ def append_db_ud_cov_bets_button():
 ######################################################################################################
 ######################################################################################################
 
-#APPLY EXPONENTIAL DECAY OF STATISTICS BEYOND A THRESHOLD
+#APPLY EXPONENTIAL DECAY OF STATISTICS BEYOND A THRESHOLD - POSITIVE 
 @st.cache_data
-def apply_decay(stat_min_simulations: np.array,
+def apply_decay(is_positive_stat: bool,
+                stat_min_simulations: np.array,
                 minutes_simulations: np.array,
                 mp_optimal: float,
                 alpha: float):
-        decayed_stat_min = stat_min_simulations * np.exp(-alpha * (minutes_simulations - mp_optimal))
 
-        #NO DECAY BELOW OPTIMAL MINUTES
-        decayed_stat_min[minutes_simulations <= mp_optimal] = stat_min_simulations[minutes_simulations <= mp_optimal]
+        #POSITIVE STATS - DECAY
+        if is_positive_stat:
+                updated_stat_min = stat_min_simulations * np.exp(-alpha * (minutes_simulations - mp_optimal))
 
-        return decayed_stat_min
+        #NEGATIVE STATS - GROWTH
+        else:
+                updated_stat_min = stat_min_simulations * np.exp(alpha * (minutes_simulations - mp_optimal))
+
+        #NO GROWTH OR DECAY BELOW OPTIMAL MINUTES
+        updated_stat_min[minutes_simulations <= mp_optimal] = stat_min_simulations[minutes_simulations <= mp_optimal]
+
+        return updated_stat_min
 
 ######################################################################################################
 
