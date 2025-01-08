@@ -1652,6 +1652,7 @@ elif option == 'Player Props':
         team_pace = result['team_pace']
         unadj_per = result['unadj_per']
         league_adj_per = result['league_adj_per']
+        calculated_alpha = result['calculated_alpha']
         
         ######################################################################################################
         #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATIONS
@@ -1865,6 +1866,7 @@ elif option == 'Player Props':
                 st.write(f'Unadjusted PER: {round(unadj_per,4)}')
                 st.write(f'League Average PER: {league_avg_per}')
                 st.write(f'League Adjusted PER: {round(league_adj_per,4)}')
+                st.write(f'Decay Alpha: {round(calculated_alpha,4)}')
                 st.divider()
                 
                 #AVERAGE SPREAD
