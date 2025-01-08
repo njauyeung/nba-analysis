@@ -475,8 +475,6 @@ def scores_simulation(#UPLOAD FILES
                       away_team: str,
 
                       #LEVERS
-                      adj_home_off_eff: float,
-                      adj_away_off_eff: float,
                       adj_ob_tips: float,
                       adj_ft_poss: float,
                       ):
@@ -626,10 +624,10 @@ def scores_simulation(#UPLOAD FILES
         away_def_array = np.array(away_def_pts_simulations)
 
         #DIAMETRIC SUMS OFFENSIVE EFFICIENCY AND DEFENSIVE EFFICIENCY
-        home_diametric_off_efficiency = (adj_home_off_eff * home_off_array / median_avg_home_off_df.iloc[0]['PTS/Poss']) * \
+        home_diametric_off_efficiency = (home_off_array / median_avg_home_off_df.iloc[0]['PTS/Poss']) * \
                                         (away_def_array / median_avg_away_def_df.iloc[0]['PTS/Poss'])
                               
-        away_diametric_off_efficiency = (adj_away_off_eff * away_off_array / median_avg_away_off_df.iloc[0]['PTS/Poss']) * \
+        away_diametric_off_efficiency = (away_off_array / median_avg_away_off_df.iloc[0]['PTS/Poss']) * \
                                         (home_def_array / median_avg_home_def_df.iloc[0]['PTS/Poss'])
                               
         #AVERAGE DIAMETRIC OFFENSIVE EFFICIENCY
