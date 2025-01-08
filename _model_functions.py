@@ -207,7 +207,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################                
 
         ######################################################################################################
-        # 1. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
+        # 1A. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
         ######################################################################################################
 
         #MEDIAN MINUTES & STD DEVIATION - NORMAL DISTRIBUTION
@@ -221,8 +221,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #SIMULATION
         minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
         stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
-
-        #APPLY DECAY FACTOR FOR PLAYERS WITH PER
+                              
+        #APPLY DECAY FACTOR FOR PLAYERS - NORMAL DISTRIBUTION
         stat_min_simulations = apply_decay(stat_min_simulations=stat_min_simulations,
                                            minutes_simulations=minutes_simulations,
                                            mp_optimal=median_min,
@@ -244,6 +244,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations))
         stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
 
+        #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
+        stat_min_last3_simulations = apply_decay(stat_min_simulations=stat_min_last3_simulations,
+                                                 minutes_simulations=minutes_last3_simulations,
+                                                 mp_optimal=last_three_median_min,
+                                                 alpha=alpha)
+                              
         ######################################################################################################
         # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
         ######################################################################################################
@@ -261,7 +267,13 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 #SIMULATION
                 injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
                 injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_median_stat_min, scale=injury_std_stat_min, size=num_simulations))
-                                    
+
+                #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
+                injury_stat_min_simulations = apply_decay(stat_min_simulations=injury_stat_min_simulations,
+                                                          minutes_simulations=injury_minutes_simulations,
+                                                          mp_optimal=injury_median_min,
+                                                          alpha=alpha)
+                                     
         ######################################################################################################
         #WEIGHTED-AVERAGE OF MINUTES & STAT/MIN INCLUDING FOUL-OUT PERCENTAGE
         ######################################################################################################                                    
