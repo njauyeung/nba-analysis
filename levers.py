@@ -34,8 +34,13 @@ adj_ft_poss = 0.44
 #                    STAT/MIN SIMULATIONS ^ (-ALPHA * (MINUTES SIMULATIONS - MEDIAN MINUTES))
 ######################################################################################################
 
+#BASE ALPHA AND DECAY FACTORS
 base_alpha = 0.05
 decay_factor = 0.1
+
+#UPPER AND LOWER BOUNDS FOR EXTREME ALPHA CASE HANDLING
+min_alpha = 0.01
+max_alpha = 0.08
 
 ######################################################################################################
 #LEAGUE AVERAGE PLAYER EFFICIENCY RATING (PER)
