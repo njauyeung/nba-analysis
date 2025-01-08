@@ -1648,6 +1648,8 @@ elif option == 'Player Props':
         pace_adj_array = result['pace_adj_array']
         player_stats = result['player_stats']    
         team_pace = result['team_pace']
+        unadj_per = result['unadj_per']
+        league_adj_per = result['league_adj_per']
         
         ######################################################################################################
         #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATIONS
@@ -1850,13 +1852,17 @@ elif option == 'Player Props':
                 st.divider()
                 
                 st.markdown('**Pace**')
-                st.write(f"Team Pace: {round(team_pace,2)}")
-                
+                st.write(f"Team Pace Adjustment: {round(team_pace,4)}")
                 st.write(f"League Avg Home Team Off Pace: {round(avg_home_off_pace,2)}")
                 st.write(f"League Avg Home Team Def Pace: {round(avg_home_def_pace,2)}")
                 st.write(f"League Avg Away Team Off Pace: {round(avg_away_off_pace,2)}") 
                 st.write(f"League Avg Away Team Def Pace: {round(avg_away_def_pace,2)}")
-                
+                st.divider()
+
+                st.markdown('**Player Efficiency Rating (PER)**')
+                st.write(f'Unadjusted PER: {round(unadj_per,4)}')
+                st.write(f'League Average PER: {league_avg_per}')
+                st.write(f'League Adjusted PER: {round(league_adj_per,4)}')
                 st.divider()
                 
                 #AVERAGE SPREAD
