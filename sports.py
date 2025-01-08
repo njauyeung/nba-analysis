@@ -437,25 +437,6 @@ if option == 'Teams Model':
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
                         st.session_state.players_api_pull_button_count = 0
-
-                try:
-                        #ACCESS SESSION STATE - TEAMS DATA
-                        teams_list = st.session_state.teams_data['teams_list']
-                        teams_df = st.session_state.teams_data['teams_df']
-                        gamelog = st.session_state.teams_data['gamelogs']
-                        box_scores = st.session_state.teams_data['boxscores']
-                        avg_away_def = st.session_state.teams_data['avg_away_def']
-                        avg_home_def = st.session_state.teams_data['avg_home_def']
-                        avg_away_off = st.session_state.teams_data['avg_away_off']
-                        avg_home_off = st.session_state.teams_data['avg_home_off']
-                        df_home_def = st.session_state.teams_data['df_home_def']
-                        df_away_def = st.session_state.teams_data['df_away_def']
-                        df_home_off = st.session_state.teams_data['df_home_off']
-                        df_away_off = st.session_state.teams_data['df_away_off']
-                        
-                except (NameError, TypeError) as e:
-                        st.warning('Pull Data')
-                        st.stop()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -500,8 +481,28 @@ if option == 'Teams Model':
                         st.session_state.database_data = bb_results
                         st.session_state.players_db_pull_button_count = 0
 
-                try:
-                        #ACCESS SESSION STATE - TEAMS DATA
+                ######################################################################################################
+                #ACCESS SESSION STATE - TEAMS DATA    
+                ######################################################################################################
+
+                #API PULL - TEAMS DATA
+                if 'teams_data' in st.session_state and st.session_state.teams_data is not None:
+                        
+                        teams_list = st.session_state.teams_data['teams_list']
+                        teams_df = st.session_state.teams_data['teams_df']
+                        gamelog = st.session_state.teams_data['gamelogs']
+                        box_scores = st.session_state.teams_data['boxscores']
+                        avg_away_def = st.session_state.teams_data['avg_away_def']
+                        avg_home_def = st.session_state.teams_data['avg_home_def']
+                        avg_away_off = st.session_state.teams_data['avg_away_off']
+                        avg_home_off = st.session_state.teams_data['avg_home_off']
+                        df_home_def = st.session_state.teams_data['df_home_def']
+                        df_away_def = st.session_state.teams_data['df_away_def']
+                        df_home_off = st.session_state.teams_data['df_home_off']
+                        df_away_off = st.session_state.teams_data['df_away_off']
+
+                #DB PULL - TEAMS DATA
+                elif 'database_data' in st.session_State and st.session_state.database_data is not None:
                         teams_df = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
                         
@@ -515,8 +516,9 @@ if option == 'Teams Model':
                         df_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
                         df_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
                         df_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
-                        
-                except (NameError, TypeError) as e:
+
+                #WARNING - PULL DATA
+                else:
                         st.warning('Pull Data')
                         st.stop()
 
@@ -1245,33 +1247,6 @@ elif option == 'Player Props':
                         st.session_state.players_data = bb_players_results
                         st.session_state.injury_data = injury_report
                         st.session_state.players_api_pull_button_count = 0
-
-                try:
-                        #ACCESS SESSION STATE - TEAMS DATA
-                        teams_list = st.session_state.teams_data['teams_list']
-                        teams_df = st.session_state.teams_data['teams_df']
-                        gamelog = st.session_state.teams_data['gamelogs']
-                        box_scores = st.session_state.teams_data['boxscores']
-                        avg_away_def = st.session_state.teams_data['avg_away_def']
-                        avg_home_def = st.session_state.teams_data['avg_home_def']
-                        avg_away_off = st.session_state.teams_data['avg_away_off']
-                        avg_home_off = st.session_state.teams_data['avg_home_off']
-                        df_home_def = st.session_state.teams_data['df_home_def']
-                        df_away_def = st.session_state.teams_data['df_away_def']
-                        df_home_off = st.session_state.teams_data['df_home_off']
-                        df_away_off = st.session_state.teams_data['df_away_off']
-                        
-                        #ACCESS SESSION STATE - PLAYERS DATA
-                        players_stats = st.session_state.players_data['players_stats']
-                        players_roster = st.session_state.players_data['players_roster']
-                        players_list = st.session_state.players_data['players_list']
-        
-                        #ACCESS SESSION STATE - INJURY DATA
-                        injury_report = st.session_state.injury_data
-
-                except (NameError, TypeError) as e:
-                        st.warning('Pull Data')
-                        st.stop()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -1331,7 +1306,43 @@ elif option == 'Player Props':
                         st.session_state.database_data = bb_results
                         st.session_state.players_db_pull_button_count = 0
 
-                try:
+                ######################################################################################################
+                #ACCESS SESSION STATE - TEAMS DATA    
+                ######################################################################################################
+
+                #API PULL - TEAMS & PLAYERS DATA
+                if ('teams_data' in st.session_state and
+                    'players_data' in st.session_state and
+                    'injury_data' in st.session_state and
+                     st.session_state.teams_data is not None and
+                     st.session_state.players_data is not None and
+                     st.session_state.injury_data is not None):
+                        
+                        #ACCESS SESSION STATE - TEAMS DATA
+                        teams_list = st.session_state.teams_data['teams_list']
+                        teams_df = st.session_state.teams_data['teams_df']
+                        gamelog = st.session_state.teams_data['gamelogs']
+                        box_scores = st.session_state.teams_data['boxscores']
+                        avg_away_def = st.session_state.teams_data['avg_away_def']
+                        avg_home_def = st.session_state.teams_data['avg_home_def']
+                        avg_away_off = st.session_state.teams_data['avg_away_off']
+                        avg_home_off = st.session_state.teams_data['avg_home_off']
+                        df_home_def = st.session_state.teams_data['df_home_def']
+                        df_away_def = st.session_state.teams_data['df_away_def']
+                        df_home_off = st.session_state.teams_data['df_home_off']
+                        df_away_off = st.session_state.teams_data['df_away_off']
+                        
+                        #ACCESS SESSION STATE - PLAYERS DATA
+                        players_stats = st.session_state.players_data['players_stats']
+                        players_roster = st.session_state.players_data['players_roster']
+                        players_list = st.session_state.players_data['players_list']
+        
+                        #ACCESS SESSION STATE - INJURY DATA
+                        injury_report = st.session_state.injury_data
+
+                #DB PULL - TEAMS & PLAYERS DATA
+                elif 'database_data' in st.session_state and st.session_state.database_data is not None:
+                        
                         #ACCESS SESSION STATE - TEAMS DATA
                         teams_df = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
@@ -1354,8 +1365,9 @@ elif option == 'Player Props':
                         
                         #ACCESS SESSION STATE - INJURIES DATA
                         injury_report = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
-                        
-                except (NameError, TypeError) as e:
+
+                #WARNING - PULL TEAMS & PLAYERS DATA
+                else:
                         st.warning('Pull Data')
                         st.stop()
 
@@ -1838,12 +1850,12 @@ elif option == 'Player Props':
                 
                 st.markdown('**Pace**')
                 st.write(f"Team Pace: {round(team_pace,2)}")
-                if home_or_away == 'Home':
-                        st.write(f"League Avg Home Team Off Pace: {round(avg_home_off_pace,2)}")
-                        st.write(f"League Avg Home Team Def Pace: {round(avg_home_def_pace,2)}")
-                elif home_or_away == 'Away':
-                        st.write(f"League Avg Away Team OffPace: {round(avg_away_off_pace,2)}") 
-                        st.write(f"League Avg Away Team Def Pace: {round(avg_away_def_pace,2)}")
+                
+                st.write(f"League Avg Home Team Off Pace: {round(avg_home_off_pace,2)}")
+                st.write(f"League Avg Home Team Def Pace: {round(avg_home_def_pace,2)}")
+                st.write(f"League Avg Away Team Off Pace: {round(avg_away_off_pace,2)}") 
+                st.write(f"League Avg Away Team Def Pace: {round(avg_away_def_pace,2)}")
+                
                 st.divider()
                 
                 #AVERAGE SPREAD
