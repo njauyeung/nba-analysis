@@ -5,8 +5,6 @@
 # C. MINUTE AND STAT/MINUTE CALCULATIONS AND SIMULATIONS ADJUSTED FOR POSSESSIONS
 ######################################################################################################
 
-
-
 ######################################################################################################
 #LEVER #1 - STATISTICS REDSITRIBUTION FOR PLAYERS BASED ON THEIR INDIVIDUAL POSITIONS
 ######################################################################################################
@@ -31,7 +29,7 @@ adj_ft_poss = 0.44
 # PLAYERS WITH HIGHER PER SHOULD EXPERIENCE LOWER DROP-OFF OF PERFORMANCE WHEN MINUTES EXCEED MEDIAN
 # ALPHA CALCULATION: ALPHA = BASE_ALPHA * (1 - (LEAGUE ADJUSTED PER - 1) * DECAY_FACTOR)
 # DECAY CALCULATION: SEE 'APPLY_DECAY' FUNCTION
-#                    STAT/MIN SIMULATIONS * 1 ^ (-ALPHA * (MINUTES SIMULATIONS - MEDIAN MINUTES))
+#                    STAT/MIN SIMULATIONS ^ (-ALPHA * (MINUTES SIMULATIONS - MEDIAN MINUTES))
 ######################################################################################################
 
 base_alpha = 0.05
