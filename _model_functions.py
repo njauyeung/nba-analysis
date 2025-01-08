@@ -384,7 +384,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         'final_game_simulation_array': final_game_simulation_array,
                         'player_stats': selected_player_stats_df,     
                         'league_adj_per': league_adj_per,
-                        'unadj_per': unadj_per
+                        'unadj_per': unadj_per,
+                        'calculated_alpha': alpha
                         }
 
         return result_dict
