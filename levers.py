@@ -5,20 +5,7 @@
 # C. MINUTE AND STAT/MINUTE CALCULATIONS AND SIMULATIONS ADJUSTED FOR POSSESSIONS
 ######################################################################################################
 
-######################################################################################################
-#DECAY RATE - ALPHA & DECAY FACTOR
-# PLAYERS WITH HIGHER PER SHOULD EXPERIENCE LOWER DROP-OFF OF PERFORMANCE WHEN MINUTES EXCEED MEDIAN
-# CALCULATION: ALPHA = BASE_ALPHA * (1 - (LEAGUE ADJUSTED PER - 1) * DECAY_FACTOR)
-######################################################################################################
 
-base_alpha = 0.05
-decay_factor = 0.1
-
-######################################################################################################
-#LEAGUE AVERAGE PLAYER EFFICIENCY RATING (PER)
-######################################################################################################
-
-league_avg_per = 15
 
 ######################################################################################################
 #LEVER #1 - STATISTICS REDSITRIBUTION FOR PLAYERS BASED ON THEIR INDIVIDUAL POSITIONS
@@ -40,8 +27,19 @@ adj_ob_tips = 0.96
 adj_ft_poss = 0.44
 
 ######################################################################################################
-#LEVER #3 - HOME & AWAY OFFENSIVE EFFICIENCY ADJUSTMENTS (4% HIGHER FOR HOME TEAMS & VICE VERSA)
+#LEVER #3 - DECAY RATE - ALPHA & DECAY FACTOR
+# PLAYERS WITH HIGHER PER SHOULD EXPERIENCE LOWER DROP-OFF OF PERFORMANCE WHEN MINUTES EXCEED MEDIAN
+# CALCULATION: ALPHA = BASE_ALPHA * (1 - (LEAGUE ADJUSTED PER - 1) * DECAY_FACTOR)
 ######################################################################################################
+
+base_alpha = 0.05
+decay_factor = 0.1
+
+######################################################################################################
+#LEAGUE AVERAGE PLAYER EFFICIENCY RATING (PER)
+######################################################################################################
+
+league_avg_per = 15
 
 adj_home_off_eff = 1.04
 adj_away_off_eff = 0.96
