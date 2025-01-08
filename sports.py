@@ -656,8 +656,6 @@ if option == 'Teams Model':
                                                    away_team=away_team,
                                 
                                                    #LEVERS
-                                                   adj_home_off_eff=adj_home_off_eff,
-                                                   adj_away_off_eff=adj_away_off_eff,
                                                    adj_ob_tips=adj_ob_tips,
                                                    adj_ft_poss=adj_ft_poss,
                                                    )
@@ -1499,8 +1497,6 @@ elif option == 'Player Props':
                                                    away_team=away_team,
                                 
                                                    #LEVERS
-                                                   adj_home_off_eff=adj_home_off_eff,
-                                                   adj_away_off_eff=adj_away_off_eff,
                                                    adj_ob_tips=adj_ob_tips,
                                                    adj_ft_poss=adj_ft_poss,
                                                    )
