@@ -814,6 +814,8 @@ def get_players_data(league_selection: str,
                 players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
                 previous_players_stats = sdv.nba.load_nba_player_boxscore(seasons=previous_season, return_as_pandas=True)
 
+        st.dataframe(players_stats)
+        st.dataframe(previous_players_stats)
         ######################################################################################################
         #CURRENT SEASON
         ######################################################################################################
