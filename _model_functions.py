@@ -59,6 +59,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #LEAGUE ADJUSTED PER
         league_adj_per = unadj_per / league_avg_per
+
+        ######################################################################################################
+        #ADJUSTED DECAY RATE - BASED ON PER
+        ######################################################################################################
+
+        alpha = base_alpha * (1 - (league_adj_per - 1) * decay_factor)
                               
         ######################################################################################################
         #PACE & PACE-ADJUSTED PER - CALCULATION
