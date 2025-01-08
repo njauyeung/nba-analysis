@@ -55,7 +55,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                      selected_player_stats_df['TOV'].median() \
                      
                      #DIVIDED BY MINUTES PLAYED
-                     ) / selected_player_stats_df['MP']
+                     ) / selected_player_stats_df['MP'].sum()
 
         #LEAGUE ADJUSTED PER
         league_adj_per = unadj_per / league_avg_per
