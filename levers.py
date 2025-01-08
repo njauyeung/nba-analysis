@@ -6,11 +6,13 @@
 ######################################################################################################
 
 ######################################################################################################
-#DECAY RATE - ALPHA
+#DECAY RATE - ALPHA & DECAY FACTOR
+# PLAYERS WITH HIGHER PER SHOULD EXPERIENCE LOWER DROP-OFF OF PERFORMANCE WHEN MINUTES EXCEED MEDIAN
+# CALCULATION: ALPHA = BASE_ALPHA * (1 - (LEAGUE ADJUSTED PER - 1) * DECAY_FACTOR)
 ######################################################################################################
 
 base_alpha = 0.05
-decay_rate = 0.1
+decay_factor = 0.1
 
 ######################################################################################################
 #LEAGUE AVERAGE PLAYER EFFICIENCY RATING (PER)
