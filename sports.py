@@ -1417,9 +1417,15 @@ elif option == 'Player Props':
 
                         #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
                         bankroll = float(st.text_input("Bankroll:", value="100"))
+
+                        #TRY/EXCEPT - ERROR IF PLAYER IS NO LONGER ACTIVE
+                        try:
+                                #TEAM
+                                team = selected_player_stats_df['Team_Name'].iloc[-1]
+                        except IndexError as e:
+                                st.warning('Player Not Active')
+                                st.stop()
                         
-                        #TEAM
-                        team = selected_player_stats_df['Team_Name'].iloc[-1]
                         st.write("Team:")
                         st.write(team) 
 
