@@ -41,9 +41,6 @@ decay_factor = 0.1
 
 league_avg_per = 15
 
-adj_home_off_eff = 1.04
-adj_away_off_eff = 0.96
-
 ######################################################################################################
 #LEVER #4 - HIGHER WEIGHTING ON LAST 3 GAMES COMPARED TO HISTORICAL GAMES PLAYED
 #MINUTES CALCULATION - (1 - FOUL-OUT PERCENTAGE [AUTO-CALCULATED]) x (
