@@ -814,14 +814,16 @@ def get_players_data(league_selection: str,
                 players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
                 previous_players_stats = sdv.nba.load_nba_player_boxscore(seasons=previous_season, return_as_pandas=True)
 
-        st.dataframe(players_stats)
-        st.dataframe(previous_players_stats)
         ######################################################################################################
         #CURRENT SEASON
         ######################################################################################################
+
+        #DEFINE THE COLUMNS TO DROP & RENAME
+        columns_to_drop = [col for col in player_drop_cols if col in players_stats.columns]
+        columns_to_rename = {col: new_col for col, new_col in player_col_headers.items() if col in players_stats.columns}
                        
         #PLAYER STATS DATAFRAME
-        players_stats = players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+        players_stats = players_stats.drop(columns=columns_to_drop).rename(columns=columns_to_rename)
         players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
 
         #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
@@ -833,9 +835,13 @@ def get_players_data(league_selection: str,
         ######################################################################################################
         #PREVIOUS SEASON
         ######################################################################################################
+
+        #DEFINE THE COLUMNS TO DROP & RENAME
+        previous_columns_to_drop = [col for col in player_drop_cols if col in previous_players_stats.columns]
+        previous_columns_to_rename = {col: new_col for col, new_col in player_col_headers.items() if col in previous_players_stats.columns}
                        
         #PLAYER STATS DATAFRAME
-        previous_players_stats = previous_players_stats.drop(columns=player_drop_cols).rename(columns=player_col_headers)
+        previous_players_stats = previous_players_stats.drop(columns=previous_columns_to_drop).rename(columns=previous_columns_to_rename)
         previous_players_stats['Game_ID_Player_ID'] = previous_players_stats['Game_ID'].astype(str) + '_' + previous_players_stats['Player_ID'].astype(str)
 
         #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
