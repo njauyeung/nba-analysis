@@ -547,6 +547,21 @@ def append_db_ud_cov_bets_button():
 ######################################################################################################
 ######################################################################################################
 
+#APPLY EXPONENTIAL DECAY OF STATISTICS BEYOND A THRESHOLD
+@st_cache_data
+def apply_decay(stat_min_simulations: np.array,
+                minutes_simulations: np.array,
+                mp_optimal: float,
+                alpha: float):
+        decayed_stat_min = stat_min_simulations * np.exp(-alpha * (minutes_simulations - mp_optimal))
+
+        #NO DECAY BELOW OPTIMAL MINUTES
+        decayed_stat_min[minutes_simulations <= mp_optimal] = stat_min_simulations[minutes_simulations <= mp_optimal]
+
+        return decayed_stat_min
+
+######################################################################################################
+
 #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
 @st.cache_data
 def calc_possessions(df: pd.DataFrame, 
