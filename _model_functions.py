@@ -62,10 +62,19 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         ######################################################################################################
         #ADJUSTED DECAY RATES - BASED ON PER - ONE FOR POSITIVE STATS (PTS/TRB/AST) & NEGATIVE (TOV)
+        #APPLYING UPPER AND LOWER BOUNDS FOR THE ALPHA EXPONENTIAL GROWTH IN EXTREME PER CASES
         ######################################################################################################
 
-        alpha = base_alpha * (1 - (league_adj_per - 1) * decay_factor)
-                              
+        #CALCULATION OF ALPHA
+        alpha = max(min_alpha, min(max_alpha, (base_alpha * (1 - (league_adj_per - 1) * decay_factor)))
+
+        #DETERMINATION OF POSITIVE OR NEGATIVE STATS
+        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'PTS_AST_TRB', 'PTS_AST', 'AST_TRB', 'PTS_TRB', 'STL_BLK'):
+                is_positive_stat = True
+
+        elif stat in ('TOV', 'FGA', 'FTA', '3PA'):
+                is_positive_stat = False
+                    
         ######################################################################################################
         #PACE & PACE-ADJUSTED PER - CALCULATION
         ######################################################################################################  
@@ -227,9 +236,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #SIMULATION
         minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
         stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
-                              
+                
         #APPLY DECAY FACTOR FOR PLAYERS - NORMAL DISTRIBUTION
-        stat_min_simulations = apply_decay(is_positive_stat = True,
+        stat_min_simulations = apply_decay(is_positive_stat=is_positive_stat,
                                            stat_min_simulations=stat_min_simulations,
                                            minutes_simulations=minutes_simulations,
                                            mp_optimal=median_min,
@@ -252,7 +261,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
 
         #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
-        stat_min_last3_simulations = apply_decay(is_positive_stat = True,
+        stat_min_last3_simulations = apply_decay(is_positive_stat=is_positive_stat,
                                                  stat_min_simulations=stat_min_last3_simulations,
                                                  minutes_simulations=minutes_last3_simulations,
                                                  mp_optimal=last_three_median_min,
@@ -277,7 +286,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_median_stat_min, scale=injury_std_stat_min, size=num_simulations))
 
                 #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
-                injury_stat_min_simulations = apply_decay(is_positive_stat = True,
+                injury_stat_min_simulations = apply_decay(is_positive_stat=is_positive_stat,
                                                           stat_min_simulations=injury_stat_min_simulations,
                                                           minutes_simulations=injury_minutes_simulations,
                                                           mp_optimal=injury_median_min,
