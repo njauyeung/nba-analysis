@@ -67,6 +67,14 @@ if option == 'Test':
         if 'odds_api_pull_button_count' not in st.session_state:
                 st.session_state.odds_api_pull_button_count = 0
 
+        #INITIALIZE SESSION STATE FOR TEAMS API PULL
+        if 'odds_results' not in st.session_state:
+                st.session_state.odds_results = None
+                
+        #INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
+        if 'odds_results_formatted' not in st.session_state:
+                st.session_state.odds_results_formatted = None  
+            
         #DEFINE A BUTTON FOR THE PULL
         st.button('Pull Odds', on_click=odds_api_pull_button) 
 
