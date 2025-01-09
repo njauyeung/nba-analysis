@@ -93,10 +93,12 @@ if option == 'Test':
                                                 odds_type=selected_odds_type
                                                 )
 
-                        st.write(odds_results)
                         #EXTRACTING THE RESULTS
                         odds_df = odds_results['odds_df']
                         events_df = odds_results['events_df']
+
+                        st.dataframe(odds_df)
+                        st.dataframe(events_df)
 
                 except Exception as e:
                         st.write(e)
