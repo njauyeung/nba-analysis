@@ -88,7 +88,7 @@ if option == 'Test':
                 #PULL DATA
                 try:
                         odds_results = get_odds(sport_key=league_selection_dict[selected_sports_key],
-                                                region='us',
+                                                regions='us',
                                                 odds_api_key=odds_api_key,
                                                 odds_type=selected_odds_type
                                                 )
