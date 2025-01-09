@@ -25,17 +25,17 @@ import zipfile
 def get_odds(sport_key: str,
              regions: str,
              odds_api_key: str,
-             odds_prop_type: str,
+             odds_type: str,
              bookmakers: str):
 
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
-        if odds_prop_type in ('h2h',
-                              'spreads'
-                              ):
+        if odds_type in ('h2h',
+                         'spreads'
+                         ):
                                       
                 odds_url = f'''
                                {odds_api_base_url}/{sport_key}/odds?apiKey={odds_api_key}
-                               &regions={regions}&markets={odds_prop_type}&oddsFormat=decimal
+                               &regions={regions}&markets={odds_type}&oddsFormat=decimal
                             '''
 
                 #ODDS API PULL - MAKE THE REQUEST
@@ -57,13 +57,13 @@ def get_odds(sport_key: str,
                                         #LOOP THROUGH THE MARKETS
                                         for market in bookmaker['markets']:
 
-                                                if market['key'] == odds_prop_type:
+                                                if market['key'] == odds_type:
                                                 
                                                         #LOOP THROUGH THE OUTCOMES
                                                         for outcome in market['outcomes']:
         
                                                                 #POINTS IF SPREAD & NONE IF MONEYLINE
-                                                                points = outcome.get('point', None) if odds_prop_type == 'spreads' else None
+                                                                points = outcome.get('point', None) if odds_type == 'spreads' else None
                                                                 
                                                                 #APPEND THE DATA TO THE LIST
                                                                 odds_results_list.append({'id': event['id'],
@@ -77,7 +77,7 @@ def get_odds(sport_key: str,
                                                                                           'market_last_update': market['last_update'],
                                                                                           'outcome_name': outcome['name'],
                                                                                           'outcome_price': outcome['price'],
-                                                                                          odds_prop_type: outcome.get('point', None)
+                                                                                          odds_type: outcome.get('point', None)
                                                                                          })
                                       
                 else:
@@ -86,18 +86,18 @@ def get_odds(sport_key: str,
         ######################################################################################################                                                        
                      
         #ODDS API PULL - URL FOR PLAYER PROPS
-        elif odds_prop_type in ('player_points', 
-                                'player_rebounds',
-                                'player_assists',
-                                'player_threes',
-                                'player_blocks',
-                                'player_steals',
-                                'player_blocks_steals',
-                                'player_turnovers',
-                                'player_points_rebounds_assists',
-                                'player_points_rebounds',
-                                'player_points_assists'
-                                ):
+        elif odds_type in ('player_points', 
+                           'player_rebounds',
+                           'player_assists',
+                           'player_threes',
+                           'player_blocks',
+                           'player_steals',
+                           'player_blocks_steals',
+                           'player_turnovers',
+                           'player_points_rebounds_assists',
+                           'player_points_rebounds',
+                           'player_points_assists'
+                           ):
 
                 #EVENTS DATAFRAME PULL - FUNCTION
                 events_df = get_events_odds_api(sport_key=sport_key,
@@ -112,7 +112,7 @@ def get_odds(sport_key: str,
                                         
                         odds_url = f'''
                                        {odds_api_base_url}/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}
-                                       &regions={regions}&markets={odds_prop_type}&oddsFormat=decimal
+                                       &regions={regions}&markets={odds_type}&oddsFormat=decimal
                                     '''                
 
                         #ODDS API PULL - MAKE THE REQUEST
@@ -138,7 +138,7 @@ def get_odds(sport_key: str,
                                         for market in bookmaker['markets']:
 
                                                 #LOOP THROUGH PROP TYPES
-                                                if market['key'] == odds_prop_type:
+                                                if market['key'] == odds_type:
                                                         
                                                         for outcome in market['outcomes']:
                                                                 player_prop = {**event_info,
@@ -147,7 +147,7 @@ def get_odds(sport_key: str,
                                                                                'outcome_name': outcome['name'],
                                                                                'description': outcome['description'],
                                                                                'price': outcome['price'],
-                                                                               odds_prop_type: outcome.get('point', None)
+                                                                               odds_type: outcome.get('point', None)
                                                                               }
         
                                                                 #APPEND THE DATA TO THE LIST
