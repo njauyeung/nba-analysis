@@ -93,13 +93,13 @@ if option == 'Test':
                                                 odds_type=selected_odds_type
                                                 )
 
+                        st.write(odds_results)
                         #EXTRACTING THE RESULTS
                         odds_df = odds_results['odds_df']
                         events_df = odds_results['events_df']
 
                 except Exception as e:
                         st.write(e)
-                        odds_results
                          
                 st.session_state.odds_results = odds_results
                 st.session_state.players_odds_api_pull_button_count = 0
