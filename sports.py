@@ -59,6 +59,8 @@ with st.sidebar:
         icons = ['database-fill-gear', 'boxes', 'person', 'database-fill-gear'],
         default_index=0)
 
+######################################################################################################################
+
 if option == 'Test':
 
         #BUTTON PULL API - INITIALIZE SESSION STATE
@@ -69,13 +71,13 @@ if option == 'Test':
         st.button('Pull Odds', on_click=odds_api_pull_button) 
 
         #DEFINE ACTION ON PULL
-        if st.session_state.teams_api_pull_button_count > 0:  
+        if st.session_state.odds_api_pull_button_count > 0:  
                 
                 #PULL DATA
-                odds_results = get_odds(sport_key=,
-                                        region=,
-                                        odds_api_key=,
-                                        odds_prop_type=)
+                odds_results = get_odds(sport_key='basketball_nba',
+                                        region='us',
+                                        odds_api_key=odds_api_key,
+                                        odds_prop_type='player_props,h2h,spreads')
 
                 try:
                         odds_results_formatted = format_odds(odds_data=odds_results)
@@ -85,7 +87,8 @@ if option == 'Test':
                          
                 st.session_state.odds_results = odds_results
                 st.session_state.odds_results_formatted = odds_results_formatted
-                st.session_state.players_api_pull_button_count = 0
+                    
+                st.session_state.players_odds_api_pull_button_count = 0
 
         odds_results = st.session_state.odds_results
         odds_results_formatted = st.session_state.odds_results.formatted
