@@ -33,6 +33,9 @@ def get_odds(sport_key: str,
         #EVENTS DATAFRAME PULL - FUNCTION
         events_df = get_events_odds_api(sport_key=sport_key,
                                         odds_api_key=odds_api_key)
+
+        #ODDS API BASE URL
+        odds_api_base_url = 'https://api.the-odds-api.com/v4/sports'
                
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
         if odds_type in ('h2h',
