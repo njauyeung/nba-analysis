@@ -81,7 +81,7 @@ if option == 'Test':
         #DEFINE THE PLAYER PROPS
         selected_odds_type = st.selectbox('Select Odds To Pull', options=odds_dict)
         selected_sports_key = st.selectbox('League Selection', options=odds_league_selection_dict)
-        st.write(odds_league_selection_dict[selected_sports_key])
+            
         #DEFINE ACTION ON PULL
         if st.session_state.odds_api_pull_button_count > 0:  
                 
