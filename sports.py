@@ -87,7 +87,7 @@ if option == 'Test':
                                                 region='us',
                                                 odds_api_key=odds_api_key,
                                                 odds_prop_type='player_props,h2h,spreads',
-                                                bookmakers: 'fanduel,draftkings')
+                                                bookmakers= 'fanduel,draftkings')
 
                 except Exception as e:
                         st.write(e)
