@@ -50,7 +50,7 @@ def get_odds(sport_key: str,
                 #ODDS API PULL - RETURN THE RESULT
                 if response.status_code == 200:
                         results = response.json()
-
+                        st.write(results)
                         #LOOP THROUGH EVENTS
                         for event in results:
 
@@ -117,7 +117,7 @@ def get_odds(sport_key: str,
                         #ODDS API PULL - RETURN THE RESULT
                         if response.status_code == 200:
                                 result = response.json()
-
+                                st.write(result)
                                 #EXTRACT EVENT-LEVEL INFO FROM THE RESULT
                                 event_info = {'id': result['id'],
                                               'sport_key': result['sport_key'],
