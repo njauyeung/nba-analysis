@@ -97,21 +97,22 @@ if option == 'Test':
                         odds_df = odds_results['odds_df']
                         events_df = odds_results['events_df']
 
-                        st.dataframe(odds_df)
-                        st.dataframe(events_df)
-
                 except Exception as e:
                         st.write(e)
                          
                 st.session_state.odds_results = odds_results
                 st.session_state.players_odds_api_pull_button_count = 0
 
-        #PULLING THE DATA IN CACHE
-        odds_df = st.session_state.odds_results['odds_df']
-        events_df = st.session_state.odds_results['events_df']
-        
-        st.dataframe(odds_df)
-        st.dataframe(events_df)
+        try:
+                #PULLING THE DATA IN CACHE
+                odds_df = st.session_state.odds_results['odds_df']
+                events_df = st.session_state.odds_results['events_df']
+                
+                st.dataframe(odds_df)
+                st.dataframe(events_df)
+                
+        except Exception as e:
+                st.warning(f'Initialize Data First: {e} - {error_message}')
 
 ######################################################################################################################
 ######################################################################################################################
@@ -484,7 +485,6 @@ if option == 'Teams Model':
                                                            engine=engine)
 
                         except Exception as e:
-                                error_message = traceback.format_exc()
                                 st.error(f'Error Updating Database: {e} - {error_message}')
 
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
