@@ -24,14 +24,16 @@ import zipfile
 #FUNCTION TO GET THE ODDS OF PLAYERS
 def get_odds(sport_key: str,
              region: str,
-             odds_api_key: str):
+             odds_api_key: str,
+             odds_prop_type: str,
+             bookmakers: str):
 
         #DEFINE THE URL
         url = f'{odds_api_base_url}/{sport_key}/odds'
         params = {'apiKey': odds_api_key,
                   'regions': region,
                   'markets': odds_prop_type,
-                  'bookmakers': 'fanduel, draftkings',
+                  'bookmakers': bookmakers,
                  }
 
         #MAKE THE REQUEST
