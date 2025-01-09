@@ -27,6 +27,9 @@ def get_odds(sport_key: str,
              odds_api_key: str,
              odds_type: str):
 
+        #EMPTY LIST OF DATAFRAMES TO STORE RESULTS
+        odds_results_list = []
+               
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
         if odds_type in ('h2h',
                          'spreads'
@@ -43,9 +46,6 @@ def get_odds(sport_key: str,
                 #ODDS API PULL - RETURN THE RESULT
                 if response.status_code == 200:
                         results = response.json()
-
-                        #LOOP THROUGH THE EVENTS AND EXTRACT RELEVANT DATA
-                        odds_results_list = []
 
                         #LOOP THROUGH EVENTS
                         for event in results:
@@ -101,9 +101,6 @@ def get_odds(sport_key: str,
                 #EVENTS DATAFRAME PULL - FUNCTION
                 events_df = get_events_odds_api(sport_key=sport_key,
                                                 odds_api_key=odds_api_key)
-
-                #EMPTY LIST OF DATAFRAMES
-                odds_results_list = []
                                         
                 #EXTRACT IDS & APPEND TO DATA LIST                       
                 for _, event in events_df.iterrows():
