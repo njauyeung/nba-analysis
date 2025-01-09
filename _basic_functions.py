@@ -18,6 +18,67 @@ import traceback
 import zipfile
 
 ######################################################################################################
+# ODDS API - GET ODDS
+######################################################################################################
+
+#FUNCTION TO GET THE ODDS OF PLAYERS
+def get_odds(sport_key: str,
+             region: str,
+             odds_api_key: str):
+
+        #DEFINE THE URL
+        url = f'{odds_api_base_url}/{sport_key}/odds'
+        params = {'apiKey': odds_api_key,
+                  'regions': region,
+                  'markets': odds_prop_type,
+                  'bookmakers': 'fanduel, draftkings',
+                 }
+
+        #MAKE THE REQUEST
+        response = requests.get(url, params=params)
+
+        #RETURN THE RESULT
+        if response.status_code == 200:
+                return response.json()
+
+        else:
+                st.warning(f'Error: {response_status_code}, {response.text}')
+                return []
+
+######################################################################################################
+
+#FUNCTION TO WRITE THE ODDS IN A READABLE FORMAT
+def format_odds(odds_data: list):
+
+        #INITIALIZE AN EMPTY LIST TO STORE THE FORMATTED DATA
+        formatted_data = []
+
+        #ITERATE OVER THE GAMES IN THE ODDS DATA
+        for game in odds_data:
+                home_team = game.get('home_team')
+                away_team = game.get('away_team')
+
+                for bookmaker in game.get('bookmakers', []):
+                        bookmaker_name = bookmaker.get('title')
+
+                        for market in bookmaker.get('markets', []):
+                                market_type = market.get('key')
+
+                                for outcome in market.get('outcomes', []):
+                                        formatted_data.append({'home_team': home_team,
+                                                               'away_team': away_team,
+                                                               'bookmaker': bookmaker_name,
+                                                               'market_type': market_type,
+                                                               'player_props': outcome.get('name'),
+                                                               'outcome': outcome.get('name'),
+                                                               'price': outcome.get('price')
+                                                              })
+
+        #CONVERT LIST OF DICTIONARIES INTO A DATAFRAME
+        df = pd.DataFrame(formatted_data)
+        return df
+                                                                
+######################################################################################################
 # DATABASE FUNCTIONS
 ######################################################################################################
 
