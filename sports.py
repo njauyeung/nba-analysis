@@ -19,7 +19,6 @@ import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
 import time
-import traceback
 
 #FUNCTIONS & DICTIONARIES
 from _basic_functions import *
@@ -503,7 +502,7 @@ if option == 'Teams Model':
                         df_away_off = st.session_state.teams_data['df_away_off']
 
                 #DB PULL - TEAMS DATA
-                elif 'database_data' in st.session_State and st.session_state.database_data is not None:
+                elif 'database_data' in st.session_state and st.session_state.database_data is not None:
                         teams_df = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
                         
