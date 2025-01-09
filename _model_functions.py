@@ -66,7 +66,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         #CALCULATION OF ALPHA
-        alpha = max(min_alpha, min(max_alpha, (base_alpha * (1 - (league_adj_per - 1) * decay_factor)))
+        alpha = max(min_alpha, min(max_alpha, (base_alpha * (1 - (league_adj_per - 1) * decay_factor))))
 
         #DETERMINATION OF POSITIVE OR NEGATIVE STATS
         if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'PTS_AST_TRB', 'PTS_AST', 'AST_TRB', 'PTS_TRB', 'STL_BLK'):
