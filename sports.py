@@ -45,9 +45,8 @@ st.set_page_config(layout='wide')
 #DISCLAIMER FOR BETS
 disclaimer = '''
              **DISCLAIMER:**
-             1. Only +ve EV Bets should be placed
+             1. Only +ve & High EV Bets should be placed for Margin of Error
              2. Only Same-Day Bets should be placed
-             3. Ensure Higher +ve EV Bets placed for Margin of Error
              '''
 
 #INITIATE ENGINE
