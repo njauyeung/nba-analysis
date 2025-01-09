@@ -82,15 +82,22 @@ if option == 'Test':
         if st.session_state.odds_api_pull_button_count > 0:  
                 
                 #PULL DATA
-                odds_results = get_odds(sport_key='basketball_nba',
-                                        region='us',
-                                        odds_api_key=odds_api_key,
-                                        odds_prop_type='player_props,h2h,spreads')
+                try:
+                        odds_results = get_odds(sport_key='basketball_nba',
+                                                region='us',
+                                                odds_api_key=odds_api_key,
+                                                odds_prop_type='player_props,h2h,spreads',
+                                                bookmakers: 'fanduel,draftkings')
+
+                except Exception as e:
+                        st.write(e)
+                        odds_results
 
                 try:
                         odds_results_formatted = format_odds(odds_data=odds_results)
 
-                except:
+                except Exception as e:
+                        st.write(e)
                         odds_results_formatted = pd.DataFrame()
                          
                 st.session_state.odds_results = odds_results
