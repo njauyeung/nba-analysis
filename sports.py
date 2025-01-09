@@ -99,7 +99,7 @@ if option == 'Test':
                 st.session_state.players_odds_api_pull_button_count = 0
 
         odds_results = st.session_state.odds_results
-        odds_results_formatted = st.session_state.odds_results.formatted
+        odds_results_formatted = st.session_state.odds_results_formatted
 
         st.write(odds_results)
         st.dataframe(odds_results_formatted)
