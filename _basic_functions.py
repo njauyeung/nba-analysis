@@ -25,8 +25,7 @@ import zipfile
 def get_odds(sport_key: str,
              regions: str,
              odds_api_key: str,
-             odds_type: str,
-             bookmakers: str):
+             odds_type: str):
 
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
         if odds_type in ('h2h',
