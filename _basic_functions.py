@@ -23,72 +23,177 @@ import zipfile
 
 #FUNCTION TO GET THE ODDS
 def get_odds(sport_key: str,
-             region: str,
+             regions: str,
              odds_api_key: str,
              odds_prop_type: str,
              bookmakers: str):
 
+        #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
+        if odds_prop_type in ('h2h',
+                              'spreads'
+                              ):
+                                      
+                odds_url = f'''
+                               {odds_api_base_url}/{sport_key}/odds?apiKey={odds_api_key}
+                               &regions={regions}&markets={odds_prop_type}&oddsFormat=decimal
+                            '''
+
+                #ODDS API PULL - MAKE THE REQUEST
+                response = requests.get(odds_url)
+
+                #ODDS API PULL - RETURN THE RESULT
+                if response.status_code == 200:
+                        results = response.json()
+
+                        #LOOP THROUGH THE EVENTS AND EXTRACT RELEVANT DATA
+                        odds_results_list = []
+
+                        #LOOP THROUGH EVENTS
+                        for event in results:
+
+                                #LOOP THROUGH THE BOOKMAKERS
+                                for bookmaker in event['bookmakers']:                                
+
+                                        #LOOP THROUGH THE MARKETS
+                                        for market in bookmaker['markets']:
+
+                                                if market['key'] == odds_prop_type:
+                                                
+                                                        #LOOP THROUGH THE OUTCOMES
+                                                        for outcome in market['outcomes']:
+        
+                                                                #POINTS IF SPREAD & NONE IF MONEYLINE
+                                                                points = outcome.get('point', None) if odds_prop_type == 'spreads' else None
+                                                                
+                                                                #APPEND THE DATA TO THE LIST
+                                                                odds_results_list.append({'id': event['id'],
+                                                                                          'sport_key': event['sport_key'],
+                                                                                          'commence_time': event['commence_time'],
+                                                                                          'home_team': event['home_team'],
+                                                                                          'away_team': event['away_team'],
+                                                                                          'bookmaker_key': bookmaker['key'],
+                                                                                          'bookmaker_title': bookmaker['title'],
+                                                                                          'market_key': market['key'],
+                                                                                          'market_last_update': market['last_update'],
+                                                                                          'outcome_name': outcome['name'],
+                                                                                          'outcome_price': outcome['price'],
+                                                                                          odds_prop_type: outcome.get('point', None)
+                                                                                         })
+                                      
+                else:
+                        st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
+
+        ######################################################################################################                                                        
+                     
+        #ODDS API PULL - URL FOR PLAYER PROPS
+        elif odds_prop_type in ('player_points', 
+                                'player_rebounds',
+                                'player_assists',
+                                'player_threes',
+                                'player_blocks',
+                                'player_steals',
+                                'player_blocks_steals',
+                                'player_turnovers',
+                                'player_points_rebounds_assists',
+                                'player_points_rebounds',
+                                'player_points_assists'
+                                ):
+
+                #EVENTS DATAFRAME PULL - FUNCTION
+                events_df = get_events_odds_api(sport_key=sport_key,
+                                                odds_api_key=odds_api_key)
+
+                #EMPTY LIST OF DATAFRAMES
+                odds_results_list = []
+                                        
+                #EXTRACT IDS & APPEND TO DATA LIST                       
+                for _, event in events_df.iterrows():
+                        eventId = event['id']
+                                        
+                        odds_url = f'''
+                                       {odds_api_base_url}/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}
+                                       &regions={regions}&markets={odds_prop_type}&oddsFormat=decimal
+                                    '''                
+
+                        #ODDS API PULL - MAKE THE REQUEST
+                        response = requests.get(odds_url)
+
+                        #ODDS API PULL - RETURN THE RESULT
+                        if response.status_code == 200:
+                                result = response.json()
+
+                                #EXTRACT EVENT-LEVEL INFO FROM THE RESULT
+                                event_info = {'id': result['id'],
+                                              'sport_key': result['sport_key'],
+                                              'sport_title': result['sport_title'],
+                                              'commence_time': result['commence_time'],
+                                              'home_team': result['home_team'],
+                                              'away_team': result['away_team'],
+                                             }
+                                
+                                #LOOP THROUGH BOOKMAKERS
+                                for bookmaker in result['bookmakers']:
+                                        
+                                        #LOOP THROUGH MARKETS                                        
+                                        for market in bookmaker['markets']:
+
+                                                #LOOP THROUGH PROP TYPES
+                                                if market['key'] == odds_prop_type:
+                                                        
+                                                        for outcome in market['outcomes']:
+                                                                player_prop = {**event_info,
+                                                                               'bookmaker': bookmaker['title'],
+                                                                               'market': market['key'],
+                                                                               'outcome_name': outcome['name'],
+                                                                               'description': outcome['description'],
+                                                                               'price': outcome['price'],
+                                                                               odds_prop_type: outcome.get('point', None)
+                                                                              }
+        
+                                                                #APPEND THE DATA TO THE LIST
+                                                                odds_results_list.append(player_prop)
+                        
+                        else:
+                                st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
+
+        #CONVERT TO DATAFRAME
+        odds_df = pd.DataFrame(odds_results_list)
+                     
+        #SUMMARY OF RESULTS DICTIONARY
+        results_dict = {'odds_df': odds_df,
+                        'events_df': events_df,
+                       }
+                     
+        return results_dict
+                                        
+
+######################################################################################################
+
+#FUNCTION TO GET EVENTS TO PASS INTO THE ODDS API FUNCTION
+def get_events_odds_api(sport_key: str,
+                        odds_api_key: str):
+
         #DEFINE THE URL
-        url = f'{odds_api_base_url}/{sport_key}/odds'
-        params = {'apiKey': odds_api_key,
-                  'regions': region,
-                  'markets': odds_prop_type,
-                  'bookmakers': bookmakers,
-                 }
+        events_url = f'{odds_api_base_url}/events?apiKey={odds_api_key}'
 
         #MAKE THE REQUEST
-        response = requests.get(url, params=params)
+        response = requests.get(events_url)
 
         #RETURN THE RESULT
         if response.status_code == 200:
-                return response.json()
+                results = response.json()
+                df_columns = ['id', 'sport_key', 'sport_title', 'commence_time', 'home_team', 'away_team']
 
+                #CONVERT TO DATAFRAME
+                events_df = pd.DataFrame(results, columns=df_columns)
+                events_df['commence_time'] = pd.to_datetime(events_df['commence_time'])
+
+                return events_df
+                
         else:
-                st.warning(f'Error: {response_status_code}, {response.text}')
+                st.warning(f'Error Pull Events: {response.status_code}, {response.text}')
                 return []
-
-######################################################################################################
-
-#FUNCTION TO GET EVENTS TO PASS INTO THE ODDS API
-def get_events_odds(sport_key: str,
-                    odds_api_key: str):
-
-        #DEFINE THE URL
-        url = f'{odds_api_base_url}/
-
-######################################################################################################
-
-#FUNCTION TO WRITE THE ODDS IN A READABLE FORMAT
-def format_odds(odds_data: list):
-
-        #INITIALIZE AN EMPTY LIST TO STORE THE FORMATTED DATA
-        formatted_data = []
-
-        #ITERATE OVER THE GAMES IN THE ODDS DATA
-        for game in odds_data:
-                home_team = game.get('home_team')
-                away_team = game.get('away_team')
-
-                for bookmaker in game.get('bookmakers', []):
-                        bookmaker_name = bookmaker.get('title')
-
-                        for market in bookmaker.get('markets', []):
-                                market_type = market.get('key')
-
-                                for outcome in market.get('outcomes', []):
-                                        formatted_data.append({'home_team': home_team,
-                                                               'away_team': away_team,
-                                                               'bookmaker': bookmaker_name,
-                                                               'market_type': market_type,
-                                                               'player_props': outcome.get('name'),
-                                                               'outcome': outcome.get('name'),
-                                                               'price': outcome.get('price')
-                                                              })
-
-        #CONVERT LIST OF DICTIONARIES INTO A DATAFRAME
-        df = pd.DataFrame(formatted_data)
-        return df
-                                                                
+                                            
 ######################################################################################################
 # DATABASE FUNCTIONS
 ######################################################################################################
