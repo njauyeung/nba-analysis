@@ -18,6 +18,3 @@ db_url = f'postgresql+psycopg2://{db_username}:{db_password}@{db_host}:{db_port}
 
 #API KEY
 odds_api_key = 'd3e14e6a048c551fd7f42defbe227bb7'
-
-#ODDS API BASE URL
-odds_api_base_url = 'https://api.the-odds-api.com/v4/sports'
