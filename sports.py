@@ -60,6 +60,10 @@ with st.sidebar:
         default_index=0)
 
 ######################################################################################################################
+######################################################################################################################
+#TESTING FUNCTIONALITY
+######################################################################################################################
+######################################################################################################################
 
 if option == 'Test':
 
@@ -70,46 +74,42 @@ if option == 'Test':
         #INITIALIZE SESSION STATE FOR TEAMS API PULL
         if 'odds_results' not in st.session_state:
                 st.session_state.odds_results = None
-                
-        #INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
-        if 'odds_results_formatted' not in st.session_state:
-                st.session_state.odds_results_formatted = None  
             
         #DEFINE A BUTTON FOR THE PULL
         st.button('Pull Odds', on_click=odds_api_pull_button) 
 
+        #DEFINE THE PLAYER PROPS
+        selected_odds_type = st.selectbox('Select Odds To Pull', options=odds_dict)
+        selected_sports_key = st.selectbox('League Selection', options=league_selection_dict)
+            
         #DEFINE ACTION ON PULL
         if st.session_state.odds_api_pull_button_count > 0:  
                 
                 #PULL DATA
                 try:
-                        odds_results = get_odds(sport_key='basketball_nba',
+                        odds_results = get_odds(sport_key=league_selection_dict[selected_sports_key],
                                                 region='us',
                                                 odds_api_key=odds_api_key,
-                                                odds_prop_type='player_props,h2h,spreads',
-                                                bookmakers= 'fanduel,draftkings')
+                                                odds_type=selected_odds_type
+                                                )
+
+                        #EXTRACTING THE RESULTS
+                        odds_df = odds_results['odds_df']
+                        events_df = odds_results['events_df']
 
                 except Exception as e:
                         st.write(e)
                         odds_results
-
-                try:
-                        odds_results_formatted = format_odds(odds_data=odds_results)
-
-                except Exception as e:
-                        st.write(e)
-                        odds_results_formatted = pd.DataFrame()
                          
                 st.session_state.odds_results = odds_results
-                st.session_state.odds_results_formatted = odds_results_formatted
-                    
                 st.session_state.players_odds_api_pull_button_count = 0
 
-        odds_results = st.session_state.odds_results
-        odds_results_formatted = st.session_state.odds_results_formatted
-
-        st.write(odds_results)
-        st.dataframe(odds_results_formatted)
+        #PULLING THE DATA IN CACHE
+        odds_df = st.session_state.odds_results['odds_df']
+        events_df = st.session_state.odds_results['events_df']
+        
+        st.dataframe(odds_df)
+        st.dataframe(events_df)
 
 ######################################################################################################################
 ######################################################################################################################
