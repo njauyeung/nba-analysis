@@ -170,7 +170,7 @@ def get_events_odds_api(sport_key: str,
                         odds_api_key: str):
 
         #DEFINE THE URL
-        events_url = f'https://api.the-odds-api.com/v4/events?apiKey={odds_api_key}'
+        events_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/events?apiKey={odds_api_key}'
 
         #MAKE THE REQUEST
         response = requests.get(events_url)
