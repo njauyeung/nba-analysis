@@ -83,7 +83,7 @@ if option == 'Test':
                         odds_results_formatted = format_odds(odds_data=odds_results)
 
                 except:
-                        
+                        odds_results_formatted = pd.DataFrame()
                          
                 st.session_state.odds_results = odds_results
                 st.session_state.odds_results_formatted = odds_results_formatted
