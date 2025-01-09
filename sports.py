@@ -55,9 +55,43 @@ engine = create_engine(db_url)
 #MENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Dashboard', 'Teams Model', 'Player Props'],
-        icons = ['database-fill-gear', 'boxes', 'person'],
+        options = ['Dashboard', 'Teams Model', 'Player Props', 'Test'],
+        icons = ['database-fill-gear', 'boxes', 'person', 'database-fill-gear'],
         default_index=0)
+
+if option == 'Test':
+
+        #BUTTON PULL API - INITIALIZE SESSION STATE
+        if 'odds_api_pull_button_count' not in st.session_state:
+                st.session_state.odds_api_pull_button_count = 0
+
+        #DEFINE A BUTTON FOR THE PULL
+        st.button('Pull Odds', on_click=odds_api_pull_button) 
+
+        #DEFINE ACTION ON PULL
+        if st.session_state.teams_api_pull_button_count > 0:  
+                
+                #PULL DATA
+                odds_results = get_odds(sport_key=,
+                                        region=,
+                                        odds_api_key=,
+                                        odds_prop_type=)
+
+                try:
+                        odds_results_formatted = format_odds(odds_data=odds_results)
+
+                except:
+                        
+                         
+                st.session_state.odds_results = odds_results
+                st.session_state.odds_results_formatted = odds_results_formatted
+                st.session_state.players_api_pull_button_count = 0
+
+        odds_results = st.session_state.odds_results
+        odds_results_formatted = st.session_state.odds_results.formatted
+
+        st.write(odds_results)
+        st.dataframe(odds_results_formatted)
 
 ######################################################################################################################
 ######################################################################################################################
@@ -436,7 +470,7 @@ if option == 'Teams Model':
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
                         st.session_state.players_api_pull_button_count = 0
-                
+
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
                 ######################################################################################################                
