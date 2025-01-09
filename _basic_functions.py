@@ -21,7 +21,7 @@ import zipfile
 # ODDS API - GET ODDS
 ######################################################################################################
 
-#FUNCTION TO GET THE ODDS OF PLAYERS
+#FUNCTION TO GET THE ODDS
 def get_odds(sport_key: str,
              region: str,
              odds_api_key: str,
@@ -46,6 +46,15 @@ def get_odds(sport_key: str,
         else:
                 st.warning(f'Error: {response_status_code}, {response.text}')
                 return []
+
+######################################################################################################
+
+#FUNCTION TO GET EVENTS TO PASS INTO THE ODDS API
+def get_events_odds(sport_key: str,
+                    odds_api_key: str):
+
+        #DEFINE THE URL
+        url = f'{odds_api_base_url}/
 
 ######################################################################################################
 
