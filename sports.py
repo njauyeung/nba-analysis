@@ -109,7 +109,10 @@ if option == 'Test':
 
         ######################################################################################################################
 
-        extracted_odds = extract_odds(odds_df=odds_df)
+        extracted_odds = extract_odds(odds_df=odds_df,
+                                      odds_dict=odds_dict,
+                                      selected_odds_type=selected_odds_type
+                                     )
 
         odds_df_updated = extracted_odds['odds_df_updated']
         odds_data_list = extracted_odds['odds_data_list']
