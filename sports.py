@@ -1645,6 +1645,7 @@ elif option == 'Player Props':
                                                              'num_simulations': num_simulations,
                                                              'bankroll': bankroll,
                                                              'home_team': home_team,
+                                                             'home_or_away': home_or_away,
                                                              'away_team': away_team,
                                                              'over_line': over_line,
                                                              'under_line': under_line
@@ -1676,12 +1677,24 @@ elif option == 'Player Props':
                         bookmaker = player_prop_dict['bookmaker']
                         odds = 'Decimal'
                         game_date = player_prop_dict['game_date']
+
+                        #SEARCHING FOR HOME OR AWAY TEAM
+                        home_or_away_search = odds_df_updated[(odds_df_updated['home_team'] == team) &
+                                                              (odds_df_updated['selected_player'] == selected_player) &
+                                                              (odds_df_updated['game_date'] == game_date)]
+
+                        #BOOLEAN SEARCH FOR IF HOME IF DATAFRAME IS NOT EMPTY AND AWAY IF THE DATAFRAME IS EMPTY
+                        if not home_or_away_search.empty:
+                                home_or_away = 'Home'
+                        else:
+                                home_or_away = 'Away'
                         
                 else:
                         selected_player_stats_df = player_prop_dict['selected_player_stats_df']                        
                         odds = player_prop_dict['odds_selection']
                         bankroll = player_prop_dict['bankroll']
-                        num_simulations = player_prop_dict['num_simulations']                        
+                        num_simulations = player_prop_dict['num_simulations']   
+                        home_or_away = player_prop_dict['home_or_away']
                         game_date = today  
 
                 ######################################################################################################
