@@ -34,8 +34,6 @@ def get_odds(sport_key: str,
         events_df = get_events_odds_api(sport_key=sport_key,
                                         odds_api_key=odds_api_key)
 
-        st.write('https://api.the-odds-api.com/v4/sports/basketball_nba/events/3a1881e49680765b7cab8c196c103e99/odds?apiKey=10d026e635a21a5f1637f7d18f738496&regions=us&markets=player_assists&oddsFormat=decimal')
-
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
         if odds_type in ('h2h',
                          'spreads'
@@ -45,12 +43,11 @@ def get_odds(sport_key: str,
 
                 #ODDS API PULL - MAKE THE REQUEST
                 response = requests.get(odds_url)
-                st.write(response)
 
                 #ODDS API PULL - RETURN THE RESULT
                 if response.status_code == 200:
                         results = response.json()
-                        st.write(results)
+
                         #LOOP THROUGH EVENTS
                         for event in results:
 
@@ -110,12 +107,11 @@ def get_odds(sport_key: str,
                   
                         #ODDS API PULL - MAKE THE REQUEST
                         response = requests.get(odds_url)
-                        st.write(response)
 
                         #ODDS API PULL - RETURN THE RESULT
                         if response.status_code == 200:
                                 result = response.json()
-                                st.write(result)
+
                                 #EXTRACT EVENT-LEVEL INFO FROM THE RESULT
                                 event_info = {'id': result['id'],
                                               'sport_key': result['sport_key'],
