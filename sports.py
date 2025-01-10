@@ -67,6 +67,7 @@ with st.sidebar:
 
 if option == 'Test':
 
+        '''
         #BUTTON PULL API - INITIALIZE SESSION STATE
         if 'odds_api_pull_button_count' not in st.session_state:
                 st.session_state.odds_api_pull_button_count = 0
@@ -74,6 +75,7 @@ if option == 'Test':
         #INITIALIZE SESSION STATE FOR TEAMS API PULL
         if 'odds_results' not in st.session_state:
                 st.session_state.odds_results = None
+        '''
             
         #DEFINE A BUTTON FOR THE PULL
         st.button('Pull Odds', on_click=odds_api_pull_button) 
@@ -81,32 +83,36 @@ if option == 'Test':
         #DEFINE THE PLAYER PROPS
         selected_odds_type = st.selectbox('Select Odds To Pull', options=odds_dict)
         selected_sports_key = st.selectbox('League Selection', options=odds_league_selection_dict)
-            
+
+        '''
         #DEFINE ACTION ON PULL
         if st.session_state.odds_api_pull_button_count > 0:  
-                
-                #PULL DATA
-                try:
-                        odds_results = get_odds(sport_key=odds_league_selection_dict[selected_sports_key],
-                                                regions='us',
-                                                odds_api_key=odds_api_key,
-                                                odds_type=selected_odds_type
-                                                )
+        '''      
+        #PULL DATA
+        try:
+                odds_results = get_odds(sport_key=odds_league_selection_dict[selected_sports_key],
+                                        regions='us',
+                                        odds_api_key=odds_api_key,
+                                        odds_type=selected_odds_type
+                                        )
 
-                        #EXTRACTING THE RESULTS
-                        odds_df = odds_results['odds_df']
-                        events_df = odds_results['events_df']
+                #EXTRACTING THE RESULTS
+                odds_df = odds_results['odds_df']
+                events_df = odds_results['events_df']
 
-                except Exception as e:
-                        st.write(e)
-                         
+        except Exception as e:
+                st.write(e)
+                '''      
                 st.session_state.odds_results = odds_results
                 st.session_state.players_odds_api_pull_button_count = 0
+                '''
 
         try:
+                '''
                 #PULLING THE DATA IN CACHE
                 odds_df = st.session_state.odds_results['odds_df']
                 events_df = st.session_state.odds_results['events_df']
+                '''
                 
                 st.dataframe(odds_df)
                 st.dataframe(events_df)
