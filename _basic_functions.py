@@ -25,7 +25,6 @@ import zipfile
 def extract_odds(odds_df: pd.DataFrame,
                  odds_dict: dict,
                  selected_odds_type: str,
-                 selected_player_prop: str
                 ):
                          
         #EMPTY LIST TO STORE PROCESSED DATA
@@ -43,7 +42,7 @@ def extract_odds(odds_df: pd.DataFrame,
                                                       'home_team': row['home_team'],
                                                       'away_team': row['away_team'],
                                                       'selected_player': row['description'],
-                                                      'player_prop': selected_player_prop,
+                                                      'player_prop': selected_odds_type,
                                                       'selected_props': row[odds_dict[selected_odds_type]],
                                                       'over_odds': None,
                                                       'under_odds': None
