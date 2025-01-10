@@ -114,7 +114,7 @@ if option == 'Test':
 
         #GROUP THE DATAFRAME 
         
-        grouped_odds_df = odds_df.groupby(['commence_time', 'bookmaker','home_team', 'away_team', 'description', 'market'])
+        grouped_odds_df = odds_df.groupby(['commence_time', 'bookmaker','home_team', 'away_team', 'description', 'market', selected_odds_type])
 
         for key, group in grouped_odds_df:
                 #EXTRACT SHARED VALUES
