@@ -125,8 +125,8 @@ if option == 'Test':
                 selected_player = player_prop_dict['selected_player']
                 player_prop = player_prop_dict['player_prop']
                 selected_props = player_prop_dict['selected_props']
-                over_odds: player_prop_dict['over_odds']
-                under_odds: player_prop_dict['under_odds']
+                over_odds: player_prop_dict['over_line']
+                under_odds: player_prop_dict['under_line']
         
         st.write(odds_data_list)
         st.dataframe(odds_df_updated)
