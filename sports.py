@@ -1963,9 +1963,9 @@ elif option == 'Player Props':
                         bookmaker = player_result['bookmaker']
 
                         #MATCH THE DATAFRAME ROWS WITH DICTIONARY ENTRIES BASED ON VARIABLES
-                        match = (odds_df_updated['selected_player'] == selected_player) &
-                                (odds_df_updated['game_date'] == game_date) & 
-                                (odds_df_updated['bookmaker'] == bookmaker)
+                        match = ((odds_df_updated['selected_player'] == selected_player) &
+                                 (odds_df_updated['game_date'] == game_date) & 
+                                 (odds_df_updated['bookmaker'] == bookmaker))
 
                         #UPDATE THE MATCHED ROWS WITH VALUES FOR THE DICTIONARY
                         odds_df_updated.loc[match, 'over_expected_value'] = player_result['over_expected_value']
