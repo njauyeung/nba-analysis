@@ -115,7 +115,7 @@ if option == 'Test':
         #ITERATE OVER THE ODDS DATAFRAME    
         for _, row in odds_df.iterrows():
                 #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
-                unique_key = (row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['description'], row['market'], row[selected_odds_type])
+                unique_key = (row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['description'], row['market'], row[odds_dict[selected_odds_type]])
 
                 #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
                 if unique_key not in odds_temp_dict:
