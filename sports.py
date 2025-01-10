@@ -110,47 +110,32 @@ if option == 'Test':
         ######################################################################################################################
         
         #EMPTY LIST TO STORE PROCESSED DATA
-        odds_data_list = []
+        odds_temp_dict = {}
 
-        #GROUP THE DATAFRAME 
-        
-        grouped_odds_df = odds_df.groupby(['commence_time', 'bookmaker','home_team', 'away_team', 'description', 'market', selected_odds_type])
+        #ITERATE OVER THE ODDS DATAFRAME    
+        for _, row in odds_df.iterrows():
+                #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
+                unique_key = (row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['description'], row['market'], row[selected_odds_type])
 
-        for key, group in grouped_odds_df:
-                #EXTRACT SHARED VALUES
-                commence_time = key[0]
-                bookmaker = key[1]
-                home_team = key[2]
-                away_team = key[3]
-                bookmaker = key[4]
-                selected_player = key[5]
-                player_prop = key[6]
+                #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
+                if unique_key not in odds_temp_dict:
+                        odds_temp_dict[unique_key] = {'game_date': row['commence_time'],
+                                                      'bookmaker': row['bookmaker'],
+                                                      'home_team': row['home_team'],
+                                                      'away_team': row['away_team'],
+                                                      'selected_player': row['description'],
+                                                      'player_prop': row['market'],
+                                                      'selected_props': row[selected_odds_type],
+                                                      'over_odds': None,
+                                                      'under_odds': None
+                                                       }
+                #ASSIGN VALUES BASED ON OUTCOME_NAME
+                if row['outcome_name'] == 'Over':
+                        odds_temp_dict[unique_key]['over_odds'] = row['price']
+                elif row['outcome_name'] == 'Under':
+                        odds_temp_dict[unique_key]['under_odds'] = row['price']
 
-                #INITIALIZE THE VARIABLES FOR OVER & UNDER
-                over_line, under_line = None, None
-                over_odds, under_odds = None, None
-
-                #PROCESS EACH ROW WITHIN THE GROUP
-                for _, row in group.iterrows():
-                        if row['outcome_name'] == 'Over':
-                                over_line = row[selected_odds_type]
-                                over_odds = row['price']
-                        elif row['outcome_name'] == 'Under':
-                                under_line = row[selected_odds_type]
-                                under_odds = row['price']
-
-                odds_data_list.append({'game_date': commence_time,
-                                       'home_team': home_team,
-                                       'away_team': away_team,
-                                       'bookmaker': bookmaker,
-                                       'player_prop': player_prop,
-                                       'selected_player': selected_player,
-                                       'over_line': over_line,
-                                       'over_odds': over_odds,
-                                       'under_line': under_line,
-                                       'under_odds': under_odds
-                                      })
-
+        odds_data_list = list(odds_temp_dict.values())
         odds_df_updated = pd.DataFrame(odds_data_list)
 
         st.dataframe(odds_df_updated)
