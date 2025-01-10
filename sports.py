@@ -90,7 +90,7 @@ if option == 'Test':
                         odds_results = get_odds(sport_key=odds_league_selection_dict[selected_sports_key],
                                                 regions='us',
                                                 odds_api_key=odds_api_key,
-                                                odds_type=selected_odds_type
+                                                odds_type=odds_dict[selected_odds_type]
                                                 )
         
                         #EXTRACTING THE RESULTS
