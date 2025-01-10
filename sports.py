@@ -1960,7 +1960,7 @@ elif option == 'Player Props':
                                 player_prop_calculation_results.append(player_results_dict)               
 
                 except IndexError as e:
-                        st.warning(f'Error Calculating {selected_player} Stats')
+                        st.warning(f'Error Calculating Stats for {selected_player} - Check Naming Convention')
                         continue
         
         ######################################################################################################  
