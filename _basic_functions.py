@@ -21,6 +21,46 @@ import zipfile
 # ODDS API - GET ODDS
 ######################################################################################################
 
+#FUNCTION TO EXTRACT ODDS FROM ODDS DATAFRAME
+def extract_odds(odds_df: pd.DataFrame):
+        #EMPTY LIST TO STORE PROCESSED DATA
+        odds_temp_dict = {}
+
+        #ITERATE OVER THE ODDS DATAFRAME    
+        for _, row in odds_df.iterrows():
+                #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
+                unique_key = (row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['description'], row['market'], row[odds_dict[selected_odds_type]])
+
+                #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
+                if unique_key not in odds_temp_dict:
+                        odds_temp_dict[unique_key] = {'game_date': row['commence_time'],
+                                                      'bookmaker': row['bookmaker'],
+                                                      'home_team': row['home_team'],
+                                                      'away_team': row['away_team'],
+                                                      'selected_player': row['description'],
+                                                      'player_prop': row['market'],
+                                                      'selected_props': row[odds_dict[selected_odds_type]],
+                                                      'over_odds': None,
+                                                      'under_odds': None
+                                                       }
+                #ASSIGN VALUES BASED ON OUTCOME_NAME
+                if row['outcome_name'] == 'Over':
+                        odds_temp_dict[unique_key]['over_odds'] = row['price']
+                elif row['outcome_name'] == 'Under':
+                        odds_temp_dict[unique_key]['under_odds'] = row['price']
+
+        odds_data_list = list(odds_temp_dict.values())
+        odds_df_updated = pd.DataFrame(odds_data_list)
+        
+        return_dict = {'odds_temp_dict': odds_temp_dict,
+                       'odds_df_updated': odds_df_updated,
+                       'odds_data_list': odds_data_list
+                      }
+
+        return return_dict
+
+######################################################################################################
+
 #FUNCTION TO GET THE ODDS
 def get_odds(sport_key: str,
              regions: str,
