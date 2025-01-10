@@ -103,16 +103,61 @@ if option == 'Test':
                 st.session_state.odds_results = odds_results
                 st.session_state.players_odds_api_pull_button_count = 0
 
-        try:
-                #PULLING THE DATA IN CACHE
-                odds_df = st.session_state.odds_results['odds_df']
-                events_df = st.session_state.odds_results['events_df']
-                
-                st.dataframe(odds_df)
-                st.dataframe(events_df)
-                
-        except Exception as e:
-                st.warning(f'Initialize Data First: {e}')
+        #PULLING THE DATA IN CACHE
+        odds_df = st.session_state.odds_results['odds_df']
+        events_df = st.session_state.odds_results['events_df']
+
+        ######################################################################################################################
+        
+        #EMPTY LIST TO STORE PROCESSED DATA
+        odds_data_list = []
+
+        #GROUP THE DATAFRAME 
+        
+        grouped_odds_df = odds_df.groupby(['commence_time', 'bookmaker','home_team', 'away_team', 'description', 'market'])
+
+        for key, group in grouped_odds_df:
+                #EXTRACT SHARED VALUES
+                commence_time = key[0]
+                bookmaker = key[1]
+                home_team = key[2]
+                away_team = key[3]
+                bookmaker = key[4]
+                selected_player = key[5]
+                player_prop = key[6]
+
+                #INITIALIZE THE VARIABLES FOR OVER & UNDER
+                over_line, under_line = None, None
+                over_odds, under_odds = None, None
+
+                #PROCESS EACH ROW WITHIN THE GROUP
+                for _, row in group.iterrows():
+                        if row['outcome_name'] == 'Over':
+                                over_line = row[selected_odds_type]
+                                over_odds = row['price']
+                        elif row['outcome_name'] == 'Under':
+                                under_line = row[selected_odds_type]
+                                under_odds = row['price']
+
+                odds_data_list.append({'game_date': commence_time,
+                                       'home_team': home_team,
+                                       'away_team': away_team,
+                                       'bookmaker': bookmaker,
+                                       'player_prop': player_prop,
+                                       'selected_player': selected_player,
+                                       'over_line': over_line,
+                                       'over_odds': over_odds,
+                                       'under_line': under_line,
+                                       'under_odds': under_odds
+                                      })
+
+        odds_df_updated = pd.DataFrame(odds_data_list)
+
+        st.dataframe(odds_df_updated)
+        st.dataframe(odds_df)
+        st.dataframe(events_df)
+        
+        st.warning(f'Initialize Data First: {e}')
 
 ######################################################################################################################
 ######################################################################################################################
