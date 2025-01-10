@@ -125,7 +125,7 @@ if option == 'Test':
                                                       'away_team': row['away_team'],
                                                       'selected_player': row['description'],
                                                       'player_prop': row['market'],
-                                                      'selected_props': row[selected_odds_type],
+                                                      'selected_props': row[odds_dict[selected_odds_type]],
                                                       'over_odds': None,
                                                       'under_odds': None
                                                        }
