@@ -112,7 +112,7 @@ if option == 'Test':
                 st.dataframe(events_df)
                 
         except Exception as e:
-                st.warning(f'Initialize Data First: {e} - {error_message}')
+                st.warning(f'Initialize Data First: {e}')
 
 ######################################################################################################################
 ######################################################################################################################
@@ -485,7 +485,7 @@ if option == 'Teams Model':
                                                            engine=engine)
 
                         except Exception as e:
-                                st.error(f'Error Updating Database: {e} - {error_message}')
+                                st.error(f'Error Updating Database: {e}')
 
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
