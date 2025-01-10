@@ -17,8 +17,6 @@ import streamlit as st
 import traceback
 import zipfile
 
-'https://api.the-odds-api.com/v4/sports/basketball_nba/events/3a1881e49680765b7cab8c196c103e99/odds?apiKey=10d026e635a21a5f1637f7d18f738496&regions=us&markets=player_assists&oddsFormat=decimal'
-'https://api.the-odds-api.com/v4/sports/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
 ######################################################################################################
 # ODDS API - GET ODDS
 ######################################################################################################
@@ -35,13 +33,15 @@ def get_odds(sport_key: str,
         #EVENTS DATAFRAME PULL - FUNCTION
         events_df = get_events_odds_api(sport_key=sport_key,
                                         odds_api_key=odds_api_key)
-               
+
+        st.write('https://api.the-odds-api.com/v4/sports/basketball_nba/events/3a1881e49680765b7cab8c196c103e99/odds?apiKey=10d026e635a21a5f1637f7d18f738496&regions=us&markets=player_assists&oddsFormat=decimal')
+
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
         if odds_type in ('h2h',
                          'spreads'
                          ):
                                       
-                odds_url = 'https://api.the-odds-api.com/v4/sports/basketball_nba/events/3a1881e49680765b7cab8c196c103e99/odds?apiKey=10d026e635a21a5f1637f7d18f738496&regions=us&markets=player_assists&oddsFormat=decimal'
+                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&oddsFormat=decimal'
 
                 #ODDS API PULL - MAKE THE REQUEST
                 response = requests.get(odds_url)
