@@ -1522,7 +1522,7 @@ elif option == 'Player Props':
                         #EXTRACT THE ODDS AND RETURN IN A LIST AND DATAFRAME
                         extracted_odds = extract_odds(odds_df=odds_df,
                                                       odds_dict=odds_dict,
-                                                      selected_odds_type=selected_odds_type)
+                                                      selected_odds_type=player_prop)
 
                         #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES
                         odds_df_updated = extracted_odds['odds_df_updated']
@@ -1992,9 +1992,11 @@ elif option == 'Player Props':
 
                 with st.expander('Results by Bookmaker'):
                         bookmaker_df_finalized = odds_df_finalized[odds_df_finalized['bookmaker'] == selected_bookmaker]
+                        st.dataframe(bookmaker_df_finalized)
 
                 with st.expander('Results by Player'):
                         players_odds_df_finalized = odds_df_finalized[odds_df_finalized['selected_player'] == selected_odds_player]
+                        st.dataframe(players_odds_df_finalized)
             
                 with st.expander('Bulk Odds Results'):
                         st.markdown('**Detailed Player Odds**')
