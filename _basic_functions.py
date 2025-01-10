@@ -18,7 +18,7 @@ import traceback
 import zipfile
 
 'https://api.the-odds-api.com/v4/sports/basketball_nba/events/3a1881e49680765b7cab8c196c103e99/odds?apiKey=10d026e635a21a5f1637f7d18f738496&regions=us&markets=player_assists&oddsFormat=decimal'
-f'https://api.the-odds-api.com/v4/sports/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
+'https://api.the-odds-api.com/v4/sports/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
 ######################################################################################################
 # ODDS API - GET ODDS
 ######################################################################################################
