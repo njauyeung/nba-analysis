@@ -108,36 +108,13 @@ if option == 'Test':
         events_df = st.session_state.odds_results['events_df']
 
         ######################################################################################################################
+
+        extracted_odds = extract_odds(odds_df=odds_df)
+
+        odds_df_updated = extracted_odds['odds_df_updated']
+        odds_data_list = extracted_odds['odds_data_list']
         
-        #EMPTY LIST TO STORE PROCESSED DATA
-        odds_temp_dict = {}
-
-        #ITERATE OVER THE ODDS DATAFRAME    
-        for _, row in odds_df.iterrows():
-                #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
-                unique_key = (row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['description'], row['market'], row[odds_dict[selected_odds_type]])
-
-                #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
-                if unique_key not in odds_temp_dict:
-                        odds_temp_dict[unique_key] = {'game_date': row['commence_time'],
-                                                      'bookmaker': row['bookmaker'],
-                                                      'home_team': row['home_team'],
-                                                      'away_team': row['away_team'],
-                                                      'selected_player': row['description'],
-                                                      'player_prop': row['market'],
-                                                      'selected_props': row[odds_dict[selected_odds_type]],
-                                                      'over_odds': None,
-                                                      'under_odds': None
-                                                       }
-                #ASSIGN VALUES BASED ON OUTCOME_NAME
-                if row['outcome_name'] == 'Over':
-                        odds_temp_dict[unique_key]['over_odds'] = row['price']
-                elif row['outcome_name'] == 'Under':
-                        odds_temp_dict[unique_key]['under_odds'] = row['price']
-
-        odds_data_list = list(odds_temp_dict.values())
-        odds_df_updated = pd.DataFrame(odds_data_list)
-
+        st.write(odds_data_list)
         st.dataframe(odds_df_updated)
         st.dataframe(odds_df)
         st.dataframe(events_df)
