@@ -116,6 +116,17 @@ if option == 'Test':
 
         odds_df_updated = extracted_odds['odds_df_updated']
         odds_data_list = extracted_odds['odds_data_list']
+
+        for player_prop_dict in odds_data_list:
+                game_date = player_prop_dict['game_date']
+                bookmaker = player_proop_dict['bookmaker']
+                home_team = player_prop_dict['home_team']
+                away_team = player_prop_dict['away_team']
+                selected_player = player_prop_dict['selected_player']
+                player_prop = player_prop_dict['player_prop']
+                selected_props = player_prop_dict['selected_props']
+                over_odds: player_prop_dict['over_odds']
+                under_odds: player_prop_dict['under_odds']
         
         st.write(odds_data_list)
         st.dataframe(odds_df_updated)
@@ -400,12 +411,19 @@ if option == 'Teams Model':
         #INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
         if 'database_data' not in st.session_state:
                 st.session_state.database_data = None  
+
+        #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
+        if 'teams_odds_results' not in st.session_state:
+                st.session_state.teams_odds_results = None
         
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
 
         with st.expander('Inputs'):
+                #SELECTOR FOR AUTOMATED ODDS OR MANUAL INPUT OF ODDS
+                auto_odds = st.toggle('Activate Automated Odds')
+                
                 #COLUMNS AND BUTTONS
                 button_col1, button_col2, button_col3 = st.columns(3)
         
@@ -1181,11 +1199,18 @@ elif option == 'Player Props':
         if 'database_data' not in st.session_state:
                 st.session_state.database_data = None       
 
+        #INITIALIZE SESSION STATE FOR ODDS RESULTS
+        if 'players_odds_results' not in st.session_state:
+                st.session_state.players_odds_results = None
+        
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
 
         with st.expander('Inputs'):
+                #SELECTOR FOR AUTOMATED ODDS OR MANUAL INPUT OF ODDS
+                auto_odds = st.toggle('Automated Odds')
+                
                 #COLUMNS AND BUTTONS
                 button_col1, button_col2, button_col3 = st.columns(3)
         
@@ -1447,319 +1472,450 @@ elif option == 'Player Props':
                         st.session_state.update_api_db_bets_button_count = 0
                 
                 ######################################################################################################
-                #REMAINING INPUTS - CALCULATIONS
+                #AUTOMATED REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
+
+                #INITIALIZE COLUMNS
+                col1, col2 = st.columns(2)
+                
+                if auto_odds:           
+                        
+                        ##############################################################################################
+                        #AUTOMATED INPUTS #1
+                        ##############################################################################################
+                        
+                        with col1:
+                                #PLAYER PROPS SELECTION
+                                player_prop = st.selectbox("Player Prop:", props)
+        
+                        with col2:   
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+
+                        ##############################################################################################
+                        #PULLING ODDS IN SESSION STATE
+                        ##############################################################################################
+                        
+                        if st.session_state.players_odds_results is None:  
+                                try:
+                                        #PULL ODDS DATA
+                                        odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
+                                                                regions='us',
+                                                                odds_api_key=odds_api_key,
+                                                                odds_type=odds_dict[player_prop]
+                                                                )
+                        
+                                        #EXTRACTING THE RESULTS
+                                        odds_df = odds_results['odds_df']
+                                        events_df = odds_results['events_df']
+                        
+                                except Exception as e:
+                                        st.error(f'Error Calculating Odds - {e}')
+                                        st.stop()
+
+                                #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
+                                st.session_state.players_odds_results = odds_results
+                
+                        #PULLING THE DATA IN CACHE
+                        odds_df = st.session_state.players_odds_results['odds_df']
+                
+                        #EXTRACT THE ODDS AND RETURN IN A LIST AND DATAFRAME
+                        extracted_odds = extract_odds(odds_df=odds_df,
+                                                      odds_dict=odds_dict,
+                                                      selected_odds_type=selected_odds_type)
+
+                        #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES
+                        odds_df_updated = extracted_odds['odds_df_updated']
+                        player_prop_calculation_odds_list = extracted_odds['odds_data_list']   
+                        
+                        ##############################################################################################
+                        #AUTOMATED INPUTS #2
+                        ##############################################################################################
+                        
+                        with col1:
+                                odds_selected_player_list = odds_df_updated['selected_player'].tolist()
+                                odds_selected_player = st.selectbox('Select Player:', odds_selected_player_list)
+                
+                        with col2:                                   
+                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                                bankroll = float(st.text_input("Bankroll:", value="100"))
+                
+                ######################################################################################################
+                #MANUAL REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
+
+                else:
+                        #INITIALIZE AN EMPTY LIST AND DICTIONARY OF PLAYER PROPS TO WORK FROM
+                        player_prop_calculation_odds_list = []
+                        
+                        with col1:
+                                #ODDS TYPE
+                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+                                
+                                #PLAYER PROPS SELECTION
+                                player_prop = st.selectbox("Player Prop:", props)
+                                
+                                #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
+                                selected_player = st.selectbox('Select Player:', players_list)
+                                selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
+                                selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
+                                
+                                #PROP LINES
+                                try:
+                                        selected_props = float(st.text_input("Player Prop Line:", value="10"))
+                                except:
+                                        st.error('Player Prop Inputted Invalid')
+        
+                        with col2:   
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+        
+                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                                bankroll = float(st.text_input("Bankroll:", value="100"))
+        
+                                #TRY/EXCEPT - ERROR IF PLAYER IS NO LONGER ACTIVE
+                                try:
+                                        #TEAM
+                                        team = selected_player_stats_df['Team_Name'].iloc[-1]
+                                except IndexError as e:
+                                        st.warning('Player Not Active')
+                                        st.stop()
+                                
+                                st.write("Team:")
+                                st.write(team) 
+        
+                                #OPPONENT
+                                opponent = st.selectbox("Opponent:", teams_list)
+                                
+                                #HOME OR AWAY TEAM
+                                home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
+                                if home_or_away == 'Home':
+                                        home_team = team
+                                        away_team = opponent
+                                elif home_or_away == 'Away':
+                                        home_team = opponent
+                                        away_team = team
+        
+                                #WARNING TAGS
+                                #TOTAL GAMES PLAYED < 15
+                                if len(selected_player_stats_df) < 15:
+                                        st.warning('Player has played < 15 games.')
+        
+                                #INJURY REPORT
+                                if not injury_report.empty:
+                                        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
+                                                               column_name = 'Description', 
+                                                               delimiter = ' -'
+                                                              )
+                                        
+                                        #INJURY TAG                        
+                                        injury_tag = search_and_return(df = injury_report, 
+                                                                       search_column = 'Player',
+                                                                       search_value = selected_player,
+                                                                       return_column = 'Injury Tag'
+                                                                      )
+                                        if injury_tag is not None:
+                                                st.warning(f'Injury: {injury_tag}')
+                
+                                        else:
+                                                st.info(f'Injury: {injury_tag}')
+                        
+                        #ODDS SELECTION
+                        if odds == "American":
+                                with col1:
+                                        over_line = int(st.number_input("Over Odds:", value=100))
+                                        under_line = int(st.number_input("Under Odds:", value=100))
+                                
+                        elif odds == "Decimal":
+                                with col1:
+                                        over_line = float(st.number_input("Over Odds:", value=1.1))
+                                        under_line = float(st.number_input("Under Odds:", value=2.1))
+                                        
+                        #ZIP THE FUNCTIONS INTO A DICTIONARY
+                        player_prop_calculation_odds_dict = {'odds_selection': odds,
+                                                             'player_prop': player_prop,
+                                                             'selected_player': selected_player,
+                                                             'selected_player_stats_df': selected_player_stats_df,
+                                                             'selected_props': selected_props,
+                                                             'num_simulations': num_simulations,
+                                                             'bankroll': bankroll,
+                                                             'home_team': home_team,
+                                                             'away_team': away_team,
+                                                             'over_line': over_line,
+                                                             'under_line': under_line
+                                                            }
+
+                        #APPEND THE DICTIONARY TO THE LIST 
+                        player_prop_calculation_odds_list.append(player_prop_calculation_odds_dict)
+
+        ######################################################################################################
+        #ITERATION OVER THE PLAYER_PROP_CALCULATION_ODDS_LIST TO EXTRACT ODDS & CALCULATE
+        ###################################################################################################### 
+
+        #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
+        player_prop_calculation_results = []
+        
+        #ITERATE OVER THE PLAYER_PROP_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
+        for player_prop_dict in player_prop_calculation_odds_list:
+                selected_player = player_prop_dict['selected_player']  
+                player_prop = player_prop_dict['player_prop']
+                selected_props = player_prop_dict['selected_props']
+                home_team = player_prop_dict['home_team']
+                away_team = player_prop_dict['away_team']
+                over_line = player_prop_dict['over_line']
+                under_line = player_prop_dict['under_line']
+
+                if auto_odds:
+                        selected_player_stats_df=players_stats[players_stats['Player'] == selected_player]
+                        team = selected_player_stats_df['Team_Name'].iloc[-1]
+                        bookmaker = player_prop_dict['bookmaker']  
+                        odds = 'Decimal'
+                        game_date = player_prop_dict['game_date']
+                        
+                else:
+                        selected_player_stats_df = player_prop_dict['selected_player_stats_df']                        
+                        odds = player_prop_dict['odds_selection']
+                        bankroll = player_prop_dict['bankroll']
+                        num_simulations = player_prop_dict['num_simulations']                        
+                        game_date = today  
+                
+                ######################################################################################################
+                #BOX SCORES CALCULATION
+                ######################################################################################################       
+                        
+                #RUNNING THE SCORES SIMULATION FUNCTION AND 
+                scores_simulation_dict = scores_simulation(#AVERAGES
+                                                           avg_away_def=avg_away_def,
+                                                           avg_home_def=avg_home_def,
+                                                           avg_away_off=avg_away_off,
+                                                           avg_home_off=avg_home_off,
+                                        
+                                                           #GAMELOGS
+                                                           df_home_def=df_home_def,
+                                                           df_away_def=df_away_def,
+                                                           df_home_off=df_home_off,
+                                                           df_away_off=df_away_off,
+                                        
+                                                           #INPUTS
+                                                           num_simulations=num_simulations,
+                                                           home_team=home_team,
+                                                           away_team=away_team,
+                                        
+                                                           #LEVERS
+                                                           adj_ob_tips=adj_ob_tips,
+                                                           adj_ft_poss=adj_ft_poss,
+                                                           )
+        
+                #OFFENSIVE & DEFENSIVE EFFICIENCY
+                offensive_efficiency = scores_simulation_dict['offensive_efficiency']
+                defensive_efficiency = scores_simulation_dict['defensive_efficiency']
+        
+                #HOME WINS AND AWAY WINS COUNT FROM TOTAL NUMBER OF SIMULATIONS
+                home_wins_count = scores_simulation_dict['home_wins_count']
+                away_wins_count = scores_simulation_dict['away_wins_count']
+        
+                #HOME TOTAL POINTS ARRAY ACROSS SIMULATIONS AND AWAY TOTAL POINTS ARRAY ACROSS SIMULATIONS
+                home_total_pts_array = scores_simulation_dict['home_total_pts_array']
+                away_total_pts_array = scores_simulation_dict['away_total_pts_array']
+        
+                #SIMULATION DATAFRAME
+                simulation_df = scores_simulation_dict['simulation_df']
+        
+                #SPREAD AND AVERAGE SPREAD OF SCORES
+                spread = scores_simulation_dict['spread']
+                average_spread = scores_simulation_dict['average_spread']
+                
+                #HOME WINS AND AWAY WINS
+                home_wins_count = scores_simulation_dict['home_wins_count']
+                away_wins_count = scores_simulation_dict['away_wins_count']
+        
+                #AVERAGE HOME AND AWAY POINTS
+                average_home_pts = scores_simulation_dict['average_home_pts']
+                average_away_pts = scores_simulation_dict['average_away_pts']
+        
+                #AVERAGE HOME AND AWAY DIAMETRIC OFFENSIVE EFFICIENCY
+                average_home_diametric_off_efficiency = scores_simulation_dict['average_home_diametric_off_efficiency']
+                average_away_diametric_off_efficiency = scores_simulation_dict['average_away_diametric_off_efficiency']
+        
+                #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
+                avg_home_off_adj = scores_simulation_dict['avg_home_off_adj']
+                avg_home_def_adj = scores_simulation_dict['avg_home_def_adj']
+                avg_away_off_adj = scores_simulation_dict['avg_away_off_adj']
+                avg_away_def_adj = scores_simulation_dict['avg_away_def_adj']
+                
+                #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
+                home_team_off_gamelog_adj = scores_simulation_dict['home_team_off_gamelog_adj']
+                home_team_def_gamelog_adj = scores_simulation_dict['home_team_def_gamelog_adj']
+                away_team_off_gamelog_adj = scores_simulation_dict['away_team_off_gamelog_adj']
+                away_team_def_gamelog_adj = scores_simulation_dict['away_team_def_gamelog_adj']
+        
+                ######################################################################################################
+                #PACE & MINUTES PLAYED - DEFINED VARIABLES
+                ######################################################################################################   
+               
+                #LEAGUE AVERAGE PACE - OFFENSE & DEFENSE
+                avg_home_off_pace = avg_home_off_adj['Possessions'].median()
+                avg_home_def_pace = avg_home_def_adj['Possessions'].median()                 
+                avg_away_off_pace = avg_away_off_adj['Possessions'].median()
+                avg_away_def_pace = avg_away_def_adj['Possessions'].median()
+                
+                ######################################################################################################
+                #INJURIES - DEFINED VARIABLES
                 ###################################################################################################### 
         
-                #COLUMNS
-                col1, col2 = st.columns(2)
-
-                with col1:
-                        #ODDS TYPE
-                        odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
-                        
-                        #PLAYER PROPS SELECTION
-                        player_prop = st.selectbox("Player Prop:", props)
-                        
-                        #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
-                        selected_player = st.selectbox('Select Player:', players_list)
-                        selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
-                        selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
-                        
-                        #PROP LINES
-                        try:
-                                selected_props = float(st.text_input("Player Prop Line:", value="10"))
-                        except:
-                                st.error('Player Prop Inputted Invalid')
-
-                with col2:   
-                        #NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-
-                        #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                        bankroll = float(st.text_input("Bankroll:", value="100"))
-
-                        #TRY/EXCEPT - ERROR IF PLAYER IS NO LONGER ACTIVE
-                        try:
-                                #TEAM
-                                team = selected_player_stats_df['Team_Name'].iloc[-1]
-                        except IndexError as e:
-                                st.warning('Player Not Active')
-                                st.stop()
-                        
-                        st.write("Team:")
-                        st.write(team) 
-
-                        #OPPONENT
-                        opponent = st.selectbox("Opponent:", teams_list)
-                        
-                        #HOME OR AWAY TEAM
-                        home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
-                        if home_or_away == 'Home':
-                                home_team = team
-                                away_team = opponent
-                        elif home_or_away == 'Away':
-                                home_team = opponent
-                                away_team = team
-
-                        #WARNING TAGS
-                        #TOTAL GAMES PLAYED < 15
-                        if len(selected_player_stats_df) < 15:
-                                st.warning('Player has played < 15 games.')
-
-                        #INJURY REPORT
-                        if not injury_report.empty:
-                                injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                                                       column_name = 'Description', 
-                                                       delimiter = ' -'
-                                                      )
-                                
-                                #INJURY TAG                        
-                                injury_tag = search_and_return(df = injury_report, 
-                                                               search_column = 'Player',
-                                                               search_value = selected_player,
-                                                               return_column = 'Injury Tag'
-                                                              )
-                                if injury_tag is not None:
-                                        st.warning(f'Injury: {injury_tag}')
-        
-                                else:
-                                        st.info(f'Injury: {injury_tag}')
+                if not injury_report.empty:
+                        #HOME TEAM - ROSTERS AND INJURY REPORT
+                        home_roster = players_roster[players_roster['Team_Name'] == home_team]
+                        home_injury_report = injury_report[injury_report['Team'] == home_team]
+                        home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
+                        home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
                 
-                #ODDS SELECTION
+                        #HOME TEAM - ROSTERS AND INJURY REPORT
+                        away_roster = players_roster[players_roster['Team_Name'] == away_team]
+                        away_injury_report = injury_report[injury_report['Team'] == away_team]
+                        away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
+                        away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
+                
+                        #CALCULATE AVERAGE STATS FOR EACH PLAYER
+                        relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
+                        relevant_stats = ['MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
+                        stats_to_avg = players_stats[relevant_columns]
+                        avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].median()
+                
+                        #MERGE AVG STATS TO ROSTERS
+                        home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
+                        away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
+                
+                        #LIST OF INJURED PLAYERS
+                        home_injured = home_roster_injuries[home_roster_injuries['Description'].notna()]
+                        away_injured = away_roster_injuries[away_roster_injuries['Description'].notna()]
+                
+                        home_injured_list = home_injured['Player'].tolist()
+                        away_injured_list = away_injured['Player'].tolist()
+                        
+                        #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
+                        home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
+                                                                  relevant_stats=relevant_stats,
+                                                                  player_column='Player',
+                                                                  general_pos_column='Position',
+                                                                  stat_weights=stat_pos_weights,
+                                                                  injured_players=home_injured_list
+                                                                 )
+                
+                        away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
+                                                                  relevant_stats=relevant_stats,
+                                                                  player_column='Player',
+                                                                  general_pos_column='Position',
+                                                                  stat_weights=stat_pos_weights,
+                                                                  injured_players=away_injured_list
+                                                                 )
+        
+                        #SETTING THE PLAYER ROSTER FOR INJURIES
+                        if team == home_team:
+                                player_injury_df = home_roster_injuries
+                
+                        elif team == away_team:
+                                player_injury_df = away_roster_injuries
+        
+                else:
+                        player_injury_df = injury_report
+                
+                ######################################################################################################
+                #PLAYER PROP - CALCULATION
+                ###################################################################################################### 
+                
+                #PLAYER PROP PASSED AS A VARIABLE
+                result = player_prop_calculation(#PLAYER & INJURY DATAFRAMES
+                                                 selected_player_stats_df=selected_player_stats_df,
+                                                 injury_df=player_injury_df,
+                                                 avg_home_off_adj=avg_home_off_adj,
+                                                 avg_home_def_adj=avg_home_def_adj,
+                                                 avg_away_off_adj=avg_away_off_adj,
+                                                 avg_away_def_adj=avg_away_def_adj,
+        
+                                                 #SCORES SIMULATION ARRAYS
+                                                 home_total_pts_array=home_total_pts_array,
+                                                 away_total_pts_array=away_total_pts_array,   
+        
+                                                 #INPUTS
+                                                 home_or_away=home_or_away, 
+                                                 home_team=home_team,
+                                                 away_team=away_team,
+                                                 num_simulations=num_simulations, 
+                                                 stat=player_prop,
+                                                 selected_player=selected_player,
+                                                 selected_props=selected_props,
+                                                 )
+                
+                count_above_threshold = result['count_above_threshold']
+                count_below_threshold = result['count_below_threshold']
+                stat_median = result['stat_median']
+                min_median = result['min_median']
+                final_game_simulation_array = result['final_game_simulation_array']
+                pace_adj_array = result['pace_adj_array']
+                player_stats = result['player_stats']    
+                team_pace = result['team_pace']
+                unadj_per = result['unadj_per']
+                league_adj_per = result['league_adj_per']
+                calculated_alpha = result['calculated_alpha']
+                
+                ######################################################################################################
+                #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATIONS
+                ######################################################################################################                         
+                
+                #EXPECTED VALUE (EV) CALCULATIONS
+                over_per = count_above_threshold / num_simulations
+                under_per = count_below_threshold / num_simulations
+                     
+                #EXPECTED VALUE OF BETS - Converting Over Odds
                 if odds == "American":
-                        with col1:
-                                over_line = int(st.number_input("Over Odds:", value=100))
-                                under_line = int(st.number_input("Under Odds:", value=100))
-                        
+                        if over_line > 0:
+                                ol_decimal_odds = (over_line/100)+1
+                        elif over_line < 0:
+                                ol_decimal_odds = (100/abs(over_line))+1
+                        else:
+                                st.error('Odds Invalid')
+                
                 elif odds == "Decimal":
-                        with col1:
-                                over_line = float(st.number_input("Over Odds:", value=1.1))
-                                under_line = float(st.number_input("Under Odds:", value=2.1))
-        
-        ######################################################################################################
-        #BOX SCORES CALCULATION
-        ######################################################################################################       
+                        ol_decimal_odds = over_line
                 
-        #RUNNING THE SCORES SIMULATION FUNCTION AND 
-        scores_simulation_dict = scores_simulation(#AVERAGES
-                                                   avg_away_def=avg_away_def,
-                                                   avg_home_def=avg_home_def,
-                                                   avg_away_off=avg_away_off,
-                                                   avg_home_off=avg_home_off,
-                                
-                                                   #GAMELOGS
-                                                   df_home_def=df_home_def,
-                                                   df_away_def=df_away_def,
-                                                   df_home_off=df_home_off,
-                                                   df_away_off=df_away_off,
-                                
-                                                   #INPUTS
-                                                   num_simulations=num_simulations,
-                                                   home_team=home_team,
-                                                   away_team=away_team,
-                                
-                                                   #LEVERS
-                                                   adj_ob_tips=adj_ob_tips,
-                                                   adj_ft_poss=adj_ft_poss,
-                                                   )
-
-        #OFFENSIVE & DEFENSIVE EFFICIENCY
-        offensive_efficiency = scores_simulation_dict['offensive_efficiency']
-        defensive_efficiency = scores_simulation_dict['defensive_efficiency']
-
-        #HOME WINS AND AWAY WINS COUNT FROM TOTAL NUMBER OF SIMULATIONS
-        home_wins_count = scores_simulation_dict['home_wins_count']
-        away_wins_count = scores_simulation_dict['away_wins_count']
-
-        #HOME TOTAL POINTS ARRAY ACROSS SIMULATIONS AND AWAY TOTAL POINTS ARRAY ACROSS SIMULATIONS
-        home_total_pts_array = scores_simulation_dict['home_total_pts_array']
-        away_total_pts_array = scores_simulation_dict['away_total_pts_array']
-
-        #SIMULATION DATAFRAME
-        simulation_df = scores_simulation_dict['simulation_df']
-
-        #SPREAD AND AVERAGE SPREAD OF SCORES
-        spread = scores_simulation_dict['spread']
-        average_spread = scores_simulation_dict['average_spread']
-        
-        #HOME WINS AND AWAY WINS
-        home_wins_count = scores_simulation_dict['home_wins_count']
-        away_wins_count = scores_simulation_dict['away_wins_count']
-
-        #AVERAGE HOME AND AWAY POINTS
-        average_home_pts = scores_simulation_dict['average_home_pts']
-        average_away_pts = scores_simulation_dict['average_away_pts']
-
-        #AVERAGE HOME AND AWAY DIAMETRIC OFFENSIVE EFFICIENCY
-        average_home_diametric_off_efficiency = scores_simulation_dict['average_home_diametric_off_efficiency']
-        average_away_diametric_off_efficiency = scores_simulation_dict['average_away_diametric_off_efficiency']
-
-        #AVERAGE LEAGUE PER POSSESSION OFFENSIVE AND DEFENSIVE STATISTICS 
-        avg_home_off_adj = scores_simulation_dict['avg_home_off_adj']
-        avg_home_def_adj = scores_simulation_dict['avg_home_def_adj']
-        avg_away_off_adj = scores_simulation_dict['avg_away_off_adj']
-        avg_away_def_adj = scores_simulation_dict['avg_away_def_adj']
-        
-        #DEFINING VARIABLES FROM FUNCTION FOR REMAINING CALCULATION
-        home_team_off_gamelog_adj = scores_simulation_dict['home_team_off_gamelog_adj']
-        home_team_def_gamelog_adj = scores_simulation_dict['home_team_def_gamelog_adj']
-        away_team_off_gamelog_adj = scores_simulation_dict['away_team_off_gamelog_adj']
-        away_team_def_gamelog_adj = scores_simulation_dict['away_team_def_gamelog_adj']
-
-        ######################################################################################################
-        #PACE & MINUTES PLAYED - DEFINED VARIABLES
-        ######################################################################################################   
-       
-        #LEAGUE AVERAGE PACE - OFFENSE & DEFENSE
-        avg_home_off_pace = avg_home_off_adj['Possessions'].median()
-        avg_home_def_pace = avg_home_def_adj['Possessions'].median()                 
-        avg_away_off_pace = avg_away_off_adj['Possessions'].median()
-        avg_away_def_pace = avg_away_def_adj['Possessions'].median()
-        
-        ######################################################################################################
-        #INJURIES - DEFINED VARIABLES
-        ###################################################################################################### 
-
-        if not injury_report.empty:
-                #HOME TEAM - ROSTERS AND INJURY REPORT
-                home_roster = players_roster[players_roster['Team_Name'] == home_team]
-                home_injury_report = injury_report[injury_report['Team'] == home_team]
-                home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-                home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
-        
-                #HOME TEAM - ROSTERS AND INJURY REPORT
-                away_roster = players_roster[players_roster['Team_Name'] == away_team]
-                away_injury_report = injury_report[injury_report['Team'] == away_team]
-                away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-                away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
-        
-                #CALCULATE AVERAGE STATS FOR EACH PLAYER
-                relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
-                relevant_stats = ['MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
-                stats_to_avg = players_stats[relevant_columns]
-                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].median()
-        
-                #MERGE AVG STATS TO ROSTERS
-                home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-                away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-        
-                #LIST OF INJURED PLAYERS
-                home_injured = home_roster_injuries[home_roster_injuries['Description'].notna()]
-                away_injured = away_roster_injuries[away_roster_injuries['Description'].notna()]
-        
-                home_injured_list = home_injured['Player'].tolist()
-                away_injured_list = away_injured['Player'].tolist()
+                #KELLY CRITERION - OVER ODDS
+                kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)
+                over_expected_value = (over_per * ol_decimal_odds) - (under_per)
+                optimum_over_kelly = 0.05 * kelly_criterion_over * bankroll
                 
-                #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
-                home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
-                                                          relevant_stats=relevant_stats,
-                                                          player_column='Player',
-                                                          general_pos_column='Position',
-                                                          stat_weights=stat_pos_weights,
-                                                          injured_players=home_injured_list
-                                                         )
-        
-                away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
-                                                          relevant_stats=relevant_stats,
-                                                          player_column='Player',
-                                                          general_pos_column='Position',
-                                                          stat_weights=stat_pos_weights,
-                                                          injured_players=away_injured_list
-                                                         )
+                #EXPECTED VALUE OF BETS - Converting Under Odds
+                if odds == "American":
+                        if under_line > 0:
+                                ul_decimal_odds = (under_line/100)+1
+                        elif under_line < 0:
+                                ul_decimal_odds = (100/abs(under_line))+1
+                        else:
+                                st.error('Odds Invalid')
+                
+                elif odds == "Decimal":
+                        ul_decimal_odds = under_line
+                
+                #KELLY CRITERION
+                kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)
+                under_expected_value = (under_per * ul_decimal_odds) - (over_per)
+                optimum_under_kelly = 0.05 * kelly_criterion_under * bankroll
 
-                #SETTING THE PLAYER ROSTER FOR INJURIES
-                if team == home_team:
-                        player_injury_df = home_roster_injuries
-        
-                elif team == away_team:
-                        player_injury_df = away_roster_injuries
+                ######################################################################################################
+                #RESULTS DICTIONARY - CONSOLIDATION
+                ###################################################################################################### 
 
-        else:
-                player_injury_df = injury_report
-        
-        ######################################################################################################
-        #PLAYER PROP - CALCULATION
-        ###################################################################################################### 
-        
-        #PLAYER PROP PASSED AS A VARIABLE
-        result = player_prop_calculation(#PLAYER & INJURY DATAFRAMES
-                                         selected_player_stats_df=selected_player_stats_df,
-                                         injury_df=player_injury_df,
-                                         avg_home_off_adj=avg_home_off_adj,
-                                         avg_home_def_adj=avg_home_def_adj,
-                                         avg_away_off_adj=avg_away_off_adj,
-                                         avg_away_def_adj=avg_away_def_adj,
-
-                                         #SCORES SIMULATION ARRAYS
-                                         home_total_pts_array=home_total_pts_array,
-                                         away_total_pts_array=away_total_pts_array,   
-
-                                         #INPUTS
-                                         home_or_away=home_or_away, 
-                                         home_team=home_team,
-                                         away_team=away_team,
-                                         num_simulations=num_simulations, 
-                                         stat=player_prop,
-                                         selected_player=selected_player,
-                                         selected_props=selected_props,
-                                         )
-        
-        count_above_threshold = result['count_above_threshold']
-        count_below_threshold = result['count_below_threshold']
-        stat_median = result['stat_median']
-        min_median = result['min_median']
-        final_game_simulation_array = result['final_game_simulation_array']
-        pace_adj_array = result['pace_adj_array']
-        player_stats = result['player_stats']    
-        team_pace = result['team_pace']
-        unadj_per = result['unadj_per']
-        league_adj_per = result['league_adj_per']
-        calculated_alpha = result['calculated_alpha']
-        
-        ######################################################################################################
-        #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATIONS
-        ######################################################################################################                         
-        
-        #EXPECTED VALUE (EV) CALCULATIONS
-        over_per = count_above_threshold / num_simulations
-        under_per = count_below_threshold / num_simulations
-             
-        #EXPECTED VALUE OF BETS - Converting Over Odds
-        if odds == "American":
-                if over_line > 0:
-                        ol_decimal_odds = (over_line/100)+1
-                elif over_line < 0:
-                        ol_decimal_odds = (100/abs(over_line))+1
-                else:
-                        st.error('Odds Invalid')
-        
-        elif odds == "Decimal":
-                ol_decimal_odds = over_line
-        
-        #KELLY CRITERION - OVER ODDS
-        kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)
-        over_expected_value = (over_per * ol_decimal_odds) - (under_per)
-        optimum_over_kelly = 0.05 * kelly_criterion_over * bankroll
-        
-        #EXPECTED VALUE OF BETS - Converting Under Odds
-        if odds == "American":
-                if under_line > 0:
-                        ul_decimal_odds = (under_line/100)+1
-                elif under_line < 0:
-                        ul_decimal_odds = (100/abs(under_line))+1
-                else:
-                        st.error('Odds Invalid')
-        
-        elif odds == "Decimal":
-                ul_decimal_odds = under_line
-        
-        #KELLY CRITERION
-        kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)
-        under_expected_value = (under_per * ul_decimal_odds) - (over_per)
-        optimum_under_kelly = 0.05 * kelly_criterion_under * bankroll
-        
+                
+                
+                if auto_odds:
+                        
+                        odds_df_updated
+                        bet
+                        over_odds: player_prop_dict['over_odds']
+                        under_odds: player_prop_dict['under_odds']  
+                
         ######################################################################################################  
-        #RESULTS
+        #RESULTS -INDIVIDUAL PLAYER
         ######################################################################################################  
         
         with st.expander('Results'):
@@ -1940,11 +2096,11 @@ elif option == 'Player Props':
 
         if not injury_report.empty:
                 with st.expander('Injury Report'):
-                        st.markdown('**Player Team**')
+                        st.markdown(f'**{home_team}**')
                         st.dataframe(home_injured)
                         st.divider()
         
-                        st.markdown('**Opponent Team**')
+                        st.markdown(f'**{away_team}**')
                         st.dataframe(away_injured)
         
         with st.expander('Player Table'):
