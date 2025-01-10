@@ -24,7 +24,9 @@ import zipfile
 #FUNCTION TO EXTRACT ODDS FROM ODDS DATAFRAME
 def extract_odds(odds_df: pd.DataFrame,
                  odds_dict: dict,
-                 selected_odds_type: str):
+                 selected_odds_type: str,
+                 selected_player_prop: str
+                ):
                          
         #EMPTY LIST TO STORE PROCESSED DATA
         odds_temp_dict = {}
@@ -32,7 +34,7 @@ def extract_odds(odds_df: pd.DataFrame,
         #ITERATE OVER THE ODDS DATAFRAME    
         for _, row in odds_df.iterrows():
                 #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
-                unique_key = (row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['description'], row['market'], row[odds_dict[selected_odds_type]])
+                unique_key = (row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['description'], row[odds_dict[selected_odds_type]])
 
                 #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
                 if unique_key not in odds_temp_dict:
@@ -41,7 +43,7 @@ def extract_odds(odds_df: pd.DataFrame,
                                                       'home_team': row['home_team'],
                                                       'away_team': row['away_team'],
                                                       'selected_player': row['description'],
-                                                      'player_prop': row['market'],
+                                                      'player_prop': selected_player_prop,
                                                       'selected_props': row[odds_dict[selected_odds_type]],
                                                       'over_odds': None,
                                                       'under_odds': None
