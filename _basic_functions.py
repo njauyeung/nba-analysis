@@ -44,6 +44,8 @@ def get_odds(sport_key: str,
                                &regions={regions}&markets={odds_type}&oddsFormat=decimal
                             '''
 
+                st.write(odds_url)
+
                 #ODDS API PULL - MAKE THE REQUEST
                 response = requests.get(odds_url)
 
@@ -111,6 +113,8 @@ def get_odds(sport_key: str,
                                        &regions={regions}&markets={odds_type}&oddsFormat=decimal
                                     '''                
 
+                        st.write(odds_url)
+                  
                         #ODDS API PULL - MAKE THE REQUEST
                         response = requests.get(odds_url)
 
