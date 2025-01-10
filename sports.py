@@ -119,7 +119,7 @@ if option == 'Test':
 
         for player_prop_dict in odds_data_list:
                 game_date = player_prop_dict['game_date']
-                bookmaker = player_proop_dict['bookmaker']
+                bookmaker = player_prop_dict['bookmaker']
                 home_team = player_prop_dict['home_team']
                 away_team = player_prop_dict['away_team']
                 selected_player = player_prop_dict['selected_player']
@@ -1533,8 +1533,13 @@ elif option == 'Player Props':
                         ##############################################################################################
                         
                         with col1:
+                                #PLAYERS LIST
                                 odds_selected_player_list = odds_df_updated['selected_player'].tolist()
                                 odds_selected_player = st.selectbox('Select Player:', odds_selected_player_list)
+
+                                #BOOKMAKER SELECTION
+                                bookmaker_list = odds_df_updated['bookmaker'].tolist()
+                                selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
                 
                         with col2:                                   
                                 #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
@@ -1668,7 +1673,7 @@ elif option == 'Player Props':
                 if auto_odds:
                         selected_player_stats_df=players_stats[players_stats['Player'] == selected_player]
                         team = selected_player_stats_df['Team_Name'].iloc[-1]
-                        bookmaker = player_prop_dict['bookmaker']  
+                        bookmaker = player_prop_dict['bookmaker']
                         odds = 'Decimal'
                         game_date = player_prop_dict['game_date']
                         
@@ -1678,7 +1683,7 @@ elif option == 'Player Props':
                         bankroll = player_prop_dict['bankroll']
                         num_simulations = player_prop_dict['num_simulations']                        
                         game_date = today  
-                
+
                 ######################################################################################################
                 #BOX SCORES CALCULATION
                 ######################################################################################################       
@@ -1867,7 +1872,7 @@ elif option == 'Player Props':
                 over_per = count_above_threshold / num_simulations
                 under_per = count_below_threshold / num_simulations
                      
-                #EXPECTED VALUE OF BETS - Converting Over Odds
+                #EXPECTED VALUE OF BETS - CONVERTING OVER ODDS
                 if odds == "American":
                         if over_line > 0:
                                 ol_decimal_odds = (over_line/100)+1
@@ -1884,7 +1889,7 @@ elif option == 'Player Props':
                 over_expected_value = (over_per * ol_decimal_odds) - (under_per)
                 optimum_over_kelly = 0.05 * kelly_criterion_over * bankroll
                 
-                #EXPECTED VALUE OF BETS - Converting Under Odds
+                #EXPECTED VALUE OF BETS - CONVERTING UNDER ODDS
                 if odds == "American":
                         if under_line > 0:
                                 ul_decimal_odds = (under_line/100)+1
@@ -1905,17 +1910,91 @@ elif option == 'Player Props':
                 #RESULTS DICTIONARY - CONSOLIDATION
                 ###################################################################################################### 
 
-                
-                
-                if auto_odds:
+                player_results_dict = {                                   
+                                        #SELECTED PLAYER & PROPS
+                                       'selected_player': selected_player,
+                                       'player_prop': player_prop,
+                                       'selected_props': selected_props,
+                                       'game_date': game_date,
+                                       'home_team': home_team,
+                                       'away_team': away_team,
                         
-                        odds_df_updated
-                        bet
-                        over_odds: player_prop_dict['over_odds']
-                        under_odds: player_prop_dict['under_odds']  
+                                       #EXPECTED VALUE RESULTS
+                                       'over_expected_value': over_expected_value,
+                                       'under_expected_value': under_expected_value,
+
+                                       #KELLY CRITERION RESULTS
+                                       'kelly_criterion_over': kelly_criterion_over,
+                                       'kelly_criterion_under': kelly_criterion_under,
+                                       'optimum_over_kelly': optimum_over_kelly,
+                                       'optimum_under_kelly': optimum_under_kelly,
+
+                                       #OTHER RESULTS
+                                       'over_per': over_per,
+                                       'under_per': under_per,
+                                       'stat_median': stat_median,
+                                       'min_median': min_median,
+
+                                       #PACE RESULTS
+                                       'team_pace': team_pace,
+                                       'avg_home_off_pace': avg_home_off_pace,
+                                       'avg_home_def_pace': avg_home_def_pace,                        
+                                       'avg_away_off_pace': avg_away_off_pace,
+                                       'avg_away_def_pace': avg_away_def_pace,
+
+                                       #PER RESULTS
+                                       'unadj_per': unadj_per,                        
+                                       'league_avg_per': league_avg_per, 
+                                       'league_adj_per': league_adj_per, 
+                                       'calculated_alpha': calculated_alpha, 
+
+                                       #AVERAGE SIMULATED SPREADS & POINTS RESULTS
+                                       'average_home_pts': average_home_pts,
+                                       'average_away_pts': average_away_pts,
+                                       'average_spread': average_spread,
+
+                                       #INJURY RESULTS
+                                       'home_injured': home_injured,
+                                       'away_injured': away_injured,
+
+                                       #PLAYER TABLE RESULTS
+                                       'player_stats': player_stats,
+
+                                       #SIMULATION RESULTS
+                                       'final_game_simulation_array': final_game_simulation_array
+                                        }
+
+                #ADD UNIQUE KEY TO DATAFRAME
+                if auto_odds:
+                        unique_key = f'{selected_player}_{home_team}_{away_team}_{game_date}_{bookmaker}'
+                        player_results_dict['bookmaker'] = bookmaker
+                        player_results_dict['unique_key'] = unique_key
+
+                else:
+                        player_results_dict['unique_key'] = f'{selected_player}_{home_team}_{away_team}_{game_date}'
                 
+                #APPEND THE DICTIONARY TO THE LIST            
+                player_prop_calculation_results.append(player_results_dict)               
+
         ######################################################################################################  
-        #RESULTS -INDIVIDUAL PLAYER
+        #RESULTS - AUTOMATED ODDS
+        ######################################################################################################  
+
+        if auto_odds:
+                #ADD COLUMNS FOR VARIABLES TO THE DATAFRAME
+                odds_df_updated['over_expected_value'] = None
+                odds_df_updated['under_expected_value'] = None
+
+                #UPDATE THE DATAFRAME BY MATCHING ROWS WITH RESULTS FROM THE DICTIONARY
+                for player_result in player_prop_calculation_results:
+                        selected_player = player_result['selected_player']
+                        game_date = player_result['game_date']
+                
+                with st.expander('Bulk Odds Results'):
+                        st.dataframe(odds_df_updated)
+
+        ######################################################################################################  
+        #RESULTS - INDIVIDUAL PLAYER
         ######################################################################################################  
         
         with st.expander('Results'):
@@ -1946,11 +2025,11 @@ elif option == 'Player Props':
                                         st.session_state.append_db_under_bets_button_count = 0
 
                                         if over_expected_value < 0:
-                                                st.warning(f'{selected_player} Over {prop_type} {prop} EV < 0 - Bet Not Added')
+                                                st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
 
                                         else:
                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                bet_date = today
+                                                bet_date = game_date
                                                 prop_category = 'Player Prop'
                                                 player_team = selected_player
                                                 prop_type = player_prop
@@ -2010,11 +2089,11 @@ elif option == 'Player Props':
                                         st.session_state.append_db_over_bets_button_count = 0
 
                                         if under_expected_value < 0:
-                                                st.warning(f'{selected_player} Under {prop_type} {prop} EV < 0 - Bet Not Added')
+                                                st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
 
                                         else:
                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                bet_date = today
+                                                bet_date = game_date
                                                 prop_category = 'Player Prop'
                                                 player_team = selected_player
                                                 prop_type = player_prop
