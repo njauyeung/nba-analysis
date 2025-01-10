@@ -44,14 +44,14 @@ def extract_odds(odds_df: pd.DataFrame,
                                                       'selected_player': row['description'],
                                                       'player_prop': selected_odds_type,
                                                       'selected_props': row[odds_dict[selected_odds_type]],
-                                                      'over_odds': None,
-                                                      'under_odds': None
+                                                      'over_line': None,
+                                                      'under_line': None
                                                        }
                 #ASSIGN VALUES BASED ON OUTCOME_NAME
                 if row['outcome_name'] == 'Over':
-                        odds_temp_dict[unique_key]['over_odds'] = row['price']
+                        odds_temp_dict[unique_key]['over_line'] = row['price']
                 elif row['outcome_name'] == 'Under':
-                        odds_temp_dict[unique_key]['under_odds'] = row['price']
+                        odds_temp_dict[unique_key]['under_line'] = row['price']
 
         odds_data_list = list(odds_temp_dict.values())
         odds_df_updated = pd.DataFrame(odds_data_list)
