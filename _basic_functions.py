@@ -45,6 +45,7 @@ def get_odds(sport_key: str,
 
                 #ODDS API PULL - MAKE THE REQUEST
                 response = requests.get(odds_url)
+                st.write(response)
 
                 #ODDS API PULL - RETURN THE RESULT
                 if response.status_code == 200:
@@ -109,6 +110,7 @@ def get_odds(sport_key: str,
                   
                         #ODDS API PULL - MAKE THE REQUEST
                         response = requests.get(odds_url)
+                        st.write(response)
 
                         #ODDS API PULL - RETURN THE RESULT
                         if response.status_code == 200:
