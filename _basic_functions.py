@@ -39,12 +39,7 @@ def get_odds(sport_key: str,
                          'spreads'
                          ):
                                       
-                odds_url = f'''
-                               https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}
-                               &regions={regions}&markets={odds_type}&oddsFormat=decimal
-                            '''
-
-                st.write(odds_url)
+                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&oddsFormat=decimal'
 
                 #ODDS API PULL - MAKE THE REQUEST
                 response = requests.get(odds_url)
@@ -107,13 +102,8 @@ def get_odds(sport_key: str,
                 #EXTRACT IDS & APPEND TO DATA LIST                       
                 for _, event in events_df.iterrows():
                         eventId = event['id']
-                                        
-                        odds_url = f'''
-                                       https://api.the-odds-api.com/v4/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}
-                                       &regions={regions}&markets={odds_type}&oddsFormat=decimal
-                                    '''                
-
-                        st.write(odds_url)
+                                     
+                        odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'                
                   
                         #ODDS API PULL - MAKE THE REQUEST
                         response = requests.get(odds_url)
