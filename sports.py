@@ -2067,11 +2067,8 @@ elif option == 'Player Props':
                                         ######################################################################################
                                         
                                         with calculated_data_col:
-                                                st.markdown(f'### {selected_player}')
-                                                st.markdown(f'**Game Date**: {game_date}')
-                                                st.markdown(f'**Home Team**: {home_team}')
-                                                st.markdown(f'**Away Team**: {away_team}')
-                                                st.markdown(f'**Prop**: {player_prop} {selected_props}')
+                                                st.markdown(f'**{selected_player}** | {selected_props} {player_prop}')
+                                                st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
                                                 st.markdown(f'**Sportsbook**: {bookmaker}')
                                                 
                                                 st.markdown(f'**Over EV:** <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
@@ -2079,14 +2076,13 @@ elif option == 'Player Props':
                                                 st.markdown(f'**Under EV:** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
                                                                     unsafe_allow_html=True)
                                                 
-                                                st.markdown(f'**Optimum Bet Size - Over**: {optimum_over_kelly}')
-                                                st.markdown(f'**Optimum Bet Size - Under**: {optimum_under_kelly}')
-                                                st.markdown(f'**Stat Median**: {stat_median}')
-                                                st.markdown(f'**Min Median**: {min_median}')
-                                                st.markdown(f'**Unadjusted PER**: {unadj_per}')
-                                                st.markdown(f'**League Adjusted PER**: {league_adj_per}')
-                                                st.markdown(f'**Over Line**: {over_line}')
-                                                st.markdown(f'**Under Line**: {under_line}')
+                                                st.markdown(f'**Optimum Bet Size - Over**: {round(optimum_over_kelly, 4)}')
+                                                st.markdown(f'**Optimum Bet Size - Under**: {round(optimum_under_kelly, 4)}')
+                                                st.markdown(f'**Stat Median**: {round(stat_median, 2)}')
+                                                st.markdown(f'**Min Median**: {round(min_median, 2)}')
+                                                st.markdown(f'**Unadjusted PER**: {round(unadj_per, 4)}')
+                                                st.markdown(f'**League Adjusted PER**: {round(league_adj_per, 4)}')
+                                                st.markdown(f'**Over Line**: {over_line} | **Under Line**: {under_line}')
 
                                         ######################################################################################
                                         #BUTTON COLUMN - APPEND DATA
