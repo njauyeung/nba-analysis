@@ -1530,7 +1530,7 @@ elif option == 'Player Props':
 
                         #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES
                         extracted_odds_df = extracted_odds['odds_df_updated']
-                        player_prop_calculation_odds_list = extracted_odds['odds_data_list']   
+                        extracted_odds_list = extracted_odds['odds_data_list']   
                         
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
@@ -1563,8 +1563,9 @@ elif option == 'Player Props':
                         start_index = (st.session_state.page_number - 1) * rows_per_page
                         end_index = start_index + rows_per_page
 
-                        #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME
+                        #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
+                        player_prop_calculation_odds_list = extracted_odds_list[start_index:end_index]
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -1700,7 +1701,7 @@ elif option == 'Player Props':
                         under_line = player_prop_dict['under_line']
         
                         if auto_odds:
-                                selected_player_stats_df=players_stats[players_stats['Player'] == selected_player]
+                                selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
                                 team = selected_player_stats_df['Team_Name'].iloc[-1]
                                 bookmaker = player_prop_dict['bookmaker']
                                 odds = 'Decimal'
