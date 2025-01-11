@@ -2067,7 +2067,7 @@ elif option == 'Player Props':
                                         ######################################################################################
                                         
                                         with calculated_data_col:
-                                                st.markdown(f'**{selected_player}** | {selected_props} {player_prop}')
+                                                st.markdown(f'**{selected_player} | {selected_props} {player_prop} **')
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
                                                 st.markdown(f'**Sportsbook**: {bookmaker}')
                                                 
@@ -2076,10 +2076,8 @@ elif option == 'Player Props':
                                                 st.markdown(f'**Under EV:** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
                                                                     unsafe_allow_html=True)
                                                 
-                                                st.markdown(f'**Optimum Bet Size - Over**: {round(optimum_over_kelly, 4)}')
-                                                st.markdown(f'**Optimum Bet Size - Under**: {round(optimum_under_kelly, 4)}')
-                                                st.markdown(f'**Stat Median**: {round(stat_median, 2)}')
-                                                st.markdown(f'**Min Median**: {round(min_median, 2)}')
+                                                st.markdown(f'**Over Bet Size**: {round(optimum_over_kelly, 2)} | **Under Bet Size**: {round(optimum_under_kelly, 2)}')
+                                                st.markdown(f'**{player_prop} Median**: {round(stat_median, 2)} | **Min Median**: {round(min_median, 2)}')
                                                 st.markdown(f'**Unadjusted PER**: {round(unadj_per, 4)}')
                                                 st.markdown(f'**League Adjusted PER**: {round(league_adj_per, 4)}')
                                                 st.markdown(f'**Over Line**: {over_line} | **Under Line**: {under_line}')
@@ -2200,8 +2198,6 @@ elif option == 'Player Props':
                                                         st.session_state.append_db_under_bets_button_count = 0
                                 
                                 st.divider()                
-
-                st.write(player_prop_calculation_results) 
                 
         ######################################################################################################  
         #RESULTS - INDIVIDUAL PLAYER
