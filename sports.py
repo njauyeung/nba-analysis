@@ -1956,8 +1956,16 @@ elif option == 'Player Props':
                                 player_results_dict = {                                   
                                                         #SELECTED PLAYER & PROPS
                                                        'selected_player': selected_player,
+                                                       'player_prop': player_prop,
+                                                       'selected_props': selected_props,
                                                        'game_date': game_date,
                                                        'bookmaker': bookmaker,
+                                                       'over_line': over_line,
+                                                       'under_line': under_line,
+
+                                                       #HOME & AWAY TEAM
+                                                       'home_team': home_team,
+                                                       'away_team': away_team,
                                         
                                                        #EXPECTED VALUE RESULTS
                                                        'over_expected_value': over_expected_value,
@@ -1990,92 +1998,215 @@ elif option == 'Player Props':
         ######################################################################################################  
 
         if auto_odds:
-                #DISPLAY DATAFRAME
-                with st.expander('Page Snippet'):
-                        ##############################################################################################
-                        #INITIALIZE BUTTONS FOR BUTTONS
-                        ############################################################################################## 
+                #RESULTS
+                with st.expander('Results'):
+                        
+                        ######################################################################################
+                        #PAGINTATION ADJUSTMENTS
+                        ######################################################################################
 
+                        #DEFINE COLUMNS
                         page_col1, page_col2, _ = st.columns([1, 1, 3])
 
                         #PREVIOUS PAGE
-                        if col1.button('Previous') and st.session_state.page_number > 1:
+                        if page_col1.button('Previous') and st.session_state.page_number > 1:
                                 st.session_state.page_number -= 1
                                 st.write(f'Page {st.session_state.page_number}')
 
                         #NEXT PAGE
-                        if col2.button('Next') and end_index < len(bookmaker_odds_df):
+                        if page_col2.button('Next') and end_index < len(bookmaker_odds_df):
                                 st.session_state.page_number += 1
-                                st.write(f'Page {st.session_state.page_number}')
+                                st.write(f'Page {st.session_state.page_number}')    
+                        
+                        for player_data in player_prop_calculation_results:
+                                with st.container():
+                                        
+                                        #DEFINE COLUMNS
+                                        calculated_data_col, calculated_button_col = st.columns([3, 1])
 
-                        #DROP THE BOOKMAKER COLUMN & DISPLAY THE DATAFRAME
-                        odds_df_updated = odds_df_updated.drop(columns='bookmaker')   
-                        st.dataframe(odds_df_updated)
+                                        ######################################################################################
+                                        #EXTRACTING VARIABLES FROM RESULTS
+                                        ######################################################################################
+                                        
+                                        #SELECTED BASIC VARIABLES
+                                        selected_player = player_data['selected_player']
+                                        player_prop = player_data['player_prop']
+                                        selected_props = player_data['selected_props']
+                                        game_date_unadj = player_data['game_date']
+                                        bookmaker = player_data['bookmaker']
+                                        home_team = player_data['home_team']
+                                        away_team = player_data['away_team']
+                                        
+                                        #EXPECTED VALUE RESULTS
+                                        over_expected_value = player_data['over_expected_value']
+                                        under_expected_value = player_data['under_expected_value']
 
-                st.write(player_prop_calculation_results)
+                                        #KELLY CRITERION RESULTS
+                                        kelly_criterion_over = player_data['kelly_criterion_over']
+                                        kelly_criterion_under = player_data['kelly_criterion_under']
+                                        optimum_over_kelly = player_data['optimum_over_kelly']
+                                        optimum_under_kelly = player_data['optimum_under_kelly']
+                                        
+                                        #MEDIAN STATS
+                                        stat_median = player_data['stat_median']
+                                        min_median = player_data['min_median']
                 
-                #ADD COLUMNS FOR VARIABLES TO THE DATAFRAME
-                odds_df_updated['over_expected_value'] = None
-                odds_df_updated['under_expected_value'] = None
-                odds_df_updated['stat_median'] = None
-                odds_df_updated['min_median'] = None                
-                odds_df_updated['optimum_over_kelly'] = None
-                odds_df_updated['optimum_under_kelly'] = None
-                odds_df_updated['unadj_per'] = None
-                odds_df_updated['league_adj_per'] = None
+                                        #PER RESULTS
+                                        unadj_per = player_data['unadj_per''                        
+                                        league_adj_per = player_data['league_adj_per']  
+
+                                        #EV - CONDITIONAL FORMATTING FOR THE COLOURS
+                                        over_colour = "green" if over_expected_value >= 0 else "red"
+                                        under_colour = "green" if under_expected_value >= 0 else "red"
+
+                                        #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT
+                                        game_date = datetime.strptime(game_date_unaj, '%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%d')
+
+                                        ######################################################################################
+                                        #DATA COLUMN - DISPLAY PLAYER DATA
+                                        ######################################################################################
+                                        
+                                        with calculated_data_col:
+                                                st.markdown(f'### {selected_player}')
+                                                st.markdown(f'**Game Date**: {game_date}')
+                                                st.markdown(f'**Home Team**: {home_team}')
+                                                st.markdown(f'**Away Team**: {away_team}')
+                                                st.markdown(f'**Prop**: {player_prop} {selected_props}')
+                                                st.markdown(f'**Sportsbook**: {bookmaker}')
+                                                
+                                                st.markdown(f'**Over EV:** <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
+                                                                    unsafe_allow_html=True)
+                                                st.markdown(f'**Under EV:** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                                                    unsafe_allow_html=True)
+                                                
+                                                st.markdown(f'**Optimum Bet Size - Over**: {optimum_over_kelly}')
+                                                st.markdown(f'**Optimum Bet Size - Under**: {optimum_under_kelly}')
+                                                st.markdown(f'**Stat Median**: {stat_median}')
+                                                st.markdown(f'**Min Median**: {min_median}')
+                                                st.markdown(f'**Unadjusted PER**: {unadj_per}')
+                                                st.markdown(f'**League Adjusted PER**: {league_adj_per}')
+                                                st.markdown(f'**Over Line**: {over_line}')
+                                                st.markdown(f'**Under Line**: {under_line}')
+
+                                        ######################################################################################
+                                        #BUTTON COLUMN - APPEND DATA
+                                        ######################################################################################
+                                        
+                                        with calculated_button_col:
+                                                ######################################################################################
+                                                #BUTTON #4 - ADD OVER TO DATABASE
+                                                ######################################################################################
+                                                
+                                                st.button(f'{selected_player} Over {player_prop} {selected_props}', on_click=append_db_over_bets_button)
+                                                
+                                                #SESSION STATE
+                                                if st.session_state.append_db_over_bets_button_count > 0:
+                                                        st.session_state.append_db_under_bets_button_count = 0
                 
-                #UPDATE THE DATAFRAME BY MATCHING ROWS WITH RESULTS FROM THE DICTIONARY
-                for player_result in player_prop_calculation_results:
+                                                        if over_expected_value < 0:
+                                                                st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
+                
+                                                        else:
+                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                bet_date = game_date
+                                                                prop_category = 'Player Prop'
+                                                                player_team = selected_player
+                                                                prop_type = player_prop
+                                                                prop = selected_props
+                                                                over_under = 'Over'
+                                                                bet_wager = optimum_over_kelly
+                                                                bet_return = None
+                                                                result = None
+                                                                odds_type = 'Decimal'
+                                                                odds = over_line
+                                                                calculated_edge = over_expected_value
+                                                
+                                                                bet_data = {'ID': [id],
+                                                                            'Bet_Date': [bet_date],
+                                                                            'Prop_Category': [prop_category],
+                                                                            'Player_Team': [player_team],
+                                                                            'Prop_Type': [prop_type],
+                                                                            'Prop': [prop],
+                                                                            'Over_Under': [over_under],
+                                                                            'Bet_Wager': [bet_wager],
+                                                                            'Bet_Return': [bet_return],
+                                                                            'Result': [result],
+                                                                            'Odds_Type': [odds_type],
+                                                                            'Odds': [odds],
+                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            }
+                                                
+                                                                bet_df = pd.DataFrame(bet_data)
+                                
+                                                                append_db_table_rows(new_df=bet_df,
+                                                                                     table_name='model_tracker',
+                                                                                     key_column_name='ID',
+                                                                                     engine=engine)
+                                                                
+                                                                st.success(f'Added {selected_player} Over {selected_props} {player_prop} Bet')  
+                
+                                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                                        st.session_state.append_db_over_bets_button_count = 0
 
-                        #DEFINE THE VARIABLES TO MATCH
-                        selected_player = player_result['selected_player']
-                        game_date = player_result['game_date']
-                        bookmaker = player_result['bookmaker']
+                                                ######################################################################################
+                                                #BUTTON #5 - ADD UNDER TO DATABASE
+                                                ######################################################################################
+                                                
+                                                st.button(f'{selected_player} Under {player_prop} {selected_props}', on_click=append_db_under_bets_button)
+                                                
+                                                #SESSION STATE
+                                                if st.session_state.append_db_under_bets_button_count > 0:
+                                                        st.session_state.append_db_over_bets_button_count = 0
+                
+                                                        if under_expected_value < 0:
+                                                                st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
+                
+                                                        else:
+                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                bet_date = game_date
+                                                                prop_category = 'Player Prop'
+                                                                player_team = selected_player
+                                                                prop_type = player_prop
+                                                                prop = selected_props
+                                                                over_under = 'Under'
+                                                                bet_wager = optimum_under_kelly
+                                                                bet_return = None
+                                                                result = None
+                                                                odds_type = 'Decimal'
+                                                                odds = over_line
+                                                                calculated_edge = under_expected_value
+                                                
+                                                                bet_data = {'ID': [id],
+                                                                            'Bet_Date': [bet_date],
+                                                                            'Prop_Category': [prop_category],
+                                                                            'Player_Team': [player_team],
+                                                                            'Prop_Type': [prop_type],
+                                                                            'Prop': [prop],
+                                                                            'Over_Under': [over_under],
+                                                                            'Bet_Wager': [bet_wager],
+                                                                            'Bet_Return': [bet_return],
+                                                                            'Result': [result],
+                                                                            'Odds_Type': [odds_type],
+                                                                            'Odds': [odds],
+                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            }
+                                                
+                                                                bet_df = pd.DataFrame(bet_data)                     
+                                
+                                                                append_db_table_rows(new_df=bet_df,
+                                                                                     table_name='model_tracker',
+                                                                                     key_column_name='ID',
+                                                                                     engine=engine)
+                                                                
+                                                                st.success(f'Added {selected_player} Under {selected_props} {player_prop} Bet') 
+                
+                                                        #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                                        st.session_state.append_db_under_bets_button_count = 0
+                                
+                                st.divider()                
 
-                        #MATCH THE DATAFRAME ROWS WITH DICTIONARY ENTRIES BASED ON VARIABLES
-                        match = ((odds_df_updated['selected_player'] == selected_player) &
-                                 (odds_df_updated['game_date'] == game_date) & 
-                                 (odds_df_updated['bookmaker'] == bookmaker))
-
-                        #UPDATE THE MATCHED ROWS WITH VALUES FOR THE DICTIONARY
-                        odds_df_updated.loc[match, 'over_expected_value'] = player_result['over_expected_value']
-                        odds_df_updated.loc[match, 'under_expected_value'] = player_result['under_expected_value']
-                        odds_df_updated['stat_median'].loc[match, 'stat_median'] = player_result['stat_median']
-                        odds_df_updated['min_median'].loc[match, 'min_median'] = player_result['min_median']              
-                        odds_df_updated['optimum_over_kelly'].loc[match, 'optimum_over_kelly'] = player_result['optimum_over_kelly']
-                        odds_df_updated['optimum_under_kelly'].loc[match, 'optimum_under_kelly'] = player_result['optimum_under_kelly']
-                        odds_df_updated['unadj_per'].loc[match, 'unadj_per'] = player_result['unadj_per']
-                        odds_df_updated['league_adj_per'].loc[match, 'league_adj_per'] = player_result['league_adj_per']
-
-                #DEFINE AN UPDATED DATAFRAME
-                odds_df_finalized = odds_df_updated[['game_date', 
-                                                     'selected_player', 
-                                                     'player_prop', 
-                                                     'selected_props', 
-                                                     'over_expected_value', 
-                                                     'under_expected_value',
-                                                     'bookmaker']]
-
-                #RESULTS
-                with st.expander('Results'):
-                        st.markdown('**Player Odds**')
-                        st.dataframe(odds_df_finalized)
-
-                #RESULTS BY BOOKMAKER
-                with st.expander('Results by Bookmaker'):
-                        bookmaker_df_finalized = odds_df_finalized[odds_df_finalized['bookmaker'] == selected_bookmaker]
-                        st.dataframe(bookmaker_df_finalized)
-
-                #RESULTS BY PLAYER
-                with st.expander('Results by Player'):
-                        players_odds_df_finalized = odds_df_finalized[odds_df_finalized['selected_player'] == selected_odds_player]
-                        st.dataframe(players_odds_df_finalized)
-
-                #BULK ODDS RESULTS
-                with st.expander('Bulk Odds Results'):
-                        st.markdown('**Detailed Player Odds**')
-                        st.dataframe(odds_df_updated)
-
+                st.write(player_prop_calculation_results) 
+                
         ######################################################################################################  
         #RESULTS - INDIVIDUAL PLAYER
         ######################################################################################################  
@@ -2093,7 +2224,7 @@ elif option == 'Player Props':
                         #MARKDOWN EV - OVER
                         with st.container():
                                 with bet_col1:
-                                        st.markdown(f'Over EV: <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
+                                        st.markdown(f'**Over EV:** <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
                                                     unsafe_allow_html=True)
                 
                                 with bet_col2:
@@ -2157,7 +2288,7 @@ elif option == 'Player Props':
                         #MARKDOWN EV - UNDER
                         with st.container():
                                 with bet_col1:
-                                        st.markdown(f'Under EV: <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                        st.markdown(f'**Under EV:** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
                                                     unsafe_allow_html=True)
                 
                                 with bet_col2:
