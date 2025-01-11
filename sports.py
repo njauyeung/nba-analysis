@@ -2008,8 +2008,12 @@ elif option == 'Player Props':
                                 st.session_state.page_number += 1
                                 st.write(f'Page {st.session_state.page_number}')
 
+                        #DROP THE BOOKMAKER COLUMN & DISPLAY THE DATAFRAME
+                        odds_df_updated = odds_df_updated.drop(columns='bookmaker')   
                         st.dataframe(odds_df_updated)
-                    
+
+                st.write(player_prop_calculation_results)
+                
                 #ADD COLUMNS FOR VARIABLES TO THE DATAFRAME
                 odds_df_updated['over_expected_value'] = None
                 odds_df_updated['under_expected_value'] = None
