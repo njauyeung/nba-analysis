@@ -1557,7 +1557,7 @@ elif option == 'Player Props':
                         ##############################################################################################
 
                         rows_per_page = 10
-                        start_index = (st.session_stat.page_number - 1) * rows_per_page
+                        start_index = (st.session_state.page_number - 1) * rows_per_page
                         end_index = start_index + rows_per_page
 
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME
