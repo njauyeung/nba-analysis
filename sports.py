@@ -1525,7 +1525,7 @@ elif option == 'Player Props':
                                                       selected_odds_type=player_prop)
 
                         #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES
-                        odds_df_updated = extracted_odds['odds_df_updated']
+                        extracted_odds_df = extracted_odds['odds_df_updated']
                         player_prop_calculation_odds_list = extracted_odds['odds_data_list']   
                         
                         ##############################################################################################
@@ -1534,8 +1534,11 @@ elif option == 'Player Props':
                         
                         with col1:
                                 #BOOKMAKER SELECTION
-                                bookmaker_list = odds_df_updated['bookmaker'].drop_duplicates().tolist()
+                                bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
                                 selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
+
+                                #SELECTION OF ODDS
+                                odds_df_updated = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
 
                                 #PLAYERS LIST SELECTION
                                 players_list = odds_df_updated['selected_player'].drop_duplicates().to_list()
