@@ -2060,7 +2060,7 @@ elif option == 'Player Props':
                                         under_colour = "green" if under_expected_value >= 0 else "red"
 
                                         #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT
-                                        game_date = datetime.strptime(game_date_unaj, '%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%d')
+                                        game_date = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%d')
 
                                         ######################################################################################
                                         #DATA COLUMN - DISPLAY PLAYER DATA
