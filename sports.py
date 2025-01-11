@@ -1556,28 +1556,15 @@ elif option == 'Player Props':
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
                         ##############################################################################################
 
-                        rows_per_page = 10
+                        #NUMBER OF ROWS TO DISPLAY PER PAGE
+                        rows_per_page = 5
+
+                        #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
                         start_index = (st.session_state.page_number - 1) * rows_per_page
                         end_index = start_index + rows_per_page
 
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME
                         odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
-
-                        ##############################################################################################
-                        #INITIALIZE BUTTONS FOR BUTTONS
-                        ############################################################################################## 
-
-                        page_col1, page_col2, _ = st.columns([1, 1, 3])
-
-                        #PREVIOUS PAGE
-                        if col1.button('Previous') and st.session_state.page_number > 1:
-                                st.session_state.page_number -= 1
-                                st.write(f'Page {st.session_state.page_number}')
-
-                        #NEXT PAGE
-                        if col2.button('Next') and end_index < len(odds_df_updated):
-                                st.session_state.page_number += 1
-                                st.write(f'Page {st.session_state.page_number}')
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -2002,6 +1989,26 @@ elif option == 'Player Props':
         ######################################################################################################  
 
         if auto_odds:
+                #DISPLAY DATAFRAME
+                with st.expander('Page Snippet'):
+                        ##############################################################################################
+                        #INITIALIZE BUTTONS FOR BUTTONS
+                        ############################################################################################## 
+
+                        page_col1, page_col2, _ = st.columns([1, 1, 3])
+
+                        #PREVIOUS PAGE
+                        if col1.button('Previous') and st.session_state.page_number > 1:
+                                st.session_state.page_number -= 1
+                                st.write(f'Page {st.session_state.page_number}')
+
+                        #NEXT PAGE
+                        if col2.button('Next') and end_index < len(bookmaker_odds_df):
+                                st.session_state.page_number += 1
+                                st.write(f'Page {st.session_state.page_number}')
+
+                        st.dataframe(odds_df_updated)
+                    
                 #ADD COLUMNS FOR VARIABLES TO THE DATAFRAME
                 odds_df_updated['over_expected_value'] = None
                 odds_df_updated['under_expected_value'] = None
@@ -2043,19 +2050,23 @@ elif option == 'Player Props':
                                                      'over_expected_value', 
                                                      'under_expected_value',
                                                      'bookmaker']]
-                
+
+                #RESULTS
                 with st.expander('Results'):
                         st.markdown('**Player Odds**')
                         st.dataframe(odds_df_finalized)
 
+                #RESULTS BY BOOKMAKER
                 with st.expander('Results by Bookmaker'):
                         bookmaker_df_finalized = odds_df_finalized[odds_df_finalized['bookmaker'] == selected_bookmaker]
                         st.dataframe(bookmaker_df_finalized)
 
+                #RESULTS BY PLAYER
                 with st.expander('Results by Player'):
                         players_odds_df_finalized = odds_df_finalized[odds_df_finalized['selected_player'] == selected_odds_player]
                         st.dataframe(players_odds_df_finalized)
-            
+
+                #BULK ODDS RESULTS
                 with st.expander('Bulk Odds Results'):
                         st.markdown('**Detailed Player Odds**')
                         st.dataframe(odds_df_updated)
