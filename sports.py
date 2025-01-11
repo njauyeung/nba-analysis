@@ -1202,6 +1202,10 @@ elif option == 'Player Props':
         #INITIALIZE SESSION STATE FOR ODDS RESULTS
         if 'players_odds_results' not in st.session_state:
                 st.session_state.players_odds_results = None
+
+        #INITIALIZE SESSION STATE FOR PAGE NUMBER
+        if 'page_number' not in st.session_state:
+                st.session_state.page_number = 1
         
         ##############################################################################################################
         #INPUTS
@@ -1538,15 +1542,40 @@ elif option == 'Player Props':
                                 selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
 
                                 #SELECTION OF ODDS
-                                odds_df_updated = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
+                                bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
 
                                 #PLAYERS LIST SELECTION
-                                players_list = odds_df_updated['selected_player'].drop_duplicates().to_list()
+                                players_list = bookmaker_odds_df['selected_player'].drop_duplicates().to_list()
                                 selected_odds_player = st.selectbox('Select Player:', players_list)
                         
                         with col2:                                   
                                 #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
                                 bankroll = float(st.text_input("Bankroll:", value="100"))
+
+                        ##############################################################################################
+                        #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
+                        ##############################################################################################
+
+                        rows_per_page = 10
+                        start_index = (st.session_stat.page_number - 1) * rows_per_page
+                        end_index = start_index + rows_per_page
+
+                        #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME
+                        odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
+
+                        ##############################################################################################
+                        #INITIALIZE BUTTONS FOR BUTTONS
+                        ############################################################################################## 
+
+                        page_col1, page_col2, _ = st.columns([1, 1, 3])
+
+                        #PREVIOUS PAGE
+                        if col1.button('Previous') and st.session_state.page_number > 1:
+                                st.session_state.page_number -= 1
+
+                        #NEXT PAGE
+                        if col2.button('Next') and end_index < len(odds_df_updated):
+                                st.session_state.page_number += 1
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
