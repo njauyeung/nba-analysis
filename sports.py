@@ -1572,10 +1572,12 @@ elif option == 'Player Props':
                         #PREVIOUS PAGE
                         if col1.button('Previous') and st.session_state.page_number > 1:
                                 st.session_state.page_number -= 1
+                                st.write(f'Page {st.session_state.page_number}')
 
                         #NEXT PAGE
                         if col2.button('Next') and end_index < len(odds_df_updated):
                                 st.session_state.page_number += 1
+                                st.write(f'Page {st.session_state.page_number}')
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
