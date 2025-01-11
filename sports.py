@@ -2052,7 +2052,7 @@ elif option == 'Player Props':
                                         min_median = player_data['min_median']
                 
                                         #PER RESULTS
-                                        unadj_per = player_data['unadj_per''                        
+                                        unadj_per = player_data['unadj_per']                        
                                         league_adj_per = player_data['league_adj_per']  
 
                                         #EV - CONDITIONAL FORMATTING FOR THE COLOURS
