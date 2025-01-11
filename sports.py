@@ -2067,7 +2067,7 @@ elif option == 'Player Props':
                                         ######################################################################################
                                         
                                         with calculated_data_col:
-                                                st.markdown(f'**{selected_player} | {selected_props} {player_prop} **')
+                                                st.markdown(f'**{selected_player} | {selected_props} {player_prop}**')
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
                                                 st.markdown(f'**Sportsbook**: {bookmaker}')
                                                 
