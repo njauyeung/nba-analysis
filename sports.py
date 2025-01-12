@@ -2080,9 +2080,9 @@ elif option == 'Player Props':
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
                                                 st.markdown(f'**Sportsbook**: {bookmaker}')
                                                 
-                                                st.markdown(f'**Over EV (Odds - {over_line}):** <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
+                                                st.markdown(f'**Over EV (Odds - {over_line}):** **<span style="color:{over_colour};">{round(over_expected_value, 6)}</span>**', 
                                                                     unsafe_allow_html=True)
-                                                st.markdown(f'**Under EV (Odds - {under_line}):** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                                st.markdown(f'**Under EV (Odds - {under_line}):** **<span style="color:{under_colour};">{round(under_expected_value, 6)}</span>**', 
                                                                     unsafe_allow_html=True)
                                                 
                                                 st.markdown(f'**Over Bet Size**: {round(optimum_over_kelly, 2)} | **Under Bet Size**: {round(optimum_under_kelly, 2)}')
