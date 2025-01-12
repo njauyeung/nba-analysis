@@ -95,7 +95,7 @@ def extract_teams_odds(moneyline_odds_df: pd.DataFrame,
                                                                 'home_team': row['home_team'],
                                                                 'away_team': row['away_team'],
                                                                 'outcome_name': row['outcome_name'],
-                                                                'moneyline': row['price'],
+                                                                'moneyline': row['outcome_price'],
                                                                  }
 
         for _, row in spread_odds_df.iterrows():
