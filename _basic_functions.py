@@ -67,8 +67,7 @@ def extract_player_odds(odds_df: pd.DataFrame,
 
 #FUNCTION TO EXTRACT MONEYLINE & SPREAD ODDS FROM ODDS DATAFRAME
 def extract_teams_odds(moneyline_odds_df: pd.DataFrame,
-                       spread_odds_df: pd.DataFrame,
-                       selected_odds_type: str,
+                       spread_odds_df: pd.DataFrame
                        ):
                          
         #EMPTY LIST TO STORE PROCESSED DATA
@@ -86,8 +85,7 @@ def extract_teams_odds(moneyline_odds_df: pd.DataFrame,
                                                                 'home_team': row['home_team'],
                                                                 'away_team': row['away_team'],
                                                                 'selected_player': row['description'],
-                                                                selected_odds_type: 'Moneyline',
-                                                                'moneyline': row['price'],
+                                                                'Moneyline': row['price'],
                                                                  }
 
         for _, row in spread_odds_df.iterrows():
