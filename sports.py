@@ -565,10 +565,8 @@ if option == 'Teams Model':
                         ##############################################################################################
                         
                         with col1:
-                                underdog = 
-                                favorite = 
-                                home_team = 
-                                away_team = 
+                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                                bankroll = float(st.text_input("Bankroll:", value="100"))
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
@@ -647,10 +645,6 @@ if option == 'Teams Model':
 
                                 #SELECTION OF ODDS
                                 bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
-                        
-                        with col2:                                   
-                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
