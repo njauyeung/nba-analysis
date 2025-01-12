@@ -637,10 +637,8 @@ if option == 'Teams':
                         odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
                         teams_calculation_odds_list = teams_odds_list[start_index:end_index]
 
-                        st.write('Teams Data')
-                        st.dataframe(teams_odds_df)
-                        st.dataframe(teams_calculation_odds_list)
-                        st.divider()
+                        st.dataframe(odds_df_updated)
+                        st.dataframe(team_calculation_odds_list)
                     
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -775,20 +773,18 @@ if option == 'Teams':
 
         #ITERATE OVER THE TEAMS_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
         for teams_dict in teams_calculation_odds_list:
-                                
                 home_team = teams_dict['home_team']
                 away_team = teams_dict['away_team']
-                num_simulations = teams_dict['num_simulations']
-                bankroll = teams_dict['bankroll']
+                spread_selection = teams_dict['spread_selection']
 
+                    
                 fav_team = teams_dict['fav_team']
                 ud_team = teams_dict['ud_team']
                 home_ml_decimal_odds = teams_dict['home_ml_decimal_odds']
                 away_ml_decimal_odds = teams_dict['away_ml_decimal_odds']
                 fav_cover_spread_decimal_odds = teams_dict['fav_cover_spread_decimal_odds']
                 ud_cover_spread_decimal_odds = teams_dict['ud_cover_spread_decimal_odds']
-                spread_selection = teams_dict['spread_selection']
-                
+
                 if auto_odds:
                         odds = 'Decimal'    
                         game_date = teams_dict['game_date']
@@ -797,9 +793,9 @@ if option == 'Teams':
                 else:                      
                         odds = teams_dict['odds_selection']
                         game_date = today 
-                        
-                        bankroll = teams_dict['bankroll']
                         num_simulations = teams_dict['num_simulations']
+                        bankroll = teams_dict['bankroll']
+
 
     
                 ######################################################################################################
