@@ -168,7 +168,7 @@ if option == 'Dashboard':
                 win_loss_colour = 'green' if win_loss_ratio >= 50 else 'red'
 
                 #WIN/LOSS RATIO
-                st.markdown(f'**Win-Loss Ratio:** <span style="color:{win_loss_colour};">{win_loss_ratio}</span> %', unsafe_allow_html=True)
+                st.markdown(f'**Win-Loss Ratio:** **<span style="color:{win_loss_colour};">{win_loss_ratio}</span> %**', unsafe_allow_html=True)
 
                 #WIN/LOSS DATAFRAME
                 win_loss_data = {'Win_Count': [win_count],
@@ -197,7 +197,7 @@ if option == 'Dashboard':
                 net_returns_colour = 'green' if net_returns >= 0 else 'red'
 
                 #TOTAL RETURNS
-                st.markdown(f'**Net Returns:** <span style="color:{net_returns_colour};">{net_returns}</span>', unsafe_allow_html=True)
+                st.markdown(f'**Net Returns:** **<span style="color:{net_returns_colour};">{net_returns}</span>**', unsafe_allow_html=True)
                 st.markdown(f'**Total Wagers:** {round(total_wagers, 2)}')
                 st.markdown(f'**Total Returns:** {round(total_returns, 2)}')
 
@@ -827,7 +827,7 @@ if option == 'Teams Model':
                 #MARKDOWN EV - MONEYLINE HOME
                 with st.container():
                         with ml_spread_col1:
-                                st.markdown(f'{home_team} Moneyline EV: <span style="color:{home_colour};">{round(home_expected_value, 6)}</span>', unsafe_allow_html=True)
+                                st.markdown(f'{home_team} Moneyline EV: **<span style="color:{home_colour};">{round(home_expected_value, 6)}</span>**', unsafe_allow_html=True)
         
                         with ml_spread_col2:
                                 
@@ -892,7 +892,7 @@ if option == 'Teams Model':
                 #MARKDOWN EV - MONEYLINE AWAY
                 with st.container():
                         with ml_spread_col1:
-                                st.markdown(f'{away_team} Moneyline EV: <span style="color:{away_colour};">{round(away_expected_value, 6)}</span>', unsafe_allow_html=True)                                                
+                                st.markdown(f'{away_team} Moneyline EV: **<span style="color:{away_colour};">{round(away_expected_value, 6)}</span>**', unsafe_allow_html=True)                                                
         
                         with ml_spread_col2:
                                 
@@ -957,7 +957,8 @@ if option == 'Teams Model':
                 #MARKDOWN EV - FAVORITE SPREAD
                 with st.container():
                         with ml_spread_col1:
-                                st.markdown(f'Favorite Cover Spread EV: <span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)  
+                                st.markdown(f'Favorite Cover Spread EV: **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 6)}</span>**', 
+                                            unsafe_allow_html=True)  
         
                         with ml_spread_col2:
                                 
@@ -1022,7 +1023,7 @@ if option == 'Teams Model':
                 #MARKDOWN EV - UNDERDOG SPREAD
                 with st.container():
                         with ml_spread_col1:                   
-                                st.markdown(f'Underdog Spread EV: <span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>', unsafe_allow_html=True)                            
+                                st.markdown(f'Underdog Spread EV: **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 6)}</span>**', unsafe_allow_html=True)                            
         
                         with ml_spread_col2:            
                                 
@@ -2001,7 +2002,8 @@ elif option == 'Player Props':
                 #RESULTS
                 with st.expander('Results'):
                         st.divider()
-                            
+                        st.markdown(f'### Bookmaker - {selected_bookmaker}')
+                        
                         ######################################################################################
                         #PAGINTATION ADJUSTMENTS
                         ######################################################################################
@@ -2040,7 +2042,6 @@ elif option == 'Player Props':
                                         player_prop = player_data['player_prop']
                                         selected_props = player_data['selected_props']
                                         game_date_unadj = player_data['game_date']
-                                        bookmaker = player_data['bookmaker']
                                         home_team = player_data['home_team']
                                         away_team = player_data['away_team']
                                         over_line = player_data['over_line']
@@ -2078,7 +2079,6 @@ elif option == 'Player Props':
                                         with calculated_data_col:
                                                 st.markdown(f'**{selected_player} | {selected_props} {player_prop}**')
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
-                                                st.markdown(f'**Sportsbook**: {bookmaker}')
                                                 
                                                 st.markdown(f'**Over EV (Odds - {over_line}):** **<span style="color:{over_colour};">{round(over_expected_value, 6)}</span>**', 
                                                                     unsafe_allow_html=True)
@@ -2087,8 +2087,8 @@ elif option == 'Player Props':
                                                 
                                                 st.markdown(f'**Over Bet Size**: {round(optimum_over_kelly, 2)} | **Under Bet Size**: {round(optimum_under_kelly, 2)}')
                                                 st.markdown(f'**{player_prop} Median**: {round(stat_median, 2)} | **Min Median**: {round(min_median, 2)}')
-                                                st.markdown(f'**Unadjusted PER**: {round(unadj_per, 4)}')
-                                                st.markdown(f'**League Adjusted PER**: {round(league_adj_per, 4)}')
+                                                st.markdown(f'**Unadj PER**: {round(unadj_per, 4)}')
+                                                st.markdown(f'**League Adj PER**: {round(league_adj_per, 4)}')
 
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
@@ -2221,7 +2221,7 @@ elif option == 'Player Props':
                         #MARKDOWN EV - OVER
                         with st.container():
                                 with bet_col1:
-                                        st.markdown(f'**Over EV:** <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
+                                        st.markdown(f'**Over EV:** **<span style="color:{over_colour};">{round(over_expected_value, 6)}</span>**', 
                                                     unsafe_allow_html=True)
                 
                                 with bet_col2:
@@ -2285,7 +2285,7 @@ elif option == 'Player Props':
                         #MARKDOWN EV - UNDER
                         with st.container():
                                 with bet_col1:
-                                        st.markdown(f'**Under EV:** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                        st.markdown(f'**Under EV:** **<span style="color:{under_colour};">{round(under_expected_value, 6)}</span>**', 
                                                     unsafe_allow_html=True)
                 
                                 with bet_col2:
