@@ -79,11 +79,9 @@ def get_odds(sport_key: str,
                                         odds_api_key=odds_api_key)
 
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
-        if odds_type in ('h2h',
-                         'spreads'
-                         ):
+        if odds_type == 'h2h':
                                       
-                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&oddsFormat=decimal'
+                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
 
                 #ODDS API PULL - MAKE THE REQUEST
                 response = requests.get(odds_url)
@@ -105,9 +103,6 @@ def get_odds(sport_key: str,
                                                 
                                                         #LOOP THROUGH THE OUTCOMES
                                                         for outcome in market['outcomes']:
-        
-                                                                #POINTS IF SPREAD & NONE IF MONEYLINE
-                                                                points = outcome.get('point', None) if odds_type == 'spreads' else None
                                                                 
                                                                 #APPEND THE DATA TO THE LIST
                                                                 odds_results_list.append({'id': event['id'],
@@ -115,18 +110,54 @@ def get_odds(sport_key: str,
                                                                                           'commence_time': event['commence_time'],
                                                                                           'home_team': event['home_team'],
                                                                                           'away_team': event['away_team'],
-                                                                                          'bookmaker_key': bookmaker['key'],
-                                                                                          'bookmaker_title': bookmaker['title'],
-                                                                                          'market_key': market['key'],
-                                                                                          'market_last_update': market['last_update'],
+                                                                                          'bookmaker': bookmaker['title'],
+                                                                                          'market': market['key'],
                                                                                           'outcome_name': outcome['name'],
-                                                                                          'outcome_price': outcome['price'],
-                                                                                          odds_type: outcome.get('point', None)
+                                                                                          'outcome_price': outcome['price']
                                                                                          })
                                       
                 else:
                         st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
 
+        #ODDS API PULL - URL FOR SPREADS
+        elif odds_type == 'spreads':
+                
+                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
+
+                #ODDS API PULL - MAKE THE REQUEST
+                response = requests.get(odds_url)
+
+                #ODDS API PULL - RETURN THE RESULT
+                if response.status_code == 200:
+                        results = response.json()      
+
+                        #LOOP THROUGH EVENTS
+                        for event in results:
+
+                                #LOOP THROUGH THE BOOKMAKER
+                                for bookmaker in event['bookmakers']:
+                                        
+                                        #LOOP THROUGH THE MARKETS
+                                        for market in bookmaker['markets']:
+                                                
+                                                if market['key'] == odds_type:
+        
+                                                        #LOOP THROUGH THE OUTCOMES
+                                                        for outcome in market['outcomes']:
+        
+                                                                #APPEND THE DATA TO THE LIST
+                                                                odds_results_list.append({'id': event['id'],
+                                                                                          'sport_key': event['sport_key'],
+                                                                                          'commence_time': event['commence_time'],
+                                                                                          'home_team': event['home_team'],
+                                                                                          'away_team': event['away_team'],
+                                                                                          'bookmaker': bookmaker['title'],
+                                                                                          'market': market['key'],
+                                                                                          'outcome_name': outcome['name'],
+                                                                                          'outcome_price': outcome['price'],
+                                                                                          odds_type: outcome['point']
+                                                                                         })
+               
         ######################################################################################################                                                        
                      
         #ODDS API PULL - URL FOR PLAYER PROPS
