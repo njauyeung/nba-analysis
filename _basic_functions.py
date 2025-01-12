@@ -21,7 +21,7 @@ import zipfile
 # ODDS API - GET ODDS
 ######################################################################################################
 
-#FUNCTION TO EXTRACT ODDS FROM ODDS DATAFRAME
+#FUNCTION TO EXTRACT PLAYER ODDS FROM ODDS DATAFRAME
 def extract_player_odds(odds_df: pd.DataFrame,
                         odds_dict: dict,
                         selected_odds_type: str,
@@ -52,6 +52,58 @@ def extract_player_odds(odds_df: pd.DataFrame,
                         odds_temp_dict[unique_key]['over_line'] = row['price']
                 elif row['outcome_name'] == 'Under':
                         odds_temp_dict[unique_key]['under_line'] = row['price']
+
+        odds_data_list = list(odds_temp_dict.values())
+        odds_df_updated = pd.DataFrame(odds_data_list)
+        
+        return_dict = {'odds_temp_dict': odds_temp_dict,
+                       'odds_df_updated': odds_df_updated,
+                       'odds_data_list': odds_data_list
+                      }
+
+        return return_dict
+
+######################################################################################################
+
+#FUNCTION TO EXTRACT MONEYLINE & SPREAD ODDS FROM ODDS DATAFRAME
+def extract_teams_odds(moneyline_odds_df: pd.DataFrame,
+                       spread_odds_df: pd.DataFrame,
+                       selected_odds_type: str,
+                       ):
+                         
+        #EMPTY LIST TO STORE PROCESSED DATA
+        odds_temp_dict = {}
+
+        #ITERATE OVER THE ODDS DATAFRAME    
+        for _, row in moneyline_odds_df.iterrows():
+                #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
+                moneyline_unique_key = (row['id'], row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['outcome_name'])
+
+                #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
+                if unique_key not in odds_temp_dict:
+                        odds_temp_dict[unique_key] = {'game_date': row['commence_time'],
+                                                      'bookmaker': row['bookmaker'],
+                                                      'home_team': row['home_team'],
+                                                      'away_team': row['away_team'],
+                                                      'selected_player': row['description'],
+                                                      selected_odds_type: 'Moneyline',
+                                                      'moneyline': None,
+                                                      'under_line': None
+                                                       }
+                #ASSIGN VALUES BASED ON OUTCOME_NAME
+                if row['outcome_name'] == 'Over':
+                        odds_temp_dict[unique_key]['over_line'] = row['price']
+                elif row['outcome_name'] == 'Under':
+                        odds_temp_dict[unique_key]['under_line'] = row['price']
+
+        for _, row in spread_odds_df.iterrows():
+                #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
+                spread_unique_key = (row['id'], row['commence_time'], row['bookmaker'], row['home_team'], row['away_team'], row['outcome_name'])
+
+                #IF UNIQUE KEY IS IN THE TEMP_DICT ADD THE SPREADS TO THE ENTRY
+                if unique_key in odds_temp_dict:
+                        odds_temp_dict[unique_key]['
+        
 
         odds_data_list = list(odds_temp_dict.values())
         odds_df_updated = pd.DataFrame(odds_data_list)
