@@ -1980,11 +1980,7 @@ elif option == 'Player Props':
                 
                                                        #MEDIAN STATS
                                                        'stat_median': stat_median,
-                                                       'min_median': min_median,
-                
-                                                       #PER RESULTS
-                                                       'unadj_per': unadj_per,                        
-                                                       'league_adj_per': league_adj_per,  
+                                                       'min_median': min_median, 
                                                         }
                                 
                                 #APPEND THE DICTIONARY TO THE LIST            
@@ -2060,10 +2056,6 @@ elif option == 'Player Props':
                                         #MEDIAN STATS
                                         stat_median = player_data['stat_median']
                                         min_median = player_data['min_median']
-                
-                                        #PER RESULTS
-                                        unadj_per = player_data['unadj_per']                        
-                                        league_adj_per = player_data['league_adj_per']  
 
                                         #EV - CONDITIONAL FORMATTING FOR THE COLOURS
                                         over_colour = "green" if over_expected_value >= 0 else "red"
@@ -2087,8 +2079,6 @@ elif option == 'Player Props':
                                                 
                                                 st.markdown(f'**Over Bet Size**: {round(optimum_over_kelly, 2)} | **Under Bet Size**: {round(optimum_under_kelly, 2)}')
                                                 st.markdown(f'**{player_prop} Median**: {round(stat_median, 2)} | **Min Median**: {round(min_median, 2)}')
-                                                st.markdown(f'**Unadj PER**: {round(unadj_per, 4)}')
-                                                st.markdown(f'**League Adj PER**: {round(league_adj_per, 4)}')
 
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
