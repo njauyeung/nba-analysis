@@ -70,60 +70,6 @@ def extract_player_odds(odds_df: pd.DataFrame,
 
 ######################################################################################################
 
-#FUNCTION TO EXTRACT MONEYLINE & SPREAD ODDS FROM ODDS DATAFRAME
-def extract_teams_odds(moneyline_odds_df: pd.DataFrame,
-                       spread_odds_df: pd.DataFrame
-                       ):
-                         
-        #EMPTY LIST TO STORE PROCESSED DATA
-        odds_temp_dict = {}
-
-        #ITERATE OVER THE ODDS DATAFRAME    
-        for _, row in moneyline_odds_df.iterrows():
-                #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
-                moneyline_unique_key = (row['id'], 
-                                        row['commence_time'], 
-                                        row['bookmaker'], 
-                                        row['home_team'], 
-                                        row['away_team'], 
-                                        row['outcome_name'])
-
-                #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
-                if moneyline_unique_key not in odds_temp_dict:
-                        odds_temp_dict[moneyline_unique_key] = {'game_date': row['commence_time'],
-                                                                'bookmaker': row['bookmaker'],
-                                                                'home_team': row['home_team'],
-                                                                'away_team': row['away_team'],
-                                                                'outcome_name': row['outcome_name'],
-                                                                'moneyline': row['outcome_price'],
-                                                                 }
-
-        for _, row in spread_odds_df.iterrows():
-                #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
-                spread_unique_key = (row['id'], 
-                                     row['commence_time'], 
-                                     row['bookmaker'], 
-                                     row['home_team'], 
-                                     row['away_team'], 
-                                     row['outcome_name'])
-          
-                #IF UNIQUE KEY IS IN THE TEMP_DICT ADD THE SPREADS TO THE ENTRY
-                if spread_unique_key in odds_temp_dict:
-                        odds_temp_dict[spread_unique_key]['spread'] = row['spreads']
-                        odds_temp_dict[spread_unique_key]['spread_line'] = row['outcome_price']     
-
-        odds_data_list = list(odds_temp_dict.values())
-        odds_df_updated = pd.DataFrame(odds_data_list)
-        
-        return_dict = {'odds_temp_dict': odds_temp_dict,
-                       'odds_df_updated': odds_df_updated,
-                       'odds_data_list': odds_data_list
-                      }
-
-        return return_dict
-
-######################################################################################################
-
 #FUNCTION TO GET THE ODDS
 def get_odds(sport_key: str,
              regions: str,
@@ -138,9 +84,9 @@ def get_odds(sport_key: str,
                                         odds_api_key=odds_api_key)
 
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
-        if odds_type == 'h2h':
+        if odds_type == 'h2h,spreads':
                                       
-                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
+                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&markets=h2h,spreads&oddsFormat=decimal'
 
                 #ODDS API PULL - MAKE THE REQUEST
                 response = requests.get(odds_url)
@@ -152,70 +98,67 @@ def get_odds(sport_key: str,
                         #LOOP THROUGH EVENTS
                         for event in results:
 
+                                #INITIATE DICTIONARY TO STORE DATA FOR THIS GAME
+                                game_data = {'id': event['id'],
+                                             'game_date': event['commence_time'],
+                                             'home_team': event['home_team'],
+                                             'away_team': event['away_team']
+                                              }
+                                
                                 #LOOP THROUGH THE BOOKMAKERS
-                                for bookmaker in event['bookmakers']:                                
-
-                                        #LOOP THROUGH THE MARKETS
-                                        for market in bookmaker['markets']:
-
-                                                if market['key'] == odds_type:
-                                                
-                                                        #LOOP THROUGH THE OUTCOMES
-                                                        for outcome in market['outcomes']:
-                                                                
-                                                                #APPEND THE DATA TO THE LIST
-                                                                odds_results_list.append({'id': event['id'],
-                                                                                          'sport_key': event['sport_key'],
-                                                                                          'commence_time': event['commence_time'],
-                                                                                          'home_team': event['home_team'],
-                                                                                          'away_team': event['away_team'],
-                                                                                          'bookmaker': bookmaker['title'],
-                                                                                          'market': market['key'],
-                                                                                          'outcome_name': outcome['name'],
-                                                                                          'outcome_price': outcome['price']
-                                                                                         })
-                                      
-                else:
-                        st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
-
-        #ODDS API PULL - URL FOR SPREADS
-        elif odds_type == 'spreads':
-                
-                odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
-
-                #ODDS API PULL - MAKE THE REQUEST
-                response = requests.get(odds_url)
-
-                #ODDS API PULL - RETURN THE RESULT
-                if response.status_code == 200:
-                        results = response.json()      
-
-                        #LOOP THROUGH EVENTS
-                        for event in results:
-
-                                #LOOP THROUGH THE BOOKMAKER
                                 for bookmaker in event['bookmakers']:
+                                        bookmaker_name = bookmaker['title']
+
+                                        #TEMPORARY STORAGE FOR MARKET DATA
+                                        moneyline_home = None
+                                        moneyline_away = None
+                                        home_spread = None
+                                        home_spread_price = None
+                                        away_spread = None
+                                        away_spread_price = None
                                         
                                         #LOOP THROUGH THE MARKETS
                                         for market in bookmaker['markets']:
+
+                                                #PROCESS MONEYLINES
+                                                if market['key'] == 'h2h':
                                                 
-                                                if market['key'] == odds_type:
-        
                                                         #LOOP THROUGH THE OUTCOMES
                                                         for outcome in market['outcomes']:
-        
-                                                                #APPEND THE DATA TO THE LIST
-                                                                odds_results_list.append({'id': event['id'],
-                                                                                          'sport_key': event['sport_key'],
-                                                                                          'commence_time': event['commence_time'],
-                                                                                          'home_team': event['home_team'],
-                                                                                          'away_team': event['away_team'],
-                                                                                          'bookmaker': bookmaker['title'],
-                                                                                          'market': market['key'],
-                                                                                          'outcome_name': outcome['name'],
-                                                                                          'outcome_price': outcome['price'],
-                                                                                          odds_type: outcome['point']
-                                                                                         })
+
+                                                                if outcome['name'] == event['home_team']:
+                                                                        moneyline_home = outcome['price']
+                                                                        
+                                                                elif outcome['name'] == event['away_team']:
+                                                                        moneyline_away = outcome['price']
+
+                                                #PROCESS SPREADS
+                                                elif market['key'] == 'spreads':
+
+                                                        #LOOP THROUGH THE OUTCOMES
+                                                        for outcome in market['outcomes']:
+
+                                                                if outcome['name'] == event['home_team']:
+                                                                        home_spread = outcome['point']
+                                                                        home_spread_price = outcome['price']
+
+                                                                elif outcome['name'] == event['away_team']:
+                                                                        away_spread = outcome['point']
+                                                                        away_spread_price = outcome['price']
+                                                                        
+                                        #APPEND THE DATA TO THE LIST
+                                        odds_results_list.append({**game_data,
+                                                                  'bookmaker': bookmaker_name,
+                                                                  'moneyline_home': moneyline_home,
+                                                                  'moneyline_away': moneyline_away,
+                                                                  'home_spread': home_spread,
+                                                                  'away_spread': away_spread,
+                                                                  'home_spread_price': home_spread_price,
+                                                                  'away_spread_price': away_spread_price
+                                                                 })
+                                      
+                else:
+                        st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
                
         ######################################################################################################                                                        
                      
@@ -286,6 +229,7 @@ def get_odds(sport_key: str,
         #SUMMARY OF RESULTS DICTIONARY
         results_dict = {'odds_df': odds_df,
                         'events_df': events_df,
+                        'odds_results_list': odds_results_list
                        }
                      
         return results_dict
