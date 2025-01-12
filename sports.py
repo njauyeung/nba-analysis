@@ -2094,26 +2094,14 @@ elif option == 'Player Props':
                                         
                                         with calculated_button_col:
 
+                                                ##############################################################################
+                                                #HANDLE BUTTON PRESS - OVER
+                                                ##############################################################################
+                                                
                                                 #INITIALIZE OVER BUTTON
                                                 if st.button(f'{selected_player} Over {player_prop} {selected_props}', key=button_key_over):
                                                         st.session_state['button_press_states'][button_key_over] = True
-
-                                                #INITIALIZE UNDER BUTTON
-                                                if st.button(f'{selected_player} Under {player_prop} {selected_props}', key=button_key_under):
-                                                        st.session_state['button_press_states'][button_key_under] = True
-                                                                                      
-
-                                ##############################################################################
-                                #HANDLE BUTTON PRESSES
-                                ##############################################################################
-                        
-                                                ##############################################################
-                                                #BUTTON #4 - ADD OVER TO DATABASE
-                                                ##############################################################
-                                                
-                                                #SESSION STATE
-                                                if st.session_state['button_press_states'][button_key_over]:
-                
+                                                        
                                                         if over_expected_value < 0:
                                                                 st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
                 
@@ -2160,11 +2148,12 @@ elif option == 'Player Props':
                                                         st.session_state['button_press_states'][button_key_over] = False
 
                                                 ##############################################################################
-                                                #BUTTON #5 - ADD UNDER TO DATABASE
+                                                #HANDLE BUTTON PRESS - UNDER
                                                 ##############################################################################
                                                 
-                                                #SESSION STATE
-                                                if st.session_state['button_press_states'][button_key_under]:
+                                                #INITIALIZE UNDER BUTTON
+                                                if st.button(f'{selected_player} Under {player_prop} {selected_props}', key=button_key_under):
+                                                        st.session_state['button_press_states'][button_key_under] = True
                 
                                                         if under_expected_value < 0:
                                                                 st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
