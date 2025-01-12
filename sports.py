@@ -589,7 +589,7 @@ if option == 'Teams':
                             
                         #PULLING THE DATA IN CACHE
                         teams_odds_df = st.session_state.teams_odds_results['odds_df']
-                        teams_odds_list = st.session_state.teams_odds_results['odds_list']
+                        teams_odds_list = st.session_state.teams_odds_results['odds_results_list']
 
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
