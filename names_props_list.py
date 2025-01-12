@@ -41,8 +41,7 @@ odds_dict = {'PTS': 'player_points',
              'PTS_AST': 'player_points_assists',
              'AST_TRB': 'player_rebounds_assists',
              'PTS_TRB': 'player_points_rebounds',
-             'Moneyline': 'h2h',
-             'Spread': 'spreads',
+             'Teams': 'h2h,spreads',
             }
 
 odds_league_selection_dict = {
