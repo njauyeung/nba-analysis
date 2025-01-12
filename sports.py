@@ -583,16 +583,12 @@ if option == 'Teams Model':
                                                                           regions='us',
                                                                           odds_api_key=odds_api_key,
                                                                           odds_type=odds_dict['Moneyline'])
-
-                                        st.write(moneyline_odds_results['odds_df'])
                                             
                                         #PULL SPREAD ODDS DATA
                                         spread_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
                                                                        regions='us',
                                                                        odds_api_key=odds_api_key,
                                                                        odds_type=odds_dict['Spread'])
-
-                                        st.write(spread_odds_results['odds_df'])
                                 
                                 except Exception as e:
                                         st.error(f'Error Pulling Odds')
@@ -601,10 +597,16 @@ if option == 'Teams Model':
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
                                 st.session_state.moneyline_odds_results = moneyline_odds_results
                                 st.session_state.spread_odds_results = spread_odds_results
-                
+
+
+                        
+                            
                         #PULLING THE DATA IN CACHE
                         moneyline_odds_df = st.session_state.moneyline_odds_results['odds_df']
                         spread_odds_df = st.session_state.spread_odds_results['odds_df']
+
+                        st.write(moneyline_odds_df)    
+                        st.write(spread_odds_df)
                 
                         #EXTRACT THE TEAMS ODDS AND RETURN IN A LIST AND DATAFRAME
                         moneyline_extracted_odds = extract_odds(odds_df=moneyline_odds_df,
