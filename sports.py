@@ -597,49 +597,24 @@ if option == 'Teams':
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
                                 st.session_state.moneyline_odds_results = moneyline_odds_results
                                 st.session_state.spread_odds_results = spread_odds_results
-
-
-                        
                             
                         #PULLING THE DATA IN CACHE
                         moneyline_odds_df = st.session_state.moneyline_odds_results['odds_df']
                         spread_odds_df = st.session_state.spread_odds_results['odds_df']
 
-                        st.write(moneyline_odds_df)    
-                        st.write(spread_odds_df)
-                
-                        #EXTRACT THE TEAMS ODDS AND RETURN IN A LIST AND DATAFRAME
-                        moneyline_extracted_odds = extract_odds(odds_df=moneyline_odds_df,
-                                                                odds_dict=odds_dict,
-                                                                selected_odds_type='Moneyline')
-                        
-                        #EXTRACT THE SPREAD ODDS AND RETURN IN A LIST AND DATAFRAME
-                        spread_extracted_odds = extract_odds(odds_df=spread_odds_df,
-                                                             odds_dict=odds_dict,
-                                                             selected_odds_type='Spread')
+                        #EXTRACT THE MONEYLINE & SPREADS ODDS AND RETURN IN A LIST AND DATAFRAME
+                        teams_extracted_odds = extract_teams_odds(moneyline_odds_df=moneyline_odds_df,
+                                                                  spread_odds_df=spread_odds_df)
 
-                        #INITIALIZING TEAMS AND SPREAD ODDS DATAFRAME AND LIST OF DICTIONARIES
-                        moneyline_extracted_odds_df = moneyline_extracted_odds['odds_df_updated']
-                        moneyline_extracted_odds_list = moneyline_extracted_odds['odds_data_list']   
-                        spread_extracted_odds_df = spread_extracted_odds['odds_df_updated']
-                        spread_extracted_odds_list = spread_extracted_odds['odds_data_list']  
+                        #INITIALIZING TEAMS AND SPREAD ODDS DATAFRAME AND LIST OF DICTIONARIES                        
+                        teams_odds_df = teams_extracted_odds['odds_df_updated']
+                        teams_extracted_odds_list = teams_extracted_odds['odds_data_list']
 
-
-
-                        
-                        st.write('Moneyline Data')
-                        st.dataframe(moneyline_extracted_odds_df)
-                        st.dataframe(moneyline_extractd_odds_list)
+                        st.write('Teams Data')
+                        st.dataframe(teams_extracted_odds_df)
+                        st.dataframe(teams_extractd_odds_list)
                         st.divider()
 
-                        st.write('Spread Data')
-                        st.dataframe(spread_extracted_odds_df)
-                        st.dataframe(spread_extracted_odds_list)
-
-
-
-
-                        
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
