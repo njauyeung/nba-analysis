@@ -799,8 +799,7 @@ if option == 'Teams':
                         game_date = today 
                         
                         bankroll = teams_dict['bankroll']
-                        num_simulations = teams_dict['num_simulations']   
-                        home_or_away = teams_dict['home_or_away']
+                        num_simulations = teams_dict['num_simulations']
 
     
                 ######################################################################################################
