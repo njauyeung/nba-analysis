@@ -22,10 +22,10 @@ import zipfile
 ######################################################################################################
 
 #FUNCTION TO EXTRACT ODDS FROM ODDS DATAFRAME
-def extract_odds(odds_df: pd.DataFrame,
-                 odds_dict: dict,
-                 selected_odds_type: str,
-                ):
+def extract_player_odds(odds_df: pd.DataFrame,
+                        odds_dict: dict,
+                        selected_odds_type: str,
+                        ):
                          
         #EMPTY LIST TO STORE PROCESSED DATA
         odds_temp_dict = {}
