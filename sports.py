@@ -1208,8 +1208,8 @@ elif option == 'Player Props':
                 st.session_state.page_number = 1
 
         #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
-        if 'button_presses' not in st.session_state:
-                st.session_state['button_presses'] = {}
+        if 'button_press_states' not in st.session_state:
+                st.session_state['button_press_states'] = {}
         
         ##############################################################################################################
         #INPUTS
