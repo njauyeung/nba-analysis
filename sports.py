@@ -55,7 +55,7 @@ engine = create_engine(db_url)
 #MENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Dashboard', 'Teams Model', 'Player Props'],
+        options = ['Dashboard', 'Teams', 'Players'],
         icons = ['bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=0)
 
@@ -283,7 +283,7 @@ if option == 'Dashboard':
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Teams Model':
+if option == 'Teams':
         st.subheader(option)
         
         with st.container():
@@ -1218,7 +1218,7 @@ if option == 'Teams Model':
 ######################################################################################################################
 ######################################################################################################################
 
-elif option == 'Player Props':
+elif option == 'Players':
         st.subheader(option)
 
         with st.container():
