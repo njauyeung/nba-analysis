@@ -337,12 +337,8 @@ if option == 'Teams':
                 st.session_state.database_data = None  
 
         #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
-        if 'moneyline_odds_results' not in st.session_state:
+        if 'teams_odds_results' not in st.session_state:
                 st.session_state.moneyline_odds_results = None
-
-        #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
-        if 'spread_odds_results' not in st.session_state:
-                st.session_state.spread_odds_results = None
         
         #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
         if 'teams_page_number' not in st.session_state:
@@ -576,39 +572,24 @@ if option == 'Teams':
                         #PULLING ODDS IN SESSION STATE
                         ##############################################################################################
                         
-                        if st.session_state.moneyline_odds_results is None and st.session_state.spread_odds_results is None:  
+                        if st.session_state.teams_odds_results is None:  
                                 try:
                                         #PULL MONEYLINE ODDS DATA
-                                        moneyline_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
+                                        teams_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
                                                                           regions='us',
                                                                           odds_api_key=odds_api_key,
-                                                                          odds_type=odds_dict['Moneyline'])
-                                            
-                                        #PULL SPREAD ODDS DATA
-                                        spread_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
-                                                                       regions='us',
-                                                                       odds_api_key=odds_api_key,
-                                                                       odds_type=odds_dict['Spread'])
+                                                                          odds_type=odds_dict['Teams'])
                                 
                                 except Exception as e:
                                         st.error(f'Error Pulling Odds')
                                         st.stop()
 
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
-                                st.session_state.moneyline_odds_results = moneyline_odds_results
-                                st.session_state.spread_odds_results = spread_odds_results
+                                st.session_state.teams_odds_results = teams_odds_results
                             
                         #PULLING THE DATA IN CACHE
-                        moneyline_odds_df = st.session_state.moneyline_odds_results['odds_df']
-                        spread_odds_df = st.session_state.spread_odds_results['odds_df']
-
-                        #EXTRACT THE MONEYLINE & SPREADS ODDS AND RETURN IN A LIST AND DATAFRAME
-                        teams_extracted_odds = extract_teams_odds(moneyline_odds_df=moneyline_odds_df,
-                                                                  spread_odds_df=spread_odds_df)
-
-                        #INITIALIZING TEAMS AND SPREAD ODDS DATAFRAME AND LIST OF DICTIONARIES                        
-                        teams_odds_df = teams_extracted_odds['odds_df_updated']
-                        teams_odds_list = teams_extracted_odds['odds_data_list']
+                        teams_odds_df = st.session_state.teams_odds_results['odds_df']
+                        teams_odds_list = st.session_state.teams_odds_results['odds_list']
 
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
