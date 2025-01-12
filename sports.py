@@ -1594,9 +1594,9 @@ elif option == 'Player Props':
                         players_odds_df = st.session_state.players_odds_results['odds_df']
                 
                         #EXTRACT THE ODDS AND RETURN IN A LIST AND DATAFRAME
-                        extracted_odds = extract_odds(odds_df=players_odds_df,
-                                                      odds_dict=odds_dict,
-                                                      selected_odds_type=player_prop)
+                        extracted_odds = extract_player_odds(odds_df=players_odds_df,
+                                                             odds_dict=odds_dict,
+                                                             selected_odds_type=player_prop)
 
                         #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES
                         extracted_odds_df = extracted_odds['odds_df_updated']
