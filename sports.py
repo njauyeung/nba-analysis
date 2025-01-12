@@ -2018,7 +2018,7 @@ elif option == 'Player Props':
                                 st.session_state.page_number += 1
                                 st.write(f'Page {st.session_state.page_number}')    
                         
-                        for player_data in player_prop_calculation_results:
+                        for idx, player_data in enumerate(player_prop_calculation_results):
                                 with st.container():
                                         
                                         #DEFINE COLUMNS
@@ -2027,9 +2027,13 @@ elif option == 'Player Props':
                                         ######################################################################################
                                         #EXTRACTING VARIABLES FROM RESULTS
                                         ######################################################################################
-                                        
-                                        #SELECTED BASIC VARIABLES
+
+                                        #GENERATING A UNIQUE KEY FOR SESSION PLAYER
                                         selected_player = player_data['selected_player']
+                                        button_key_over = f'over_button_{selected_player}_{idx}'
+                                        button_key_under = f'under_button_{selected_player}_{idx}'
+                                            
+                                        #SELECTED BASIC VARIABLES
                                         player_prop = player_data['player_prop']
                                         selected_props = player_data['selected_props']
                                         game_date_unadj = player_data['game_date']
@@ -2087,15 +2091,32 @@ elif option == 'Player Props':
                                         ######################################################################################
                                         
                                         with calculated_button_col:
-                                                ######################################################################################
+                                                ##############################################################################
                                                 #BUTTON #4 - ADD OVER TO DATABASE
-                                                ######################################################################################
+                                                ##############################################################################
+
+                                                if button_key_over not in st.session_state['button_press_states']:
+                                                        st.session_state['button_press_states'][button_key_over] = False
+
+                                                if button_key_under not in st.session_state['button_press_states']:
+                                                        st.session_state['button_press_states'][button_key_under] = False
+
+                                                #OVER BUTTON
+                                                if st.button(f'{selected_player} Over {player_prop} {selected_props}', key=button_key_over):
+                                                        st.session_state['button_press_states'][button_key_over] = True
+
+                                                #UNDER BUTTON
+                                                if st.button(f'{selected_player} Under {player_prop} {selected_props}', key=button_key_under):
+                                                        st.session_state['button_press_states'][button_key_under] = True
+                                                
+                                                ##############################################################################
+                                                #BUTTON #4 - ADD OVER TO DATABASE
+                                                ##############################################################################
                                                 
                                                 st.button(f'{selected_player} Over {player_prop} {selected_props}', on_click=append_db_over_bets_button)
                                                 
                                                 #SESSION STATE
-                                                if st.session_state.append_db_over_bets_button_count > 0:
-                                                        st.session_state.append_db_under_bets_button_count = 0
+                                                if st.session_state['button_press_stats'][button_key_over]:
                 
                                                         if over_expected_value < 0:
                                                                 st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
@@ -2140,17 +2161,16 @@ elif option == 'Player Props':
                                                                 st.success(f'Added {selected_player} Over {selected_props} {player_prop} Bet')  
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state.append_db_over_bets_button_count = 0
+                                                        st.session_state['button_press_states'][button_key_over] = False
 
-                                                ######################################################################################
+                                                ##############################################################################
                                                 #BUTTON #5 - ADD UNDER TO DATABASE
-                                                ######################################################################################
+                                                ##############################################################################
                                                 
                                                 st.button(f'{selected_player} Under {player_prop} {selected_props}', on_click=append_db_under_bets_button)
                                                 
                                                 #SESSION STATE
-                                                if st.session_state.append_db_under_bets_button_count > 0:
-                                                        st.session_state.append_db_over_bets_button_count = 0
+                                                if st.session_state['button_press_stats'][button_key_under]:
                 
                                                         if under_expected_value < 0:
                                                                 st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
@@ -2195,7 +2215,7 @@ elif option == 'Player Props':
                                                                 st.success(f'Added {selected_player} Under {selected_props} {player_prop} Bet') 
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state.append_db_under_bets_button_count = 0
+                                                        st.session_state['button_press_states'][button_key_under] = False
                                 
                                 st.divider()                
                 
