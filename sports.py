@@ -608,12 +608,7 @@ if option == 'Teams':
 
                         #INITIALIZING TEAMS AND SPREAD ODDS DATAFRAME AND LIST OF DICTIONARIES                        
                         teams_odds_df = teams_extracted_odds['odds_df_updated']
-                        teams_extracted_odds_list = teams_extracted_odds['odds_data_list']
-
-                        st.write('Teams Data')
-                        st.dataframe(teams_extracted_odds_df)
-                        st.dataframe(teams_extractd_odds_list)
-                        st.divider()
+                        teams_odds_list = teams_extracted_odds['odds_data_list']
 
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
@@ -621,11 +616,11 @@ if option == 'Teams':
                         
                         with col1:
                                 #BOOKMAKER SELECTION
-                                bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
+                                bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
                                 selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
 
                                 #SELECTION OF ODDS
-                                bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
+                                bookmaker_odds_df = teams_odds_df[teams_odds_df['bookmaker'] == selected_bookmaker]
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
@@ -640,8 +635,13 @@ if option == 'Teams':
 
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
-                        teams_calculation_odds_list = extracted_odds_list[start_index:end_index]
-                
+                        teams_calculation_odds_list = teams_odds_list[start_index:end_index]
+
+                        st.write('Teams Data')
+                        st.dataframe(teams_odds_df)
+                        st.dataframe(teams_calculation_odds_list)
+                        st.divider()
+                    
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
                 ###################################################################################################### 
