@@ -1997,7 +1997,6 @@ elif option == 'Player Props':
         if auto_odds:
                 #RESULTS
                 with st.expander('Results'):
-                        st.divider()
                         st.markdown(f'**{selected_bookmaker} Odds**')
                         
                         ######################################################################################
