@@ -55,85 +55,9 @@ engine = create_engine(db_url)
 #MENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Dashboard', 'Teams Model', 'Player Props', 'Test'],
-        icons = ['database-fill-gear', 'boxes', 'person', 'database-fill-gear'],
+        options = ['Dashboard', 'Teams Model', 'Player Props'],
+        icons = ['bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=0)
-
-######################################################################################################################
-######################################################################################################################
-#TESTING FUNCTIONALITY
-######################################################################################################################
-######################################################################################################################
-
-if option == 'Test':
-
-        #BUTTON PULL API - INITIALIZE SESSION STATE
-        if 'odds_api_pull_button_count' not in st.session_state:
-                st.session_state.odds_api_pull_button_count = 0
-
-        #INITIALIZE SESSION STATE FOR TEAMS API PULL
-        if 'odds_results' not in st.session_state:
-                st.session_state.odds_results = None
-            
-        #DEFINE A BUTTON FOR THE PULL
-        st.button('Pull Odds', on_click=odds_api_pull_button) 
-
-        #DEFINE THE PLAYER PROPS
-        selected_odds_type = st.selectbox('Select Odds To Pull', options=odds_dict)
-        selected_sports_key = st.selectbox('League Selection', options=odds_league_selection_dict)
-
-        #DEFINE ACTION ON PULL
-        if st.session_state.odds_api_pull_button_count > 0:  
-  
-                #PULL DATA
-                try:
-                        odds_results = get_odds(sport_key=odds_league_selection_dict[selected_sports_key],
-                                                regions='us',
-                                                odds_api_key=odds_api_key,
-                                                odds_type=odds_dict[selected_odds_type]
-                                                )
-        
-                        #EXTRACTING THE RESULTS
-                        odds_df = odds_results['odds_df']
-                        events_df = odds_results['events_df']
-        
-                except Exception as e:
-                        st.write(e)    
-                        
-                st.session_state.odds_results = odds_results
-                st.session_state.players_odds_api_pull_button_count = 0
-
-        #PULLING THE DATA IN CACHE
-        odds_df = st.session_state.odds_results['odds_df']
-        events_df = st.session_state.odds_results['events_df']
-
-        ######################################################################################################################
-
-        extracted_odds = extract_odds(odds_df=odds_df,
-                                      odds_dict=odds_dict,
-                                      selected_odds_type=selected_odds_type
-                                     )
-
-        odds_df_updated = extracted_odds['odds_df_updated']
-        odds_data_list = extracted_odds['odds_data_list']
-
-        for player_prop_dict in odds_data_list:
-                game_date = player_prop_dict['game_date']
-                bookmaker = player_prop_dict['bookmaker']
-                home_team = player_prop_dict['home_team']
-                away_team = player_prop_dict['away_team']
-                selected_player = player_prop_dict['selected_player']
-                player_prop = player_prop_dict['player_prop']
-                selected_props = player_prop_dict['selected_props']
-                over_odds: player_prop_dict['over_line']
-                under_odds: player_prop_dict['under_line']
-        
-        st.write(odds_data_list)
-        st.dataframe(odds_df_updated)
-        st.dataframe(odds_df)
-        st.dataframe(events_df)
-        
-        st.warning(f'Initialize Data First: {e}')
 
 ######################################################################################################################
 ######################################################################################################################
@@ -415,7 +339,19 @@ if option == 'Teams Model':
         #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
         if 'teams_odds_results' not in st.session_state:
                 st.session_state.teams_odds_results = None
+
+        #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
+        if 'spread_odds_results' not in st.session_state:
+                st.session_state.spread_odds_results = None
         
+        #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
+        if 'teams_page_number' not in st.session_state:
+                st.session_state.teams_page_number = 1
+        
+        #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
+        if 'teams_button_press_states' not in st.session_state:
+                st.session_state['teams_button_press_states'] = {}
+            
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
@@ -614,6 +550,139 @@ if option == 'Teams Model':
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                         st.session_state.update_api_db_bets_button_count = 0
+
+                ######################################################################################################
+                #AUTOMATED REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
+
+                #INITIALIZE COLUMNS
+                col1, col2 = st.columns(2)
+                
+                if auto_odds:           
+                        
+                        ##############################################################################################
+                        #AUTOMATED INPUTS #1
+                        ##############################################################################################
+                        
+                        with col1:
+                                underdog = 
+                                favorite = 
+                                home_team = 
+                                away_team = 
+        
+                        with col2:   
+                                #NUMBER OF SIMULATIONS
+                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+
+                        ##############################################################################################
+                        #PULLING ODDS IN SESSION STATE
+                        ##############################################################################################
+                        
+                        if st.session_state.teams_odds_results is None:  
+                                try:
+                                        #PULL MONEYLINE ODDS DATA
+                                        moneyline_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
+                                                                          regions='us',
+                                                                          odds_api_key=odds_api_key,
+                                                                          odds_type=odds_dict['Moneyline'])
+
+                                        #PULL SPREAD ODDS DATA
+                                        spread_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
+                                                                       regions='us',
+                                                                       odds_api_key=odds_api_key,
+                                                                       odds_type=odds_dict['Spread'])
+                        
+                                except Exception as e:
+                                        st.error(f'Error Pulling Odds')
+                                        st.stop()
+
+                                #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
+                                st.session_state.teams_odds_results = teams_odds_results
+                                st.session_state.spread_odds_results = spread_odds_results
+                
+                        #PULLING THE DATA IN CACHE
+                        teams_odds_df = st.session_state.teams_odds_results['odds_df']
+                        spread_odds_df = st.session_state.spread_odds_results['odds_df']
+                
+                        #EXTRACT THE TEAMS ODDS AND RETURN IN A LIST AND DATAFRAME
+                        teams_extracted_odds = extract_odds(odds_df=teams_odds_df,
+                                                            odds_dict=odds_dict,
+                                                            selected_odds_type='Moneyline')
+                        
+                        #EXTRACT THE SPREAD ODDS AND RETURN IN A LIST AND DATAFRAME
+                        spread_extracted_odds = extract_odds(odds_df=spread_odds_df,
+                                                             odds_dict=odds_dict,
+                                                             selected_odds_type='Spread')
+
+                        #INITIALIZING TEAMS AND SPREAD ODDS DATAFRAME AND LIST OF DICTIONARIES
+                        teams_extracted_odds_df = teams_extracted_odds['odds_df_updated']
+                        teams_extracted_odds_list = teams_extracted_odds['odds_data_list']   
+                        spread_extracted_odds_df = spread_extracted_odds['odds_df_updated']
+                        spread_extracted_odds_list = spread_extracted_odds['odds_data_list']  
+
+
+
+                        
+                        st.write('Teams Data')
+                        st.dataframe(teams_extracted_odds_df)
+                        st.dataframe(teams_extractd_odds_list)
+                        st.divider()
+
+                        st.write('Spread Data')
+                        st.dataframe(spread_extracted_odds_df)
+                        st.dataframe(spread_extracted_odds_list)
+
+
+
+
+                        
+                        ##############################################################################################
+                        #AUTOMATED INPUTS #2
+                        ##############################################################################################
+                        
+                        with col1:
+                                #BOOKMAKER SELECTION
+                                bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
+                                selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
+
+                                #SELECTION OF ODDS
+                                bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
+                        
+                        with col2:                                   
+                                #BANKROLL SIZE FOR OPTIMUM BETTING SIZE - PARTIAL KELLY CRITERION
+                                bankroll = float(st.text_input("Bankroll:", value="100"))
+
+                        ##############################################################################################
+                        #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
+                        ##############################################################################################
+
+                        #NUMBER OF ROWS TO DISPLAY PER PAGE
+                        rows_per_page = 5
+
+                        #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
+                        start_index = (st.session_state.teams_page_number - 1) * rows_per_page
+                        end_index = start_index + rows_per_page
+
+                        #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
+                        odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
+                        player_prop_calculation_odds_list = extracted_odds_list[start_index:end_index]
+                
+                ######################################################################################################
+                #MANUAL REMAINING INPUTS - CALCULATIONS
+                ###################################################################################################### 
+
+                else:
+                        #INITIALIZE AN EMPTY LIST AND DICTIONARY OF PLAYER PROPS TO WORK FROM
+                        player_prop_calculation_odds_list = []
+
+
+
+
+
+
+
+
+
                 
                 ######################################################################################################
                 #REMAINING INPUTS - CALCULATIONS
@@ -1204,13 +1273,13 @@ elif option == 'Player Props':
         if 'players_odds_results' not in st.session_state:
                 st.session_state.players_odds_results = None
 
-        #INITIALIZE SESSION STATE FOR PAGE NUMBER
-        if 'page_number' not in st.session_state:
-                st.session_state.page_number = 1
+        #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
+        if 'players_page_number' not in st.session_state:
+                st.session_state.players_page_number = 1
 
         #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
-        if 'button_press_states' not in st.session_state:
-                st.session_state['button_press_states'] = {}
+        if 'players_button_press_states' not in st.session_state:
+                st.session_state['players_button_press_states'] = {}
         
         ##############################################################################################################
         #INPUTS
@@ -1508,28 +1577,24 @@ elif option == 'Player Props':
                         if st.session_state.players_odds_results is None:  
                                 try:
                                         #PULL ODDS DATA
-                                        odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
+                                        players_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
                                                                 regions='us',
                                                                 odds_api_key=odds_api_key,
-                                                                odds_type=odds_dict[player_prop]
-                                                                )
-                        
-                                        #EXTRACTING THE RESULTS
-                                        odds_df = odds_results['odds_df']
-                                        events_df = odds_results['events_df']
+                                                                odds_type=odds_dict[player_prop])
+
                         
                                 except Exception as e:
-                                        st.error(f'Error Calculating Odds - {e}')
+                                        st.error(f'Error Pulling Odds')
                                         st.stop()
 
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
-                                st.session_state.players_odds_results = odds_results
+                                st.session_state.players_odds_results = players_odds_results
                 
                         #PULLING THE DATA IN CACHE
-                        odds_df = st.session_state.players_odds_results['odds_df']
+                        players_odds_df = st.session_state.players_odds_results['odds_df']
                 
                         #EXTRACT THE ODDS AND RETURN IN A LIST AND DATAFRAME
-                        extracted_odds = extract_odds(odds_df=odds_df,
+                        extracted_odds = extract_odds(odds_df=players_odds_df,
                                                       odds_dict=odds_dict,
                                                       selected_odds_type=player_prop)
 
@@ -1561,7 +1626,7 @@ elif option == 'Player Props':
                         rows_per_page = 5
 
                         #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
-                        start_index = (st.session_state.page_number - 1) * rows_per_page
+                        start_index = (st.session_state.players_page_number - 1) * rows_per_page
                         end_index = start_index + rows_per_page
 
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
@@ -2007,14 +2072,14 @@ elif option == 'Player Props':
                         page_col1, page_col2, _ = st.columns([1, 1, 3])
 
                         #PREVIOUS PAGE
-                        if page_col1.button('Previous') and st.session_state.page_number > 1:
-                                st.session_state.page_number -= 1
-                                st.write(f'Page {st.session_state.page_number}')
+                        if page_col1.button('Previous') and st.session_state.players_page_number > 1:
+                                st.session_state.players_page_number -= 1
+                                st.write(f'Page {st.session_state.players_page_number}')
 
                         #NEXT PAGE
                         if page_col2.button('Next') and end_index < len(bookmaker_odds_df):
-                                st.session_state.page_number += 1
-                                st.write(f'Page {st.session_state.page_number}')    
+                                st.session_state.players_page_number += 1
+                                st.write(f'Page {st.session_state.players_page_number}')    
 
                         st.divider()                       
                         
@@ -2091,7 +2156,7 @@ elif option == 'Player Props':
                                                 
                                                 #INITIALIZE OVER BUTTON
                                                 if st.button(f'{selected_player} Over {player_prop} {selected_props}', key=button_key_over):
-                                                        st.session_state['button_press_states'][button_key_over] = True
+                                                        st.session_state['players_button_press_states'][button_key_over] = True
                                                         
                                                         if over_expected_value < 0:
                                                                 st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
@@ -2136,7 +2201,7 @@ elif option == 'Player Props':
                                                                 st.success(f'Added {selected_player} Over {selected_props} {player_prop} Bet')  
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state['button_press_states'][button_key_over] = False
+                                                        st.session_state['players_button_press_states'][button_key_over] = False
 
                                                 ##############################################################################
                                                 #HANDLE BUTTON PRESS - UNDER
@@ -2144,7 +2209,7 @@ elif option == 'Player Props':
                                                 
                                                 #INITIALIZE UNDER BUTTON
                                                 if st.button(f'{selected_player} Under {player_prop} {selected_props}', key=button_key_under):
-                                                        st.session_state['button_press_states'][button_key_under] = True
+                                                        st.session_state['players_button_press_states'][button_key_under] = True
                 
                                                         if under_expected_value < 0:
                                                                 st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
@@ -2189,7 +2254,7 @@ elif option == 'Player Props':
                                                                 st.success(f'Added {selected_player} Under {selected_props} {player_prop} Bet') 
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state['button_press_states'][button_key_under] = False
+                                                        st.session_state['players_button_press_states'][button_key_under] = False
 
                                 st.divider() 
         
