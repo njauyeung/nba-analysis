@@ -106,11 +106,11 @@ def extract_teams_odds(moneyline_odds_df: pd.DataFrame,
                                      row['home_team'], 
                                      row['away_team'], 
                                      row['outcome_name'])
-
+          
                 #IF UNIQUE KEY IS IN THE TEMP_DICT ADD THE SPREADS TO THE ENTRY
                 if spread_unique_key in odds_temp_dict:
-                        odds_temp_dict[spread_unique_key]['spread'] = row['point']
-                        odds_temp_dict[spread_unique_key]['spread_line'] = row['price']     
+                        odds_temp_dict[spread_unique_key]['spread'] = row['spreads']
+                        odds_temp_dict[spread_unique_key]['spread_line'] = row['outcome_price']     
 
         odds_data_list = list(odds_temp_dict.values())
         odds_df_updated = pd.DataFrame(odds_data_list)
