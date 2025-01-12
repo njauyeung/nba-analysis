@@ -2000,7 +2000,8 @@ elif option == 'Player Props':
         if auto_odds:
                 #RESULTS
                 with st.expander('Results'):
-                        
+                        st.divider()
+                            
                         ######################################################################################
                         #PAGINTATION ADJUSTMENTS
                         ######################################################################################
@@ -2042,6 +2043,8 @@ elif option == 'Player Props':
                                         bookmaker = player_data['bookmaker']
                                         home_team = player_data['home_team']
                                         away_team = player_data['away_team']
+                                        over_line = player_data['over_line']
+                                        under_line = player_data['under_line']
                                         
                                         #EXPECTED VALUE RESULTS
                                         over_expected_value = player_data['over_expected_value']
@@ -2077,16 +2080,15 @@ elif option == 'Player Props':
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
                                                 st.markdown(f'**Sportsbook**: {bookmaker}')
                                                 
-                                                st.markdown(f'**Over EV:** <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
+                                                st.markdown(f'**Over EV (Odds - {over_line}):** <span style="color:{over_colour};">{round(over_expected_value, 6)}</span>', 
                                                                     unsafe_allow_html=True)
-                                                st.markdown(f'**Under EV:** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
+                                                st.markdown(f'**Under EV (Odds - {under_line}):** <span style="color:{under_colour};">{round(under_expected_value, 6)}</span>', 
                                                                     unsafe_allow_html=True)
                                                 
                                                 st.markdown(f'**Over Bet Size**: {round(optimum_over_kelly, 2)} | **Under Bet Size**: {round(optimum_under_kelly, 2)}')
                                                 st.markdown(f'**{player_prop} Median**: {round(stat_median, 2)} | **Min Median**: {round(min_median, 2)}')
                                                 st.markdown(f'**Unadjusted PER**: {round(unadj_per, 4)}')
                                                 st.markdown(f'**League Adjusted PER**: {round(league_adj_per, 4)}')
-                                                st.markdown(f'**Over Line**: {over_line} | **Under Line**: {under_line}')
 
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
@@ -2356,9 +2358,9 @@ elif option == 'Player Props':
                         st.write(f"Minutes Median: {round(min_median,4)}")
                         st.divider()  
                         
-                        st.markdown('**Kelly Criterion**')
-                        st.write(f"Kelly Criterion Over: ${round(optimum_over_kelly, 2)}")
-                        st.write(f"Kelly Criterion Under: ${round(optimum_under_kelly, 2)}")
+                        st.markdown('**Optimal Bet Size (Partial Kelly Criterion)**')
+                        st.write(f"Optimal Bet Size Over: ${round(optimum_over_kelly, 2)}")
+                        st.write(f"Optimal Bet Size Under: ${round(optimum_under_kelly, 2)}")
                         st.divider()
                         
                         st.markdown('**Pace**')
