@@ -84,7 +84,6 @@ def extract_teams_odds(moneyline_odds_df: pd.DataFrame,
                                                                 'bookmaker': row['bookmaker'],
                                                                 'home_team': row['home_team'],
                                                                 'away_team': row['away_team'],
-                                                                'selected_player': row['description'],
                                                                 'Moneyline': row['price'],
                                                                  }
 
