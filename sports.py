@@ -337,8 +337,8 @@ if option == 'Teams Model':
                 st.session_state.database_data = None  
 
         #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
-        if 'teams_odds_results' not in st.session_state:
-                st.session_state.teams_odds_results = None
+        if 'moneyline_odds_results' not in st.session_state:
+                st.session_state.moneyline_odds_results = None
 
         #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
         if 'spread_odds_results' not in st.session_state:
@@ -576,7 +576,7 @@ if option == 'Teams Model':
                         #PULLING ODDS IN SESSION STATE
                         ##############################################################################################
                         
-                        if st.session_state.teams_odds_results is None:  
+                        if st.session_state.moneyline_odds_results is None and st.session_state.spread_odds_results is None:  
                                 try:
                                         #PULL MONEYLINE ODDS DATA
                                         moneyline_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
@@ -595,17 +595,17 @@ if option == 'Teams Model':
                                         st.stop()
 
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
-                                st.session_state.teams_odds_results = moneyline_odds_results
+                                st.session_state.moneyline_odds_results = moneyline_odds_results
                                 st.session_state.spread_odds_results = spread_odds_results
                 
                         #PULLING THE DATA IN CACHE
-                        moneyline_odds_df = st.session_state.teams_odds_results['odds_df']
+                        moneyline_odds_df = st.session_state.moneyline_odds_results['odds_df']
                         spread_odds_df = st.session_state.spread_odds_results['odds_df']
                 
                         #EXTRACT THE TEAMS ODDS AND RETURN IN A LIST AND DATAFRAME
-                        teams_extracted_odds = extract_odds(odds_df=moneyline_odds_df,
-                                                            odds_dict=odds_dict,
-                                                            selected_odds_type='Moneyline')
+                        moneyline_extracted_odds = extract_odds(odds_df=moneyline_odds_df,
+                                                                odds_dict=odds_dict,
+                                                                selected_odds_type='Moneyline')
                         
                         #EXTRACT THE SPREAD ODDS AND RETURN IN A LIST AND DATAFRAME
                         spread_extracted_odds = extract_odds(odds_df=spread_odds_df,
@@ -613,17 +613,17 @@ if option == 'Teams Model':
                                                              selected_odds_type='Spread')
 
                         #INITIALIZING TEAMS AND SPREAD ODDS DATAFRAME AND LIST OF DICTIONARIES
-                        teams_extracted_odds_df = teams_extracted_odds['odds_df_updated']
-                        teams_extracted_odds_list = teams_extracted_odds['odds_data_list']   
+                        moneyline_extracted_odds_df = moneyline_extracted_odds['odds_df_updated']
+                        moneyline_extracted_odds_list = moneyline_extracted_odds['odds_data_list']   
                         spread_extracted_odds_df = spread_extracted_odds['odds_df_updated']
                         spread_extracted_odds_list = spread_extracted_odds['odds_data_list']  
 
 
 
                         
-                        st.write('Teams Data')
-                        st.dataframe(teams_extracted_odds_df)
-                        st.dataframe(teams_extractd_odds_list)
+                        st.write('Moneyline Data')
+                        st.dataframe(moneyline_extracted_odds_df)
+                        st.dataframe(moneyline_extractd_odds_list)
                         st.divider()
 
                         st.write('Spread Data')
