@@ -595,15 +595,15 @@ if option == 'Teams Model':
                                         st.stop()
 
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
-                                st.session_state.teams_odds_results = teams_odds_results
+                                st.session_state.teams_odds_results = moneyline_odds_results
                                 st.session_state.spread_odds_results = spread_odds_results
                 
                         #PULLING THE DATA IN CACHE
-                        teams_odds_df = st.session_state.teams_odds_results['odds_df']
+                        moneyline_odds_df = st.session_state.teams_odds_results['odds_df']
                         spread_odds_df = st.session_state.spread_odds_results['odds_df']
                 
                         #EXTRACT THE TEAMS ODDS AND RETURN IN A LIST AND DATAFRAME
-                        teams_extracted_odds = extract_odds(odds_df=teams_odds_df,
+                        teams_extracted_odds = extract_odds(odds_df=moneyline_odds_df,
                                                             odds_dict=odds_dict,
                                                             selected_odds_type='Moneyline')
                         
