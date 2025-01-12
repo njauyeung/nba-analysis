@@ -2002,7 +2002,7 @@ elif option == 'Player Props':
                 #RESULTS
                 with st.expander('Results'):
                         st.divider()
-                        st.markdown(f'### Bookmaker - {selected_bookmaker}')
+                        st.markdown(f'**{selected_bookmaker} Odds**')
                         
                         ######################################################################################
                         #PAGINTATION ADJUSTMENTS
