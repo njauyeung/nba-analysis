@@ -758,7 +758,7 @@ if option == 'Teams':
                                                        'away_ml_decimal_odds': away_ml_decimal_odds,
                                                        'fav_cover_spread_decimal_odds': fav_cover_spread_decimal_odds,
                                                        'ud_cover_spread_decimal_odds': ud_cover_spread_decimal_odds,
-                                                       'spread_selection': spread_selection
+                                                       'spread_selection': spread_selection,
                                                        'num_simulations': num_simulations,      
                                                        'bankroll': bankroll
                                                         }
