@@ -619,7 +619,7 @@ if option == 'Teams':
                         teams_calculation_odds_list = teams_odds_list[start_index:end_index]
 
                         st.dataframe(odds_df_updated)
-                        st.dataframe(team_calculation_odds_list)
+                        st.write(teams_calculation_odds_list)
                     
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -770,7 +770,7 @@ if option == 'Teams':
                         odds = 'Decimal'    
                         game_date = teams_dict['game_date']
                         bookmaker = teams_dict['bookmaker']
-                        
+                    
                 else:                      
                         odds = teams_dict['odds_selection']
                         game_date = today 
