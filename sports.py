@@ -338,7 +338,7 @@ if option == 'Teams':
 
         #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
         if 'teams_odds_results' not in st.session_state:
-                st.session_state.moneyline_odds_results = None
+                st.session_state.teams_odds_results = None
         
         #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
         if 'teams_page_number' not in st.session_state:
@@ -574,7 +574,7 @@ if option == 'Teams':
                         
                         if st.session_state.teams_odds_results is None:  
                                 try:
-                                        #PULL MONEYLINE ODDS DATA
+                                        #PULL TEAMS ODDS DATA
                                         teams_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
                                                                           regions='us',
                                                                           odds_api_key=odds_api_key,
