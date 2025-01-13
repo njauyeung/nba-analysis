@@ -1245,7 +1245,7 @@ if option == 'Teams':
                                                 ##############################################################################
                                                 
                                                 #INITIALIZE AWAY BUTTON
-                                                if st.button(f'{fav_team} ML', key=button_key_fav):
+                                                if st.button(f'{fav_team} Spread', key=button_key_fav):
                                                         st.session_state['teams_button_press_states'][button_key_fav] = True
                 
                                                         if fav_cover_spread_expected_value < 0:
@@ -1301,7 +1301,7 @@ if option == 'Teams':
                                                 ##############################################################################
                                                 
                                                 #INITIALIZE AWAY BUTTON
-                                                if st.button(f'{ud_team} ML', key=button_key_ud):
+                                                if st.button(f'{ud_team} Spread', key=button_key_ud):
                                                         st.session_state['teams_button_press_states'][button_key_ud] = True
                 
                                                         if ud_cover_spread_expected_value < 0:
