@@ -588,7 +588,7 @@ if option == 'Teams':
                                                                                   odds_api_key=api_key,
                                                                                   odds_type=odds_dict['Teams'])
 
-                                                if teams_odds_results:
+                                                if isinstance(teams_odds_results, dict):
                                                         break
                                 
                                 except Exception as e:
@@ -2019,14 +2019,19 @@ elif option == 'Players':
                         ##############################################################################################
                         
                         if st.session_state.players_odds_results is None:  
+                                
                                 try:
-                                        #PULL ODDS DATA
-                                        players_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
-                                                                regions='us',
-                                                                odds_api_key=odds_api_key,
-                                                                odds_type=odds_dict[player_prop])
+                                        for key, api_key in odds_api_key_dict.items():
+                                                
+                                                #PULL ODDS DATA
+                                                players_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
+                                                                        regions='us',
+                                                                        odds_api_key=odds_api_key,
+                                                                        odds_type=odds_dict[player_prop])
 
-                        
+                                                if isinstance(players_odds_results, dict):
+                                                        break             
+                                                        
                                 except Exception as e:
                                         st.error(f'Error Pulling Odds')
                                         st.stop()
