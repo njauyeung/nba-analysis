@@ -1358,18 +1358,18 @@ if option == 'Teams':
                                 else:
                                         st.divider() 
 
-                    #DISPLAY CURRENT PAGE STATUS
-                    if len(bookmaker_odds_list) <= rows_per_page:
-                            st.write(f'Page {st.session_state.teams_page_number}')                                    
+                        #DISPLAY CURRENT PAGE STATUS
+                        if len(bookmaker_odds_list) <= rows_per_page:
+                                st.write(f'Page {st.session_state.teams_page_number}')                                    
                     
-                    elif start_index == 0:
-                            st.write('Page 1')
+                        elif start_index == 0:
+                                st.write('Page 1')
 
-                    elif end_index >= len(bookmaker_odds_list):
-                            st.write(f'Page {st.session_state.teams_page_number}')  
+                        elif end_index >= len(bookmaker_odds_list):
+                                st.write(f'Page {st.session_state.teams_page_number}')  
 
-                    else:
-                            st.write(f'Page {st.session_state.teams_page_number}')  
+                        else:
+                                st.write(f'Page {st.session_state.teams_page_number}')  
             
         ######################################################################################################  
         #RESULTS - INDIVIDUAL TEAM MATCHUPS
@@ -2803,19 +2803,18 @@ elif option == 'Players':
                                 else:
                                         st.divider()    
 
-                    #DISPLAY CURRENT PAGE STATUS
-                    if len(bookmaker_odds_list) <= rows_per_page:
-                            st.write(f'Page {st.session_state.teams_page_number}')                                    
+                        #DISPLAY CURRENT PAGE STATUS
+                        if len(bookmaker_odds_list) <= rows_per_page:
+                                st.write(f'Page {st.session_state.teams_page_number}')                                    
                     
-                    elif start_index == 0:
-                                    st.write('Page 1')
+                        elif start_index == 0:
+                                st.write('Page 1')
+                                
+                        elif end_index >= len(bookmaker_odds_list):
+                                st.write(f'Page {st.session_state.teams_page_number}')  
 
-                    elif end_index >= len(bookmaker_odds_list):
-                            st.write(f'Page {st.session_state.teams_page_number}')  
-
-                    else:
-
-                            st.write(f'Page {st.session_state.teams_page_number}')
+                        else:
+                                st.write(f'Page {st.session_state.teams_page_number}')
         
         ######################################################################################################  
         #RESULTS - INDIVIDUAL PLAYER
