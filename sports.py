@@ -929,7 +929,9 @@ if option == 'Teams':
                         
                         #APPEND THE DICTIONARY TO THE LIST            
                         teams_calculation_results.append(teams_results_dict)     
-        
+
+        st.write(teams_calculation_results)
+
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
