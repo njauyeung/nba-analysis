@@ -630,7 +630,10 @@ if option == 'Teams':
 
                         if start_index < 0:
                                 start_index = 0
-                        
+
+                        st.write(end_index)
+                        st.write(len(bookmaker_odds_list)
+                            
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
                     
