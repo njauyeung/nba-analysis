@@ -865,26 +865,42 @@ if option == 'Teams':
                 #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATION
                 ######################################################################################################  
                 
-                #EXPECTED VALUE OF BETS - Converting Over Odds
-                #EXPECTED VALUE MONEYLINE
-                home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
-                away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
+                #EXPECTED VALUE OF BETS - CONVERTING ODDS
+                
+                #TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
+                try:
+                        #EXPECTED VALUE MONEYLINE
+                        home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
+                        away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
         
-                #EXPECTED VALUE SPREAD
-                fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
-                ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
+                        #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
+                        fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
+                        ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
         
-                #KELLY CRITERION
-                home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
-                away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
-                fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds * fav_cover_spread_per - ud_cover_spread_per) / fav_cover_spread_decimal_odds)
-                ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds * ud_cover_spread_per - fav_cover_spread_per) / ud_cover_spread_decimal_odds)
+                        #KELLY CRITERION
+                        home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
+                        away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
+                        fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds * fav_cover_spread_per - ud_cover_spread_per) / fav_cover_spread_decimal_odds)
+                        ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds * ud_cover_spread_per - fav_cover_spread_per) / ud_cover_spread_decimal_odds)
         
-                #OPTIMAL BETTING SIZES
-                optimal_home_kelly = 0.05 * home_team_kelly * bankroll
-                optimal_away_kelly = 0.05 * away_team_kelly * bankroll
-                optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
-                optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
+                        #OPTIMAL BETTING SIZES
+                        optimal_home_kelly = 0.05 * home_team_kelly * bankroll
+                        optimal_away_kelly = 0.05 * away_team_kelly * bankroll
+                        optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
+                        optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
+
+                except TypeError:
+                        home_expected_value = None
+                        fav_cover_spread_expected_value = None
+                        ud_cover_spread_expected_value = None
+                        home_team_kelly = None
+                        away_team_kelly = None
+                        fav_cover_spread_kelly = None
+                        ud_cover_spread_kelly = None
+                        optimal_home_kelly = None
+                        optimal_away_kelly = None
+                        optimal_fav_cov_kelly = None
+                        optimal_ud_cov_kelly = None
 
                 ######################################################################################################
                 #RESULTS DICTIONARY - CONSOLIDATION
@@ -1052,6 +1068,9 @@ if option == 'Teams':
                                                         
                                                         if home_expected_value < 0:
                                                                 st.warning(f'{home_team} ML EV < 0 - Bet Not Added')
+
+                                                        elif home_expected_value is None:
+                                                                st.warning(f'{home_team} ML Unavailable - Bet Not Added')
                 
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -1105,7 +1124,9 @@ if option == 'Teams':
                 
                                                         if away_expected_value < 0:
                                                                 st.warning(f'{away_team} ML EV < 0 - Bet Not Added')
-                
+                                                                
+                                                        elif away_expected_value is None:
+                                                                st.warning(f'{away_team} ML Unavailable - Bet Not Added')                
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                                                 bet_date = today
@@ -1157,8 +1178,11 @@ if option == 'Teams':
                                                         st.session_state['teams_button_press_states'][button_key_fav] = True
                 
                                                         if fav_cover_spread_expected_value < 0:
-                                                                st.warning(f'{fav_team} ML EV < 0 - Bet Not Added')
-                
+                                                                st.warning(f'{fav_team} Spread EV < 0 - Bet Not Added')
+
+                                                        elif fav_cover_spread_expected_value is None:
+                                                                st.warning(f'{fav_team} Spread Unavailable - Bet Not Added')
+            
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                                                 bet_date = today
@@ -1211,7 +1235,10 @@ if option == 'Teams':
                 
                                                         if ud_cover_spread_expected_value < 0:
                                                                 st.warning(f'{ud_team} ML EV < 0 - Bet Not Added')
-                
+                                                                
+                                                        elif ud_cover_spread_expected_value is None:
+                                                                st.warning(f'{ud_team} Spread Unavailable - Bet Not Added')  
+                                                                
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
                                                                 bet_date = today
