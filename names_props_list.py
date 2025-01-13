@@ -53,7 +53,7 @@ odds_league_selection_dict = {
 # NBA TEAMS - RENAME DICT
 ######################################################################################################
 
-team_names_replacement_dict = {'Los Angeles Clippers': 'LA Clippers',
+teams_names_replacement_dict = {'Los Angeles Clippers': 'LA Clippers',
                                'Philidelphia Sixers': 'Philadelphia 76ers'
                               }
 
