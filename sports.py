@@ -2111,8 +2111,6 @@ elif option == 'Players':
                 
                         #PULLING THE DATA IN CACHE
                         players_odds_df = st.session_state.players_odds_results['odds_df']
-
-                        st.dataframe(players_odds_df)
                             
                         #EXTRACT THE ODDS AND RETURN IN A LIST AND DATAFRAME
                         extracted_odds = extract_player_odds(odds_df=players_odds_df,
