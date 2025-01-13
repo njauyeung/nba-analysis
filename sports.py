@@ -2026,7 +2026,7 @@ elif option == 'Players':
                                                 #PULL ODDS DATA
                                                 players_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
                                                                         regions='us',
-                                                                        odds_api_key=odds_api_key,
+                                                                        odds_api_key=api_key,
                                                                         odds_type=odds_dict[player_prop])
 
                                                 if isinstance(players_odds_results, dict):
