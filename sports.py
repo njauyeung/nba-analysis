@@ -639,6 +639,8 @@ if option == 'Teams':
                             
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
+
+                        st.write(teams_calculation_odds_list)
                     
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
