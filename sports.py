@@ -595,13 +595,12 @@ if option == 'Teams':
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
                         
-                        with col1:
-                                #BOOKMAKER SELECTION
-                                bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
-                                selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
+                        #BOOKMAKER SELECTION
+                        bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
+                        selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
 
-                                #SELECTION OF ODDS
-                                bookmaker_odds_df = teams_odds_df[teams_odds_df['bookmaker'] == selected_bookmaker]
+                        #SELECTION OF ODDS
+                        bookmaker_odds_df = teams_odds_df[teams_odds_df['bookmaker'] == selected_bookmaker]
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
@@ -758,8 +757,6 @@ if option == 'Teams':
                 away_team = teams_dict['away_team']
                 home_ml_decimal_odds = teams_dict['home_ml_decimal_odds']
                 away_ml_decimal_odds = teams_dict['away_ml_decimal_odds']
-                fav_cover_spread_decimal_odds = teams_dict['fav_cover_spread_decimal_odds']
-                ud_cover_spread_decimal_odds = teams_dict['ud_cover_spread_decimal_odds']
                 
                 if auto_odds:
                         odds = 'Decimal'    
@@ -769,12 +766,18 @@ if option == 'Teams':
                         #FAVORITE & UNDERDOG TEAM
                         if teams_dict['home_spread'] < 0:
                                 fav_team = teams_dict['home_team']
+                                fav_cover_spread_decimal_odds = teams_dict['home_spread_price']
+                                
                                 ud_team = teams_dict['away_team']
+                                ud_cover_spread_decimal_odds = teams_dict['away_spread_price']  
                                 
                         else:
                                 fav_team = teams_dict['away_team']
+                                fav_cover_spread_decimal_odds = teams_dict['away_spread_price']
+                                
                                 ud_team = teams_dict['home_team']
-
+                                ud_cover_spread_decimal_odds = teams_dict['home_spread_price'] 
+                        
                         #SPREAD SELECTION
                         spread_selection = abs(teams_dict['home_spread'])
                     
@@ -786,7 +789,9 @@ if option == 'Teams':
                         fav_team = teams_dict['fav_team']
                         ud_team = teams_dict['ud_team']
                         spread_selection = teams_dict['spread_selection']
-    
+                        fav_cover_spread_decimal_odds = teams_dict['fav_cover_spread_decimal_odds']
+                        ud_cover_spread_decimal_odds = teams_dict['ud_cover_spread_decimal_odds']
+                    
                 ######################################################################################################
                 #BOX SCORES CALCULATION
                 ######################################################################################################
