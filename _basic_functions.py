@@ -1370,15 +1370,11 @@ def obtain_team_stats(df: pd.DataFrame,
 
         #GET THE ROW CORRESPONDING TO THE TEAM NAME
         team_row = df[df[team_name_column] == team_name]
-
-        st.write(team_row)
   
         #ITERATE OVER THE REQUIRED TEAM STATS REQUIRED STATS
         for stat in obtain_team_stats_list:
                 if stat in df.columns:
                         stats[stat] = team_row.iloc[0][stat]
-                else:
-                        st.warning(f'Statistic {stat} not found')
         
         return stats  
 
