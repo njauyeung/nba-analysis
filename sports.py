@@ -641,11 +641,6 @@ if option == 'Teams':
                         if start_index < 0:
                                 start_index = 0
 
-                        st.write(f'start index {start_index}')
-                        st.write(f'end index {end_index}')
-                        st.write(f'length of data {len(bookmaker_odds_list)}')
-                        st.write(bookmaker_odds_list)
-
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
                  
@@ -1022,29 +1017,30 @@ if option == 'Teams':
                         page_col1, page_col2, _ = st.columns([1, 1, 3])
 
                         #PREVIOUS PAGE
-                        if page_col1.button('Previous') and st.session_state.teams_page_number > 1:
+                        if page_col1.button('Previous', key='previous_button') and st.session_state.teams_page_number > 1:
                                 st.session_state.teams_page_number -= 1
                                 st.write(f'Page {st.session_state.teams_page_number}')
 
                         #NEXT PAGE
-                        if page_col2.button('Next') and end_index < len(bookmaker_odds_list):
+                        if page_col2.button('Next', key='next_button') and end_index < len(bookmaker_odds_list):
                                 st.session_state.teams_page_number += 1
                                 st.write(f'Page {st.session_state.teams_page_number}')    
 
                         #EDGE CASE - DISABLE BOTH BUTTONS IF THE LIST FITS ON ONE PAGE
                         if len(bookmaker_odds_list) <= rows_per_page:
-                                page_col1.button('Previous', disabled=True)
-                                page_col2.button('Next', disabled=True)
+                                st.write(f'Page {st.session_state.teams_page_number}')                                    
+                                page_col1.button('Previous', disabled=True, key='previous_button_disabled')
+                                page_col2.button('Next', disabled=True, key='next_button_disabled')
                         
                         #EDGE CASE - DISABLE BUTTON ON FIRST PAGE
                         elif start_index == 0:
-                                st.write(f'Page 1')
-                                page_col1.button('Previous', disabled=True)
+                                st.write('Page 1')
+                                page_col1.button('Previous', disabled=True, key='previous_button_disabled_first_page')
 
                         #EDGE CASE - DISABLE BUTTON ON LAST PAGE
                         elif end_index >= len(bookmaker_odds_list):
-                                st.write(f'Final Page {st.session_state.teams_page_number}')
-                                page_col2.button('Next', disabled=True)
+                                st.write(f'Page {st.session_state.teams_page_number}')
+                                page_col2.button('Next', disabled=True, key='next_button_disabled_last_page')
 
                         st.divider()                       
                         
@@ -2117,7 +2113,17 @@ elif option == 'Players':
                         extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='selected_player', 
                                                                       replace_dict=player_names_replacement_dict)                        
+
+                        #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (HOME TEAM)
+                        extracted_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
+                                                                      selected_player_key='home_team', 
+                                                                      replace_dict=teams_names_replacement_dict) 
                             
+                        #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (AWAY TEAM)
+                        extracted_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
+                                                                      selected_player_key='away_team', 
+                                                                      replace_dict=teams_names_replacement_dict) 
+            
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
