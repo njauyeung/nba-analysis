@@ -1028,24 +1028,7 @@ if option == 'Teams':
                                 page_col2.button('Next', key='next_button',
                                                  on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
                         else:
-                                page_col2.button('Next', disabled=True, key='next_button_disabled')
-
-                        #DISPLAY CURRENT PAGE STATUS
-                        if len(bookmaker_odds_list) <= rows_per_page:
-                                with page_col3:
-                                        st.write(f'Page {st.session_state.teams_page_number}')                                    
-                        
-                        elif start_index == 0:
-                                with page_col3:
-                                        st.write('Page 1')
-
-                        elif end_index >= len(bookmaker_odds_list):
-                                with page_col3:
-                                        st.write(f'Page {st.session_state.teams_page_number}')  
-
-                        else:
-                                with page_col3:
-                                        st.write(f'Page {st.session_state.teams_page_number}')                                  
+                                page_col2.button('Next', disabled=True, key='next_button_disabled')                                
 
                         st.divider()                       
                         
@@ -1374,7 +1357,20 @@ if option == 'Teams':
 
                                 else:
                                         st.divider() 
+
+                                #DISPLAY CURRENT PAGE STATUS
+                                if len(bookmaker_odds_list) <= rows_per_page:
+                                        st.write(f'Page {st.session_state.teams_page_number}')                                    
+                                
+                                elif start_index == 0:
+                                        st.write('Page 1')
         
+                                elif end_index >= len(bookmaker_odds_list):
+                                        st.write(f'Page {st.session_state.teams_page_number}')  
+        
+                                else:
+                                        st.write(f'Page {st.session_state.teams_page_number}')  
+            
         ######################################################################################################  
         #RESULTS - INDIVIDUAL TEAM MATCHUPS
         ######################################################################################################  
@@ -2627,23 +2623,6 @@ elif option == 'Players':
                                                  on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
                         else:
                                 page_col2.button('Next', disabled=True, key='next_button_disabled')
-
-                        #DISPLAY CURRENT PAGE STATUS
-                        if len(bookmaker_odds_list) <= rows_per_page:
-                                with page_col3:
-                                        st.write(f'Page {st.session_state.teams_page_number}')                                    
-                        
-                        elif start_index == 0:
-                                with page_col3:
-                                        st.write('Page 1')
-
-                        elif end_index >= len(bookmaker_odds_list):
-                                with page_col3:
-                                        st.write(f'Page {st.session_state.teams_page_number}')  
-
-                        else:
-                                with page_col3:
-                                        st.write(f'Page {st.session_state.teams_page_number}')
                         
                         st.divider()                       
                         
@@ -2703,8 +2682,8 @@ elif option == 'Players':
                                                 st.markdown(f'**Under EV (Odds - {under_line}):** **<span style="color:{under_colour};">{round(under_expected_value, 4)}</span>**', 
                                                                     unsafe_allow_html=True)
                                                 
-                                                st.markdown(f'**Over Bet Size**: ${round(optimal_over_kelly, 2)} | **Under Bet Size**: ${round(optimal_under_kelly, 2)}')
-                                                st.markdown(f'**{player_prop} Median**: {round(stat_median, 2)} | **Min Median**: {round(min_median, 2)}')
+                                                st.markdown(f'**Over Bet Size: ${round(optimal_over_kelly, 2)} | Under Bet Size: ${round(optimal_under_kelly, 2)}**')
+                                                st.markdown(f'**{player_prop} Median: {round(stat_median, 2)} | Min Median: {round(min_median, 2)}**')
 
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
@@ -2823,7 +2802,21 @@ elif option == 'Players':
 
                                 else:
                                         st.divider()    
-                                        
+
+                                #DISPLAY CURRENT PAGE STATUS
+                                if len(bookmaker_odds_list) <= rows_per_page:
+                                        st.write(f'Page {st.session_state.teams_page_number}')                                    
+                                
+                                elif start_index == 0:
+                                                st.write('Page 1')
+        
+                                elif end_index >= len(bookmaker_odds_list):
+                                        st.write(f'Page {st.session_state.teams_page_number}')  
+        
+                                else:
+
+                                        st.write(f'Page {st.session_state.teams_page_number}')
+        
         ######################################################################################################  
         #RESULTS - INDIVIDUAL PLAYER
         ######################################################################################################  
