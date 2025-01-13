@@ -2122,12 +2122,12 @@ elif option == 'Players':
                                                                       replace_dict=player_names_replacement_dict)                        
 
                         #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (HOME TEAM)
-                        extracted_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
+                        extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='home_team', 
                                                                       replace_dict=teams_names_replacement_dict) 
                             
                         #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (AWAY TEAM)
-                        extracted_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
+                        extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='away_team', 
                                                                       replace_dict=teams_names_replacement_dict) 
             
