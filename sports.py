@@ -965,7 +965,7 @@ if option == 'Teams':
                                 st.write(f'Page {st.session_state.teams_page_number}')
 
                         #NEXT PAGE
-                        if page_col2.button('Next') and end_index < len(bookmaker_odds_df):
+                        if page_col2.button('Next') and end_index < len(bookmaker_odds_list):
                                 st.session_state.teams_page_number += 1
                                 st.write(f'Page {st.session_state.teams_page_number}')    
 
