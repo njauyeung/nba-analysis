@@ -116,7 +116,7 @@ def get_odds(sport_key: str,
                                         home_spread_price = None
                                         away_spread = None
                                         away_spread_price = None
-                                        
+                                    
                                         #LOOP THROUGH THE MARKETS
                                         for market in bookmaker['markets']:
 
@@ -149,14 +149,14 @@ def get_odds(sport_key: str,
                                         #APPEND THE DATA TO THE LIST
                                         odds_results_list.append({**game_data,
                                                                   'bookmaker': bookmaker_name,
-                                                                  'moneyline_home': moneyline_home,
-                                                                  'moneyline_away': moneyline_away,
+                                                                  'home_ml_decimal_odds': moneyline_home,
+                                                                  'away_ml_decimal_odds': moneyline_away,
                                                                   'home_spread': home_spread,
                                                                   'away_spread': away_spread,
                                                                   'home_spread_price': home_spread_price,
                                                                   'away_spread_price': away_spread_price
                                                                  })
-                                      
+          
                 else:
                         st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
                
