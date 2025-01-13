@@ -997,7 +997,7 @@ if option == 'Teams':
         if auto_odds:
                 #RESULTS
                 with st.expander('Results'):
-                        st.subheader(f'{selected_bookmaker} Odds')
+                        st.markdown(f'**{selected_bookmaker} Odds**')
                         
                         ######################################################################################
                         #PAGINTATION ADJUSTMENTS
@@ -1081,7 +1081,7 @@ if option == 'Teams':
                                         ######################################################################
                                         
                                         with calculated_data_col:
-                                                st.subheader(f'{away_team} @ {home_team} | {game_date}')
+                                                st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
 
                                                 #MONEYLINES - TRY/EXCEPT MARKDOWNS
                                                 try:
@@ -2557,7 +2557,7 @@ elif option == 'Players':
         if auto_odds:
                 #RESULTS
                 with st.expander('Results'):
-                        st.subheader(f'{selected_bookmaker} Odds')
+                        st.markdown(f'**{selected_bookmaker} Odds**')
                         
                         ######################################################################################
                         #PAGINTATION ADJUSTMENTS
@@ -2629,7 +2629,7 @@ elif option == 'Players':
                                         ######################################################################
                                         
                                         with calculated_data_col:
-                                                st.subheader(f'{selected_player} | {selected_props} {player_prop}')
+                                                st.markdown(f'**{selected_player} | {selected_props} {player_prop}**')
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
                                                 
                                                 st.markdown(f'**Over EV (Odds - {over_line}):** **<span style="color:{over_colour};">{round(over_expected_value, 4)}</span>**', 
