@@ -363,10 +363,6 @@ if option == 'Teams':
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
                         st.button('Pull DB', on_click=teams_db_pull_button)
-                        
-                #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
-                with button_col3:
-                        st.button('Update DB Bets', on_click=update_api_db_bets_button) 
                 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -533,9 +529,14 @@ if option == 'Teams':
                         st.stop()
 
                 ######################################################################################################
-                #BUTTON #3 - SESSION STATE
+                #BUTTON #3 - SESSION STATE & BUTTON INITIALIZATION
                 ######################################################################################################
 
+                if 'teams_data' in st.session_state and st.session_state.teams_data is not None:
+                        #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
+                        with button_col3:
+                                st.button('Update DB Bets', on_click=update_api_db_bets_button) 
+                    
                 if (st.session_state.update_api_db_bets_button_count > 0 and box_scores is not None):
                                 
                         update_bets_results(team_api_df=box_scores, engine=engine)
@@ -548,7 +549,7 @@ if option == 'Teams':
                 ###################################################################################################### 
 
                 if ('teams_data' in st.session_state and st.session_state.teams_data is not None) or \
-                   ('database_data' in st.session_state and st.session_state.database_data is not None) :
+                   ('database_data' in st.session_state and st.session_state.database_data is not None):
                         auto_odds = st.toggle('Activate Automated Odds')
                     
                 ######################################################################################################
@@ -1732,10 +1733,6 @@ elif option == 'Players':
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
                         st.button('Pull DB', on_click=players_db_pull_button)
-
-                #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
-                with button_col3:
-                        st.button('Update DB Bets', on_click=update_api_db_bets_button) 
                 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -1966,9 +1963,16 @@ elif option == 'Players':
                         st.stop()
 
                 ######################################################################################################
-                #BUTTON #3 - SESSION STATE
+                #BUTTON #3 - SESSION STATE & BUTTON INITIALIZATION
                 ######################################################################################################
 
+                if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
+                   ('players_data' in st.session_state and st.session_state.players_data is not None) and
+                   ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
+                        #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
+                        with button_col3:
+                                st.button('Update DB Bets', on_click=update_api_db_bets_button) 
+                
                 if (st.session_state.update_api_db_bets_button_count > 0 and 
                     box_scores is not None):
                                 
