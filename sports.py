@@ -1016,31 +1016,32 @@ if option == 'Teams':
                         #DEFINE COLUMNS
                         page_col1, page_col2, _ = st.columns([1, 1, 3])
 
-                        #PREVIOUS PAGE
-                        if page_col1.button('Previous', key='previous_button') and st.session_state.teams_page_number > 1:
-                                st.session_state.teams_page_number -= 1
-                                st.write(f'Page {st.session_state.teams_page_number}')
+                        #PREVIOUS PAGE BUTTON
+                        if st.session_state.teams_page_number > 1:
+                                page_col1.button('Previous', key='previous_button', 
+                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number - 1}))
+                        else:
+                                page_col1.button('Previous', disabled=True, key='previous_button_disabled')
 
-                        #NEXT PAGE
-                        if page_col2.button('Next', key='next_button') and end_index < len(bookmaker_odds_list):
-                                st.session_state.teams_page_number += 1
-                                st.write(f'Page {st.session_state.teams_page_number}')    
+                        #NEXT PAGE BUTTON
+                        if end_index < len(bookmaker_odds_list):
+                                page_col2.button('Next', key='next_button',
+                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
+                        else:
+                                page_col2.button('Next', disabled=True, key='next_button_disabled')
 
-                        #EDGE CASE - DISABLE BOTH BUTTONS IF THE LIST FITS ON ONE PAGE
+                        #DISPLAY CURRENT PAGE STATUS
                         if len(bookmaker_odds_list) <= rows_per_page:
                                 st.write(f'Page {st.session_state.teams_page_number}')                                    
-                                page_col1.button('Previous', disabled=True, key='previous_button_disabled')
-                                page_col2.button('Next', disabled=True, key='next_button_disabled')
                         
-                        #EDGE CASE - DISABLE BUTTON ON FIRST PAGE
                         elif start_index == 0:
                                 st.write('Page 1')
-                                page_col1.button('Previous', disabled=True, key='previous_button_disabled_first_page')
 
-                        #EDGE CASE - DISABLE BUTTON ON LAST PAGE
                         elif end_index >= len(bookmaker_odds_list):
-                                st.write(f'Page {st.session_state.teams_page_number}')
-                                page_col2.button('Next', disabled=True, key='next_button_disabled_last_page')
+                                st.write(f'Page {st.session_state.teams_page_number}')  
+
+                        else:
+                                st.write(f'Page {st.session_state.teams_page_number}')                                  
 
                         st.divider()                       
                         
