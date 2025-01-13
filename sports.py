@@ -601,7 +601,17 @@ if option == 'Teams':
                         #PULLING THE DATA IN CACHE
                         teams_odds_df = st.session_state.teams_odds_results['odds_df']
                         teams_odds_list = st.session_state.teams_odds_results['odds_results_list']
-
+                            
+                        #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (HOME TEAM)
+                        teams_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
+                                                                  selected_player_key='home_team', 
+                                                                  replace_dict=teams_names_replacement_dict) 
+                            
+                        #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (AWAY TEAM)
+                        teams_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
+                                                                  selected_player_key='away_team', 
+                                                                  replace_dict=teams_names_replacement_dict) 
+                        
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
@@ -612,7 +622,7 @@ if option == 'Teams':
 
                         #SELECTION OF ODDS
                         bookmaker_odds_list = [odds for odds in teams_odds_list if odds['bookmaker'] == selected_bookmaker]
-                            
+                                                            
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
                         ##############################################################################################
@@ -636,12 +646,9 @@ if option == 'Teams':
                         st.write(f'length of data {len(bookmaker_odds_list)}')
                         st.write(bookmaker_odds_list)
 
-                            
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
-
-                        st.write(teams_calculation_odds_list)
-                    
+                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
                 ###################################################################################################### 
@@ -2110,7 +2117,7 @@ elif option == 'Players':
                         extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='selected_player', 
                                                                       replace_dict=player_names_replacement_dict)                        
-                        
+                            
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
