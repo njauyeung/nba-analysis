@@ -631,6 +631,7 @@ if option == 'Teams':
                         if start_index < 0:
                                 start_index = 0
 
+                        st.write(start_index)
                         st.write(end_index)
                         st.write(len(bookmaker_odds_list))
                             
@@ -1019,8 +1020,9 @@ if option == 'Teams':
                                 st.session_state.teams_page_number += 1
                                 st.write(f'Page {st.session_state.teams_page_number}')    
 
-                        if end_index == len(bookmaker_odds_list):
+                        if end_index >= len(bookmaker_odds_list):
                                 st.write(f'Final Page {st.session_state.teams_page_number}')
+                                page_col2.button('Next', disabled=True)
 
                         st.divider()                       
                         
