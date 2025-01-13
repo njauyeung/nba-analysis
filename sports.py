@@ -2051,8 +2051,10 @@ elif option == 'Players':
                         extracted_odds_df = extracted_odds['odds_df_updated']
                         extracted_odds_list = extracted_odds['odds_data_list']   
 
-                        st.dataframe(extracted_odds_df)
-                        
+                        #RENAME THE PLAYER NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA
+                        extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
+                                                                      selected_player_key='selected_player', 
+                                                                      replace_dict=player_names_replacement_dict)                        
                         
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
