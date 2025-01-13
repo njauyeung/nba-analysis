@@ -779,19 +779,26 @@ if option == 'Teams':
                         bookmaker = teams_dict['bookmaker']
 
                         #FAVORITE & UNDERDOG TEAM
-                        if teams_dict['home_spread'] < 0:
+                        if teams_dict['home_spread'] is not None and teams_dict['home_spread'] < 0:
                                 fav_team = teams_dict['home_team']
                                 fav_cover_spread_decimal_odds = teams_dict['home_spread_price']
                                 
                                 ud_team = teams_dict['away_team']
                                 ud_cover_spread_decimal_odds = teams_dict['away_spread_price']  
                                 
-                        else:
+                        elif teams_dict['away_spread'] is not None and teams_dict['away_spread'] < 0:
                                 fav_team = teams_dict['away_team']
                                 fav_cover_spread_decimal_odds = teams_dict['away_spread_price']
                                 
                                 ud_team = teams_dict['home_team']
                                 ud_cover_spread_decimal_odds = teams_dict['home_spread_price'] 
+
+                        else:
+                                fav_team = None
+                                fav_cover_spread_decimal_odds = None
+
+                                ud_team = None
+                                ud_cover_spread_decimal_odds = None
                         
                         #SPREAD SELECTION
                         spread_selection = abs(teams_dict['home_spread'])
@@ -883,43 +890,50 @@ if option == 'Teams':
                 ######################################################################################################  
                 
                 #EXPECTED VALUE OF BETS - CONVERTING ODDS
-                
-                #TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
+                #MONEYLINES - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
                 try:
                         #EXPECTED VALUE MONEYLINE
                         home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
                         away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
-        
+
+                        #KELLY CRITERION
+                        home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
+                        away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
+
+                        #OPTIMAL BETTING SIZES
+                        optimal_home_kelly = 0.05 * home_team_kelly * bankroll
+                        optimal_away_kelly = 0.05 * away_team_kelly * bankroll
+
+                except TypeError:
+                        home_expected_value = None
+                        away_expected_value = None
+                        home_team_kelly = None
+                        away_team_kelly = None
+                        optimal_home_kelly = None
+                        optimal_away_kelly = None
+
+                #SPREADS - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED                
+                try:
                         #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
                         fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
                         ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
         
                         #KELLY CRITERION
-                        home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
-                        away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
                         fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds * fav_cover_spread_per - ud_cover_spread_per) / fav_cover_spread_decimal_odds)
                         ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds * ud_cover_spread_per - fav_cover_spread_per) / ud_cover_spread_decimal_odds)
-        
+
                         #OPTIMAL BETTING SIZES
-                        optimal_home_kelly = 0.05 * home_team_kelly * bankroll
-                        optimal_away_kelly = 0.05 * away_team_kelly * bankroll
                         optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
                         optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
 
                 except TypeError:
-                        home_expected_value = None
-                        away_expected_value = None
                         fav_cover_spread_expected_value = None
-                        ud_cover_spread_expected_value = None
-                        home_team_kelly = None
-                        away_team_kelly = None
+                        ud_cover_spread_expected_value = None                        
                         fav_cover_spread_kelly = None
                         ud_cover_spread_kelly = None
-                        optimal_home_kelly = None
-                        optimal_away_kelly = None
                         optimal_fav_cov_kelly = None
                         optimal_ud_cov_kelly = None
-
+                
                 ######################################################################################################
                 #RESULTS DICTIONARY - CONSOLIDATION
                 ###################################################################################################### 
@@ -1056,27 +1070,34 @@ if option == 'Teams':
                                         with calculated_data_col:
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
 
+                                                #MONEYLINES - TRY/EXCEPT MARKDOWNS
                                                 try:
                                                         st.markdown(f'**{home_team} ML EV (Odds - {home_ml_decimal_odds}):** **<span style="color:{home_colour};">{round(home_expected_value, 4)}</span>**', 
                                                                                 unsafe_allow_html=True)
                                                         st.markdown(f'**{away_team} ML EV (Odds - {away_ml_decimal_odds}):** **<span style="color:{away_colour};">{round(away_expected_value, 4)}</span>**', 
-                                                                                unsafe_allow_html=True)
-                                                
-                                                        st.markdown(f'**{fav_team} Spread EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
-                                                                                unsafe_allow_html=True)              
-                                                        st.markdown(f'**{ud_team} Spread EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
-                                                                                unsafe_allow_html=True)      
+                                                                                unsafe_allow_html=True)   
 
                                                         st.markdown(f'**{home_team} ML Bet Size**: ${round(optimal_home_kelly, 2)}')
-                                                        st.markdown(f'**{away_team} ML Bet Size**: ${round(optimal_away_kelly, 2)}')
-                                                        st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
-                                                        st.markdown(f'**{ud_team} ML Bet Size**: ${round(optimal_ud_cov_kelly, 2)}')   
+                                                        st.markdown(f'**{away_team} ML Bet Size**: ${round(optimal_away_kelly, 2)}')  
                                                 
                                                 except TypeError:
                                                         st.markdown(f'**{home_team} ML EV:** {None}')     
                                                         st.markdown(f'**{away_team} ML EV:** {None}')
+   
+
+                                                #SPREADS - TRY/EXCEPT MARKDOWNS
+                                                try:
+                                                        st.markdown(f'**{fav_team} Spread EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)              
+                                                        st.markdown(f'**{ud_team} Spread EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)   
+
+                                                        st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
+                                                        st.markdown(f'**{ud_team} ML Bet Size**: ${round(optimal_ud_cov_kelly, 2)}') 
+                                                
+                                                except TypeError:
                                                         st.markdown(f'**{fav_team} Spread EV:** {None}')
-                                                        st.markdown(f'**{ud_team} Spread EV:** {None}')    
+                                                        st.markdown(f'**{ud_team} Spread EV:** {None}')                                                         
                                         
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
