@@ -583,6 +583,10 @@ def scores_simulation(#UPLOAD FILES
 
         #OBTAIN MEDIAN STATS FOR HOME & AWAY DEF & OFF
         avg_off_home_stats = obtain_team_stats(df=offensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=home_team)
+
+        st.write(offensive_efficiency)
+        st.write(obtain_team_stats_list)
+        st.write(home_team)
         avg_def_home_stats = obtain_team_stats(df=defensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=home_team)
         avg_off_away_stats = obtain_team_stats(df=offensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=away_team)
         avg_def_away_stats = obtain_team_stats(df=defensive_efficiency, obtain_team_stats_list=obtain_team_stats_list, team_name_column='Team_Name', team_name=away_team)
