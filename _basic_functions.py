@@ -273,8 +273,14 @@ def get_events_odds_api(sport_key: str,
                 return events_df
                 
         else:
-                st.warning(f'Error Pull Events: {response.status_code}, {response.text}')
-                return []
+                #401 - RESPONSE FOR UNAUTHORIZED ACCESS (INVALID API KEY)
+                #403 - RESPONSE FOR FORBIDDEN (RATE LIMIT EXCEEDED OR PERMISSION ISSUE)
+                #429 - RESPONSE FOR TOO MANY REQUESTS (RATE LIMIT EXCEEDED)
+                #500 - INTERNAL SERVER ERROR
+                #503 - SERVICES UNAVAILABLE
+                #400 - BAD REQUEST
+                #404 - NOT FOUND
+                return response.status_code
                                             
 ######################################################################################################
 # DATABASE FUNCTIONS
