@@ -779,7 +779,7 @@ if option == 'Teams':
                         bookmaker = teams_dict['bookmaker']
 
                         #FAVORITE & UNDERDOG TEAM
-                        if teams_dict['home_spread'] is not None and < 0:
+                        if teams_dict['home_spread'] < 0:
                                 fav_team = teams_dict['home_team']
                                 fav_cover_spread_decimal_odds = teams_dict['home_spread_price']
                                 
