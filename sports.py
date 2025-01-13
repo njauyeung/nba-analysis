@@ -2050,6 +2050,9 @@ elif option == 'Players':
                         #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES
                         extracted_odds_df = extracted_odds['odds_df_updated']
                         extracted_odds_list = extracted_odds['odds_data_list']   
+
+                        st.dataframe(extracted_odds_df)
+                        
                         
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
