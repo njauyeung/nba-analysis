@@ -539,8 +539,7 @@ if option == 'Teams':
                 #BUTTON #3 - SESSION STATE
                 ######################################################################################################
 
-                if (st.session_state.update_api_db_bets_button_count > 0 and 
-                    box_scores is not None):
+                if (st.session_state.update_api_db_bets_button_count > 0 and box_scores is not None):
                                 
                         update_bets_results(team_api_df=box_scores, engine=engine)
                         
@@ -999,8 +998,8 @@ if option == 'Teams':
                                         average_away_pts = teams_data['average_away_pts']                                       
                                         
                                         #KELLY CRITERION RESULTS
-                                        optimal_home_kelly = teams_data['optimal_over_kelly']
-                                        optimal_home_kelly = teams_data['optimal_under_kelly']
+                                        optimal_home_kelly = teams_data['optimal_home_kelly']
+                                        optimal_away_kelly = teams_data['optimal_away_kelly']
                                         optimal_fav_cov_kelly = teams_data['optimal_fav_cov_kelly']
                                         optimal_ud_cov_kelly = teams_data['optimal_ud_cov_kelly']
 
