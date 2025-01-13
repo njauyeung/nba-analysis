@@ -157,7 +157,7 @@ def get_odds(sport_key: str,
                                                                   'away_spread_price': away_spread_price
                                                                  })
 
-                elif response.status_code in (401, 403, 429, 500, 503, 400, 404):
+                else:
                         #401 - RESPONSE FOR UNAUTHORIZED ACCESS (INVALID API KEY)
                         #403 - RESPONSE FOR FORBIDDEN (RATE LIMIT EXCEEDED OR PERMISSION ISSUE)
                         #429 - RESPONSE FOR TOO MANY REQUESTS (RATE LIMIT EXCEEDED)
@@ -165,10 +165,7 @@ def get_odds(sport_key: str,
                         #503 - SERVICES UNAVAILABLE
                         #400 - BAD REQUEST
                         #404 - NOT FOUND
-                        return response.status_code
-                
-                else:
-                        st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')        
+                        return response.status_code     
                   
         ######################################################################################################                                                        
                      
@@ -230,7 +227,7 @@ def get_odds(sport_key: str,
                                                                 #APPEND THE DATA TO THE LIST
                                                                 odds_results_list.append(player_prop)
 
-                        elif response.status_code in (401, 403, 429, 500, 503, 400, 404):
+                        else:
                                 #401 - RESPONSE FOR UNAUTHORIZED ACCESS (INVALID API KEY)
                                 #403 - RESPONSE FOR FORBIDDEN (RATE LIMIT EXCEEDED OR PERMISSION ISSUE)
                                 #429 - RESPONSE FOR TOO MANY REQUESTS (RATE LIMIT EXCEEDED)
@@ -239,9 +236,6 @@ def get_odds(sport_key: str,
                                 #400 - BAD REQUEST
                                 #404 - NOT FOUND
                                 return response.status_code
-
-                        else:
-                                st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')  
                
         #CONVERT TO DATAFRAME
         odds_df = pd.DataFrame(odds_results_list)
