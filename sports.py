@@ -2007,14 +2007,20 @@ elif option == 'Players':
                         df_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
                         df_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
                         df_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
-        
-                        #ACCESS SESSION STATE - PLAYERS DATA
-                        players_stats = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
-                        players_roster = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
-                        players_list = players_roster['Player'].tolist()
-                        
-                        #ACCESS SESSION STATE - INJURIES DATA
-                        injury_report = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+
+                        #HANDLE CASES WHERE DATABASE DATA WAS PULLED FOR TEAMS DATA BUT NOT FOR PLAYERS DATA YET
+                        try:
+                                #ACCESS SESSION STATE - PLAYERS DATA
+                                players_stats = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
+                                players_roster = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
+                                players_list = players_roster['Player'].tolist()
+                                
+                                #ACCESS SESSION STATE - INJURIES DATA
+                                injury_report = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                                
+                        except KeyError:
+                                st.warning('Pull Data')
+                                st.stop()
 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
