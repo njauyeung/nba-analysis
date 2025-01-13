@@ -600,6 +600,7 @@ if option == 'Teams':
 
                         #SELECTION OF ODDS
                         bookmaker_odds_df = teams_odds_df[teams_odds_df['bookmaker'] == selected_bookmaker]
+                        bookmaker_odds_list = [odds for odds in teams_odds_list if odds['bookmaker'] == selected_bookmaker]
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
@@ -613,10 +614,8 @@ if option == 'Teams':
                         end_index = start_index + rows_per_page
 
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
-                        odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
-                        teams_calculation_odds_list = teams_odds_list[start_index:end_index]
+                        teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
 
-                        st.dataframe(odds_df_updated)
                         st.write(teams_calculation_odds_list)
                     
                 ######################################################################################################
