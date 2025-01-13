@@ -1014,7 +1014,7 @@ if option == 'Teams':
                         ######################################################################################
 
                         #DEFINE COLUMNS
-                        page_col1, page_col2, _ = st.columns([1, 1, 3])
+                        page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
 
                         #PREVIOUS PAGE BUTTON
                         if st.session_state.teams_page_number > 1:
@@ -1032,16 +1032,20 @@ if option == 'Teams':
 
                         #DISPLAY CURRENT PAGE STATUS
                         if len(bookmaker_odds_list) <= rows_per_page:
-                                st.write(f'Page {st.session_state.teams_page_number}')                                    
+                                with page_col3:
+                                        st.write(f'Page {st.session_state.teams_page_number}')                                    
                         
                         elif start_index == 0:
-                                st.write('Page 1')
+                                with page_col3:
+                                        st.write('Page 1')
 
                         elif end_index >= len(bookmaker_odds_list):
-                                st.write(f'Page {st.session_state.teams_page_number}')  
+                                with page_col3:
+                                        st.write(f'Page {st.session_state.teams_page_number}')  
 
                         else:
-                                st.write(f'Page {st.session_state.teams_page_number}')                                  
+                                with page_col3:
+                                        st.write(f'Page {st.session_state.teams_page_number}')                                  
 
                         st.divider()                       
                         
@@ -1364,8 +1368,12 @@ if option == 'Teams':
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                                         st.session_state['teams_button_press_states'][button_key_ud] = False
-                                
-                                st.divider() 
+
+                                if idx == len(team_calculation_results) - 1:
+                                        pass
+
+                                else:
+                                        st.divider() 
         
         ######################################################################################################  
         #RESULTS - INDIVIDUAL TEAM MATCHUPS
@@ -2604,7 +2612,7 @@ elif option == 'Players':
                         ######################################################################################
 
                         #DEFINE COLUMNS
-                        page_col1, page_col2, _ = st.columns([1, 1, 3])
+                        page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
 
                         #PREVIOUS PAGE BUTTON
                         if st.session_state.teams_page_number > 1:
@@ -2622,16 +2630,20 @@ elif option == 'Players':
 
                         #DISPLAY CURRENT PAGE STATUS
                         if len(bookmaker_odds_list) <= rows_per_page:
-                                st.write(f'Page {st.session_state.teams_page_number}')                                    
+                                with page_col3:
+                                        st.write(f'Page {st.session_state.teams_page_number}')                                    
                         
                         elif start_index == 0:
-                                st.write('Page 1')
+                                with page_col3:
+                                        st.write('Page 1')
 
                         elif end_index >= len(bookmaker_odds_list):
-                                st.write(f'Page {st.session_state.teams_page_number}')  
+                                with page_col3:
+                                        st.write(f'Page {st.session_state.teams_page_number}')  
 
                         else:
-                                st.write(f'Page {st.session_state.teams_page_number}')
+                                with page_col3:
+                                        st.write(f'Page {st.session_state.teams_page_number}')
                         
                         st.divider()                       
                         
@@ -2806,8 +2818,12 @@ elif option == 'Players':
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                                                         st.session_state['players_button_press_states'][button_key_under] = False
 
-                                st.divider() 
-        
+                                if idx == len(player_prop_calculation_results) - 1:
+                                        pass
+
+                                else:
+                                        st.divider()    
+                                        
         ######################################################################################################  
         #RESULTS - INDIVIDUAL PLAYER
         ######################################################################################################  
