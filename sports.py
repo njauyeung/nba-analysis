@@ -2077,7 +2077,7 @@ elif option == 'Players':
                         
                         with col1:
                                 #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox('Player Prop:', options=props, index=0, key='player_prop')
+                                player_prop = st.selectbox('Player Prop:', options=props)
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
