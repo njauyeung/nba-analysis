@@ -1032,21 +1032,28 @@ if option == 'Teams':
                                         
                                         with calculated_data_col:
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
+
+                                                try:
+                                                        st.markdown(f'**{home_team} ML EV (Odds - {home_ml_decimal_odds}):** **<span style="color:{home_colour};">{round(home_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)
+                                                        st.markdown(f'**{away_team} ML EV (Odds - {away_ml_decimal_odds}):** **<span style="color:{away_colour};">{round(away_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)
                                                 
-                                                st.markdown(f'**{home_team} ML EV (Odds - {home_ml_decimal_odds}):** **<span style="color:{home_colour};">{round(home_expected_value, 4)}</span>**', 
-                                                                    unsafe_allow_html=True)
-                                                st.markdown(f'**{away_team} ML EV (Odds - {away_ml_decimal_odds}):** **<span style="color:{away_colour};">{round(away_expected_value, 4)}</span>**', 
-                                                                    unsafe_allow_html=True)
+                                                        st.markdown(f'**{fav_team} Spread EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)              
+                                                        st.markdown(f'**{ud_team} Spread EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)      
+
+                                                        st.markdown(f'**{home_team} ML Bet Size**: ${round(optimal_home_kelly, 2)}')
+                                                        st.markdown(f'**{away_team} ML Bet Size**: ${round(optimal_away_kelly, 2)}')
+                                                        st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
+                                                        st.markdown(f'**{ud_team} ML Bet Size**: ${round(optimal_ud_cov_kelly, 2)}')   
                                                 
-                                                st.markdown(f'**{fav_team} Spread EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
-                                                                    unsafe_allow_html=True)              
-                                                st.markdown(f'**{ud_team} Spread EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
-                                                                    unsafe_allow_html=True)      
-                                                
-                                                st.markdown(f'**{home_team} ML Bet Size**: {round(optimal_home_kelly, 2)}')
-                                                st.markdown(f'**{away_team} ML Bet Size**: {round(optimal_away_kelly, 2)}')
-                                                st.markdown(f'**{fav_team} Spread Bet Size**: {round(optimal_fav_cov_kelly, 2)}')
-                                                st.markdown(f'**{ud_team} ML Bet Size**: {round(optimal_ud_cov_kelly, 2)}')                                        
+                                                except TypeError:
+                                                        st.markdown(f'**{home_team} ML EV:** {None}')     
+                                                        st.markdown(f'**{away_team} ML EV:** {None}')
+                                                        st.markdown(f'**{fav_team} Spread EV:** {None}')
+                                                        st.markdown(f'**{ud_team} Spread EV:** {None}')    
                                         
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
@@ -2546,7 +2553,7 @@ elif option == 'Players':
                                                 st.markdown(f'**Under EV (Odds - {under_line}):** **<span style="color:{under_colour};">{round(under_expected_value, 4)}</span>**', 
                                                                     unsafe_allow_html=True)
                                                 
-                                                st.markdown(f'**Over Bet Size**: {round(optimal_over_kelly, 2)} | **Under Bet Size**: {round(optimal_under_kelly, 2)}')
+                                                st.markdown(f'**Over Bet Size**: ${round(optimal_over_kelly, 2)} | **Under Bet Size**: ${round(optimal_under_kelly, 2)}')
                                                 st.markdown(f'**{player_prop} Median**: {round(stat_median, 2)} | **Min Median**: {round(min_median, 2)}')
 
                                         ######################################################################
