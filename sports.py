@@ -756,28 +756,36 @@ if option == 'Teams':
         for teams_dict in teams_calculation_odds_list:
                 home_team = teams_dict['home_team']
                 away_team = teams_dict['away_team']
-                spread_selection = teams_dict['spread_selection']
-
-                    
-                fav_team = teams_dict['fav_team']
-                ud_team = teams_dict['ud_team']
                 home_ml_decimal_odds = teams_dict['home_ml_decimal_odds']
                 away_ml_decimal_odds = teams_dict['away_ml_decimal_odds']
                 fav_cover_spread_decimal_odds = teams_dict['fav_cover_spread_decimal_odds']
                 ud_cover_spread_decimal_odds = teams_dict['ud_cover_spread_decimal_odds']
-
+                
                 if auto_odds:
                         odds = 'Decimal'    
                         game_date = teams_dict['game_date']
                         bookmaker = teams_dict['bookmaker']
+
+                        #FAVORITE & UNDERDOG TEAM
+                        if teams_dict['home_spread'] < 0:
+                                fav_team = teams_dict['home_team']
+                                ud_team = teams_dict['away_team']
+                                
+                        else:
+                                fav_team = teams_dict['away_team']
+                                ud_team = teams_dict['home_team']
+
+                        #SPREAD SELECTION
+                        spread_selection = abs(teams_dict['home_spread'])
                     
                 else:                      
                         odds = teams_dict['odds_selection']
                         game_date = today 
                         num_simulations = teams_dict['num_simulations']
                         bankroll = teams_dict['bankroll']
-
-
+                        fav_team = teams_dict['fav_team']
+                        ud_team = teams_dict['ud_team']
+                        spread_selection = teams_dict['spread_selection']
     
                 ######################################################################################################
                 #BOX SCORES CALCULATION
