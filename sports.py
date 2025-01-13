@@ -2573,8 +2573,6 @@ elif option == 'Players':
                                         under_expected_value = player_data['under_expected_value']
 
                                         #KELLY CRITERION RESULTS
-                                        kelly_criterion_over = player_data['kelly_criterion_over']
-                                        kelly_criterion_under = player_data['kelly_criterion_under']
                                         optimal_over_kelly = player_data['optimal_over_kelly']
                                         optimal_under_kelly = player_data['optimal_under_kelly']
                                         
