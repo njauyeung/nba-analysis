@@ -156,9 +156,6 @@ def get_odds(sport_key: str,
                                                                   'home_spread_price': home_spread_price,
                                                                   'away_spread_price': away_spread_price
                                                                  })
-          
-                else:
-                        st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
                
         ######################################################################################################                                                        
                      
@@ -219,9 +216,6 @@ def get_odds(sport_key: str,
         
                                                                 #APPEND THE DATA TO THE LIST
                                                                 odds_results_list.append(player_prop)
-                        
-                        else:
-                                st.warning(f'Error Pulling Odds: {response.status_code}, {response.text}')
 
         #CONVERT TO DATAFRAME
         odds_df = pd.DataFrame(odds_results_list)
