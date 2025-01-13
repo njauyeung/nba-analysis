@@ -1775,6 +1775,10 @@ elif option == 'Players':
         #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
         if 'players_button_press_states' not in st.session_state:
                 st.session_state['players_button_press_states'] = {}
+
+        #INITIALIZE PLAYER PROP IN SESSION STATE
+        if 'player_propo' not in st.session_state:
+                st.session_state.player_prop = None
         
         ##############################################################################################################
         #INPUTS
@@ -2073,7 +2077,7 @@ elif option == 'Players':
                         
                         with col1:
                                 #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox("Player Prop:", props)
+                                player_prop = st.selectbox("Player Prop:", props, key='player_prop')
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
@@ -2083,7 +2087,7 @@ elif option == 'Players':
                         #PULLING ODDS IN SESSION STATE
                         ##############################################################################################
                         
-                        if st.session_state.players_odds_results is None:  
+                        if st.session_state.player_prop != player_prop or st.session_state.players_odds_results is None:  
                                 
                                 try:
                                         for key, api_key in odds_api_key_dict.items():
@@ -2103,11 +2107,11 @@ elif option == 'Players':
 
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
                                 st.session_state.players_odds_results = players_odds_results
+                                st.session_state.player_prop = player_prop
                 
                         #PULLING THE DATA IN CACHE
                         players_odds_df = st.session_state.players_odds_results['odds_df']
 
-                        st.dataframe(players_odds_df)
                         #EXTRACT THE ODDS AND RETURN IN A LIST AND DATAFRAME
                         extracted_odds = extract_player_odds(odds_df=players_odds_df,
                                                              odds_dict=odds_dict,
@@ -2608,16 +2612,16 @@ elif option == 'Players':
                         page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
 
                         #PREVIOUS PAGE BUTTON
-                        if st.session_state.teams_page_number > 1:
+                        if st.session_state.players_page_number > 1:
                                 page_col1.button('Previous', key='previous_button', 
-                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number - 1}))
+                                                 on_click=lambda: st.session_state.update({'players_page_number': st.session_state.players_page_number - 1}))
                         else:
                                 page_col1.button('Previous', disabled=True, key='previous_button_disabled')
 
                         #NEXT PAGE BUTTON
                         if end_index < len(bookmaker_odds_list):
                                 page_col2.button('Next', key='next_button',
-                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
+                                                 on_click=lambda: st.session_state.update({'players_page_number': st.session_state.players_page_number + 1}))
                         else:
                                 page_col2.button('Next', disabled=True, key='next_button_disabled')
                         
@@ -2798,16 +2802,16 @@ elif option == 'Players':
 
                         #DISPLAY CURRENT PAGE STATUS
                         if len(bookmaker_odds_list) <= rows_per_page:
-                                st.write(f'**Page {st.session_state.teams_page_number}**')                                    
+                                st.write(f'**Page {st.session_state.players_page_number}**')                                    
                     
                         elif start_index == 0:
                                 st.write('**Page 1**')
                                 
                         elif end_index >= len(bookmaker_odds_list):
-                                st.write(f'**Page {st.session_state.teams_page_number}**')  
+                                st.write(f'**Page {st.session_state.players_page_number}**')  
 
                         else:
-                                st.write(f'**Page {st.session_state.teams_page_number}**')
+                                st.write(f'**Page {st.session_state.players_page_number}**')
         
         ######################################################################################################  
         #RESULTS - INDIVIDUAL PLAYER
