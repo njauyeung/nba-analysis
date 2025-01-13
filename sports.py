@@ -973,6 +973,7 @@ if option == 'Teams':
                                         away_team = teams_data['away_team']
                                         fav_team = teams_data['fav_team']
                                         ud_team = teams_data['ud_team']
+                                        game_date_unadj = teams_data['game_date']
 
                                         #GENERATING A UNIQUE KEY FOR SESSION TEAMS
                                         button_key_home = f'home_button_{home_team}_{idx}'
