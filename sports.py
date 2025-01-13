@@ -1032,8 +1032,8 @@ if option == 'Teams':
                                                 
                                                 st.markdown(f'**{home_team} ML Bet Size**: {round(optimal_home_kelly, 2)}')
                                                 st.markdown(f'**{away_team} ML Bet Size**: {round(optimal_away_kelly, 2)}')
-                                                st.markdown(f'**{fav_team} Spread Bet Size**: {round(optimal_fav_cover_spread_kelly, 2)}')
-                                                st.markdown(f'**{ud_team} ML Bet Size**: {round(optimal_ud_cover_spread_kelly, 2)}')                                        
+                                                st.markdown(f'**{fav_team} Spread Bet Size**: {round(optimal_fav_cov_kelly, 2)}')
+                                                st.markdown(f'**{ud_team} ML Bet Size**: {round(optimal_ud_cov_kelly, 2)}')                                        
                                         
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
