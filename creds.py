@@ -17,6 +17,7 @@ db_url = f'postgresql+psycopg2://{db_username}:{db_password}@{db_host}:{db_port}
 ######################################################################################################
 
 #API KEY
-odds_api_key_dict = {'odds_api_key': '10d026e635a21a5f1637f7d18f738496',
-                     'odds_api_key': 'd3e14e6a048c551fd7f42defbe227bb7'
+odds_api_key_dict = {'odds_api_key_0': '1',
+                     'odds_api_key_1': '10d026e635a21a5f1637f7d18f738496',
+                     'odds_api_key_2': 'd3e14e6a048c551fd7f42defbe227bb7'
                      }
