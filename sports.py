@@ -615,8 +615,6 @@ if option == 'Teams':
 
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
-
-                        st.write(teams_calculation_odds_list)
                     
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -945,8 +943,6 @@ if option == 'Teams':
                         #APPEND THE DICTIONARY TO THE LIST            
                         teams_calculation_results.append(teams_results_dict)     
 
-        st.write(teams_calculation_results)
-
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
@@ -1025,10 +1021,10 @@ if option == 'Teams':
                                         game_date = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%d')
                                         
                                         #EXPECTED VALUE CALCULATION
-                                        home_colour = "green" if home_expected_value >= 0 else "red"
-                                        away_colour = "green" if away_expected_value >= 0 else "red"
-                                        fav_cover_spread_colour = "green" if fav_cover_spread_expected_value >= 0 else "red"
-                                        ud_cover_spread_colour = "green" if ud_cover_spread_expected_value >= 0 else "red"   
+                                        home_colour = "green" if home_expected_value is not None and home_expected_value >= 0 else "red"
+                                        away_colour = "green" if away_expected_value is not None and away_expected_value >= 0 else "red"
+                                        fav_cover_spread_colour = "green" if fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value >= 0 else "red"
+                                        ud_cover_spread_colour = "green" if ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value >= 0 else "red"   
 
                                         ######################################################################
                                         #DATA COLUMN - DISPLAY PLAYER DATA
