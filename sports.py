@@ -767,7 +767,7 @@ if option == 'Teams':
 
         #ITERATE OVER THE TEAMS_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
         for teams_dict in teams_calculation_odds_list:
-                st.write(teams_dict)
+
                 home_team = teams_dict['home_team']
                 away_team = teams_dict['away_team']
                 home_ml_decimal_odds = teams_dict['home_ml_decimal_odds']
@@ -880,14 +880,23 @@ if option == 'Teams':
                 #MONEYLINE WIN PERCENTAGE
                 home_win_per = home_wins_count / num_simulations
                 away_win_per = away_wins_count / num_simulations
-        
-                #SPREAD COVERAGE COUNT
-                fav_cover_spread_count = np.sum(spread > spread_selection)
-                ud_cover_spread_count = np.sum(spread < spread_selection)
-        
-                #SPREAD COVERAGE PERCENTAGE                
-                fav_cover_spread_per = fav_cover_spread_count / num_simulations
-                ud_cover_spread_per = ud_cover_spread_count / num_simulations
+
+                #SPREADS - TRY/EXCEPT STATEMENT
+                try:
+                        #SPREAD COVERAGE COUNT
+                        fav_cover_spread_count = np.sum(spread > spread_selection)
+                        ud_cover_spread_count = np.sum(spread < spread_selection)
+                
+                        #SPREAD COVERAGE PERCENTAGE                
+                        fav_cover_spread_per = fav_cover_spread_count / num_simulations
+                        ud_cover_spread_per = ud_cover_spread_count / num_simulations
+
+                except TypeError:
+                        fav_cover_spread_count = None
+                        ud_cover_spread_count = None
+
+                        fav_cover_spread_per = None
+                        ud_cover_spread_per = None
                 
                 ######################################################################################################
                 #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATION
