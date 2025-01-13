@@ -86,7 +86,9 @@ player_names_replacement_dict = {
                                   'Craig Porter': 'Craig Porter Jr.',
                                   'David Duke': 'David Duke Jr.',
                                   'Derrick Jones': 'Derrick Jones Jr.',
-                                  'Gary Trent': 'Gary Trent Jr.',  
+                                  'Gary Trent': 'Gary Trent Jr.',
+                                  'Gary Trent Jr': 'Gary Trent Jr.', 
+  
                                   'Jabari Smith': 'Jabari Smith Jr.',
                                   'Jaime Jaquez': 'Jaime Jaquez Jr.',
                                   'Jaren Jackson': 'Jaren Jackson Jr.',
