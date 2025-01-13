@@ -353,9 +353,6 @@ if option == 'Teams':
         ##############################################################################################################
 
         with st.expander('Inputs'):
-                #SELECTOR FOR AUTOMATED ODDS OR MANUAL INPUT OF ODDS
-                auto_odds = st.toggle('Activate Automated Odds')
-                
                 #COLUMNS AND BUTTONS
                 button_col1, button_col2, button_col3 = st.columns(3)
         
@@ -547,6 +544,14 @@ if option == 'Teams':
                         st.session_state.update_api_db_bets_button_count = 0
 
                 ######################################################################################################
+                #INITIATE AUTOMATED ODDS AFTER THE DB OR API DATA IS PULLED
+                ###################################################################################################### 
+
+                if ('teams_data' in st.session_state and st.session_state.teams_data is not None) or \
+                   ('database_data' in st.session_state and st.session_state.database_data is not None) :
+                        auto_odds = st.toggle('Activate Automated Odds')
+                    
+                ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
                 ###################################################################################################### 
 
@@ -571,13 +576,19 @@ if option == 'Teams':
                         #PULLING ODDS IN SESSION STATE
                         ##############################################################################################
                         
-                        if st.session_state.teams_odds_results is None:  
+                        if st.session_state.teams_odds_results is None:
+                                
                                 try:
-                                        #PULL TEAMS ODDS DATA
-                                        teams_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
-                                                                          regions='us',
-                                                                          odds_api_key=odds_api_key,
-                                                                          odds_type=odds_dict['Teams'])
+                                        for key, api_key in odds_api_key_dict.items():
+                                                
+                                                #PULL TEAMS ODDS DATA
+                                                teams_odds_results = get_odds(sport_key=odds_league_selection_dict[nba_ncaab],
+                                                                                  regions='us',
+                                                                                  odds_api_key=api_key,
+                                                                                  odds_type=odds_dict['Teams'])
+
+                                                if teams_odds_results:
+                                                        break
                                 
                                 except Exception as e:
                                         st.error(f'Error Pulling Odds')
@@ -895,6 +906,7 @@ if option == 'Teams':
 
                 except TypeError:
                         home_expected_value = None
+                        away_expected_value = None
                         fav_cover_spread_expected_value = None
                         ud_cover_spread_expected_value = None
                         home_team_kelly = None
@@ -1709,8 +1721,6 @@ elif option == 'Players':
         ##############################################################################################################
 
         with st.expander('Inputs'):
-                #SELECTOR FOR AUTOMATED ODDS OR MANUAL INPUT OF ODDS
-                auto_odds = st.toggle('Automated Odds')
                 
                 #COLUMNS AND BUTTONS
                 button_col1, button_col2, button_col3 = st.columns(3)
@@ -1898,12 +1908,9 @@ elif option == 'Players':
                 ######################################################################################################
 
                 #API PULL - TEAMS & PLAYERS DATA
-                if ('teams_data' in st.session_state and
-                    'players_data' in st.session_state and
-                    'injury_data' in st.session_state and
-                     st.session_state.teams_data is not None and
-                     st.session_state.players_data is not None and
-                     st.session_state.injury_data is not None):
+                if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
+                   ('players_data' in st.session_state and st.session_state.players_data is not None) and
+                   ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
                         
                         #ACCESS SESSION STATE - TEAMS DATA
                         teams_list = st.session_state.teams_data['teams_list']
@@ -1971,6 +1978,16 @@ elif option == 'Players':
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                         st.session_state.update_api_db_bets_button_count = 0
+
+                ######################################################################################################
+                #INITIATE AUTOMATED ODDS AFTER THE DB OR API DATA IS PULLED
+                ###################################################################################################### 
+
+                if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
+                   ('players_data' in st.session_state and st.session_state.players_data is not None) and
+                   ('injury_data' in st.session_state and st.session_state.injury_data is not None)) or \
+                   ('database_data' in st.session_state and st.session_state.database_data is not None):
+                        auto_odds = st.toggle('Activate Automated Odds')
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
