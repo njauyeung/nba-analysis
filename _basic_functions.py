@@ -1433,13 +1433,29 @@ def replace_names(df: pd.DataFrame,
 
 ######################################################################################################
 
+#REMOVE ACCENTS FROM STRINGS
+@st.cache_data
+def replace_list_dict_names(data_list: list, 
+                            selected_player_key: str, 
+                            replace_dict: dict):
+                              
+        for item in data_list:
+                if selected_player_key in item:
+                        player_name = item[selected_player_key]
+                        if player_name in replace_dict:
+                                item[selected_player_key] = replace_dict[player_name]
+
+        return data_list
+
+######################################################################################################
+
 #REPLACE COLUMN NAMES
 @st.cache_data
 def replace_col_names(df: pd.DataFrame, 
                       replace_dict: dict):
         df.rename(columns=replace_dict, inplace=True)
         return df
-          
+
 ######################################################################################################
 
 #SEARCH WORD IN DATAFRAME
