@@ -1086,7 +1086,7 @@ if option == 'Teams':
                 
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Moneyline'
                                                                 player_team = home_team
                                                                 prop_type = 'Moneyline'
@@ -1141,7 +1141,7 @@ if option == 'Teams':
                                                                 st.warning(f'{away_team} ML Unavailable - Bet Not Added')                
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Moneyline'
                                                                 player_team = away_team
                                                                 prop_type = 'Moneyline'
@@ -1197,7 +1197,7 @@ if option == 'Teams':
             
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Spread'
                                                                 player_team = fav_team
                                                                 prop_type = 'Spread'
@@ -1253,7 +1253,7 @@ if option == 'Teams':
                                                                 
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Spread'
                                                                 player_team = ud_team
                                                                 prop_type = 'Spread'
@@ -2510,7 +2510,7 @@ elif option == 'Players':
                                 st.session_state.players_page_number += 1
                                 st.write(f'Page {st.session_state.players_page_number}')    
 
-                        if end_index = len(bookmaker_odds_list):
+                        if end_index == len(bookmaker_odds_list):
                                 st.write(f'Final Page {st.session_state.players_page_number}')
                         
                         st.divider()                       
