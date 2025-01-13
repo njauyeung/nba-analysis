@@ -599,7 +599,6 @@ if option == 'Teams':
                         selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
 
                         #SELECTION OF ODDS
-                        bookmaker_odds_df = teams_odds_df[teams_odds_df['bookmaker'] == selected_bookmaker]
                         bookmaker_odds_list = [odds for odds in teams_odds_list if odds['bookmaker'] == selected_bookmaker]
 
                         ##############################################################################################
@@ -613,6 +612,13 @@ if option == 'Teams':
                         start_index = (st.session_state.teams_page_number - 1) * rows_per_page
                         end_index = start_index + rows_per_page
 
+                        #CHECK FOR END_INDEX AND START_INDEX AND BOOKMAKER_ODDS_LIST
+                        if end_index > len(bookmaker_odds_list):
+                                end_index = len(bookmaker_odds_list)
+
+                        if start_index < 0:
+                                start_index = 0
+                        
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
                     
@@ -968,6 +974,9 @@ if option == 'Teams':
                         if page_col2.button('Next') and end_index < len(bookmaker_odds_list):
                                 st.session_state.teams_page_number += 1
                                 st.write(f'Page {st.session_state.teams_page_number}')    
+
+                        if end_index == len(bookmaker_odds_list):
+                                st.write(f'Final Page {st.session_state.teams_page_number}')
 
                         st.divider()                       
                         
@@ -2027,6 +2036,7 @@ elif option == 'Players':
 
                                 #SELECTION OF ODDS
                                 bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
+                                bookmaker_odds_list = [odds for odds in extracted_odds_list if odds['bookmaker'] == selected_bookmaker]                                
                         
                         with col2:                                   
                                 #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
@@ -2043,9 +2053,16 @@ elif option == 'Players':
                         start_index = (st.session_state.players_page_number - 1) * rows_per_page
                         end_index = start_index + rows_per_page
 
+                        #CHECK FOR END_INDEX AND START_INDEX AND BOOKMAKER_ODDS_LIST
+                        if end_index > len(bookmaker_odds_list):
+                                end_index = len(bookmaker_odds_list)
+
+                        if start_index < 0:
+                                start_index = 0
+                        
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
-                        player_prop_calculation_odds_list = extracted_odds_list[start_index:end_index]
+                        player_prop_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -2489,10 +2506,13 @@ elif option == 'Players':
                                 st.write(f'Page {st.session_state.players_page_number}')
 
                         #NEXT PAGE
-                        if page_col2.button('Next') and end_index < len(bookmaker_odds_df):
+                        if page_col2.button('Next') and end_index < len(bookmaker_odds_list):
                                 st.session_state.players_page_number += 1
                                 st.write(f'Page {st.session_state.players_page_number}')    
 
+                        if end_index = len(bookmaker_odds_list):
+                                st.write(f'Final Page {st.session_state.players_page_number}')
+                        
                         st.divider()                       
                         
                         for idx, player_data in enumerate(player_prop_calculation_results):
