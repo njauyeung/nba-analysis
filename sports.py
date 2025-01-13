@@ -799,9 +799,13 @@ if option == 'Teams':
 
                                 ud_team = None
                                 ud_cover_spread_decimal_odds = None
-                        
-                        #SPREAD SELECTION
-                        spread_selection = abs(teams_dict['home_spread'])
+
+                        try:
+                                #SPREAD SELECTION
+                                spread_selection = abs(teams_dict['home_spread'])
+                                
+                        except TypeError:
+                                spread_selection = None
                     
                 else:                      
                         odds = teams_dict['odds_selection']
