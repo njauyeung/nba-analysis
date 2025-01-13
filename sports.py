@@ -1020,7 +1020,18 @@ if option == 'Teams':
                                 st.session_state.teams_page_number += 1
                                 st.write(f'Page {st.session_state.teams_page_number}')    
 
-                        if end_index >= len(bookmaker_odds_list):
+                        #EDGE CASE - DISABLE BOTH BUTTONS IF THE LIST FITS ON ONE PAGE
+                        if len(bookmaker_odds_list) <= rows_per_page:
+                                page_col1.button('Previous', disabled=True)
+                                page_col2.button('Next', disabled=True)
+                        
+                        #EDGE CASE - DISABLE BUTTON ON FIRST PAGE
+                        elif start_index == 0:
+                                st.write(f'Page 1')
+                                page_col1.button('Previous', disabled=True)
+
+                        #EDGE CASE - DISABLE BUTTON ON LAST PAGE
+                        elif end_index >= len(bookmaker_odds_list):
                                 st.write(f'Final Page {st.session_state.teams_page_number}')
                                 page_col2.button('Next', disabled=True)
 
