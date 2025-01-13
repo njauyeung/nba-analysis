@@ -1777,7 +1777,7 @@ elif option == 'Players':
                 st.session_state['players_button_press_states'] = {}
 
         #INITIALIZE PLAYER PROP IN SESSION STATE
-        if 'player_propo' not in st.session_state:
+        if 'player_prop' not in st.session_state:
                 st.session_state.player_prop = None
         
         ##############################################################################################################
