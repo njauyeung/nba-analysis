@@ -28,6 +28,11 @@ odds_api_key_7 = st.secrets['odds_api']['odds_api_key_7']
 odds_api_key_8 = st.secrets['odds_api']['odds_api_key_8']
 odds_api_key_9 = st.secrets['odds_api']['odds_api_key_9']
 odds_api_key_10 = st.secrets['odds_api']['odds_api_key_10']
+odds_api_key_11 = st.secrets['odds_api']['odds_api_key_11']
+odds_api_key_12 = st.secrets['odds_api']['odds_api_key_12']
+odds_api_key_13 = st.secrets['odds_api']['odds_api_key_13']
+odds_api_key_14 = st.secrets['odds_api']['odds_api_key_14']
+odds_api_key_15 = st.secrets['odds_api']['odds_api_key_15']
 
 #API KEY
 odds_api_key_dict = {
@@ -41,4 +46,9 @@ odds_api_key_dict = {
                      'odds_api_key_8': odds_api_key_8,
                      'odds_api_key_9': odds_api_key_9,
                      'odds_api_key_10': odds_api_key_10,
+                     'odds_api_key_11': odds_api_key_11,
+                     'odds_api_key_12': odds_api_key_12,
+                     'odds_api_key_13': odds_api_key_13,
+                     'odds_api_key_14': odds_api_key_14,
+                     'odds_api_key_15': odds_api_key_15,
                      }
