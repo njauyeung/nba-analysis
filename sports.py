@@ -33,7 +33,7 @@ from names_props_list import *
 ######################################################################################################################
 ######################################################################################################################
 
-#DATE
+#DATE & SET TIMEZONE
 est = pytz.timezone('US/Eastern')
 utc_now = datetime.now(dt.timezone.utc)
 est_now = utc_now.astimezone(est)
@@ -1078,8 +1078,11 @@ if option == 'Teams':
                                         optimal_fav_cov_kelly = teams_data['optimal_fav_cov_kelly']
                                         optimal_ud_cov_kelly = teams_data['optimal_ud_cov_kelly']
 
-                                        #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT
-                                        game_date = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%d')
+                                        #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
+                                        game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
+                                        game_date_utc_time = pytz.utc.localize(game_date_utc)
+                                        game_date_est = game_date_utc_time.astimezone(est)
+                                        game_date = game_date_est.strftime('%Y-%m-%d')
                                         
                                         #EXPECTED VALUE CALCULATION
                                         home_colour = "green" if home_expected_value is not None and home_expected_value >= 0 else "red"
@@ -2667,8 +2670,11 @@ elif option == 'Players':
                                         over_colour = "green" if over_expected_value >= 0 else "red"
                                         under_colour = "green" if under_expected_value >= 0 else "red"
 
-                                        #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT
-                                        game_date = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%d')
+                                        #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
+                                        game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
+                                        game_date_utc_time = pytz.utc.localize(game_date_utc)
+                                        game_date_est = game_date_utc_time.astimezone(est)
+                                        game_date = game_date_est.strftime('%Y-%m-%d')
 
                                         ######################################################################
                                         #DATA COLUMN - DISPLAY PLAYER DATA
