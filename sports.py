@@ -2683,7 +2683,7 @@ elif option == 'Players':
                                                 st.markdown(f'**Under EV (Odds - {under_line}):** **<span style="color:{under_colour};">{round(under_expected_value, 4)}</span>**', 
                                                                     unsafe_allow_html=True)
                                                 
-                                                st.markdown(f'**Over Bet Size: ${round(optimal_over_kelly, 2)} | Under Bet Size: ${round(optimal_under_kelly, 2)}**')
+                                                st.markdown(f'**Over Bet Size: ${round(optimal_over_kelly, 2)} / Under Bet Size: ${round(optimal_under_kelly, 2)}**')
                                                 st.markdown(f'**{player_prop} Median: {round(stat_median, 2)} | Min Median: {round(min_median, 2)}**')
 
                                         ######################################################################
