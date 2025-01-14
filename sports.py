@@ -2675,7 +2675,7 @@ elif option == 'Players':
                                         ######################################################################
                                         
                                         with calculated_data_col:
-                                                st.markdown(f'**<p style="font-size:16px;">{selected_player} | {selected_props} {player_prop}</p>**', unsafe_allow_html=True)
+                                                st.markdown(f'**<p style="font-size:20px;">{selected_player} | {selected_props} {player_prop}</p>**', unsafe_allow_html=True)
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
                                                 
                                                 st.markdown(f'**Over EV (Odds - {over_line}):** **<span style="color:{over_colour};">{round(over_expected_value, 4)}</span>**', 
