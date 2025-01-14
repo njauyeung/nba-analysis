@@ -47,6 +47,7 @@ disclaimer = '''
              **DISCLAIMER:**
              1. Only +ve & High EV Bets should be placed for Margin of Error
              2. Only Same-Day Bets should be placed
+             3. Wait for Code to Complete Running to Prevent Crashes
              '''
 
 #INITIATE ENGINE
