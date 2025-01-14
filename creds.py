@@ -1,13 +1,15 @@
+import streamlit as st
+
 ######################################################################################################
 # SUPABASE - SQL CONNECTION STRING
 ######################################################################################################
 
 #BUILDING DATABASE
-db_username = 'postgres.coysujcwzejrqhudorlo'
-db_password = 'aSPEIFRS1357!'
-db_host = 'aws-0-us-east-2.pooler.supabase.com'
-db_port = '5432'
-db_name = 'postgres'
+db_username = st.secrets['database']['db_username']
+db_password = st.secrets['database']['db_password']
+db_host = st.secrets['database']['db_host']
+db_port = st.secrets['database']['db_port']
+db_name = st.secrets['database']['db_name']
 
 #DATABASE STRING
 db_url = f'postgresql+psycopg2://{db_username}:{db_password}@{db_host}:{db_port}/{db_name}?sslmode=require'
@@ -16,9 +18,27 @@ db_url = f'postgresql+psycopg2://{db_username}:{db_password}@{db_host}:{db_port}
 # THE ODDS API - API KEY
 ######################################################################################################
 
+odds_api_key_1 = st.secrets['odds_api']['odds_api_key_1']
+odds_api_key_2 = st.secrets['odds_api']['odds_api_key_2']
+odds_api_key_3 = st.secrets['odds_api']['odds_api_key_3']
+odds_api_key_4 = st.secrets['odds_api']['odds_api_key_4']
+odds_api_key_5 = st.secrets['odds_api']['odds_api_key_5']
+odds_api_key_6 = st.secrets['odds_api']['odds_api_key_6']
+odds_api_key_7 = st.secrets['odds_api']['odds_api_key_7']
+odds_api_key_8 = st.secrets['odds_api']['odds_api_key_8']
+odds_api_key_9 = st.secrets['odds_api']['odds_api_key_9']
+odds_api_key_10 = st.secrets['odds_api']['odds_api_key_10']
+
 #API KEY
 odds_api_key_dict = {
-                     'odds_api_key_1': '10d026e635a21a5f1637f7d18f738496',
-                     'odds_api_key_2': 'd3e14e6a048c551fd7f42defbe227bb7',
-                     'odds_api_key_3': 'd24414ff51a2137e61e612af3b787f44',
+                     'odds_api_key_1': odds_api_key_1,
+                     'odds_api_key_2': odds_api_key_2,
+                     'odds_api_key_3': odds_api_key_3,
+                     'odds_api_key_4': odds_api_key_4,
+                     'odds_api_key_5': odds_api_key_5,
+                     'odds_api_key_6': odds_api_key_6,
+                     'odds_api_key_7': odds_api_key_7,
+                     'odds_api_key_8': odds_api_key_8,
+                     'odds_api_key_9': odds_api_key_9,
+                     'odds_api_key_10': odds_api_key_10,
                      }
