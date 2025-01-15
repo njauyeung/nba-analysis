@@ -9,12 +9,10 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import requests
-from scipy.stats import zscore
 import sportsdataverse as sdv
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Engine
 import streamlit as st
-import traceback
 import zipfile
 
 ######################################################################################################
@@ -926,19 +924,6 @@ def calculate_all_std_deviations(team_df: pd.DataFrame,
                         pass
         
         return std_devs
-
-######################################################################################################
-
-#CALCULATING Z-SCORES TO REMOVE OUTLIERS
-def calculate_zscores(df: pd.DataFrame, 
-                      columns: list):
-                        
-    #APPLY ZSCORES TO SPECIFIC COLUMNS
-    df[columns] = df[columns].apply(zscore)
-    
-    #FILTER OUT OUTLIERS
-    df = df[(df[columns].abs() < 3).all(axis=1)]
-    return df
 
 ######################################################################################################
 
