@@ -1049,7 +1049,7 @@ if option == 'Teams':
                                 #APPEND THE DICTIONARY TO THE LIST            
                                 teams_calculation_results.append(teams_results_dict)    
                         
-                except IndexError as e:
+                except IndexError:
                         st.warning(f'Team Name Error for {away_team} @ {home_team} - Check Naming Convention')
                         continue
                 
