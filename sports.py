@@ -1011,7 +1011,10 @@ if option == 'Teams':
                         
                 #SHOW PROGRESS COMPLETED
                 teams_progress_bar.progress((idx + 1) / len(teams_calculation_odds_list))  
-                
+
+        #RESET THE PROGRESS BAR WHEN COMPLETED
+        teams_progress_bar.empty()
+        
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
@@ -2608,7 +2611,10 @@ elif option == 'Players':
                         continue
 
                 #SHOW PROGRESS COMPLETED
-                player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))       
+                player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
+
+        #RESET THE PROGRESS BAR WHEN COMPLETED
+        player_prop_progress_bar.empty()
         
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
