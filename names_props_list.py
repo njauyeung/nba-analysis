@@ -1,64 +1,20 @@
 ######################################################################################################
-# LEAGUE SELECTION
+# NBA/NCAAB TEAMS - RENAME DICT
 ######################################################################################################
 
-league_selection_dict = {
-                        'NBA': 'nba',
-                        'NCAAB': 'mbb'
-                        }
-
-######################################################################################################
-# PROPS LIST
-######################################################################################################
-
-props = ['PTS',
-         'AST',
-         'TRB',
-         'STL',
-         'BLK',
-         '3PM',
-         'TOV',
-         'STL_BLK',
-         'PTS_AST_TRB',
-         'PTS_AST',
-         'AST_TRB',
-         'PTS_TRB'
-        ]
-
-######################################################################################################
-# ODDS DICTIONARY & LEAGUE SELECTION
-######################################################################################################
-
-odds_dict = {'PTS': 'player_points',
-             'AST': 'player_assists',
-             'TRB': 'player_rebounds',
-             'STL': 'player_steals',
-             'BLK': 'player_blocks',
-             '3PM': 'player_threes',
-             'TOV': 'player_turnovers',
-             'STL_BLK': 'player_blocks_steals',
-             'PTS_AST_TRB': 'player_points_rebounds_assists',
-             'PTS_AST': 'player_points_assists',
-             'AST_TRB': 'player_rebounds_assists',
-             'PTS_TRB': 'player_points_rebounds',
-             'Teams': 'h2h,spreads',
-            }
-
-odds_league_selection_dict = {
-                              'NBA': 'basketball_nba',
-                              'NCAAB': 'basketball_ncaab',
+teams_names_replacement_dict = {#################################################
+                                #NBA TEAMS
+                                #################################################
+                               'Los Angeles Clippers': 'LA Clippers',
+                               'Philidelphia Sixers': 'Philadelphia 76ers',
+        
+                                #################################################
+                                #NCAAB TEAMS
+                                #################################################
                               }
 
 ######################################################################################################
-# NBA TEAMS - RENAME DICT
-######################################################################################################
-
-teams_names_replacement_dict = {'Los Angeles Clippers': 'LA Clippers',
-                               'Philidelphia Sixers': 'Philadelphia 76ers'
-                              }
-
-######################################################################################################
-# NBA PLAYERS - REPLACEMENT DICT
+# NBA/NCAAB PLAYERS - REPLACEMENT DICT
 ######################################################################################################
 
 player_names_replacement_dict = { 
@@ -198,6 +154,57 @@ player_names_replacement_dict = {
                                   'Moe Wagner': 'Mortiz Wagner',
                                   'Nicolas Claxton': 'Nic Claxton',  
                                 }
+
+######################################################################################################
+# LEAGUE SELECTION
+######################################################################################################
+
+league_selection_dict = {
+                        'NBA': 'nba',
+                        'NCAAB': 'mbb'
+                        }
+
+######################################################################################################
+# PROPS LIST
+######################################################################################################
+
+props = ['PTS',
+         'AST',
+         'TRB',
+         'STL',
+         'BLK',
+         '3PM',
+         'TOV',
+         'STL_BLK',
+         'PTS_AST_TRB',
+         'PTS_AST',
+         'AST_TRB',
+         'PTS_TRB'
+        ]
+
+######################################################################################################
+# ODDS DICTIONARY & LEAGUE SELECTION
+######################################################################################################
+
+odds_dict = {'PTS': 'player_points',
+             'AST': 'player_assists',
+             'TRB': 'player_rebounds',
+             'STL': 'player_steals',
+             'BLK': 'player_blocks',
+             '3PM': 'player_threes',
+             'TOV': 'player_turnovers',
+             'STL_BLK': 'player_blocks_steals',
+             'PTS_AST_TRB': 'player_points_rebounds_assists',
+             'PTS_AST': 'player_points_assists',
+             'AST_TRB': 'player_rebounds_assists',
+             'PTS_TRB': 'player_points_rebounds',
+             'Teams': 'h2h,spreads',
+            }
+
+odds_league_selection_dict = {
+                              'NBA': 'basketball_nba',
+                              'NCAAB': 'basketball_ncaab',
+                              }
 
 ######################################################################################################
 # BB - TEAMS - COLUMN HEADERS (SPORTSDATAVERSE)
