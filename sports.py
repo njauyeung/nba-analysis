@@ -1818,12 +1818,6 @@ elif option == 'Players':
                 #PROGRESS COLUMNS
                 progress_col = st.columns(1)
                 
-                with progress_col[0]:
-                        player_prop_progress_bar = st.progress(0, 'Calculating EV')
-                        api_pull_progress_bar = st.progress(0, 'Pulling API Data')
-                        db_pull_progress_bar = st.progress(0, 'Pulling DB Data')
-                        update_bets_progress_bar = st.progress(0, 'Updating Bets')
-                
                 st.divider()
                 
                 #INPUT - COLUMNS
@@ -1849,7 +1843,10 @@ elif option == 'Players':
         
                 if st.session_state.players_api_pull_button_count > 0:  
                         st.session_state.players_db_pull_button_count = 0
-                                    
+
+                        with progress_col[0]:
+                                api_pull_progress_bar = st.progress(0, 'Pulling API Data')    
+                                
                         #API - TEAMS DATA PULL
                         bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
                                                     bb_teams_drop_cols=bb_teams_drop_cols,
@@ -1974,6 +1971,9 @@ elif option == 'Players':
                 if st.session_state.players_db_pull_button_count > 0:
                         st.session_state.players_api_pull_button_count = 0
 
+                        with progress_col[0]:
+                                db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
+                                
                         #TABLE PULL FUNCTION
                         table_names = [#TEAMS TABLE NAMES
                                        f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
@@ -2112,6 +2112,9 @@ elif option == 'Players':
                 
                 if (st.session_state.update_api_db_bets_button_count > 0 and 
                     box_scores is not None):
+                            
+                        with progress_col[0]:         
+                                update_bets_progress_bar = st.progress(0, 'Updating Bets')
                                 
                         update_bets_results(team_api_df=box_scores, 
                                             player_api_df=players_stats,
@@ -2345,6 +2348,9 @@ elif option == 'Players':
         #ITERATION OVER THE PLAYER_PROP_CALCULATION_ODDS_LIST TO EXTRACT ODDS & CALCULATE
         ###################################################################################################### 
 
+        with progress_col[0]:
+                player_prop_progress_bar = st.progress(0, 'Calculating EV')
+        
         #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
         player_prop_calculation_results = []
 
