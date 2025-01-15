@@ -353,7 +353,7 @@ if option == 'Teams':
         ##############################################################################################################
 
         with st.expander('Inputs'):
-                #COLUMNS AND BUTTONS
+                #BUTTON COLUMNS
                 button_col1, button_col2, button_col3, button_col4 = st.columns(4)
         
                 #BUTTON #1 - API - DATA PULL BUTTON
@@ -363,6 +363,14 @@ if option == 'Teams':
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
                         st.button('Pull DB', on_click=teams_db_pull_button)
+
+                #PROGRESS COLUMNS
+                progress_col = st.columns(1)
+                
+                with progress_col[0]:
+                        teams_progress_bar = st.progress(0)
+
+                st.divider()
                 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -777,7 +785,7 @@ if option == 'Teams':
         teams_calculation_results = []
 
         #ITERATE OVER THE TEAMS_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
-        for teams_dict in teams_calculation_odds_list:
+        for idx, teams_dict in enumerate(teams_calculation_odds_list):
 
                 home_team = teams_dict['home_team']
                 away_team = teams_dict['away_team']
@@ -1000,7 +1008,10 @@ if option == 'Teams':
                         
                         #APPEND THE DICTIONARY TO THE LIST            
                         teams_calculation_results.append(teams_results_dict)     
-
+                        
+                #SHOW PROGRESS COMPLETED
+                teams_progress_bar.progress((idx + 1) / len(teams_calculation_odds_list))  
+                
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
@@ -1790,7 +1801,7 @@ elif option == 'Players':
 
         with st.expander('Inputs'):
                 
-                #COLUMNS AND BUTTONS
+                #BUTTON COLUMNS
                 button_col1, button_col2, button_col3, button_col4 = st.columns(4)
         
                 #BUTTON #1 - API - DATA PULL BUTTON
@@ -1801,6 +1812,12 @@ elif option == 'Players':
                 with button_col2:
                         st.button('Pull DB', on_click=players_db_pull_button)
 
+                #PROGRESS COLUMNS
+                progress_col = st.columns(1)
+                
+                with progress_col[0]:
+                        player_prop_progress_bar = st.progress(0)
+                
                 st.divider()
                 
                 #INPUT - COLUMNS
@@ -2287,8 +2304,8 @@ elif option == 'Players':
         player_prop_calculation_results = []
 
         #ITERATE OVER THE PLAYER_PROP_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
-        for player_prop_dict in player_prop_calculation_odds_list:
-
+        for idx, player_prop_dict in enumerate(player_prop_calculation_odds_list):
+                    
                 ######################################################################################################
                 #INITIATE TRY/EXCEPT STATEMENT TO HANDLE INCORRECTLY NAMED INDIVIDUALS
                 ###################################################################################################### 
@@ -2589,6 +2606,9 @@ elif option == 'Players':
                 except IndexError as e:
                         st.warning(f'Error Calculating Stats for {selected_player} - Check Naming Convention')
                         continue
+
+                #SHOW PROGRESS COMPLETED
+                player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))       
         
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
