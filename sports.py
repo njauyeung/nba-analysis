@@ -2,18 +2,13 @@
 from bs4 import BeautifulSoup
 from  datetime import datetime, timedelta
 import datetime as dt
-import json
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import pytz
-import random
 import re
 import requests
 import sportsdataverse as sdv
-import sqlalchemy
-from sqlalchemy import create_engine, inspect, text
-from sqlalchemy.engine import Engine
 import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
