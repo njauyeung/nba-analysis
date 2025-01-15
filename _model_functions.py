@@ -9,7 +9,6 @@ import streamlit as st
 #PLAYER PROP CALCULATIONS FUNCTION
 ######################################################################################################
 
-@st.cache_data
 def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             selected_player_stats_df: pd.DataFrame,
                             injury_df: pd.DataFrame,
@@ -406,7 +405,6 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 #FUNCTION TO REDISTRIBUTE STATS OF INJURED PLAYERS TO REMAINING PLAYERS BASED ON POSITION & AVERAGES
 ######################################################################################################
 
-@st.cache_data
 def redistribute_stats(injury_df: pd.DataFrame, 
                        relevant_stats: list,
                        player_column: str, 
@@ -468,7 +466,6 @@ def redistribute_stats(injury_df: pd.DataFrame,
 #SIMuLATION FUNCTION TO SIMULATE THE AVERAGE BOX SCORES BASED ON OFFENSIVE DIAMETRIC EFFICIENCIES
 ######################################################################################################
 
-@st.cache_data
 def scores_simulation(#UPLOAD FILES
                       #AVERAGE STATISTICS
                       avg_away_def: pd.DataFrame,
