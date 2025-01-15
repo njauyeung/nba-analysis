@@ -1050,7 +1050,7 @@ if option == 'Teams':
                                 teams_calculation_results.append(teams_results_dict)    
                         
                 except IndexError:
-                        st.warning(f'Team Name Error for {away_team} @ {home_team} - Check Naming Convention')
+                        st.warning(f'Name Error for {away_team} @ {home_team} - Check')
                         continue
                 
                 #SHOW PROGRESS COMPLETED
@@ -2715,7 +2715,7 @@ elif option == 'Players':
                                 player_prop_calculation_results.append(player_results_dict)               
 
                 except IndexError as e:
-                        st.warning(f'Player Name Error for {selected_player} - Check Naming Convention')
+                        st.warning(f'Name Error for {selected_player} - {away_team} @ {home_team} - Check')
                         continue
 
                 #SHOW PROGRESS COMPLETED
