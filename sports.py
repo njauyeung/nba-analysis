@@ -10,7 +10,6 @@ import pytz
 import random
 import re
 import requests
-from scipy.stats import zscore
 import sportsdataverse as sdv
 import sqlalchemy
 from sqlalchemy import create_engine, inspect, text
