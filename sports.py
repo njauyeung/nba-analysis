@@ -551,7 +551,7 @@ if option == 'Teams':
                 if ('teams_data' in st.session_state and st.session_state.teams_data is not None) or \
                    ('database_data' in st.session_state and st.session_state.database_data is not None):
                         with button_col4:
-                               auto_odds = st.toggle('Activate Automated Odds')
+                               auto_odds = st.toggle('Auto Odds')
                     
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -2073,7 +2073,7 @@ elif option == 'Players':
                    ('injury_data' in st.session_state and st.session_state.injury_data is not None)) or \
                    ('database_data' in st.session_state and st.session_state.database_data is not None):
                         with button_col4:
-                                auto_odds = st.toggle('Activate Automated Odds')
+                                auto_odds = st.toggle('Auto Odds')
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
