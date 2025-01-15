@@ -2814,7 +2814,7 @@ elif option == 'Players':
                                                         st.markdown(f'**Over Bet Size: {round(optimal_over_kelly, 2)} | Under Bet Size: {round(optimal_under_kelly, 2)}**')
 
                                                 
-                                                except (TypeError ZeroDivisionError):
+                                                except (TypeError, ZeroDivisionError):
                                                         st.markdown(f'**Over EV**: {None}')
                                                         st.markdown(f'**Under EV**: {None}')
                                                         st.markdown(f'**Over Bet Size: 0 | Under Bet Size: 0**')
