@@ -1815,7 +1815,9 @@ elif option == 'Players':
                         season = st.number_input('Season', value=2025, step=1)
 
                         #INPUT - NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))  
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000)) 
+
+                st.divider()
                 
                 ######################################################################################################
                 #BUTTON #1 - SESSION STATE - DATA PULL
