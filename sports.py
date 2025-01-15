@@ -1802,14 +1802,20 @@ elif option == 'Players':
                 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
-
-                #INPUT - NBA OR NCAAB
+                
                 with col1:
+                        #INPUT - NBA OR NCAAB
                         nba_ncaab = st.selectbox('NBA or NCAAB', options=list(league_selection_dict.keys()))
+
+                        #INPUT - PLAYER PROPS SELECTION
+                        player_prop = st.selectbox('Player Prop:', options=props)                    
                         
-                #INPUT - SEASON SELECTION
                 with col2:
+                        #INPUT - SEASON SELECTION
                         season = st.number_input('Season', value=2025, step=1)
+
+                        #INPUT - NUMBER OF SIMULATIONS
+                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))  
                 
                 ######################################################################################################
                 #BUTTON #1 - SESSION STATE - DATA PULL
@@ -2073,18 +2079,6 @@ elif option == 'Players':
                 col1, col2 = st.columns(2)
                 
                 if auto_odds:           
-                        
-                        ##############################################################################################
-                        #AUTOMATED INPUTS #1
-                        ##############################################################################################
-                        
-                        with col1:
-                                #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox('Player Prop:', options=props)
-        
-                        with col2:   
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
 
                         ##############################################################################################
                         #PULLING ODDS IN SESSION STATE
@@ -2190,9 +2184,6 @@ elif option == 'Players':
                                 #ODDS TYPE
                                 odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
                                 
-                                #PLAYER PROPS SELECTION
-                                player_prop = st.selectbox("Player Prop:", props)
-                                
                                 #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
                                 selected_player = st.selectbox('Select Player:', players_list)
                                 selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
@@ -2205,9 +2196,6 @@ elif option == 'Players':
                                         st.error('Player Prop Inputted Invalid')
         
                         with col2:   
-                                #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
-        
                                 #BANKROLL SIZE FOR optimal BETTING SIZE - PARTIAL KELLY CRITERION
                                 bankroll = float(st.text_input("Bankroll:", value="100"))
         
