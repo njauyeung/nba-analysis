@@ -288,7 +288,7 @@ def get_events_odds_api(sport_key: str,
 
 #DATABASE FUNCTION - INITIALIZE THE ENGINE AND STORE IN CACHE RESOURCE
 @st.cache_resource
-def get_engine(db_url)
+def get_engine(db_url: str):
         return create_engine(db_url)
 
 ######################################################################################################
