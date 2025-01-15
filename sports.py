@@ -368,7 +368,7 @@ if option == 'Teams':
                 progress_col = st.columns(1)
                 
                 with progress_col[0]:
-                        teams_progress_bar = st.progress(0)
+                        teams_progress_bar = st.progress(0, text='Calculating EV')
 
                 st.divider()
                 
@@ -1819,7 +1819,10 @@ elif option == 'Players':
                 progress_col = st.columns(1)
                 
                 with progress_col[0]:
-                        player_prop_progress_bar = st.progress(0)
+                        player_prop_progress_bar = st.progress(0, 'Calculating EV')
+                        api_pull_progress_bar = st.progress(0, 'Pulling API Data')
+                        db_pull_progress_bar = st.progress(0, 'Pulling DB Data')
+                        update_bets_progress_bar = st.progress(0, 'Updating Bets')
                 
                 st.divider()
                 
@@ -1853,11 +1856,17 @@ elif option == 'Players':
                                                     bb_col_headers=bb_col_headers,
                                                     season=season)   
 
+                        #UPDATE PROGRESS BAR
+                        api_pull_progress_bar.progress(1 / 8)
+
                         #API - PLAYERS DATA PULL
                         bb_players_results = get_players_data(league_selection=league_selection_dict[nba_ncaab], 
                                                               player_drop_cols=player_drop_cols,
                                                               player_col_headers=player_col_headers,
                                                               season=season)                        
+
+                        #UPDATE PROGRESS BAR
+                        api_pull_progress_bar.progress(2 / 8)
                         
                         #TEAMS DATA 
                         teams_list = bb_results['teams_list']
@@ -1886,6 +1895,9 @@ elif option == 'Players':
                         else:
                                 #INJURIES DATA
                                 injury_report = pd.DataFrame()
+                                
+                        #UPDATE PROGRESS BAR
+                        api_pull_progress_bar.progress(3 / 8)
                         
                         try:
                                 #APPEND ROWS FROM API PULL TO DATABASE
@@ -1893,22 +1905,34 @@ elif option == 'Players':
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
                                                      key_column_name='Team_ID',
                                                      engine=engine)
+
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(4 / 8)
                                 
                                 append_db_table_rows(new_df=gamelog, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
                                                      key_column_name='Game_ID',
                                                      engine=engine)
+
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(5 / 8)
                                 
                                 append_db_table_rows(new_df=box_scores, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
                                                      key_column_name='Game_ID',
                                                      engine=engine)
-        
+
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(6 / 8)
+                                
                                 append_db_table_rows(new_df=players_stats, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
                                                      key_column_name='Game_ID_Player_ID',
                                                      engine=engine)
-        
+
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(7 / 8)
+                                
                                 #REPLACE DATABASE TABLES FROM API PULL
                                 replacement_db_tables = {#TEAM STATISTICS
                                                          f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
@@ -1928,6 +1952,9 @@ elif option == 'Players':
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
                                                            engine=engine)
 
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(8 / 8)
+                        
                         except Exception as e:
                                 st.error(f'Error Executing Query: {e}')
                                         
@@ -1936,6 +1963,9 @@ elif option == 'Players':
                         st.session_state.players_data = bb_players_results
                         st.session_state.injury_data = injury_report
                         st.session_state.players_api_pull_button_count = 0
+
+                        #RESET THE PROGRESS BAR
+                        api_pull_progress_bar.empty()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -1968,6 +1998,9 @@ elif option == 'Players':
                         bb_results = get_db_table(table_names=table_names,
                                                   engine=engine)
 
+                        #UPDATE PROGRESS BAR
+                        db_pull_progress_bar.progress(1 / 1)
+                        
                         #INJURIES DATA
                         injury_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
                         
@@ -1995,6 +2028,9 @@ elif option == 'Players':
                         st.session_state.database_data = bb_results
                         st.session_state.players_db_pull_button_count = 0
 
+                        #RESET THE PROGRESS BAR
+                        db_pull_progress_bar.empty()
+                
                 ######################################################################################################
                 #ACCESS SESSION STATE - TEAMS DATA    
                 ######################################################################################################
@@ -2080,10 +2116,16 @@ elif option == 'Players':
                         update_bets_results(team_api_df=box_scores, 
                                             player_api_df=players_stats,
                                             engine=engine)
-                        
+
+                        #UPDATE PROGRESS BAR
+                        update_bets_progress_bar.progress(1 / 1)
+                            
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                         st.session_state.update_api_db_bets_button_count = 0
 
+                        #RESET THE PROGRESS BAR
+                        update_bets_progress_bar.empty()
+                
                 ######################################################################################################
                 #INITIATE AUTOMATED ODDS AFTER THE DB OR API DATA IS PULLED
                 ###################################################################################################### 
