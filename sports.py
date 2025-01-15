@@ -949,7 +949,7 @@ if option == 'Teams':
                         fav_cover_spread_per = fav_cover_spread_count / num_simulations
                         ud_cover_spread_per = ud_cover_spread_count / num_simulations
 
-                except TypeError:
+                except (TypeError, ZeroDivisionError):
                         fav_cover_spread_count = None
                         ud_cover_spread_count = None
 
@@ -975,7 +975,7 @@ if option == 'Teams':
                         optimal_home_kelly = 0.05 * home_team_kelly * bankroll
                         optimal_away_kelly = 0.05 * away_team_kelly * bankroll
 
-                except TypeError:
+                except (TypeError, ZeroDivisionError):
                         home_expected_value = None
                         away_expected_value = None
                         home_team_kelly = None
@@ -997,7 +997,7 @@ if option == 'Teams':
                         optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
                         optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
 
-                except TypeError:
+                except (TypeError, ZeroDivisionError):
                         fav_cover_spread_expected_value = None
                         ud_cover_spread_expected_value = None                        
                         fav_cover_spread_kelly = None
@@ -1161,7 +1161,7 @@ if option == 'Teams':
                                                         st.markdown(f'**{home_team} ML Bet Size**: ${round(optimal_home_kelly, 2)}')
                                                         st.markdown(f'**{away_team} ML Bet Size**: ${round(optimal_away_kelly, 2)}')  
                                                 
-                                                except TypeError:
+                                                except (TypeError, ZeroDivisionError):
                                                         st.markdown(f'**{home_team} ML EV:** {None}')     
                                                         st.markdown(f'**{away_team} ML EV:** {None}')
    
@@ -1176,7 +1176,7 @@ if option == 'Teams':
                                                         st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
                                                         st.markdown(f'**{ud_team} ML Bet Size**: ${round(optimal_ud_cov_kelly, 2)}') 
                                                 
-                                                except TypeError:
+                                                except (TypeError, ZeroDivisionError):
                                                         st.markdown(f'**{fav_team} Spread EV:** {None}')
                                                         st.markdown(f'**{ud_team} Spread EV:** {None}')                                                         
                                         
@@ -2635,11 +2635,19 @@ elif option == 'Players':
                         
                         elif odds == "Decimal":
                                 ol_decimal_odds = over_line
-                        
-                        #KELLY CRITERION - OVER ODDS
-                        kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)
-                        over_expected_value = (over_per * ol_decimal_odds) - (under_per)
-                        optimal_over_kelly = 0.05 * kelly_criterion_over * bankroll
+
+                        #KELLY CRITERION OVER - TRY/EXCEPT STATEMENT
+                        try:                        
+                                #KELLY CRITERION - OVER ODDS
+                                kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)
+                                over_expected_value = (over_per * ol_decimal_odds) - (under_per)
+                                optimal_over_kelly = 0.05 * kelly_criterion_over * bankroll
+
+                        #IN CASES WHERE THE LINES RETURNED ARE NONE TYPE
+                        except (TypeError, ZeroDivisionError):
+                                kelly_criterion_over = None
+                                over_expected_value = 0
+                                optimal_over_kelly = 0
                         
                         #EXPECTED VALUE OF BETS - CONVERTING UNDER ODDS
                         if odds == "American":
@@ -2652,11 +2660,19 @@ elif option == 'Players':
                         
                         elif odds == "Decimal":
                                 ul_decimal_odds = under_line
-                        
-                        #KELLY CRITERION
-                        kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)
-                        under_expected_value = (under_per * ul_decimal_odds) - (over_per)
-                        optimal_under_kelly = 0.05 * kelly_criterion_under * bankroll
+                                
+                        #KELLY CRITERION UNDER - TRY/EXCEPT STATEMENT
+                        try:
+                                #KELLY CRITERION
+                                kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)
+                                under_expected_value = (under_per * ul_decimal_odds) - (over_per)
+                                optimal_under_kelly = 0.05 * kelly_criterion_under * bankroll
+
+                        #IN CASES WHERE THE LINES RETURNED ARE NONE TYPE
+                        except (TypeError, ZeroDivisionError):
+                                kelly_under_over = None
+                                under_expected_value = 0
+                                optimal_under_kelly = 0                        
         
                         ######################################################################################################
                         #RESULTS DICTIONARY - CONSOLIDATION
@@ -2772,8 +2788,8 @@ elif option == 'Players':
                                         min_median = player_data['min_median']
 
                                         #EV - CONDITIONAL FORMATTING FOR THE COLOURS
-                                        over_colour = "green" if over_expected_value >= 0 else "red"
-                                        under_colour = "green" if under_expected_value >= 0 else "red"
+                                        over_colour = "green" if over_expected_value >= 0 and over_expected_value is not None else "red"
+                                        under_colour = "green" if under_expected_value >= 0 and over_expected_value is not None else "red"
 
                                         #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
                                         game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
@@ -2788,14 +2804,22 @@ elif option == 'Players':
                                         with calculated_data_col:
                                                 st.markdown(f'**{selected_player} | {selected_props} {player_prop}**')
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
+
+                                                try:                                                
+                                                        st.markdown(f'**Over EV (Odds - {over_line}):** **<span style="color:{over_colour};">{round(over_expected_value, 4)}</span>**', 
+                                                                            unsafe_allow_html=True)
+                                                        st.markdown(f'**Under EV (Odds - {under_line}):** **<span style="color:{under_colour};">{round(under_expected_value, 4)}</span>**', 
+                                                                            unsafe_allow_html=True)
+
+                                                        st.markdown(f'**Over Bet Size: {round(optimal_over_kelly, 2)} | Under Bet Size: {round(optimal_under_kelly, 2)}**')
+
                                                 
-                                                st.markdown(f'**Over EV (Odds - {over_line}):** **<span style="color:{over_colour};">{round(over_expected_value, 4)}</span>**', 
-                                                                    unsafe_allow_html=True)
-                                                st.markdown(f'**Under EV (Odds - {under_line}):** **<span style="color:{under_colour};">{round(under_expected_value, 4)}</span>**', 
-                                                                    unsafe_allow_html=True)
-                                                
-                                                st.markdown(f'**Over Bet Size: {round(optimal_over_kelly, 2)} | Under Bet Size: {round(optimal_under_kelly, 2)}**')
-                                                st.markdown(f'**{player_prop} Median: {round(stat_median, 2)} | Min Median: {round(min_median, 2)}**')
+                                                except (TypeError ZeroDivisionError):
+                                                        st.markdown(f'**Over EV**: {None}')
+                                                        st.markdown(f'**Under EV**: {None}')
+                                                        st.markdown(f'**Over Bet Size: 0 | Under Bet Size: 0**')
+                                                        
+                                                st.markdown(f'**{player_prop} Median: {round(stat_median, 2)} | Min Median: {round(min_median, 2)}**')                                                
 
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
@@ -2811,7 +2835,7 @@ elif option == 'Players':
                                                 if st.button(f'{selected_player} Over {player_prop} {selected_props}', key=button_key_over):
                                                         st.session_state['players_button_press_states'][button_key_over] = True
                                                         
-                                                        if over_expected_value < 0:
+                                                        if over_expected_value is not None and over_expected_value < 0:
                                                                 st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
                 
                                                         else:
@@ -2864,7 +2888,7 @@ elif option == 'Players':
                                                 if st.button(f'{selected_player} Under {player_prop} {selected_props}', key=button_key_under):
                                                         st.session_state['players_button_press_states'][button_key_under] = True
                 
-                                                        if under_expected_value < 0:
+                                                        if under_expected_value is not None and under_expected_value < 0:
                                                                 st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
                 
                                                         else:
