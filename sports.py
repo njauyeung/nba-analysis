@@ -2789,7 +2789,7 @@ elif option == 'Players':
 
                                         #EV - CONDITIONAL FORMATTING FOR THE COLOURS
                                         over_colour = "green" if over_expected_value >= 0 and over_expected_value is not None else "red"
-                                        under_colour = "green" if under_expected_value >= 0 and over_expected_value is not None else "red"
+                                        under_colour = "green" if under_expected_value >= 0 and under_expected_value is not None else "red"
 
                                         #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
                                         game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
