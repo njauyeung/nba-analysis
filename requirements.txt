@@ -6,7 +6,6 @@ plotly
 psycopg2-binary
 pytz
 requests
-scipy
 setuptools
 sqlalchemy
 sportsdataverse
