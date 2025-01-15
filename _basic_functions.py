@@ -668,6 +668,7 @@ def update_bets_results(engine: Engine,
 ######################################################################################################
 
 #BAR CHART VISUALIZATION
+@st.cache_data
 def bar_chart_visualization(df: pd.DataFrame,
                             x_column: str,
                             y_column: str,
@@ -688,6 +689,7 @@ def bar_chart_visualization(df: pd.DataFrame,
 ######################################################################################################
 
 #PIE CHART VISUALIZATION - BINARY COUNT
+@st.cache_data
 def pie_chart_visualization(df: pd.DataFrame,
                             win_column: str,
                             loss_column: str,
@@ -819,7 +821,6 @@ def odds_api_pull_button():
 ######################################################################################################
 
 #APPLY EXPONENTIAL DECAY OF STATISTICS BEYOND A THRESHOLD - POSITIVE 
-@st.cache_data
 def apply_decay(is_positive_stat: bool,
                 stat_min_simulations: np.array,
                 minutes_simulations: np.array,
@@ -842,7 +843,6 @@ def apply_decay(is_positive_stat: bool,
 ######################################################################################################
 
 #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
-@st.cache_data
 def calc_possessions(df: pd.DataFrame, 
                      adj_ob_tips: float, 
                      adj_ft_poss: float):
@@ -852,7 +852,6 @@ def calc_possessions(df: pd.DataFrame,
 ######################################################################################################
 
 #LEAGUE AVERAGE - CALCULATE MEDIAN STATISTICS
-@st.cache_data
 def calc_median_stats(df: pd.DataFrame, 
                       df_name: str, 
                       drop_cols: list):       
@@ -866,7 +865,6 @@ def calc_median_stats(df: pd.DataFrame,
 ######################################################################################################
 
 #CALCULATING GAME DENSITY FACTOR
-@st.cache_data
 def calculate_game_density_factor(df: pd.DataFrame):
         game_density_factors = []
 
@@ -889,7 +887,6 @@ def calculate_game_density_factor(df: pd.DataFrame):
 ######################################################################################################
 
 #STANDARD DEVIATION OF GAMELOGS
-@st.cache_data
 def calculate_std_deviation(team_df: pd.DataFrame, 
                             stat_column: str):
                               
@@ -899,7 +896,6 @@ def calculate_std_deviation(team_df: pd.DataFrame,
 ######################################################################################################
 
 #STANDARD DEVIATION FOR MuLTIPLE STATS
-@st.cache_data
 def calculate_all_std_deviations(team_df: pd.DataFrame, 
                                  prefix: str, 
                                  exclude_cols=None):
@@ -927,7 +923,6 @@ def calculate_all_std_deviations(team_df: pd.DataFrame,
 ######################################################################################################
 
 #CALCULATING Z-SCORES TO REMOVE OUTLIERS
-@st.cache_data
 def calculate_zscores(df: pd.DataFrame, 
                       columns: list):
                         
@@ -941,7 +936,6 @@ def calculate_zscores(df: pd.DataFrame,
 ######################################################################################################
 
 #CLEANING ROWS OF SPORTSDATAVERSE API CALL
-@st.cache_data
 def combine_game_id(df: pd.DataFrame,
                     drop_cols: list,
                     rename_cols: list,
@@ -978,7 +972,6 @@ def combine_game_id(df: pd.DataFrame,
 ######################################################################################################
 
 #EXTRACT STRING BEFORE DELIMITER IN DATAFRAME
-@st.cache_data
 def extract_delimiter_dataframe(df: pd.DataFrame, 
                                 column_name: str, 
                                 delimiter: str):
@@ -988,7 +981,6 @@ def extract_delimiter_dataframe(df: pd.DataFrame,
 ######################################################################################################
 
 #FOUL OUT PERCENTAGE CALCULATION
-@st.cache_data
 def foul_out_per(df: pd.DataFrame, 
                  column_name: str):
                    
@@ -1001,7 +993,6 @@ def foul_out_per(df: pd.DataFrame,
 ######################################################################################################
 
 #OBTAIN KEY BY VALUE
-@st.cache_data
 def get_key_by_value(d: dict, 
                      value: str):
                        
@@ -1013,7 +1004,6 @@ def get_key_by_value(d: dict,
 ######################################################################################################
 
 #DEFINE GENERALIZED POSITIONS
-@st.cache_data
 def general_position(pos: list):
         if pos in ['SG', 'G', 'PG', 'GF']:
                 return 'G'
@@ -1025,7 +1015,6 @@ def general_position(pos: list):
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
-@st.cache_data
 def get_injury_data(players_roster: pd.DataFrame):
         #BASKETBALL REFERENCE WEB SCRAPING URL
         injury_url = 'https://www.basketball-reference.com/friv/injuries.fcgi'
@@ -1082,7 +1071,6 @@ def get_injury_data(players_roster: pd.DataFrame):
 ######################################################################################################
 
 #GET LEAGUE PLAYERS FOR SELECTED SEASON FROM NBA_API
-@st.cache_data
 def get_league_players(season: int):
         all_players = commonallplayers.CommonAllPlayers(is_only_current_season=1, season=season)
         all_players_df = all_players.get_data_frames()[0]
@@ -1091,7 +1079,6 @@ def get_league_players(season: int):
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
-@st.cache_data
 def get_players_data(league_selection: str, 
                      player_drop_cols: list, 
                      player_col_headers: list, 
@@ -1170,7 +1157,6 @@ def get_players_data(league_selection: str,
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL TEAMS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
-@st.cache_data
 def get_teams_data(league_selection: str, 
                    bb_teams_drop_cols: list, 
                    bb_col_headers: list, 
@@ -1292,7 +1278,6 @@ def get_teams_data(league_selection: str,
 ######################################################################################################
 
 #LEAGUE AVERAGE STATS FUNCTION
-@st.cache_data
 def league_avg_stats_calc(df: pd.DataFrame):
         avg_stats = {
                      'avg_fg': df['FG'].median(), 
@@ -1321,7 +1306,6 @@ def league_avg_stats_calc(df: pd.DataFrame):
 ######################################################################################################
 
 #HELPER FUNCTION TO MAP LEAGUE AVERAGE STATS TO DICTIONARY
-@st.cache_data
 def map_league_avg_stats(results: list):
         keys = [#AGGREGATE STATISTICS
                 "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per", 
@@ -1341,7 +1325,6 @@ def map_league_avg_stats(results: list):
 ######################################################################################################
 
 #MINUTES PLAYED CALCULATION
-@st.cache_data
 def minutes_played(time_str: str):
         if time_str is None:
                 return None           
@@ -1361,7 +1344,6 @@ def minutes_played(time_str: str):
 ######################################################################################################
 
 #OBTAIN STATISTICS FROM DATAFRAME
-@st.cache_data
 def obtain_team_stats(df: pd.DataFrame, 
                       obtain_team_stats_list: list, 
                       team_name_column: str, 
@@ -1381,7 +1363,6 @@ def obtain_team_stats(df: pd.DataFrame,
 ######################################################################################################
 
 #PER POSSESSION TEAM STATS (PACE ADJUSTED STATS) FUNCTION
-@st.cache_data
 def per_possession_stats(df: pd.DataFrame):
         columns_to_create = {
                 'FG/Poss': ['FG', 'Possessions'],
@@ -1423,7 +1404,6 @@ def per_possession_stats(df: pd.DataFrame):
 ######################################################################################################
 
 #REMOVE ACCENTS FROM STRINGS
-@st.cache_data
 def replace_names(df: pd.DataFrame, 
                   column_name: str, 
                   replace_dict: dict):
@@ -1434,7 +1414,6 @@ def replace_names(df: pd.DataFrame,
 ######################################################################################################
 
 #REMOVE ACCENTS FROM STRINGS
-@st.cache_data
 def replace_list_dict_names(data_list: list, 
                             selected_player_key: str, 
                             replace_dict: dict):
@@ -1450,7 +1429,6 @@ def replace_list_dict_names(data_list: list,
 ######################################################################################################
 
 #REPLACE COLUMN NAMES
-@st.cache_data
 def replace_col_names(df: pd.DataFrame, 
                       replace_dict: dict):
         df.rename(columns=replace_dict, inplace=True)
@@ -1459,7 +1437,6 @@ def replace_col_names(df: pd.DataFrame,
 ######################################################################################################
 
 #SEARCH WORD IN DATAFRAME
-@st.cache_data
 def search_dataframe(df: pd.DataFrame, 
                      column_name: str, 
                      word: str):
@@ -1468,7 +1445,6 @@ def search_dataframe(df: pd.DataFrame,
 ######################################################################################################
 
 #SEARCH & RETURN VALUE
-@st.cache_data
 def search_and_return(df: pd.DataFrame, 
                       search_column: str, 
                       search_value: str, 
@@ -1480,7 +1456,6 @@ def search_and_return(df: pd.DataFrame,
 ######################################################################################################
 
 #UPLOAD FILE FUNCTION
-@st.cache_data
 def upload_file(file_data):
         if file_data is not None:
                 file_extension = file_data.name.split(".")[-1].lower()
