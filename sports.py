@@ -366,9 +366,6 @@ if option == 'Teams':
 
                 #PROGRESS COLUMNS
                 progress_col = st.columns(1)
-                
-                with progress_col[0]:
-                        teams_progress_bar = st.progress(0, text='Calculating EV')
 
                 st.divider()
                 
@@ -390,6 +387,9 @@ if option == 'Teams':
                 if st.session_state.teams_api_pull_button_count > 0:  
                         st.session_state.teams_db_pull_button_count = 0
 
+                        with progress_col[0]:
+                                api_pull_progress_bar = st.progress(0, 'Pulling API Data')    
+
                         #API - DATA PULL
                         bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
                                                     bb_teams_drop_cols=bb_teams_drop_cols,
@@ -398,6 +398,9 @@ if option == 'Teams':
 
                         #STORING THE RESULTS IN SESSION STATE TO AVOID REPEATED API PULLS
                         st.session_state.teams_data = bb_results
+
+                        #UPDATE PROGRESS BAR
+                        api_pull_progress_bar.progress(1 / 5)
                             
                         #DATA 
                         teams_list = bb_results['teams_list']
@@ -420,16 +423,25 @@ if option == 'Teams':
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
                                                      key_column_name='Team_ID',                                                     
                                                      engine=engine)
+
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(2 / 5)
                                 
                                 append_db_table_rows(new_df=gamelog, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
                                                      key_column_name='Game_ID',                                                     
                                                      engine=engine)
+
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(3 / 5)
                                 
                                 append_db_table_rows(new_df=box_scores, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
                                                      key_column_name='Game_ID',
                                                      engine=engine)
+
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(4 / 5)
                                 
                                 #REPLACE DATABASE TABLES FROM API PULL
                                 replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
@@ -445,6 +457,9 @@ if option == 'Teams':
                                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
                                                            engine=engine)
 
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(5 / 5)
+                        
                         except Exception as e:
                                 st.error(f'Error Updating Database: {e}')
 
@@ -452,6 +467,9 @@ if option == 'Teams':
                         st.session_state.teams_data = bb_results
                         st.session_state.players_api_pull_button_count = 0
 
+                        #RESET THE PROGRESS BAR
+                        api_pull_progress_bar.empty()
+                
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
                 ######################################################################################################                
@@ -459,6 +477,9 @@ if option == 'Teams':
                 if st.session_state.teams_db_pull_button_count > 0:
                         st.session_state.teams_api_pull_button_count = 0
 
+                        with progress_col[0]:
+                                db_pull_progress_bar = st.progress(0, 'Pulling DB Data')   
+                        
                         #TABLE PULL FUNCTION
                         table_names = [f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
                                        f'{league_selection_dict[nba_ncaab]}_gamelog_{season}',
@@ -477,6 +498,9 @@ if option == 'Teams':
                         bb_results = get_db_table(table_names=table_names,
                                                   engine=engine)
 
+                        #UPDATE PROGRESS BAR
+                        db_pull_progress_bar.progress(1 / 1)
+                        
                         teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
                         
@@ -495,6 +519,9 @@ if option == 'Teams':
                         st.session_state.database_data = bb_results
                         st.session_state.players_db_pull_button_count = 0
 
+                        #RESET THE PROGRESS BAR
+                        db_pull_progress_bar.empty()
+                
                 ######################################################################################################
                 #ACCESS SESSION STATE - TEAMS DATA    
                 ######################################################################################################
@@ -546,12 +573,21 @@ if option == 'Teams':
                                 st.button('Update DB Bets', on_click=update_api_db_bets_button) 
                     
                 if (st.session_state.update_api_db_bets_button_count > 0 and box_scores is not None):
-                                
+
+                        with progress_col[0]:
+                                update_bets_progress_bar = st.progress(0, 'Updating Bets') 
+                        
                         update_bets_results(team_api_df=box_scores, engine=engine)
+
+                        #UPDATE PROGRESS BAR
+                        update_bets_progress_bar.progress(1 / 1)
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
                         st.session_state.update_api_db_bets_button_count = 0
 
+                        #RESET THE PROGRESS BAR
+                        update_bets_progress_bar.empty()
+                
                 ######################################################################################################
                 #INITIATE AUTOMATED ODDS AFTER THE DB OR API DATA IS PULLED
                 ###################################################################################################### 
@@ -781,9 +817,12 @@ if option == 'Teams':
         #ITERATION OVER THE TEAMS_PROP_CALCULATION_ODDS_LIST TO EXTRACT ODDS & CALCULATE
         ###################################################################################################### 
 
+        with progress_col[0]:
+                teams_progress_bar = st.progress(0, text='Calculating EV')
+        
         #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
         teams_calculation_results = []
-
+        
         #ITERATE OVER THE TEAMS_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
         for idx, teams_dict in enumerate(teams_calculation_odds_list):
 
