@@ -354,7 +354,7 @@ if option == 'Teams':
 
         with st.expander('Inputs'):
                 #COLUMNS AND BUTTONS
-                button_col1, button_col2, button_col3 = st.columns(3)
+                button_col1, button_col2, button_col3, button_col4 = st.columns(4)
         
                 #BUTTON #1 - API - DATA PULL BUTTON
                 with button_col1:
@@ -550,7 +550,8 @@ if option == 'Teams':
 
                 if ('teams_data' in st.session_state and st.session_state.teams_data is not None) or \
                    ('database_data' in st.session_state and st.session_state.database_data is not None):
-                        auto_odds = st.toggle('Activate Automated Odds')
+                        with button_col4:
+                               auto_odds = st.toggle('Activate Automated Odds')
                     
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -1790,7 +1791,7 @@ elif option == 'Players':
         with st.expander('Inputs'):
                 
                 #COLUMNS AND BUTTONS
-                button_col1, button_col2, button_col3 = st.columns(3)
+                button_col1, button_col2, button_col3, button_col4 = st.columns(4)
         
                 #BUTTON #1 - API - DATA PULL BUTTON
                 with button_col1:
@@ -1799,6 +1800,8 @@ elif option == 'Players':
                 #BUTTON #2 - DATABASE - DATA PULL BUTTON
                 with button_col2:
                         st.button('Pull DB', on_click=players_db_pull_button)
+
+                st.divider()
                 
                 #INPUT - COLUMNS
                 col1, col2 = st.columns(2)
@@ -1816,8 +1819,6 @@ elif option == 'Players':
 
                         #INPUT - NUMBER OF SIMULATIONS
                         num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000)) 
-
-                st.divider()
                 
                 ######################################################################################################
                 #BUTTON #1 - SESSION STATE - DATA PULL
@@ -2071,7 +2072,8 @@ elif option == 'Players':
                    ('players_data' in st.session_state and st.session_state.players_data is not None) and
                    ('injury_data' in st.session_state and st.session_state.injury_data is not None)) or \
                    ('database_data' in st.session_state and st.session_state.database_data is not None):
-                        auto_odds = st.toggle('Activate Automated Odds')
+                        with button_col4:
+                                auto_odds = st.toggle('Activate Automated Odds')
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
