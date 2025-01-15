@@ -1049,10 +1049,15 @@ if option == 'Teams':
                                 #APPEND THE DICTIONARY TO THE LIST            
                                 teams_calculation_results.append(teams_results_dict)    
                         
-                except IndexError:
-                        st.warning(f'Name Error for {away_team} @ {home_team} - Check')
-                        continue
-                
+                except (TypeError, IndexError) as e:
+                        if isinstance(e, IndexError):
+                                st.warning(f'Name Error for {away_team} @ {home_team} - Check')
+                                continue
+                        
+                        elif isinstance(e, TypeError):
+                                st.warning(f'N/A Error for {away_team} @ {home_team}')
+                                continue
+                          
                 #SHOW PROGRESS COMPLETED
                 teams_progress_bar.progress((idx + 1) / len(teams_calculation_odds_list))  
 
