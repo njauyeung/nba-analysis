@@ -49,8 +49,8 @@ disclaimer = '''
              3. Wait for Code to Complete Running to Prevent Crashes
              '''
 
-#INITIATE ENGINE
-engine = create_engine(db_url)
+#INITIATE ENGINE & STORE IN CACHE_RESOURCE
+engine = get_engine(db_url=db_url)
 
 #MENU BAR
 with st.sidebar:
