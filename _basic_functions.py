@@ -286,6 +286,13 @@ def get_events_odds_api(sport_key: str,
 # DATABASE FUNCTIONS
 ######################################################################################################
 
+#DATABASE FUNCTION - INITIALIZE THE ENGINE AND STORE IN CACHE RESOURCE
+@st.cache_resource
+def get_engine(db_url)
+        return create_engine(db_url)
+
+######################################################################################################
+
 #DATABASE FUNCTION - APPEND ROWS TO TABLE (ST.CACHE_DATA UNAVAILABLE)
 def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
