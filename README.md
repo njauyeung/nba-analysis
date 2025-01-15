@@ -1,4 +1,13 @@
 # Sports-Analysis
-This app will be used to deploy a Monte Carlo simulation across the different statistics that an NBA player is projected to record during games. It will simulate the expected result up to a million times based on the given median minutes, standard deviation of minutes, and pace-adjusted statistics. Subsequently, the app will seek to display the team's pace compared to the league average pace, the median calculated from the simulation, and the over/under % based on an inputted player prop line; the simulation will also provide an expected value of both the over/under lines and will apply a partial Kelly criterion for an optimal bet size.
 
-This app is not intended to be used to make decisions on the projected statistics of the players, nor is it intended to be used as financial advice.
+## Summary
+This app has three main parts - a Teams Simulation (simulating scores and spreads of selected matchups), a Players Simulation (simulating player prop calculations) and a Dashboard (showing win/loss percentages of the model and powered by a backend SQL database). The app will deploy a Monte Carlo simulation for statistics and scores in the NBA and the NCAAB up to 1 million times. The model will pull NBA and NCAAB data from the Sportsdataverse API, process the data using Python, update and append the data in the Supabase SQL Database, and subsequently will compare live odds from Sportsbooks pulled from Odds-API to determine the expected value (EV) and the optimal bet size given an inputed bankroll (calculated using the Kelly Criterion).
+
+## Teams Simulation Inputs
+The model will consider Home Team and Away Team pace and diametric efficiencies of the matchup will be used to simulate the total scores and spreads of the matchup.
+
+## Players Simulation
+The model will calculate based on historical mean minutes, standard deviation of minutes, mean statistics, standard deviation of statistics adjusted for possessions based on Home Team and Away Team pace and diametric efficiencies to simulate an expected player prop. Additional variables such as foul out percentage, redistribution of minutes and statistics for injured players, player efficiency rating (PER) for logarithmic statistics decay of positive statistics (i.e. Points, Rebounds, Assists) and growth of negative statistics (i.e. Turnovers, FGA, FTA), game density factors, blowouts affecting starters and role/bench player minutes, and a larger weighting of the last 3 games the player has played to simulate this calculation. 
+
+## Disclaimer
+This app is not intended to be used to make decisions on the projected statistics of the playerse.
