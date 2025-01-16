@@ -499,7 +499,8 @@ def set_id_column_table(table_name: str,
 def update_bets_results(engine: Engine, 
                         player_api_df: pd.DataFrame = None,
                         team_api_df: pd.DataFrame = None,
-                        progress_col = None
+                        progress_col = None,
+                        today = None
                         ):
                           
         ######################################################################################################
@@ -655,34 +656,47 @@ def update_bets_results(engine: Engine,
                                         
                                 except (TypeError, IndexError) as e:
                                         if isinstance(e, TypeError):
-                                                row["Bet_Return"] = None
-                                                row["Result"] = None
+                                                #PASS IF TODAY HAS NOT BEEN UPDATED YET
+                                                if game_date == today:
+                                                        continue
 
-                                                #PROVIDE RESULT FOR ERROR
-                                                with progress_col[0]:
-                                                        if prop_category == 'Player Prop':
-                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
-
-                                                        elif prop_category == 'Moneyline':
-                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop_type}')
-
-                                                        elif prop_category == 'Spread':
-                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop} {prop_type}')
+                                                else:
+                                                
+                                                        row["Bet_Return"] = None
+                                                        row["Result"] = None
+        
+                                                        #PROVIDE RESULT FOR ERROR
+                                                        with progress_col[0]:
+                                                                if prop_category == 'Player Prop':
+                                                                        st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
+        
+                                                                elif prop_category == 'Moneyline':
+                                                                        st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop_type}')
+        
+                                                                elif prop_category == 'Spread':
+                                                                        st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop} {prop_type}')
 
                                         elif isinstance(e, IndexError):
-                                                row["Bet_Return"] = None
-                                                row["Result"] = None
 
-                                                #PROVIDE RESULT FOR ERROR
-                                                with progress_col[0]:
-                                                        if prop_category == 'Player Prop':
-                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
+                                                #PASS IF TODAY HAS NOT BEEN UPDATED YET
+                                                if game_date == today:
+                                                        continue
 
-                                                        elif prop_category == 'Moneyline':
-                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop_type}')
-
-                                                        elif prop_category == 'Spread':
-                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop} {prop_type}')
+                                                else:
+                                          
+                                                        row["Bet_Return"] = None
+                                                        row["Result"] = None
+        
+                                                        #PROVIDE RESULT FOR ERROR
+                                                        with progress_col[0]:
+                                                                if prop_category == 'Player Prop':
+                                                                        st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
+        
+                                                                elif prop_category == 'Moneyline':
+                                                                        st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop_type}')
+        
+                                                                elif prop_category == 'Spread':
+                                                                        st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop} {prop_type}')
                         
                         ######################################################################################################
                         # UPDATE MODIFIED ROWS IN THE DATABASE
