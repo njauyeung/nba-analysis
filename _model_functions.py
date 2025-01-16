@@ -215,21 +215,21 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
         #MONTE CARLO SIMULATION FOR STAT PREDICTION
         #SIMULATION OF MINUTES IN 3 SEPARATE CATEGORIES
-        # 1. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
-        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEDIAN & STANDARD DEVIATION
-        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
+        # 1. NORMAL DISTRIBUTION - NORMAL MEAN & STANDARD DEVIATION
+        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEAN & STANDARD DEVIATION
+        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEAN & NORMAL STANDARD DEVIATION
         ######################################################################################################                
 
         ######################################################################################################
-        # 1A. NORMAL DISTRIBUTION - NORMAL MEDIAN & STANDARD DEVIATION
+        # 1A. NORMAL DISTRIBUTION - NORMAL MEAN & STANDARD DEVIATION
         ######################################################################################################
 
-        #MEDIAN MINUTES & STD DEVIATION - NORMAL DISTRIBUTION
-        median_min = selected_player_stats_df['MP'].median()
+        #MEAN MINUTES & STD DEVIATION - NORMAL DISTRIBUTION
+        median_min = selected_player_stats_df['MP'].mean()
         std_min = selected_player_stats_df['MP'].std()
 
         #MEDIAN STAT/MIN & STD DEVIATION
-        median_stat_min = selected_player_stats_df[f'{stat}/Min'].median()
+        median_stat_min = selected_player_stats_df[f'{stat}/Min'].mean()
         std_stat_min = selected_player_stats_df[f'{stat}/Min'].std()
                                     
         #SIMULATION
@@ -244,15 +244,15 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                            alpha=alpha)
         
         ######################################################################################################
-        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEDIAN & STANDARD DEVIATION
+        # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEEAN & STANDARD DEVIATION
         ######################################################################################################
 
         #MEDIAN MINUTES & STD DEVIATION - LAST-3 GAMES
-        last_three_median_min = selected_player_stats_df['MP'][-3:].median()
+        last_three_median_min = selected_player_stats_df['MP'][-3:].mean()
         last_three_std_min = selected_player_stats_df['MP'][-3:].std()
 
         #MEDIAN STAT/MIN & STD DEVIATION - LAST 3 GAMES
-        last_three_median_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].median()
+        last_three_median_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].mean()
         last_three_std_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].std()
                                     
         #SIMULATION
@@ -267,12 +267,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                  alpha=alpha)
                               
         ######################################################################################################
-        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEDIAN & NORMAL STANDARD DEVIATION
+        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEAN & NORMAL STANDARD DEVIATION
         ######################################################################################################
 
         if not injury_df.empty:
                 #MEDIAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
-                injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP'].median()
+                injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP'].mean()
                 injury_std_min = std_min
         
                 #MEDIAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
