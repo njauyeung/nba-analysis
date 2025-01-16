@@ -387,6 +387,37 @@ def get_db_table(table_names: list,
 
 ######################################################################################################
 
+#DATABASE FUNCTION - PULL NULL RESULTS FROM COLUMN IN SELECTED TABLE
+def get_db_null_table(engine: Engine,
+                      table_name: str,
+                      column_name: str):
+                              
+        query = f'SELECT * FROM {table_name} WHERE "{column_name}" IS NULL'  
+
+        with engine.connect() as connection:
+                result = connection.execute(text(query))
+                if result.returns_rows:
+                        data = result.fetchall()
+                        columns = result.keys()
+                        return pd.DataFrame(data, columns=columns)
+
+                else:
+                        return pd.DataFrame()
+
+######################################################################################################
+
+#DATABASE FUNCTION - DELETE ROW BY ID
+def delete_db_rows(engine: Engine,
+                   table_name: str,
+                   row_id: int):
+
+        query = f'DELETE FROM {table_name} WHERE ID = {row_id}'
+
+        with engine.begin() as connection:
+                connection.execute(text(query))
+
+######################################################################################################
+
 #FUNCTION TO GET LAST ID IN THE DATABASE
 def get_max_id(table_name: str,
                id_column: str,
