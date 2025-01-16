@@ -2313,15 +2313,29 @@ elif option == 'Players':
                                 bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
                                 selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
                                 
-                                #SELECTION OF ODDS
-                                bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
+                                #BOOKMAKER GAMES
+                                bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker].copy()
                                 bookmaker_odds_list = [odds for odds in extracted_odds_list if odds['bookmaker'] == selected_bookmaker] 
-
-                                st.write(bookmaker_odds_list)
                         
-                        with col2:                                   
-                                #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))
+                        with col2:            
+                                #GAMES LIST - MATCH KEY TO LIST OF DICTIONARIES
+                                for game in bookmaker_odds_list:
+                                        game['match'] = f"{game['away_team']} at {game['home_team']}"
+
+                                #GAMES LIST - MATCH COLUMN TO DATAFRAME
+                                bookmaker_odds_df['match'] = bookmaker_odds_df.apply(lambda row: f"{row['away_team']} at {row['home_team']}", axis=1)
+
+                                #GAME SELECTION - DROP DUPLICATES
+                                match_unique_games = bookmaker_odds_df['match'].drop_duplicates().tolist()
+                                match_selected_game = st.selectbox('Select Game:', match_unique_games)
+
+                                match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
+                                match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]
+
+                                st.write(match_odds_list)                        
+                                
+                        #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
+                        bankroll = float(st.text_input("Bankroll:", value="100"))
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
@@ -2334,16 +2348,16 @@ elif option == 'Players':
                         start_index = (st.session_state.players_page_number - 1) * rows_per_page
                         end_index = start_index + rows_per_page
 
-                        #CHECK FOR END_INDEX AND START_INDEX AND BOOKMAKER_ODDS_LIST
-                        if end_index > len(bookmaker_odds_list):
-                                end_index = len(bookmaker_odds_list)
+                        #CHECK FOR END_INDEX AND START_INDEX AND MATCH_ODDS_LIST
+                        if end_index > len(match_odds_list):
+                                end_index = len(match_odds_list)
 
                         if start_index < 0:
                                 start_index = 0
                         
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
-                        odds_df_updated = bookmaker_odds_df.iloc[start_index:end_index]
-                        player_prop_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
+                        odds_df_updated = match_odds_df.iloc[start_index:end_index]
+                        player_prop_calculation_odds_list = match_odds_list[start_index:end_index]
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -2813,7 +2827,7 @@ elif option == 'Players':
                                 page_col1.button('Previous', disabled=True, key='previous_button_disabled')
 
                         #NEXT PAGE BUTTON
-                        if end_index < len(bookmaker_odds_list):
+                        if end_index < len(match_odds_list):
                                 page_col2.button('Next', key='next_button',
                                                  on_click=lambda: st.session_state.update({'players_page_number': st.session_state.players_page_number + 1}))
                         else:
@@ -3006,13 +3020,13 @@ elif option == 'Players':
                                 st.divider()    
 
                         #DISPLAY CURRENT PAGE STATUS
-                        if len(bookmaker_odds_list) <= rows_per_page:
+                        if len(match_odds_list) <= rows_per_page:
                                 st.write(f'**Page {st.session_state.players_page_number}**')                                    
                     
                         elif start_index == 0:
                                 st.write('**Page 1**')
                                 
-                        elif end_index >= len(bookmaker_odds_list):
+                        elif end_index >= len(match_odds_list):
                                 st.write(f'**Page {st.session_state.players_page_number}**')  
 
                         else:
