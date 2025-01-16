@@ -89,7 +89,7 @@ if option == 'Dashboard':
                                             if row['Prop_Type'] == 'Moneyline' else
                                             f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop']} {row['Prop_Type']}"
                                             if row['Prop_Type'] == 'Spread' else
-                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} | {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
+                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
                                             for _, row in model_null_results.iterrows()
                                            ]
 
