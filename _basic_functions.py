@@ -411,7 +411,7 @@ def delete_db_rows(engine: Engine,
                    table_name: str,
                    row_id: int):
 
-        query = f'DELETE FROM {table_name} WHERE ID = {row_id}'
+        query = f'DELETE FROM {table_name} WHERE "ID" = {row_id}'
 
         with engine.begin() as connection:
                 connection.execute(text(query))
