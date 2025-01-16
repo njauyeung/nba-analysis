@@ -678,9 +678,6 @@ def update_bets_results(engine: Engine,
 
                                         elif isinstance(e, IndexError):
 
-
-                                                st.write(bet_date)
-                                                st.write(today)
                                                 #PASS IF TODAY HAS NOT BEEN UPDATED YET
                                                 if str(bet_date) == str(today):
                                                         continue
