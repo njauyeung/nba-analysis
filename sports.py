@@ -2330,9 +2330,7 @@ elif option == 'Players':
                                 match_selected_game = st.selectbox('Select Game:', match_unique_games)
 
                                 match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
-                                match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]
-
-                                st.write(match_odds_list)                        
+                                match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]                
                                 
                         #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
                         bankroll = float(st.text_input("Bankroll:", value="100"))
