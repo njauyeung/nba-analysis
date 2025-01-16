@@ -688,13 +688,18 @@ def update_bets_results(engine: Engine,
                         # UPDATE MODIFIED ROWS IN THE DATABASE
                         ######################################################################################################
                         for idx, row in db_df.iterrows():
-                                update_query = text(f"""
-                                                    UPDATE model_tracker 
-                                                    SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
-                                                    WHERE "ID" = {int(row["ID"])}
-                                                    """)  
-                          
-                                connection.execute(update_query)
+
+                                try:
+                                        update_query = text(f"""
+                                                            UPDATE model_tracker 
+                                                            SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
+                                                            WHERE "ID" = {int(row["ID"])}
+                                                            """)  
+                                  
+                                        connection.execute(update_query)
+
+                                except (TypeError, ValueError) as e:
+                                        continue
 
                         #DISPLAY RESULTS
                         with progress_col[0]:
