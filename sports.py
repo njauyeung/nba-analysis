@@ -2311,7 +2311,7 @@ elif option == 'Players':
                         with col1:
                                 #BOOKMAKER SELECTION
                                 bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
-                                selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
+                                selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list, on_change=reset_teams_page_number)
                                 
                                 #BOOKMAKER GAMES
                                 bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker].copy()
