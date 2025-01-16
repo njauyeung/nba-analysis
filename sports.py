@@ -107,7 +107,7 @@ if option == 'Dashboard':
                                                row_id=selected_null_bet_id)
 
                                 #SHOW SUCCESS
-                                st.success(f'{selected_null_bet_option} Deleted')
+                                st.success(f'Row {selected_null_bet_option} Deleted')
 
                                 #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
                                 st.session_state.delete_null_bet_button_count = False
