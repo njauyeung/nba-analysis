@@ -499,7 +499,7 @@ def set_id_column_table(table_name: str,
 def update_bets_results(engine: Engine, 
                         player_api_df: pd.DataFrame = None,
                         team_api_df: pd.DataFrame = None,
-                        progress_col
+                        progress_col = None
                         ):
                           
         ######################################################################################################
