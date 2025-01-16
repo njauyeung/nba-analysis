@@ -704,10 +704,10 @@ if option == 'Teams':
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
-                        
+                    
                         #BOOKMAKER SELECTION
                         bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
-                        selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
+                        selected_bookmaker = st.selectbox('Select Bookmaker:', options=bookmaker_list, on_change=reset_teams_page_number)
 
                         #SELECTION OF ODDS
                         bookmaker_odds_list = [odds for odds in teams_odds_list if odds['bookmaker'] == selected_bookmaker]
@@ -1924,9 +1924,9 @@ elif option == 'Players':
                 with col1:
                         #INPUT - NBA OR NCAAB
                         nba_ncaab = st.selectbox('NBA or NCAAB', options=list(league_selection_dict.keys()))
-
+                            
                         #INPUT - PLAYER PROPS SELECTION
-                        player_prop = st.selectbox('Player Prop:', options=props)                    
+                        player_prop = st.selectbox('Player Prop:', options=props, on_change=reset_players_page_number)                    
                         
                 with col2:
                         #INPUT - SEASON SELECTION
@@ -2307,7 +2307,10 @@ elif option == 'Players':
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
-                        
+
+                        #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
+                        bankroll = float(st.text_input("Bankroll:", value="100"))
+                            
                         with col1:
                                 #BOOKMAKER SELECTION
                                 bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
@@ -2331,9 +2334,6 @@ elif option == 'Players':
 
                                 match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
                                 match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]                
-                                
-                        #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                        bankroll = float(st.text_input("Bankroll:", value="100"))
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
