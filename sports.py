@@ -63,16 +63,51 @@ with st.sidebar:
 if option == 'Dashboard':       
         st.subheader(option)
 
+        #INITIALIZE DELETE BET BUTTON
+        if 'delete_null_bet' not in st.session_state:
+                st.session_state.delete_null_bet_button_count = False
+                
         ##############################################################################################################
-        #MODEL TRACKER - QUERY
+        #QUERIES
         ##############################################################################################################
-        
+
+        #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
         model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
 
-        #TOTAL STATISTICS TABLE
-        with st.expander('Total Model Tracker'):
-                st.dataframe(model_tracker)
+        #NULL BETS QUERY
+        model_null_results = get_db_null_table(engine=engine,
+                                               table_name='model_tracker',
+                                               column_name='Result')
+
+        #EMPTY ROWS DATAFRAME AND DELETION
+        with st.expander('Pending Bet Results'):
+                if not model_null_results.empty:
+
+                        #INITIALIZE OPTIONS
+                        null_bet_options = [f"{row['ID']} - {row['Player_Team']} {row['Props']} {row['Prop_Type']}" for _, row in model_null_results.iterrows()]
+
+                        selected_null_bet_option = st.selectbox('Select Bet:', null_bet_options)
+
+                        #EXTRACT THE ID FROM THE SELECTED OPTION
+                        selected_null_bet_id = int(selected_null_bet_option.split(' - ')[0])
+
+                        if st.button('Delete Bet'):
+                                st.session_state.delete_null_bet_button_count = True
+
+                                #DELETE THE SELECTED BET
+                                delete_db_rows(engine=engine,
+                                               table_name='model_tracker',
+                                               row_id=selected_null_bet_id)
+
+                                #SHOW SUCCESS
+                                st.success(f'{selected_null_bet_option} Deleted')
+
+                                #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
+                                st.session_state.delete_null_bet_button_count = False
+
+                else:
+                        st.info('Bets Fully Updated')           
         
         #AVERAGE STATISTICS
         with st.expander('Basic Statistics'):
@@ -271,6 +306,11 @@ if option == 'Dashboard':
                                                                   chart_title='Over-Under Win/Loss Ratio')
                                     
                 st.write(over_under_win_loss_fig)
+
+        #TOTAL STATISTICS TABLE
+        with st.expander('Total Model Tracker'):
+                st.dataframe(model_tracker)
+
 
 ######################################################################################################################
 ######################################################################################################################
