@@ -85,7 +85,7 @@ if option == 'Dashboard':
                 if not model_null_results.empty:
 
                         #INITIALIZE OPTIONS
-                        null_bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
+                        null_bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} | {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
                                             for _, row in model_null_results.iterrows()]
 
                         selected_null_bet_option = st.selectbox('Select Bet:', null_bet_options)
