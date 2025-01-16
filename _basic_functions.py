@@ -809,6 +809,18 @@ def pie_chart_visualization(df: pd.DataFrame,
 ######################################################################################################
 ######################################################################################################
 
+#RESET PLAYERS PAGE NUMBER
+def reset_players_page_number():
+        st.session_state.players_page_number = 1
+
+######################################################################################################
+
+#RESET TEAMS PAGE NUMBER
+def reset_teams_page_number():
+        st.session_state.teams_page_number = 1    
+
+######################################################################################################
+
 #BUTTON FUNCTION - PULL TEAMS DATA FROM API
 def teams_api_pull_button():
         st.session_state.teams_api_pull_button_count += 1
