@@ -1934,7 +1934,9 @@ elif option == 'Players':
 
                         #INPUT - NUMBER OF SIMULATIONS
                         num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000)) 
-                
+
+                st.divider()
+                    
                 ######################################################################################################
                 #BUTTON #1 - SESSION STATE - DATA PULL
                 ######################################################################################################
@@ -2310,10 +2312,12 @@ elif option == 'Players':
                                 #BOOKMAKER SELECTION
                                 bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
                                 selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list)
-
+                                
                                 #SELECTION OF ODDS
                                 bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker]
-                                bookmaker_odds_list = [odds for odds in extracted_odds_list if odds['bookmaker'] == selected_bookmaker]                                
+                                bookmaker_odds_list = [odds for odds in extracted_odds_list if odds['bookmaker'] == selected_bookmaker] 
+
+                                st.write(bookmaker_odds_list)
                         
                         with col2:                                   
                                 #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
