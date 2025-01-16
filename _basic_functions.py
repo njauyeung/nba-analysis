@@ -657,7 +657,7 @@ def update_bets_results(engine: Engine,
                                 except (TypeError, IndexError) as e:
                                         if isinstance(e, TypeError):
                                                 #PASS IF TODAY HAS NOT BEEN UPDATED YET
-                                                if game_date == today:
+                                                if bet_date == today:
                                                         continue
 
                                                 else:
@@ -679,7 +679,7 @@ def update_bets_results(engine: Engine,
                                         elif isinstance(e, IndexError):
 
                                                 #PASS IF TODAY HAS NOT BEEN UPDATED YET
-                                                if game_date == today:
+                                                if bet_date == today:
                                                         continue
 
                                                 else:
