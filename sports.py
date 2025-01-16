@@ -2307,9 +2307,6 @@ elif option == 'Players':
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
-
-                        #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                        bankroll = float(st.text_input("Bankroll:", value="100"))
                             
                         with col1:
                                 #BOOKMAKER SELECTION
@@ -2319,8 +2316,7 @@ elif option == 'Players':
                                 #BOOKMAKER GAMES
                                 bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker].copy()
                                 bookmaker_odds_list = [odds for odds in extracted_odds_list if odds['bookmaker'] == selected_bookmaker] 
-                        
-                        with col2:            
+
                                 #GAMES LIST - MATCH KEY TO LIST OF DICTIONARIES
                                 for game in bookmaker_odds_list:
                                         game['match'] = f"{game['away_team']} at {game['home_team']}"
@@ -2333,7 +2329,11 @@ elif option == 'Players':
                                 match_selected_game = st.selectbox('Select Game:', match_unique_games)
 
                                 match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
-                                match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]                
+                                match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]    
+                            
+                        with col2:            
+                                #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
+                                bankroll = float(st.text_input("Bankroll:", value="100"))            
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
