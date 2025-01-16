@@ -499,6 +499,7 @@ def set_id_column_table(table_name: str,
 def update_bets_results(engine: Engine, 
                         player_api_df: pd.DataFrame = None,
                         team_api_df: pd.DataFrame = None,
+                        progress_col
                         ):
                           
         ######################################################################################################
@@ -506,38 +507,42 @@ def update_bets_results(engine: Engine,
         ######################################################################################################
         query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
                           
-        try:
-                with engine.begin() as connection:
-                        result = connection.execute(text(query))
-                        data = result.fetchall()
-                        columns = result.keys()
-                        db_df = pd.DataFrame(data, columns=columns)
-                  
-                        #CONVERT THE GAME_DATE COLUMN TO DATE
-                        if player_api_df is not None:
-                                player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
-                  
-                        if db_df.empty:
+        with engine.begin() as connection:
+                result = connection.execute(text(query))
+                data = result.fetchall()
+                columns = result.keys()
+                db_df = pd.DataFrame(data, columns=columns)
+          
+                #CONVERT THE GAME_DATE COLUMN TO DATE
+                if player_api_df is not None:
+                        player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
+          
+                if db_df.empty:
+                        with progress_col[0]:
                                 st.success('No New Bets')
                                 return
-                  
-                        else:
-                                # DETERMINE IF BET WAS WON OR LOST
-                                for idx, row in db_df.iterrows():
-                                        ######################################################################################################
-                                        # LOCATE THE SPECIFIC PROP TO SEARCH A MATCH
-                                        ######################################################################################################
-                                  
-                                        prop_category = row['Prop_Category']
-                                        player_team = row['Player_Team']
-                                        prop_type = row['Prop_Type']
-                                        prop = float(row['Prop'])
-                                        over_under = row['Over_Under']
-                                        bet_date = row['Bet_Date']
+          
+                else:
+                        # DETERMINE IF BET WAS WON OR LOST
+                        for idx, row in db_df.iterrows():
+                                
+                                ######################################################################################################
+                                # LOCATE THE SPECIFIC PROP TO SEARCH A MATCH
+                                ######################################################################################################
+                          
+                                prop_category = row['Prop_Category']
+                                player_team = row['Player_Team']
+                                prop_type = row['Prop_Type']
+                                prop = float(row['Prop'])
+                                over_under = row['Over_Under']
+                                bet_date = row['Bet_Date']
 
-                                        #CONVERT BET DATE TO DATE
-                                        bet_date = datetime.strptime(bet_date, '%Y-%m-%d').date()
-        
+                                #CONVERT BET DATE TO DATE
+                                bet_date = datetime.strptime(bet_date, '%Y-%m-%d').date()
+                                
+                                #OBTAIN WINNING BETS - TRY/EXCEPT STATEMENT TO HANDLE INDEX ERRORS
+                                try:
+                                        
                                         ######################################################################################################
                                         # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
                                         ######################################################################################################
@@ -548,7 +553,7 @@ def update_bets_results(engine: Engine,
                                                 # MATCH DATAFRAME
                                                 match = player_api_df[(player_api_df['Player'] == player_team) &
                                                                (player_api_df['Game_Date'] == bet_date)]       
-
+        
                                                 # PROP TYPE - STL_BLK
                                                 if prop_type == 'STL_BLK':
                                                         actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
@@ -558,7 +563,7 @@ def update_bets_results(engine: Engine,
                                                         actual_value = (float(match.iloc[0]['PTS']) +
                                                                         float(match.iloc[0]['AST']) +
                                                                         float(match.iloc[0]['TRB']))
-
+        
                                                 # PROP TYPE - PTS_AST
                                                 elif prop_type == 'PTS_AST':
                                                         actual_value = (float(match.iloc[0]['PTS']) +
@@ -647,24 +652,53 @@ def update_bets_results(engine: Engine,
         
                                         # SETTING THE BET RETURN
                                         db_df.at[idx, 'Bet_Return'] = bet_return
-        
-                                ######################################################################################################
-                                # UPDATE MODIFIED ROWS IN THE DATABASE
-                                ######################################################################################################
-                                for idx, row in db_df.iterrows():
-                                        update_query = text(f"""
-                                                            UPDATE model_tracker 
-                                                            SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
-                                                            WHERE "ID" = {int(row["ID"])}
-                                                            """)  
-                                  
-                                        connection.execute(update_query)
-        
-                                st.success('Bets Updated')
+                                        
+                                except (TypeError, IndexError) as e:
+                                        if isinstance(e, TypeError):
+                                                row["Bet_Return"] = None
+                                                row["Result"] = None
 
-        except Exception as e:
-                st.warning(f'Error Executing Query - update_bet_results: {e}')
-                st.exception(e)
+                                                #PROVIDE RESULT FOR ERROR
+                                                with progress_col[0]:
+                                                        if prop_category == 'Player Prop':
+                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
+
+                                                        elif prop_category == 'Moneyline':
+                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop_type}')
+
+                                                        elif prop_category == 'Spread':
+                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop} {prop_type}')
+
+                                        elif isinstance(e, IndexError):
+                                                row["Bet_Return"] = None
+                                                row["Result"] = None
+
+                                                #PROVIDE RESULT FOR ERROR
+                                                with progress_col[0]:
+                                                        if prop_category == 'Player Prop':
+                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
+
+                                                        elif prop_category == 'Moneyline':
+                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop_type}')
+
+                                                        elif prop_category == 'Spread':
+                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop} {prop_type}')
+                        
+                        ######################################################################################################
+                        # UPDATE MODIFIED ROWS IN THE DATABASE
+                        ######################################################################################################
+                        for idx, row in db_df.iterrows():
+                                update_query = text(f"""
+                                                    UPDATE model_tracker 
+                                                    SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
+                                                    WHERE "ID" = {int(row["ID"])}
+                                                    """)  
+                          
+                                connection.execute(update_query)
+
+                        #DISPLAY RESULTS
+                        with progress_col[0]:
+                                st.success('Bets Updated')
 
 ######################################################################################################
 ######################################################################################################
