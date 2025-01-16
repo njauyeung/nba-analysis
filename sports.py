@@ -573,7 +573,7 @@ if option == 'Teams':
                                 update_bets_progress_bar = st.progress(0, 'Updating Bets') 
                         
                         update_bets_results(team_api_df=box_scores, 
-                                            engine=engine
+                                            engine=engine,
                                             progress_col=progress_col)
 
                         #UPDATE PROGRESS BAR
@@ -2169,7 +2169,8 @@ elif option == 'Players':
                                 
                         update_bets_results(team_api_df=box_scores, 
                                             player_api_df=players_stats,
-                                            engine=engine)
+                                            engine=engine
+                                            progress_col=progress_col))
 
                         #UPDATE PROGRESS BAR
                         update_bets_progress_bar.progress(1 / 1)
