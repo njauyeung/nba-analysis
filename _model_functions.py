@@ -225,45 +225,45 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         #MEAN MINUTES & STD DEVIATION - NORMAL DISTRIBUTION
-        median_min = selected_player_stats_df['MP'].mean()
+        mean_min = selected_player_stats_df['MP'].mean()
         std_min = selected_player_stats_df['MP'].std()
 
-        #MEDIAN STAT/MIN & STD DEVIATION
-        median_stat_min = selected_player_stats_df[f'{stat}/Min'].mean()
+        #MEAN STAT/MIN & STD DEVIATION
+        mean_stat_min = selected_player_stats_df[f'{stat}/Min'].mean()
         std_stat_min = selected_player_stats_df[f'{stat}/Min'].std()
                                     
         #SIMULATION
-        minutes_simulations = np.maximum(0, np.random.normal(loc=median_min, scale=std_min, size=num_simulations))
-        stat_min_simulations = np.maximum(0, np.random.normal(loc=median_stat_min, scale=std_stat_min, size=num_simulations))
+        minutes_simulations = np.maximum(0, np.random.normal(loc=mean_min, scale=std_min, size=num_simulations))
+        stat_min_simulations = np.maximum(0, np.random.normal(loc=mean_stat_min, scale=std_stat_min, size=num_simulations))
                 
         #APPLY DECAY FACTOR FOR PLAYERS - NORMAL DISTRIBUTION
         stat_min_simulations = apply_decay(is_positive_stat=is_positive_stat,
                                            stat_min_simulations=stat_min_simulations,
                                            minutes_simulations=minutes_simulations,
-                                           mp_optimal=median_min,
+                                           mp_optimal=mean_min,
                                            alpha=alpha)
         
         ######################################################################################################
         # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEEAN & STANDARD DEVIATION
         ######################################################################################################
 
-        #MEDIAN MINUTES & STD DEVIATION - LAST-3 GAMES
-        last_three_median_min = selected_player_stats_df['MP'][-3:].mean()
+        #MEAN MINUTES & STD DEVIATION - LAST-3 GAMES
+        last_three_mean_min = selected_player_stats_df['MP'][-3:].mean()
         last_three_std_min = selected_player_stats_df['MP'][-3:].std()
 
-        #MEDIAN STAT/MIN & STD DEVIATION - LAST 3 GAMES
-        last_three_median_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].mean()
+        #MEAN STAT/MIN & STD DEVIATION - LAST 3 GAMES
+        last_three_mean_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].mean()
         last_three_std_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].std()
                                     
         #SIMULATION
-        minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_min, scale=last_three_std_min, size=num_simulations))
-        stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_median_stat_min, scale=last_three_std_stat_min, size=num_simulations))
+        minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_mean_min, scale=last_three_std_min, size=num_simulations))
+        stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_mean_stat_min, scale=last_three_std_stat_min, size=num_simulations))
 
         #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
         stat_min_last3_simulations = apply_decay(is_positive_stat=is_positive_stat,
                                                  stat_min_simulations=stat_min_last3_simulations,
                                                  minutes_simulations=minutes_last3_simulations,
-                                                 mp_optimal=last_three_median_min,
+                                                 mp_optimal=last_three_mean_min,
                                                  alpha=alpha)
                               
         ######################################################################################################
@@ -271,24 +271,24 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         if not injury_df.empty:
-                #MEDIAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
-                injury_median_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP'].mean()
+                #MEAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
+                injury_mean_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP'].mean()
                 injury_std_min = std_min
         
-                #MEDIAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
-                injury_median_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
-                injury_median_stat_min = injury_median_stat / injury_median_min
+                #MEAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
+                injury_mean_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
+                injury_mean_stat_min = injury_mean_stat / injury_mean_min
                 injury_std_stat_min = std_stat_min
                                             
                 #SIMULATION
-                injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_median_min, scale=injury_std_min, size=num_simulations))
-                injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_median_stat_min, scale=injury_std_stat_min, size=num_simulations))
+                injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_mean_min, scale=injury_std_min, size=num_simulations))
+                injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_mean_stat_min, scale=injury_std_stat_min, size=num_simulations))
 
                 #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
                 injury_stat_min_simulations = apply_decay(is_positive_stat=is_positive_stat,
                                                           stat_min_simulations=injury_stat_min_simulations,
                                                           minutes_simulations=injury_minutes_simulations,
-                                                          mp_optimal=injury_median_min,
+                                                          mp_optimal=injury_mean_min,
                                                           alpha=alpha)
                                      
         ######################################################################################################
@@ -371,9 +371,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #FINAL CALCULATIONS AND RETURN DICT
         ######################################################################################################
                                     
-        #MEDIAN CALCULATIONS
-        stat_median = np.median(pace_adj_array)
-        min_median = np.median(game_simulation_array[:, 0])
+        #MEAN CALCULATIONS
+        stat_mean = np.mean(pace_adj_array)
+        min_mean = np.mean(game_simulation_array[:, 0])
 
         #COUNT ABOVE THRESHOLD
         count_above_threshold = np.count_nonzero(pace_adj_array > selected_props)
@@ -387,8 +387,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         result_dict = {
                         'count_above_threshold': count_above_threshold,
                         'count_below_threshold': count_below_threshold,
-                        'stat_median': stat_median,
-                        'min_median': min_median,
+                        'stat_mean': stat_mean,
+                        'min_mean': min_mean,
                         'pace_adj_per': pace_adj,
                         'pace_adj_array': pace_adj_array,
                         'team_pace': pace_adj,
