@@ -2683,8 +2683,8 @@ elif option == 'Players':
                         
                         count_above_threshold = result['count_above_threshold']
                         count_below_threshold = result['count_below_threshold']
-                        stat_median = result['stat_median']
-                        min_median = result['min_median']
+                        stat_mean = result['stat_mean']
+                        min_mean = result['min_mean']
                         final_game_simulation_array = result['final_game_simulation_array']
                         pace_adj_array = result['pace_adj_array']
                         player_stats = result['player_stats']    
@@ -2779,8 +2779,8 @@ elif option == 'Players':
                                                        'optimal_under_kelly': optimal_under_kelly,
                 
                                                        #MEDIAN STATS
-                                                       'stat_median': stat_median,
-                                                       'min_median': min_median, 
+                                                       'stat_mean': stat_mean,
+                                                       'min_mean': min_mean, 
                                                         }
                                 
                                 #APPEND THE DICTIONARY TO THE LIST            
@@ -2866,8 +2866,8 @@ elif option == 'Players':
                                         optimal_under_kelly = player_data['optimal_under_kelly']
                                         
                                         #MEDIAN STATS
-                                        stat_median = player_data['stat_median']
-                                        min_median = player_data['min_median']
+                                        stat_mean = player_data['stat_mean']
+                                        min_mean = player_data['min_mean']
 
                                         #EV - CONDITIONAL FORMATTING FOR THE COLOURS
                                         over_colour = "green" if over_expected_value >= 0 and over_expected_value is not None else "red"
@@ -2901,7 +2901,7 @@ elif option == 'Players':
                                                         st.markdown(f'**Under EV**: {None}')
                                                         st.markdown(f'**Over Bet Size: 0 | Under Bet Size: 0**')
                                                         
-                                                st.markdown(f'**{player_prop} Median: {round(stat_median, 2)} | Min Median: {round(min_median, 2)}**')                                                
+                                                st.markdown(f'**{player_prop} Mean: {round(stat_mean, 2)} | Min Mean: {round(min_mean, 2)}**')                                                
 
                                         ######################################################################
                                         #BUTTON COLUMN - APPEND DATA
@@ -3180,8 +3180,8 @@ elif option == 'Players':
                         st.divider()        
                         
                         st.markdown('**Median Player Props & Minutes**')
-                        st.write(f"{player_prop} Median: {round(stat_median,4)}")
-                        st.write(f"Minutes Median: {round(min_median,4)}")
+                        st.write(f"{player_prop} Mean: {round(stat_mean,4)}")
+                        st.write(f"Minutes Mean: {round(min_mean,4)}")
                         st.divider()  
                         
                         st.markdown('**Optimal Bet Size (Partial Kelly Criterion)**')
