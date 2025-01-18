@@ -195,7 +195,7 @@ if option == 'Backtest':
 
                 with col3:
                         #NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                        num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000))
 
                 ######################################################################################################################
                 ######################################################################################################################
@@ -1166,7 +1166,7 @@ if option == 'Teams':
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000))
 
                         ##############################################################################################
                         #PULLING ODDS IN SESSION STATE
@@ -1260,7 +1260,7 @@ if option == 'Teams':
         
                         with col2:
                                 #INPUT - NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000))
                                 
                                 #INPUT - AWAY TEAM
                                 away_team = st.selectbox('Away Team:', teams_list, index=1)
@@ -2386,7 +2386,7 @@ elif option == 'Players':
                         season = st.number_input('Season', value=2025, step=1)
 
                         #INPUT - NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Number of Simulations:", min_value=1000, max_value=1000000, value=1000000)) 
+                        num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000)) 
 
                 st.divider()
                     
