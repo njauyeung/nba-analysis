@@ -277,7 +277,6 @@ if option == 'Backtest':
                         teams_list = teams_df['Team_Name'].tolist()
                         
                         gamelog = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                        box_scores = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
                         avg_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
                         avg_home_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
                         avg_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
@@ -312,15 +311,43 @@ if option == 'Backtest':
         for idx, row in model_tracker.iterrows():
 
                 odds = row['Odds_Type']
-                game_date = row['Bet_Date']
+                game_date = row['Bet_Date']          
                 
+                #PLAYER PROP BET
                 if row['Prop_Category'] == 'Player Prop':
                         selected_player = row['Player_Team']
                         player_prop = row['Prop_Type']
                         selected_props = row['Prop']
                         selected_player_stats_df = players_stats[(players_stats['Player'] == selected_player) &
                                                                  (players_stats['Did_Not_Play'] != True) &
-                                                                 (players_stats['Game_Date'] <= game_date)]
+                                                                 (players_stats['Game_Date'] < game_date)]
+
+                        #FINDING HOME/AWAY/PLAYER TEAM
+                        filtered_player_stats = players_stats[(players_stats['Player'] == selected_player) &
+                                                              (players_stats['Team_Name'] == row['Player_Team']) &
+                                                              (players_stats['Game_Date'] == game_date)]
+                        
+                        if not filtered_player_stats.empty:
+                                team = filtered_player_stats['Team_Name'].iloc[0]
+                                
+                                if filtered_player_stats['Home_Away'].iloc[0] == 'home':
+                                        home_team = filtered_player_stats['Team_Name'].iloc[0]
+                                        away_team = filtered_player_stats['Opp_Team_Name'].iloc[0]
+
+                                else:
+                                        home_team = filtered_player_stats['Opp_Team_Name'].iloc[0]
+                                        away_team = filtered_player_stats['Team_Name'].iloc[0]
+
+                                if team == home_team:
+                                        home_or_away = 'Home'
+
+                                else:
+                                        home_or_away = 'Away'
+
+                        else:
+                                team = None
+                                home_team = None
+                                away_team = None
                         
                         if row['Over_Under'] == 'Over':
                                 over_line = row['Odds']
@@ -331,18 +358,32 @@ if option == 'Backtest':
                                 over_line = None
 
 
-                
-                elif row['Prop_Category'] == 'Moneyline':
-                        pass
-                
-                elif row['Prop_Category'] == 'Spread':
-                        pass
+                #MONEYLINE & SPREAD BET             
+                elif row['Prop_Category'] in ('Moneyline', 'Spread'):
+                        home_team = gamelog['Opp_Team_Name'][(gamelog['Game_Date'] == game_date) & 
+                                                             (gamelog['Opp_Team_Name'] == row['Player_Team']) |
+                                                             (gamelog['Team_Name'] == row['Player_Team'])]
+        
+                        away_team = gamelog['Team_Name'][(gamelog['Game_Date'] == game_date) &
+                                                         (gamelog['Opp_Team_Name'] == row['Player_Team']) |
+                                                         (gamelog['Team_Name'] == row['Player_Team'])]
 
-                home_team = player_prop_dict['home_team']
-                away_team = player_prop_dict['away_team']
-                                     
-                home_or_away = player_prop_dict['home_or_away']
+                
+   
+                
+                #GAMELOG / HOME OFF / HOME DEF / AWAY OFF / AWAY DEF
+                gamelog = gamelog[gamelog['Game_Date'] < game_date]                                     
 
+                df_home_off = df_home_off[df_home_off['Game_Date'] < game_date]
+                df_away_off = df_away_off[df_away_off['Game_Date'] < game_date]
+                df_home_def = df_home_def[df_home_def['Game_Date'] < game_date]
+                df_away_def = df_away_def[df_away_def['Game_Date'] < game_date]
+
+                avg_away_def
+                avg_home_def
+                avg_away_off
+                avg_home_off
+                
                 ######################################################################################################
                 #BOX SCORES CALCULATION
                 ######################################################################################################       
