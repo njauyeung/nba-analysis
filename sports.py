@@ -293,7 +293,7 @@ if option == 'Backtest':
                         #ACCESS SESSION STATE - PLAYERS DATA
                         players_stats = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
                         players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
-                        players_stats['Game_Date'] = players_stats['Game_Date'].dt.date.astype(str)
+                        players_stats['Game_Date'] = players_stats['Game_Date'].dt.date
                     
                         players_roster = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
                         players_list = players_roster['Player'].tolist()
