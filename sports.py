@@ -200,7 +200,8 @@ if st.session_state.players_api_pull_button_count > 0:
         st.session_state.players_db_pull_button_count = 0
 
         with st.session_state.progress_col[0]:
-                api_pull_progress_bar = st.progress(0, 'Pulling API Data')    
+                st.write('Pulling API Data')
+                api_pull_progress_bar = st.progress(0)    
                 
         #API - TEAMS DATA PULL
         bb_results = get_teams_data(league_selection=league_selection_dict[st.session_state.nba_ncaab], 
@@ -327,7 +328,8 @@ if st.session_state.players_db_pull_button_count > 0:
         st.session_state.players_api_pull_button_count = 0
 
         with st.session_state.progress_col[0]:
-                db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
+                st.write('Pulling DB Data')
+                db_pull_progress_bar = st.progress(0)  
                 
         #TABLE PULL FUNCTION
         table_names = [#TEAMS TABLE NAMES
