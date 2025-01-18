@@ -3132,6 +3132,20 @@ elif option == 'Players':
                                                          stat=player_prop,
                                                          selected_player=selected_player,
                                                          selected_props=selected_props,
+
+                                                         #LEVERS
+                                                         base_alpha=base_alpha,
+                                                         league_avg_per=league_avg_per,    
+                                                         decay_factor=decay_factor,
+                                                         min_alpha=min_alpha,
+                                                         max_alpha=max_alpha,
+                                                         last_three_weighting=last_three_weighting,
+                                                         injury_weighting=injury_weighting,
+                                                         game_density_factor=game_density_factor,
+                                                         fatigue_effects=fatigue_effects,
+                                                         min_threshold_30=min_threshold_30,
+                                                         min_ranges=min_ranges,
+                                                         min_adj=min_adj
                                                          )
                         
                         count_above_threshold = result['count_above_threshold']
