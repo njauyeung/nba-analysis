@@ -997,7 +997,7 @@ def calculate_game_density_factor(df: pd.DataFrame):
         df['Game_Density_Factor'] = game_density_factors
 
         return df
-        
+
 ######################################################################################################
 
 #STANDARD DEVIATION OF GAMELOGS
