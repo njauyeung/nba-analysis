@@ -1282,7 +1282,11 @@ def get_players_data(league_selection: str,
                 
         #COMBINING STRINGS OF PLAYER_ID
         players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
-                             
+
+        #FINAL CHECK DROPPING DUPLICATES OF GAME_ID_PLAYER_ID COMBINING STRINGS OF PLAYER_ID
+        players_stats = players_stats.drop_duplicates(subset='Game_ID_Player_ID', keep='first')
+        
+        #RETURN RESULTS DICTIONARY                     
         results_dict = {'players_stats': players_stats,
                         'players_roster': players_roster,
                         'players_list': players_list,
