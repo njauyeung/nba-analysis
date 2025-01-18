@@ -192,16 +192,6 @@ if 'progress_col' not in st.session_state:
 
 
 
-#PROGRESS COLUMNS
-progress_col = st.columns(1)
-
-st.divider()
-
-
-
-
-
-
 ######################################################################################################
 #BUTTON #1 - SESSION STATE - DATA PULL
 ######################################################################################################
@@ -209,23 +199,23 @@ st.divider()
 if st.session_state.players_api_pull_button_count > 0:  
         st.session_state.players_db_pull_button_count = 0
 
-        with progress_col[0]:
+        with st.session_state.progress_col[0]:
                 api_pull_progress_bar = st.progress(0, 'Pulling API Data')    
                 
         #API - TEAMS DATA PULL
-        bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
+        bb_results = get_teams_data(league_selection=league_selection_dict[st.session_state.nba_ncaab], 
                                     bb_teams_drop_cols=bb_teams_drop_cols,
                                     bb_col_headers=bb_col_headers,
-                                    season=season)   
+                                    season=st.session_state.season)   
 
         #UPDATE PROGRESS BAR
         api_pull_progress_bar.progress(1 / 8)
 
         #API - PLAYERS DATA PULL
-        bb_players_results = get_players_data(league_selection=league_selection_dict[nba_ncaab], 
+        bb_players_results = get_players_data(league_selection=league_selection_dict[st.session_state.nba_ncaab], 
                                               player_drop_cols=player_drop_cols,
                                               player_col_headers=player_col_headers,
-                                              season=season)                        
+                                              season=st.session_State.season)                        
 
         #UPDATE PROGRESS BAR
         api_pull_progress_bar.progress(2 / 8)
@@ -264,7 +254,7 @@ if st.session_state.players_api_pull_button_count > 0:
         try:
                 #APPEND ROWS FROM API PULL TO DATABASE
                 append_db_table_rows(new_df=teams_df, 
-                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
+                                     table_name=f'{league_selection_dict[st.session_state.nba_ncaab]}_teams_table_{st.session_state.season}',
                                      key_column_name='Team_ID',
                                      engine=engine)
 
@@ -272,7 +262,7 @@ if st.session_state.players_api_pull_button_count > 0:
                 api_pull_progress_bar.progress(4 / 8)
                 
                 append_db_table_rows(new_df=gamelog, 
-                                     table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
+                                     table_name=f'{league_selection_dict[st.session_state.nba_ncaab]}_gamelog_{st.session_state.season}', 
                                      key_column_name='Game_ID',
                                      engine=engine)
 
@@ -280,7 +270,7 @@ if st.session_state.players_api_pull_button_count > 0:
                 api_pull_progress_bar.progress(5 / 8)
                 
                 append_db_table_rows(new_df=box_scores, 
-                                     table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
+                                     table_name=f'{league_selection_dict[st.session_state.nba_ncaab]}_boxscore_{st.session_state.season}', 
                                      key_column_name='Game_ID',
                                      engine=engine)
 
@@ -288,7 +278,7 @@ if st.session_state.players_api_pull_button_count > 0:
                 api_pull_progress_bar.progress(6 / 8)
                 
                 append_db_table_rows(new_df=players_stats, 
-                                     table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
+                                     table_name=f'{league_selection_dict[st.session_state.nba_ncaab]}_players_stats_{st.session_state.season}',
                                      key_column_name='Game_ID_Player_ID',
                                      engine=engine)
 
@@ -297,18 +287,18 @@ if st.session_state.players_api_pull_button_count > 0:
                 
                 #REPLACE DATABASE TABLES FROM API PULL
                 replacement_db_tables = {#TEAM STATISTICS
-                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_away_def_{st.session_state.season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_home_def_{st.session_state.season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_away_off_{st.session_state.season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_home_off_{st.session_state.season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_df_home_def_{st.session_state.season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_df_away_def_{st.session_state.season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_df_home_off_{st.session_state.season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_df_away_off_{st.session_state.season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
 
                                          #PLAYER STATISTICS
-                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe': players_roster, 'key_column': 'Player_ID'},
-                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe': injury_report, 'key_column': 'Player_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_players_roster_{st.session_state.season}': {'dataframe': players_roster, 'key_column': 'Player_ID'},
+                                         f'{league_selection_dict[st.session_state.nba_ncaab]}_injuries_{st.session_state.season}': {'dataframe': injury_report, 'key_column': 'Player_ID'},
                                          }
                 
                 replace_multiple_db_tables(table_dict=replacement_db_tables, 
@@ -341,22 +331,22 @@ if st.session_state.players_db_pull_button_count > 0:
                 
         #TABLE PULL FUNCTION
         table_names = [#TEAMS TABLE NAMES
-                       f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_gamelog_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_boxscore_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_teams_table_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_gamelog_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_boxscore_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_away_def_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_home_def_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_away_off_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_home_off_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_df_home_def_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_df_away_def_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_df_home_off_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_df_away_off_{st.session_state.season}',
 
                        #PLAYERS TABLE NAMES
-                       f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_players_roster_{season}',
-                       f'{league_selection_dict[nba_ncaab]}_injuries_{season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_players_stats_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_players_roster_{st.session_state.season}',
+                       f'{league_selection_dict[st.session_state.nba_ncaab]}_injuries_{st.session_state.season}',
                         ]
 
         #DATABASE - DATA PULL
@@ -367,26 +357,26 @@ if st.session_state.players_db_pull_button_count > 0:
         db_pull_progress_bar.progress(1 / 1)
         
         #INJURIES DATA
-        injury_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+        injury_report = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_injuries_{st.session_state.season}']
         
         #TEAMS DATA
-        teams_df = bb_results[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+        teams_df = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_teams_table_{st.session_state.season}']
         teams_list = teams_df['Team_Name'].tolist()
         
-        gamelog = bb_results[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-        box_scores = bb_results[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-        avg_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-        avg_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-        avg_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-        avg_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-        df_home_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-        df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-        df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-        df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+        gamelog = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_gamelog_{st.session_state.season}']
+        box_scores = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_boxscore_{st.session_state.season}']
+        avg_away_def = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_away_def_{st.session_state.season}']
+        avg_home_def = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_home_def_{st.session_state.season}']
+        avg_away_off = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_away_off_{st.session_state.season}']
+        avg_home_off = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_avg_home_off_{st.session_state.season}']
+        df_home_def = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_df_home_def_{st.session_state.season}']
+        df_away_def = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_df_away_def_{st.session_state.season}']
+        df_home_off = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_df_home_off_{st.session_state.season}']
+        df_away_off = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_df_away_off_{st.session_state.season}']
 
         #PLAYERS DATA
-        players_stats = bb_results[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
-        players_roster = bb_results[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
+        players_stats = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_players_stats_{st.session_state.season}']
+        players_roster = bb_results[f'{league_selection_dict[st.session_state.nba_ncaab]}_players_roster_{st.session_state.season}']  
         players_list = players_roster['Player'].tolist()
 
         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
@@ -421,6 +411,9 @@ if option == 'Backtest':
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
 
+        st.session_state.nba_ncaab = 'NBA'
+        st.session_state.season = 2025
+  
         #BUTTON COLUMNS
         button_col1, button_col2, button_col3, button_col4 = st.columns(4)
         
