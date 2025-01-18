@@ -287,19 +287,13 @@ if option == 'Backtest':
                         df_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
                         df_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
                 
-                        #HANDLE CASES WHERE DATABASE DATA WAS PULLED FOR TEAMS DATA BUT NOT FOR PLAYERS DATA YET
-                        try:
-                                #ACCESS SESSION STATE - PLAYERS DATA
-                                players_stats = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
-                                players_roster = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
-                                players_list = players_roster['Player'].tolist()
-                                
-                                #ACCESS SESSION STATE - INJURIES DATA
-                                injury_report = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
-                                
-                        except KeyError:
-                                st.warning('Pull Data')
-                                st.stop()
+                        #ACCESS SESSION STATE - PLAYERS DATA
+                        players_stats = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
+                        players_roster = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
+                        players_list = players_roster['Player'].tolist()
+                        
+                        #ACCESS SESSION STATE - INJURIES DATA
+                        injury_report = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
                 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
@@ -307,22 +301,44 @@ if option == 'Backtest':
                         st.stop()
 
         st.dataframe(model_tracker)
-  
+        st.dataframe(gamelog)
+        st.dataframe(players_stats)
+        
         player_prop_calculation_results = []     
 
-        for idx, row in enumerate(model_tracker):
-                                
-                selected_player = player_prop_dict['selected_player']  
-                player_prop = player_prop_dict['player_prop']
-                selected_props = player_prop_dict['selected_props']
+        for idx, row in model_tracker.iterrows():
+
+                odds = row['Odds_Type']
+                game_date = row['Bet_Date']
+                
+                if row['Prop_Category'] == 'Player Prop':
+                        selected_player = row['Player_Team']
+                        player_prop = row['Prop_Type']
+                        selected_props = row['Prop']
+                        selected_player_stats_df = players_stats[(players_stats['Player'] == selected_player) &
+                                                                 (players_stats['Did_Not_Play'] != True) &
+                                                                 (players_stats['Game_Date'] <= game_date)]
+                        
+                        if row['Over_Under'] == 'Over':
+                                over_line = row['Odds']
+                                under_line = None
+
+                        elif row['Over_Under'] == 'Under':
+                                under_line = row['Odds']
+                                over_line = None
+
+
+                
+                elif row['Prop_Category'] == 'Moneyline':
+                        pass
+                
+                elif row['Prop_Category'] == 'Spread':
+                        pass
+
                 home_team = player_prop_dict['home_team']
                 away_team = player_prop_dict['away_team']
-                over_line = player_prop_dict['over_line']
-                under_line = player_prop_dict['under_line']
-                selected_player_stats_df = player_prop_dict['selected_player_stats_df']                        
-                odds = player_prop_dict['odds_selection']
+                                     
                 home_or_away = player_prop_dict['home_or_away']
-                game_date = today  
 
                 ######################################################################################################
                 #BOX SCORES CALCULATION
@@ -592,7 +608,193 @@ if option == 'Backtest':
                 
                 #APPEND THE DICTIONARY TO THE LIST            
                 player_prop_calculation_results.append(player_results_dict)  
-  
+
+
+
+
+
+          
+########################################TEAMS ################################################################################
+
+
+          
+                home_team = teams_dict['home_team']
+                away_team = teams_dict['away_team']
+                home_ml_decimal_odds = teams_dict['home_ml_decimal_odds']
+                away_ml_decimal_odds = teams_dict['away_ml_decimal_odds']
+                
+                if auto_odds:
+                        odds = 'Decimal'    
+                        game_date = teams_dict['game_date']
+                        bookmaker = teams_dict['bookmaker']
+
+                        #FAVORITE & UNDERDOG TEAM
+                        if teams_dict['home_spread'] is not None and teams_dict['home_spread'] < 0:
+                                fav_team = teams_dict['home_team']
+                                fav_cover_spread_decimal_odds = teams_dict['home_spread_price']
+                                
+                                ud_team = teams_dict['away_team']
+                                ud_cover_spread_decimal_odds = teams_dict['away_spread_price']  
+                                
+                        elif teams_dict['away_spread'] is not None and teams_dict['away_spread'] < 0:
+                                fav_team = teams_dict['away_team']
+                                fav_cover_spread_decimal_odds = teams_dict['away_spread_price']
+                                
+                                ud_team = teams_dict['home_team']
+                                ud_cover_spread_decimal_odds = teams_dict['home_spread_price'] 
+
+                        else:
+                                fav_team = None
+                                fav_cover_spread_decimal_odds = None
+
+                                ud_team = None
+                                ud_cover_spread_decimal_odds = None
+
+                        try:
+                                #SPREAD SELECTION
+                                spread_selection = abs(teams_dict['home_spread'])
+                                
+                        except TypeError:
+                                spread_selection = None
+                    
+                else:                      
+                        odds = teams_dict['odds_selection']
+                        game_date = today 
+                        num_simulations = teams_dict['num_simulations']
+                        bankroll = teams_dict['bankroll']
+                        fav_team = teams_dict['fav_team']
+                        ud_team = teams_dict['ud_team']
+                        spread_selection = teams_dict['spread_selection']
+                        fav_cover_spread_decimal_odds = teams_dict['fav_cover_spread_decimal_odds']
+                        ud_cover_spread_decimal_odds = teams_dict['ud_cover_spread_decimal_odds']
+                    
+                ######################################################################################################
+                #HOME & AWAY WIN % / SPREAD COVERAGE - CALCULATION
+                ###################################################################################################### 
+                
+                #MONEYLINE WIN PERCENTAGE
+                home_win_per = home_wins_count / num_simulations
+                away_win_per = away_wins_count / num_simulations
+
+                #SPREADS - TRY/EXCEPT STATEMENT
+                try:
+                        #SPREAD COVERAGE COUNT
+                        fav_cover_spread_count = np.sum(spread > spread_selection)
+                        ud_cover_spread_count = np.sum(spread < spread_selection)
+                
+                        #SPREAD COVERAGE PERCENTAGE                
+                        fav_cover_spread_per = fav_cover_spread_count / num_simulations
+                        ud_cover_spread_per = ud_cover_spread_count / num_simulations
+
+                except (TypeError, ZeroDivisionError):
+                        fav_cover_spread_count = None
+                        ud_cover_spread_count = None
+
+                        fav_cover_spread_per = None
+                        ud_cover_spread_per = None
+                
+                ######################################################################################################
+                #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATION
+                ######################################################################################################  
+                
+                #EXPECTED VALUE OF BETS - CONVERTING ODDS
+                #MONEYLINES - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
+                try:
+                        #EXPECTED VALUE MONEYLINE
+                        home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
+                        away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
+
+                        #KELLY CRITERION
+                        home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
+                        away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
+
+                        #OPTIMAL BETTING SIZES
+                        optimal_home_kelly = 0.05 * home_team_kelly * bankroll
+                        optimal_away_kelly = 0.05 * away_team_kelly * bankroll
+
+                except (TypeError, ZeroDivisionError):
+                        home_expected_value = None
+                        away_expected_value = None
+                        home_team_kelly = None
+                        away_team_kelly = None
+                        optimal_home_kelly = None
+                        optimal_away_kelly = None
+
+                #SPREADS - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED                
+                try:
+                        #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
+                        fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
+                        ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
+        
+                        #KELLY CRITERION
+                        fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds * fav_cover_spread_per - ud_cover_spread_per) / fav_cover_spread_decimal_odds)
+                        ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds * ud_cover_spread_per - fav_cover_spread_per) / ud_cover_spread_decimal_odds)
+
+                        #OPTIMAL BETTING SIZES
+                        optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
+                        optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
+
+                except (TypeError, ZeroDivisionError):
+                        fav_cover_spread_expected_value = None
+                        ud_cover_spread_expected_value = None                        
+                        fav_cover_spread_kelly = None
+                        ud_cover_spread_kelly = None
+                        optimal_fav_cov_kelly = None
+                        optimal_ud_cov_kelly = None
+                
+                ######################################################################################################
+                #RESULTS DICTIONARY - CONSOLIDATION
+                ###################################################################################################### 
+                
+                if auto_odds:
+                        teams_results_dict = {                                   
+                                               #SELECTED GAME BOOKMAKER
+                                               'game_date': game_date,
+                                               'bookmaker': bookmaker,
+
+                                               #HOME / AWAY / FAVOURITE / UNDERDOG TEAM
+                                               'home_team': home_team,
+                                               'away_team': away_team,
+                                               'fav_team': fav_team,
+                                               'ud_team': ud_team,
+
+                                               #MONEYLINE & SPREAD ODDS
+                                               'home_ml_decimal_odds': home_ml_decimal_odds,
+                                               'away_ml_decimal_odds': away_ml_decimal_odds,
+                                               'fav_cover_spread_decimal_odds': fav_cover_spread_decimal_odds,
+                                               'ud_cover_spread_decimal_odds': ud_cover_spread_decimal_odds,
+                                
+                                               #EXPECTED VALUE RESULTS
+                                               'home_expected_value': home_expected_value,
+                                               'away_expected_value': away_expected_value,
+                                               'fav_cover_spread_expected_value': fav_cover_spread_expected_value,
+                                               'ud_cover_spread_expected_value': ud_cover_spread_expected_value,
+
+                                               #AVERAGES
+                                               'average_spread': average_spread,
+                                               'average_home_pts': average_home_pts,
+                                               'average_away_pts': average_away_pts,                                             
+        
+                                               #KELLY CRITERION RESULTS
+                                               'optimal_home_kelly': optimal_home_kelly,
+                                               'optimal_away_kelly': optimal_away_kelly,
+                                               'optimal_fav_cov_kelly': optimal_fav_cov_kelly,
+                                               'optimal_ud_cov_kelly': optimal_ud_cov_kelly,
+                                                }
+                        
+                        #APPEND THE DICTIONARY TO THE LIST            
+                        teams_calculation_results.append(teams_results_dict)    
+
+
+
+
+
+
+
+
+
+
+
 
 
 
