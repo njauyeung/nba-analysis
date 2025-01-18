@@ -531,7 +531,8 @@ def update_bets_results(engine: Engine,
                         player_api_df: pd.DataFrame = None,
                         team_api_df: pd.DataFrame = None,
                         progress_col = None,
-                        today = None
+                        today = None,
+                        league_selection = None,
                         ):
                           
         ######################################################################################################
@@ -544,6 +545,8 @@ def update_bets_results(engine: Engine,
                 data = result.fetchall()
                 columns = result.keys()
                 db_df = pd.DataFrame(data, columns=columns)
+
+                st.write(db_df)
           
                 #CONVERT THE GAME_DATE COLUMN TO DATE
                 if player_api_df is not None:
