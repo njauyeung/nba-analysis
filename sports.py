@@ -1694,7 +1694,8 @@ if option == 'Teams':
                                                                             'Result': [result],
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
-                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            'Calculated_Edge': [calculated_edge],
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)   
@@ -1749,7 +1750,8 @@ if option == 'Teams':
                                                                             'Result': [result],
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
-                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            'Calculated_Edge': [calculated_edge],
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)
@@ -1805,7 +1807,8 @@ if option == 'Teams':
                                                                             'Result': [result],
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
-                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            'Calculated_Edge': [calculated_edge],
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)      
@@ -1861,7 +1864,8 @@ if option == 'Teams':
                                                                             'Result': [result],
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
-                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            'Calculated_Edge': [calculated_edge],
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)     
@@ -1961,7 +1965,8 @@ if option == 'Teams':
                                                                     'Result': [result],
                                                                     'Odds_Type': [odds_type],
                                                                     'Odds': [odds],
-                                                                    'Calculated_Edge': [calculated_edge]
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]                                                                        
                                                                     }
                                         
                                                         bet_df = pd.DataFrame(bet_data)   
@@ -2026,7 +2031,8 @@ if option == 'Teams':
                                                                     'Result': [result],
                                                                     'Odds_Type': [odds_type],
                                                                     'Odds': [odds],
-                                                                    'Calculated_Edge': [calculated_edge]
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]                                                                        
                                                                     }
                                         
                                                         bet_df = pd.DataFrame(bet_data)
@@ -2079,6 +2085,7 @@ if option == 'Teams':
                                                         odds_type = 'Decimal'
                                                         odds = fav_cover_spread_decimal_odds
                                                         calculated_edge = fav_cover_spread_expected_value
+                                                        nba_ncaab = nba_ncaab
                                         
                                                         bet_data = {'ID': [id],
                                                                     'Bet_Date': [bet_date],
@@ -2092,7 +2099,8 @@ if option == 'Teams':
                                                                     'Result': [result],
                                                                     'Odds_Type': [odds_type],
                                                                     'Odds': [odds],
-                                                                    'Calculated_Edge': [calculated_edge]
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]                                                                    
                                                                     }
                                         
                                                         bet_df = pd.DataFrame(bet_data)      
@@ -2157,7 +2165,8 @@ if option == 'Teams':
                                                                     'Result': [result],
                                                                     'Odds_Type': [odds_type],
                                                                     'Odds': [odds],
-                                                                    'Calculated_Edge': [calculated_edge]
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]
                                                                     }
                                         
                                                         bet_df = pd.DataFrame(bet_data)     
@@ -3289,7 +3298,8 @@ elif option == 'Players':
                                                                             'Result': [result],
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
-                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            'Calculated_Edge': [calculated_edge],
+                                                                            'League': [nba_ncaab]
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)
@@ -3342,7 +3352,8 @@ elif option == 'Players':
                                                                             'Result': [result],
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
-                                                                            'Calculated_Edge': [calculated_edge]
+                                                                            'Calculated_Edge': [calculated_edge],
+                                                                            'League': [nba_ncaab]
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)                     
@@ -3434,7 +3445,8 @@ elif option == 'Players':
                                                                     'Result': [result],
                                                                     'Odds_Type': [odds_type],
                                                                     'Odds': [odds],
-                                                                    'Calculated_Edge': [calculated_edge]
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]
                                                                     }
                                         
                                                         bet_df = pd.DataFrame(bet_data)
@@ -3498,7 +3510,8 @@ elif option == 'Players':
                                                                     'Result': [result],
                                                                     'Odds_Type': [odds_type],
                                                                     'Odds': [odds],
-                                                                    'Calculated_Edge': [calculated_edge]
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]
                                                                     }
                                         
                                                         bet_df = pd.DataFrame(bet_data)                     
