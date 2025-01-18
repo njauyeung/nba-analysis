@@ -1381,9 +1381,7 @@ def get_teams_data(league_selection: str,
                                          merge_df=teams,
                                          bb_calc_cols=bb_calc_cols)
                            
-        avg_away_off = away_gamelogs.groupby('Team_Name')[bb_calc_cols].median().reset_index()
-        avg_away_off['Team_Name'] = avg_away_off['Team_Name'].astype(str)
-        avg_away_off = pd.merge(teams, avg_away_off, how='left', left_on='Team_Name', right_on='Team_Name')
+        st.write(avg_away_off)
 
         #OFFENSIVE STATISTICS - HOME
         df_home_off = gamelogs[['Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
