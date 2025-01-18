@@ -50,9 +50,23 @@ engine = get_engine(db_url=db_url)
 #MENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Dashboard', 'Teams', 'Players'],
-        icons = ['bar-chart-fill', 'people-fill', 'person-fill'],
-        default_index=0)
+        options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
+        icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
+        default_index=1)
+
+######################################################################################################################
+######################################################################################################################
+#BACKTESTING
+######################################################################################################################
+######################################################################################################################
+
+if option == 'Backtest':
+        st.subheader(option)
+
+        #MODEL TRACKER QUERY
+        model_tracker = select_table(table_name='model_tracker', engine=engine)
+
+        st.dataframe(model_tracker)
 
 ######################################################################################################################
 ######################################################################################################################
