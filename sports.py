@@ -222,13 +222,15 @@ if option == 'Backtest':
                                        f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}',
                                        f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}',
                                        f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}',
                 
                                        #PLAYERS TABLE NAMES
                                        f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
                                        f'{league_selection_dict[nba_ncaab]}_players_roster_{season}',
                                        f'{league_selection_dict[nba_ncaab]}_injuries_{season}',
                                         ]
-                
+                  
                         #DATABASE - DATA PULL
                         bb_results = get_db_table(table_names=table_names,
                                                   engine=engine)
@@ -253,6 +255,8 @@ if option == 'Backtest':
                         df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
                         df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
                         df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+                        home_gamelogs = bb_results[f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}']
+                        away_gamelogs = bb_results[f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}']
                 
                         #PLAYERS DATA
                         players_stats = bb_results[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
@@ -367,26 +371,28 @@ if option == 'Backtest':
                                                          (gamelog['Team_Name'] == row['Player_Team'])]
                 
                 #GAMELOG / HOME OFF / HOME DEF / AWAY OFF / AWAY DEF
-                gamelog = gamelog[gamelog['Game_Date'] < game_date]                                     
+                gamelog = gamelog[gamelog['Game_Date'] < game_date]
+                home_gamelogs = home_gamelogs[home_gamelogs['Game_Date'] < game_date]
+                away_gamelogs = away_gamelogs[away_gamelogs['Game_Date'] < game_date]
                 df_home_off = df_home_off[df_home_off['Game_Date'] < game_date]
                 df_away_off = df_away_off[df_away_off['Game_Date'] < game_date]
                 df_home_def = df_home_def[df_home_def['Game_Date'] < game_date]
                 df_away_def = df_away_def[df_away_def['Game_Date'] < game_date]
           
-                avg_away_def = calculate_off_def(gamelog_df=,
-                                                 merge_df=
+                avg_away_def = calculate_off_def(gamelog_df=df_away_def,
+                                                 merge_df=teams,
                                                  bb_calc_cols=bb_calc_cols)
                         
-                avg_home_def = calculate_off_def(gamelog_df=,
-                                                 merge_df=
+                avg_home_def = calculate_off_def(gamelog_df=df_home_def,
+                                                 merge_df=teams,
                                                  bb_calc_cols=bb_calc_cols)
                         
-                avg_away_off = calculate_off_def(gamelog_df=,
-                                                 merge_df=
+                avg_away_off = calculate_off_def(gamelog_df=away_gamelogs,
+                                                 merge_df=teams,
                                                  bb_calc_cols=bb_calc_cols)
                         
-                avg_home_off = calculate_off_def(gamelog_df=,
-                                                 merge_df=
+                avg_home_off = calculate_off_def(gamelog_df=home_gamelogs,
+                                                 merge_df=teams,
                                                  bb_calc_cols=bb_calc_cols)
                 
                 ######################################################################################################
@@ -458,7 +464,46 @@ if option == 'Backtest':
                 home_team_def_gamelog_adj = scores_simulation_dict['home_team_def_gamelog_adj']
                 away_team_off_gamelog_adj = scores_simulation_dict['away_team_off_gamelog_adj']
                 away_team_def_gamelog_adj = scores_simulation_dict['away_team_def_gamelog_adj']
-        
+
+                ######################################################################################################
+                #HOME & AWAY WIN % / SPREAD COVERAGE - CALCULATION
+                ###################################################################################################### 
+                
+                #MONEYLINE WIN PERCENTAGE
+                home_win_per = home_wins_count / num_simulations
+                away_win_per = away_wins_count / num_simulations
+
+                #SPREAD COVERAGE COUNT
+                fav_cover_spread_count = np.sum(spread > spread_selection)
+                ud_cover_spread_count = np.sum(spread < spread_selection)
+                
+                #SPREAD COVERAGE PERCENTAGE                
+                fav_cover_spread_per = fav_cover_spread_count / num_simulations
+                ud_cover_spread_per = ud_cover_spread_count / num_simulations
+                
+                ######################################################################################################
+                #MONEYLINE & SPREADS - EXPECTED VALUE (EV) - CALCULATION
+                ######################################################################################################  
+
+                #EXPECTED VALUE MONEYLINE
+                home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
+                away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
+               
+                #EXPECTED VALUE SPREAD
+                fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
+                ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
+
+
+
+
+
+
+
+
+
+
+
+                
                 ######################################################################################################
                 #PACE & MINUTES PLAYED - DEFINED VARIABLES
                 ######################################################################################################   
@@ -602,19 +647,6 @@ if option == 'Backtest':
                 
                 elif odds == "Decimal":
                         ol_decimal_odds = over_line
-
-                #KELLY CRITERION OVER - TRY/EXCEPT STATEMENT
-                try:                        
-                        #KELLY CRITERION - OVER ODDS
-                        kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)
-                        over_expected_value = (over_per * ol_decimal_odds) - (under_per)
-                        optimal_over_kelly = 0.05 * kelly_criterion_over * bankroll
-
-                #IN CASES WHERE THE LINES RETURNED ARE NONE TYPE
-                except (TypeError, ZeroDivisionError):
-                        kelly_criterion_over = None
-                        over_expected_value = 0
-                        optimal_over_kelly = 0
                 
                 #EXPECTED VALUE OF BETS - CONVERTING UNDER ODDS
                 if odds == "American":
@@ -628,35 +660,14 @@ if option == 'Backtest':
                 elif odds == "Decimal":
                         ul_decimal_odds = under_line                  
 
+
+                
                 ######################################################################################################
                 #RESULTS DICTIONARY - CONSOLIDATION
                 ###################################################################################################### 
                 
-                player_results_dict = {                                   
-                                        #SELECTED PLAYER & PROPS
-                                       'selected_player': selected_player,
-                                       'player_prop': player_prop,
-                                       'selected_props': selected_props,
-                                       'game_date': game_date,
-                                       'bookmaker': bookmaker,
-                                       'over_line': over_line,
-                                       'under_line': under_line,
-
-                                       #HOME & AWAY TEAM
-                                       'home_team': home_team,
-                                       'away_team': away_team,
-                        
-                                       #EXPECTED VALUE RESULTS
-                                       'over_expected_value': over_expected_value,
-                                       'under_expected_value': under_expected_value,
-
-                                       #MEDIAN STATS
-                                       'stat_mean': stat_mean,
-                                       'min_mean': min_mean, 
-                                        }
-                
-                #APPEND THE DICTIONARY TO THE LIST            
-                player_prop_calculation_results.append(player_results_dict)  
+                results_dict = {'expected_value': expected_value}       
+                calculation_results.append(results_dict)  
 
 
 
@@ -717,122 +728,8 @@ if option == 'Backtest':
                         fav_cover_spread_decimal_odds = teams_dict['fav_cover_spread_decimal_odds']
                         ud_cover_spread_decimal_odds = teams_dict['ud_cover_spread_decimal_odds']
                     
-                ######################################################################################################
-                #HOME & AWAY WIN % / SPREAD COVERAGE - CALCULATION
-                ###################################################################################################### 
+
                 
-                #MONEYLINE WIN PERCENTAGE
-                home_win_per = home_wins_count / num_simulations
-                away_win_per = away_wins_count / num_simulations
-
-                #SPREADS - TRY/EXCEPT STATEMENT
-                try:
-                        #SPREAD COVERAGE COUNT
-                        fav_cover_spread_count = np.sum(spread > spread_selection)
-                        ud_cover_spread_count = np.sum(spread < spread_selection)
-                
-                        #SPREAD COVERAGE PERCENTAGE                
-                        fav_cover_spread_per = fav_cover_spread_count / num_simulations
-                        ud_cover_spread_per = ud_cover_spread_count / num_simulations
-
-                except (TypeError, ZeroDivisionError):
-                        fav_cover_spread_count = None
-                        ud_cover_spread_count = None
-
-                        fav_cover_spread_per = None
-                        ud_cover_spread_per = None
-                
-                ######################################################################################################
-                #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATION
-                ######################################################################################################  
-                
-                #EXPECTED VALUE OF BETS - CONVERTING ODDS
-                #MONEYLINES - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
-                try:
-                        #EXPECTED VALUE MONEYLINE
-                        home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
-                        away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
-
-                        #KELLY CRITERION
-                        home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
-                        away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
-
-                        #OPTIMAL BETTING SIZES
-                        optimal_home_kelly = 0.05 * home_team_kelly * bankroll
-                        optimal_away_kelly = 0.05 * away_team_kelly * bankroll
-
-                except (TypeError, ZeroDivisionError):
-                        home_expected_value = None
-                        away_expected_value = None
-                        home_team_kelly = None
-                        away_team_kelly = None
-                        optimal_home_kelly = None
-                        optimal_away_kelly = None
-
-                #SPREADS - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED                
-                try:
-                        #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
-                        fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
-                        ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
-        
-                        #KELLY CRITERION
-                        fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds * fav_cover_spread_per - ud_cover_spread_per) / fav_cover_spread_decimal_odds)
-                        ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds * ud_cover_spread_per - fav_cover_spread_per) / ud_cover_spread_decimal_odds)
-
-                        #OPTIMAL BETTING SIZES
-                        optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
-                        optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
-
-                except (TypeError, ZeroDivisionError):
-                        fav_cover_spread_expected_value = None
-                        ud_cover_spread_expected_value = None                        
-                        fav_cover_spread_kelly = None
-                        ud_cover_spread_kelly = None
-                        optimal_fav_cov_kelly = None
-                        optimal_ud_cov_kelly = None
-                
-                ######################################################################################################
-                #RESULTS DICTIONARY - CONSOLIDATION
-                ###################################################################################################### 
-                
-                if auto_odds:
-                        teams_results_dict = {                                   
-                                               #SELECTED GAME BOOKMAKER
-                                               'game_date': game_date,
-                                               'bookmaker': bookmaker,
-
-                                               #HOME / AWAY / FAVOURITE / UNDERDOG TEAM
-                                               'home_team': home_team,
-                                               'away_team': away_team,
-                                               'fav_team': fav_team,
-                                               'ud_team': ud_team,
-
-                                               #MONEYLINE & SPREAD ODDS
-                                               'home_ml_decimal_odds': home_ml_decimal_odds,
-                                               'away_ml_decimal_odds': away_ml_decimal_odds,
-                                               'fav_cover_spread_decimal_odds': fav_cover_spread_decimal_odds,
-                                               'ud_cover_spread_decimal_odds': ud_cover_spread_decimal_odds,
-                                
-                                               #EXPECTED VALUE RESULTS
-                                               'home_expected_value': home_expected_value,
-                                               'away_expected_value': away_expected_value,
-                                               'fav_cover_spread_expected_value': fav_cover_spread_expected_value,
-                                               'ud_cover_spread_expected_value': ud_cover_spread_expected_value,
-
-                                               #AVERAGES
-                                               'average_spread': average_spread,
-                                               'average_home_pts': average_home_pts,
-                                               'average_away_pts': average_away_pts,                                             
-        
-                                               #KELLY CRITERION RESULTS
-                                               'optimal_home_kelly': optimal_home_kelly,
-                                               'optimal_away_kelly': optimal_away_kelly,
-                                               'optimal_fav_cov_kelly': optimal_fav_cov_kelly,
-                                               'optimal_ud_cov_kelly': optimal_ud_cov_kelly,
-                                                }
-                        
-                        #APPEND THE DICTIONARY TO THE LIST            
-                        teams_calculation_results.append(teams_results_dict)    
 
 
 
@@ -1201,7 +1098,7 @@ if option == 'Teams':
                         st.session_state.teams_data = bb_results
 
                         #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(1 / 5)
+                        api_pull_progress_bar.progress(1 / 7)
                             
                         #DATA 
                         teams_list = bb_results['teams_list']
@@ -1216,6 +1113,8 @@ if option == 'Teams':
                         df_away_def = bb_results['df_away_def']
                         df_home_off = bb_results['df_home_off']
                         df_away_off = bb_results['df_away_off']
+                        away_gamelogs = bb_results['away_gamelogs']
+                        home_gamelogs = bb_results['home_gamelogs']
 
                         #APPEND ROWS FROM API PULL TO DATABASE
                         try:
@@ -1226,23 +1125,39 @@ if option == 'Teams':
                                                      engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(2 / 5)
+                                api_pull_progress_bar.progress(2 / 7)
                                 
                                 append_db_table_rows(new_df=gamelog, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
                                                      key_column_name='Game_ID',                                                     
                                                      engine=engine)
-
+                          
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(3 / 5)
-                                
+                                api_pull_progress_bar.progress(3 / 7)
+                          
+                                append_db_table_rows(new_df=away_gamelog, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}', 
+                                                     key_column_name='Game_ID',                                                     
+                                                     engine=engine)
+                          
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(4 / 7)
+                          
+                                append_db_table_rows(new_df=home_gamelog, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}', 
+                                                     key_column_name='Game_ID',                                                     
+                                                     engine=engine)
+                          
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(5 / 7)
+                          
                                 append_db_table_rows(new_df=box_scores, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
                                                      key_column_name='Game_ID',
                                                      engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(4 / 5)
+                                api_pull_progress_bar.progress(6 / 7)
                                 
                                 #REPLACE DATABASE TABLES FROM API PULL
                                 replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
@@ -1259,7 +1174,7 @@ if option == 'Teams':
                                                            engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(5 / 5)
+                                api_pull_progress_bar.progress(7 / 7)
                         
                         except Exception as e:
                                 st.error(f'Error Updating Database: {e}')
@@ -2662,7 +2577,7 @@ elif option == 'Players':
                                                     season=season)   
 
                         #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(1 / 8)
+                        api_pull_progress_bar.progress(1 / 10)
 
                         #API - PLAYERS DATA PULL
                         bb_players_results = get_players_data(league_selection=league_selection_dict[nba_ncaab], 
@@ -2671,7 +2586,7 @@ elif option == 'Players':
                                                               season=season)                        
 
                         #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(2 / 8)
+                        api_pull_progress_bar.progress(2 / 10)
                         
                         #TEAMS DATA 
                         teams_list = bb_results['teams_list']
@@ -2702,7 +2617,7 @@ elif option == 'Players':
                                 injury_report = pd.DataFrame()
                                 
                         #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(3 / 8)
+                        api_pull_progress_bar.progress(3 / 10)
                         
                         try:
                                 #APPEND ROWS FROM API PULL TO DATABASE
@@ -2712,7 +2627,7 @@ elif option == 'Players':
                                                      engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(4 / 8)
+                                api_pull_progress_bar.progress(4 / 10)
                                 
                                 append_db_table_rows(new_df=gamelog, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
@@ -2720,7 +2635,23 @@ elif option == 'Players':
                                                      engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(5 / 8)
+                                api_pull_progress_bar.progress(5 / 10)
+                          
+                                append_db_table_rows(new_df=away_gamelog, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}', 
+                                                     key_column_name='Game_ID',                                                     
+                                                     engine=engine)
+                          
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(6 / 10)
+                          
+                                append_db_table_rows(new_df=home_gamelog, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}', 
+                                                     key_column_name='Game_ID',                                                     
+                                                     engine=engine)
+                          
+                                #UPDATE PROGRESS BAR
+                                api_pull_progress_bar.progress(7 / 10)
                                 
                                 append_db_table_rows(new_df=box_scores, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
@@ -2728,7 +2659,7 @@ elif option == 'Players':
                                                      engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(6 / 8)
+                                api_pull_progress_bar.progress(8 / 10)
                                 
                                 append_db_table_rows(new_df=players_stats, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
@@ -2736,7 +2667,7 @@ elif option == 'Players':
                                                      engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(7 / 8)
+                                api_pull_progress_bar.progress(9 / 10)
                                 
                                 #REPLACE DATABASE TABLES FROM API PULL
                                 replacement_db_tables = {#TEAM STATISTICS
@@ -2758,7 +2689,7 @@ elif option == 'Players':
                                                            engine=engine)
 
                                 #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(8 / 8)
+                                api_pull_progress_bar.progress(10 / 10)
                         
                         except Exception as e:
                                 st.error(f'Error Executing Query: {e}')
