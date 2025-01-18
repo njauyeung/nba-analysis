@@ -195,7 +195,7 @@ if option == 'Backtest':
 
                 with col3:
                         #NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                        num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
 
                 ######################################################################################################################
                 ######################################################################################################################
@@ -305,7 +305,9 @@ if option == 'Backtest':
                 else:
                         st.warning('Pull Data')
                         st.stop()
-                        
+
+        st.dataframe(model_tracker)
+  
         player_prop_calculation_results = []     
 
         for idx, row in enumerate(model_tracker):
@@ -592,7 +594,7 @@ if option == 'Backtest':
                 player_prop_calculation_results.append(player_results_dict)  
   
 
-        st.dataframe(model_tracker)
+
 
 
 
@@ -658,7 +660,7 @@ if option == 'Dashboard':
                                             for _, row in model_null_results.iterrows()
                                            ]
 
-                        selected_null_bet_option = st.selectbox('Select Bet:', null_bet_options)
+                        selected_null_bet_option = st.selectbox('Select Bet', null_bet_options)
 
                         #EXTRACT THE ID FROM THE SELECTED OPTION
                         selected_null_bet_id = int(selected_null_bet_option.split(' - ')[0])
@@ -1162,11 +1164,11 @@ if option == 'Teams':
                         
                         with col1:
                                 #BANKROLL SIZE FOR optimal BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))
+                                bankroll = float(st.text_input("Bankroll", value="100"))
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
 
                         ##############################################################################################
                         #PULLING ODDS IN SESSION STATE
@@ -1213,7 +1215,7 @@ if option == 'Teams':
                     
                         #BOOKMAKER SELECTION
                         bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
-                        selected_bookmaker = st.selectbox('Select Bookmaker:', options=bookmaker_list, on_change=reset_teams_page_number)
+                        selected_bookmaker = st.selectbox('Select Bookmaker', options=bookmaker_list, on_change=reset_teams_page_number)
 
                         #SELECTION OF ODDS
                         bookmaker_odds_list = [odds for odds in teams_odds_list if odds['bookmaker'] == selected_bookmaker]
@@ -1253,52 +1255,52 @@ if option == 'Teams':
                         
                         with col1:
                                 #INPUT - ODDS SELECTION
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])  
+                                odds = st.selectbox("Odds Type", ['American', 'Decimal'])  
                                 
                                 #INPUT - HOME TEAM
-                                home_team = st.selectbox('Home Team:', teams_list)
+                                home_team = st.selectbox('Home Team', teams_list)
         
                         with col2:
                                 #INPUT - NUMBER OF SIMULATIONS
-                                num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000))
+                                num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
                                 
                                 #INPUT - AWAY TEAM
-                                away_team = st.selectbox('Away Team:', teams_list, index=1)
+                                away_team = st.selectbox('Away Team', teams_list, index=1)
         
                         #INPUT - FAVORITE OR AWAY TEAM
                         with col1:
-                                fav_team = st.selectbox('Favorite Team (-):', [home_team, away_team])           
+                                fav_team = st.selectbox('Favorite Team (-)', [home_team, away_team])           
                                 
                         with col2:
-                                ud_team = st.selectbox('Underdog Team (+):', [away_team, home_team])
+                                ud_team = st.selectbox('Underdog Team (+)', [away_team, home_team])
                         
                         #INPUT - ODDS - AMERICAN
                         if odds == "American":
                                 with col1:
-                                        home_money_line = int(st.number_input(f"Home - {home_team} Odds:", value=100))
-                                        fav_cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds:", value=-100))
+                                        home_money_line = int(st.number_input(f"Home - {home_team} Odds", value=100))
+                                        fav_cover_spread_line = int(st.number_input(f"Favourite to Cover Spread Odds", value=-100))
                                         
                                 with col2:
-                                        away_money_line = int(st.number_input(f"Away - {away_team} Odds:", value=-200))
-                                        ud_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds:", value=-200))
+                                        away_money_line = int(st.number_input(f"Away - {away_team} Odds", value=-200))
+                                        ud_cover_spread_line = int(st.number_input(f"Underdog to Cover Spread Odds", value=-200))
         
                         #INPUT - ODDS - DECIMAL
                         elif odds == "Decimal":
                                 with col1:
-                                        home_money_line = float(st.number_input(f"Home - {home_team} Odds:", value=1.1))
-                                        fav_cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds:", value=1.2))
+                                        home_money_line = float(st.number_input(f"Home - {home_team} Odds", value=1.1))
+                                        fav_cover_spread_line = float(st.number_input(f"Favourite to Cover Spread Odds", value=1.2))
                                         
                                 with col2:
                                         away_money_line = float(st.number_input(f"Away - {away_team} Odds:", value=2.1))
-                                        ud_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds:", value=2.2))
+                                        ud_cover_spread_line = float(st.number_input(f"Underdog to Cover Spread Odds", value=2.2))
         
                         with col1:     
                                 #INPUT - SPREAD SELECTION
-                                spread_selection = float(st.number_input("Points Spread:", value=1.5))  
+                                spread_selection = float(st.number_input("Points Spread", value=1.5))  
                                 
                         with col2:
                                 #INPUT - BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))                
+                                bankroll = float(st.text_input("Bankroll", value="100"))                
                         
                         ######################################################################################################
                         #ODDS CONVERSION
@@ -2379,14 +2381,14 @@ elif option == 'Players':
                         nba_ncaab = st.selectbox('League', options=list(league_selection_dict.keys()))
                             
                         #INPUT - PLAYER PROPS SELECTION
-                        player_prop = st.selectbox('Player Prop:', options=props, on_change=reset_players_page_number)                    
+                        player_prop = st.selectbox('Player Prop', options=props, on_change=reset_players_page_number)                    
                         
                 with col2:
                         #INPUT - SEASON SELECTION
                         season = st.number_input('Season', value=2025, step=1)
 
                         #INPUT - NUMBER OF SIMULATIONS
-                        num_simulations = int(st.number_input("Simulations:", min_value=1000, max_value=1000000, value=1000000)) 
+                        num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000)) 
 
                 st.divider()
                     
@@ -2764,7 +2766,7 @@ elif option == 'Players':
                         with col1:
                                 #BOOKMAKER SELECTION
                                 bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
-                                selected_bookmaker = st.selectbox('Select Bookmaker:', bookmaker_list, on_change=reset_players_page_number)
+                                selected_bookmaker = st.selectbox('Select Bookmaker', bookmaker_list, on_change=reset_players_page_number)
                                 
                                 #BOOKMAKER GAMES
                                 bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker].copy()
@@ -2779,14 +2781,14 @@ elif option == 'Players':
 
                                 #GAME SELECTION - DROP DUPLICATES
                                 match_unique_games = bookmaker_odds_df['match'].drop_duplicates().tolist()
-                                match_selected_game = st.selectbox('Select Game:', match_unique_games)
+                                match_selected_game = st.selectbox('Select Game', match_unique_games)
 
                                 match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
                                 match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]    
                             
                         with col2:            
                                 #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))            
+                                bankroll = float(st.text_input("Bankroll", value="100"))            
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
@@ -2820,22 +2822,22 @@ elif option == 'Players':
                         
                         with col1:
                                 #ODDS TYPE
-                                odds = st.selectbox("Odds Type:", ['American', 'Decimal'])
+                                odds = st.selectbox("Odds Type", ['American', 'Decimal'])
                                 
                                 #SELECTED PLAYER - OBTAIN ONLY GAMES THE PLAYER PLAYED
-                                selected_player = st.selectbox('Select Player:', players_list)
+                                selected_player = st.selectbox('Select Player', players_list)
                                 selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
                                 selected_player_stats_df = selected_player_stats_df[selected_player_stats_df['Did_Not_Play'] != True]
                                 
                                 #PROP LINES
                                 try:
-                                        selected_props = float(st.text_input("Player Prop Line:", value="10"))
+                                        selected_props = float(st.text_input("Player Prop Line", value="10"))
                                 except:
                                         st.error('Player Prop Inputted Invalid')
         
                         with col2:   
                                 #BANKROLL SIZE FOR optimal BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll:", value="100"))
+                                bankroll = float(st.text_input("Bankroll", value="100"))
         
                                 #TRY/EXCEPT - ERROR IF PLAYER IS NO LONGER ACTIVE
                                 try:
@@ -2845,14 +2847,14 @@ elif option == 'Players':
                                         st.warning('Player Not Active')
                                         st.stop()
                                 
-                                st.write("Team:")
+                                st.write("Team")
                                 st.write(team) 
         
                                 #OPPONENT
-                                opponent = st.selectbox("Opponent:", teams_list)
+                                opponent = st.selectbox("Opponent", teams_list)
                                 
                                 #HOME OR AWAY TEAM
-                                home_or_away = st.selectbox("Home or Away:", ['Home', 'Away'])
+                                home_or_away = st.selectbox("Home or Away", ['Home', 'Away'])
                                 if home_or_away == 'Home':
                                         home_team = team
                                         away_team = opponent
@@ -2887,13 +2889,13 @@ elif option == 'Players':
                         #ODDS SELECTION
                         if odds == "American":
                                 with col1:
-                                        over_line = int(st.number_input("Over Odds:", value=100))
-                                        under_line = int(st.number_input("Under Odds:", value=100))
+                                        over_line = int(st.number_input("Over Odds", value=100))
+                                        under_line = int(st.number_input("Under Odds", value=100))
                                 
                         elif odds == "Decimal":
                                 with col1:
-                                        over_line = float(st.number_input("Over Odds:", value=1.1))
-                                        under_line = float(st.number_input("Under Odds:", value=2.1))
+                                        over_line = float(st.number_input("Over Odds", value=1.1))
+                                        under_line = float(st.number_input("Under Odds", value=2.1))
                                         
                         #ZIP THE FUNCTIONS INTO A DICTIONARY
                         player_prop_calculation_odds_dict = {'odds_selection': odds,
