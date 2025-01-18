@@ -23,7 +23,7 @@ from names_props_list import *
 
 ######################################################################################################################
 ######################################################################################################################
-#OPTIONS - MENU BAR & SELECTIONS
+#SETTINGS
 ######################################################################################################################
 ######################################################################################################################
 
@@ -46,6 +46,12 @@ disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
+######################################################################################################################
+######################################################################################################################
+#OPTION MENU
+######################################################################################################################
+######################################################################################################################
+
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
         option = option_menu(menu_title = None,
@@ -56,15 +62,29 @@ with st.sidebar:
 if option == 'Backtest':
         st.subheader(option)
 
+        #PROGRESS COLUMN INITIALIZATION
+        progress_col = st.columns(1)
+
 elif option == 'Dashboard':
         st.subheader(option)
 
 elif option == 'Teams':
         st.subheader(option)
+        with st.expander('Disclaimers'):
+                st.markdown(disclaimer)
+
+        #PROGRESS COLUMN INITIALIZATION
+        progress_col = st.columns(1)      
+
 
 elif option == 'Players':
         st.subheader(option)
-
+        with st.expander('Disclaimers'):
+                st.markdown(disclaimer)
+                
+        #PROGRESS COLUMN INITIALIZATION
+        progress_col = st.columns(1)  
+        
 ######################################################################################################################
 ######################################################################################################################
 #SESSION STATES
@@ -196,11 +216,6 @@ if 'nba_ncaab' not in st.session_state:
 if 'season' not in st.session_state:
         st.session_state.season = None
 
-#INITIALIZE SESSION STATE FOR PROGRESS BAR
-if 'progress_col' not in st.session_state:
-        st.session_state.progress_col = st.columns(1)
-
-progress_col = st.columns(1)
 
 
 
@@ -211,9 +226,8 @@ progress_col = st.columns(1)
 if st.session_state.players_api_pull_button_count > 0:  
         st.session_state.players_db_pull_button_count = 0
 
-        with st.session_state.progress_col[0]:
-                st.write('Pulling API Data')
-                api_pull_progress_bar = st.progress(0)    
+        with progress_col[0]:
+                api_pull_progress_bar = st.progress(0, 'Pulling API Data')    
                 
         #API - TEAMS DATA PULL
         bb_results = get_teams_data(league_selection=league_selection_dict[st.session_state.nba_ncaab], 
@@ -339,9 +353,8 @@ if st.session_state.players_api_pull_button_count > 0:
 if st.session_state.players_db_pull_button_count > 0:
         st.session_state.players_api_pull_button_count = 0
 
-        with st.session_state.progress_col[0]:
-                st.write('Pulling DB Data')
-                db_pull_progress_bar = st.progress(0)  
+        with st.progress_col[0]:
+                db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
                 
         #TABLE PULL FUNCTION
         table_names = [#TEAMS TABLE NAMES
@@ -420,8 +433,6 @@ if st.session_state.players_db_pull_button_count > 0:
 ######################################################################################################################
 
 if option == 'Backtest':
-        st.subheader(option)
-
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
 
@@ -541,9 +552,7 @@ if option == 'Backtest':
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Dashboard':       
-        st.subheader(option)
-        
+if option == 'Dashboard':               
         #INITIALIZE DELETE BET BUTTON
         if 'delete_null_bet' not in st.session_state:
                 st.session_state.delete_null_bet_button_count = False
@@ -805,12 +814,7 @@ if option == 'Dashboard':
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Teams':
-        st.subheader(option)
-        
-        with st.expander('Disclaimers'):
-                st.markdown(disclaimer)
-            
+if option == 'Teams':            
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
@@ -2251,12 +2255,7 @@ if option == 'Teams':
 ######################################################################################################################
 ######################################################################################################################
 
-elif option == 'Players':
-        st.subheader(option)
-
-        with st.expander('Disclaimers'):
-                st.markdown(disclaimer)
-        
+elif option == 'Players':        
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
