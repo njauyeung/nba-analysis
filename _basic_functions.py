@@ -1206,7 +1206,6 @@ def get_players_data(league_selection: str,
                        
         #PLAYER STATS DATAFRAME
         players_stats = players_stats.drop(columns=columns_to_drop).rename(columns=columns_to_rename)
-        players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
 
         #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
         players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
@@ -1224,7 +1223,6 @@ def get_players_data(league_selection: str,
                        
         #PLAYER STATS DATAFRAME
         previous_players_stats = previous_players_stats.drop(columns=previous_columns_to_drop).rename(columns=previous_columns_to_rename)
-        previous_players_stats['Game_ID_Player_ID'] = previous_players_stats['Game_ID'].astype(str) + '_' + previous_players_stats['Player_ID'].astype(str)
 
         #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
         previous_players_stats['Game_Date'] = pd.to_datetime(previous_players_stats['Game_Date'])
@@ -1244,10 +1242,35 @@ def get_players_data(league_selection: str,
                                         .drop_duplicates(subset='Player_ID', keep='first')
                                         .drop(columns=['Game_Date'])
                          )
-        
+                             
         #PLAYERS LISTING
         players_list = players_roster['Player'].tolist()
 
+        ######################################################################################################
+        #CLEANUP - HANDLE NULL VALUES ON PLAYER_ID FOR ROSTER AND PLAYER STATS
+        ######################################################################################################
+                             
+        #PLAYER STATS - HANDLE NULL VALUES IN PLAYER ID
+        if players_stats['Player_ID'].isna().sum() > 0:
+                stats_start_id = 1000001
+                stats_missing_player_ids = players_stats['Player_ID'].isna()
+                stats_unique_ids = np.arange(stats_start_id, stats_start_id + stats_missing_player_ids.sum())
+
+                #PLAYER STATS - ASSIGN UNIQUE IDENTIFIERS TO MISSING PLAYER_ID VALUES
+                players_stats.loc[stats_missing_player_ids, 'Player_ID'] = stats_unique_ids
+
+        #PLAYERS ROSTER - HANDLE NULL VALUES IN PLAYER ID
+        if players_roster['Player_ID'].isna().sum() > 0:
+                roster_start_id = 1000001
+                roster_missing_player_ids = players_roster['Player_ID'].isna()
+                roster_unique_ids = np.arange(roster_start_id, roster_start_id + roster_missing_player_ids.sum())   
+
+                #PLAYER ROSTER - ASSIGN UNIQUE IDENTIFIERS TO MISSING PLAYER_ID VALUES
+                players_roster.loc[roster_missing_player_ids, 'Player_ID'] = roster_unique_ids                             
+                
+        #COMBINING STRINGS OF PLAYER_ID
+        players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
+                             
         results_dict = {'players_stats': players_stats,
                         'players_roster': players_roster,
                         'players_list': players_list,
