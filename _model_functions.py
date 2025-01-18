@@ -28,10 +28,21 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             num_simulations: int, 
                             stat: str,
                             selected_player: str,
-                            selected_props: str
+                            selected_props: str,
 
                             #LEVERS
-                            
+                            base_alpha: float,
+                            league_avg_per: int,    
+                            decay_factor: float,
+                            min_alpha: float,
+                            max_alpha: float,
+                            last_three_weighting: float,
+                            injury_weighting: float,
+                            game_density_factor: float,
+                            fatigue_effects: dict,
+                            min_threshold_30 = None,
+                            min_ranges: dict,
+                            min_adj: dict
                             ):
                               
         ######################################################################################################
