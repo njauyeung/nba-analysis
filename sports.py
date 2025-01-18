@@ -56,10 +56,11 @@ with st.sidebar:
 
 ######################################################################################################################
 ######################################################################################################################
-#TEAMS BUTTONS & SESSION STATES
+#BUTTONS & SESSION STATES
 ######################################################################################################################
 ######################################################################################################################
 
+#TEAMS SESSION STATES
 #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
 #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
 #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
@@ -113,11 +114,8 @@ if 'teams_button_press_states' not in st.session_state:
         st.session_state['teams_button_press_states'] = {}
 
 ######################################################################################################################
-######################################################################################################################
-#PLAYERS SESSION STATES
-######################################################################################################################
-######################################################################################################################
 
+#PLAYERS SESSION STATES
 #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
 #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
 #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
@@ -173,11 +171,8 @@ if 'player_prop' not in st.session_state:
         st.session_state.player_prop = None
 
 ######################################################################################################################
-######################################################################################################################
-#TEAMS & PLAYERS SESSION STATES
-######################################################################################################################
-######################################################################################################################
 
+#SHARED SESSION STATES
 #INITIALIZE SESSION STATE FOR TEAMS API PULL
 if 'teams_data' not in st.session_state:
         st.session_state.teams_data = None
@@ -694,7 +689,7 @@ if option == 'Teams':
                 if 'teams_data' in st.session_state and st.session_state.teams_data is not None:
                         #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
                         with button_col3:
-                                st.button('Update DB Bets', on_click=update_api_db_bets_button) 
+                                st.button('Update Bets', on_click=update_api_db_bets_button) 
                     
                 if (st.session_state.teams_update_api_db_bets_button_count > 0 and box_scores is not None):
 
@@ -2230,7 +2225,7 @@ elif option == 'Players':
                    ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
                         #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
                         with button_col3:
-                                st.button('Update DB Bets', on_click=update_api_db_bets_button) 
+                                st.button('Update Bets', on_click=update_api_db_bets_button) 
                 
                 if (st.session_state.players_update_api_db_bets_button_count > 0 and 
                     box_scores is not None):
