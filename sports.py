@@ -190,6 +190,18 @@ if option == 'Backtest':
         model_tracker = select_table(table_name='model_tracker', engine=engine)
 
         st.dataframe(model_tracker)
+        
+        #BUTTON COLUMNS
+        button_col1, button_col2, button_col3, button_col4 = st.columns(4)
+        
+        #BUTTON #1 - API - DATA PULL BUTTON
+        with button_col1:
+            st.button('Pull API', on_click=players_api_pull_button) 
+            
+        #BUTTON #2 - DATABASE - DATA PULL BUTTON
+        with button_col2:
+            st.button('Pull DB', on_click=players_db_pull_button)
+
 
 ######################################################################################################################
 ######################################################################################################################
