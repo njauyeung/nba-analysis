@@ -96,7 +96,6 @@ fatigue_effects = {
 
 #POINTS THRESHOLD FOR A SIGNIFICANT REDUCTION IN MINUTES
 min_threshold_30 = 30
-min_threshold_25 = 25
 
 #MINUTE RANGES AS TUPLES (MIN, MAX)
 min_ranges = [
