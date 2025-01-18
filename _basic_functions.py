@@ -1000,6 +1000,19 @@ def calculate_game_density_factor(df: pd.DataFrame):
 
 ######################################################################################################
 
+#FUNCTION TO CALCULATE HOME OFF / HOME DEF / AWAY OFF / AWAY DEF
+def calculate_off_def(gamelog_df: pd.DataFrame,
+                      merge_df: pd.DataFrame,
+                      bb_calc_cols: list):
+
+        calculated_df = gamelog_df.groupby('Team_Name')[bb_calc_cols].median().reset_index()
+        calculated_df['Team_Name'] = calculated_df['Team_Name'].astype(str)
+        calculated_df = pd.merge(merge_df, calculated_df, how='left', left_on='Team_Name', right_on='Team_Name')
+                             
+        return calculated_df
+
+######################################################################################################
+
 #STANDARD DEVIATION OF GAMELOGS
 def calculate_std_deviation(team_df: pd.DataFrame, 
                             stat_column: str):
@@ -1296,19 +1309,6 @@ def get_players_data(league_selection: str,
 
 ######################################################################################################
 
-#FUNCTION TO CALCULATE HOME OFF / HOME DEF / AWAY OFF / AWAY DEF
-def calculate_off_def(gamelog_df: pd.DataFrame,
-                      merge_df: pd.DataFrame,
-                      bb_calc_cols: list):
-
-        calculated_df = gamelog_df.groupby('Team_Name')[bb_calc_cols].median().reset_index()
-        calculated_df['Team_Name'] = calculated_df['Team_Name'].astype(str)
-        calculated_df = pd.merge(merge_df, calculated_df, how='left', left_on='Team_Name', right_on='Team_Name')
-                             
-        return calculated_df
-
-######################################################################################################
-
 #FUNCTION TO GET BASKETBALL TEAMS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
 def get_teams_data(league_selection: str, 
                    bb_teams_drop_cols: list, 
@@ -1368,7 +1368,7 @@ def get_teams_data(league_selection: str,
                               'Opp_Home_Away',
                               'Opp_PTS'        
                              ]].copy()
-        
+                     
         ######################################################################################################
         #CALCULATING TEAM AVERAGES - HOME & AWAY - OFFENSE
         ######################################################################################################
