@@ -46,12 +46,24 @@ disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
-#OMENU BAR
+#OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
         icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=1)
+
+if option == 'Backtest':
+        st.subheader(option)
+
+elif option == 'Dashboard':
+        st.subheader(option)
+
+elif option == 'Teams':
+        st.subheader(option)
+
+elif option == 'Players':
+        st.subheader(option)
 
 ######################################################################################################################
 ######################################################################################################################
