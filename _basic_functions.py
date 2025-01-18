@@ -1207,6 +1207,12 @@ def get_players_data(league_selection: str,
         #PLAYER STATS DATAFRAME
         players_stats = players_stats.drop(columns=columns_to_drop).rename(columns=columns_to_rename)
 
+        #DROP COLUMNS WHERE PLAYER ID AND PLAYER NAME ARE NONE
+        players_stats = players_stats[~(players_stats.duplicated(subset='Game_ID') &
+                                        players_stats['Player_ID'].isna() &
+                                        players_stats['Player'].isna()
+                                       )]
+
         #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
         players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
 
@@ -1224,6 +1230,12 @@ def get_players_data(league_selection: str,
         #PLAYER STATS DATAFRAME
         previous_players_stats = previous_players_stats.drop(columns=previous_columns_to_drop).rename(columns=previous_columns_to_rename)
 
+        #DROP COLUMNS WHERE PLAYER ID AND PLAYER NAME ARE NONE
+        previous_players_stats = previous_players_stats[~(previous_players_stats.duplicated(subset='Game_ID') &
+                                                          previous_players_stats['Player_ID'].isna() &
+                                                          previous_players_stats['Player'].isna()
+                                                          )]
+                             
         #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
         previous_players_stats['Game_Date'] = pd.to_datetime(previous_players_stats['Game_Date'])
   
