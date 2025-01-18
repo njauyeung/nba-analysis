@@ -192,7 +192,10 @@ if 'progress_col' not in st.session_state:
 
 
 
+#PROGRESS COLUMNS
+progress_col = st.columns(1)
 
+st.divider()
 
 
 
@@ -798,7 +801,7 @@ if option == 'Dashboard':
 if option == 'Teams':
         st.subheader(option)
         
-        with st.expander('Disclaimer'):
+        with st.expander('Disclaimers'):
                 st.markdown(disclaimer)
             
         ##############################################################################################################
@@ -2244,7 +2247,7 @@ if option == 'Teams':
 elif option == 'Players':
         st.subheader(option)
 
-        with st.expander('Disclaimer'):
+        with st.expander('Disclaimers'):
                 st.markdown(disclaimer)
         
         ##############################################################################################################
