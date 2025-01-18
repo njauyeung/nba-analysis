@@ -508,6 +508,18 @@ def set_id_column_table(table_name: str,
                         engine: Engine):
 
         try:
+                #CHECK IF TABLE AND COLUMN EXIST
+                table_column_query = text(f"""SELECT column_name
+                                              FROM information_schema.columns
+                                              WHERE table_name = '{table_name}' AND column_name = '{key_column_name}'
+                                           """)
+
+                with engine.connect() as connection:
+                        result = connection.execute(table_column_query).fetchone()
+
+                if not result:
+                        return False
+                        
                 #QUERY
                 alter_query = text(f'''
                                     ALTER TABLE {table_name}
@@ -545,8 +557,6 @@ def update_bets_results(engine: Engine,
                 data = result.fetchall()
                 columns = result.keys()
                 db_df = pd.DataFrame(data, columns=columns)
-
-                st.write(db_df)
           
                 #CONVERT THE GAME_DATE COLUMN TO DATE
                 if player_api_df is not None:
