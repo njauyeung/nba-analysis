@@ -176,9 +176,6 @@ if option == 'Backtest':
   
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
-
-        nba_ncaab = 'NBA'
-        season = 2025
   
         #BUTTON COLUMNS
         button_col1, button_col2, button_col3, button_col4 = st.columns(4)
@@ -191,6 +188,14 @@ if option == 'Backtest':
         with button_col2:
             st.button('Pull DB', on_click=players_db_pull_button)
 
+        #INPUT - NBA OR NCAAB
+        with col1:
+                nba_ncaab = st.selectbox('NBA or NCAAB', options=list(league_selection_dict.keys()))
+                
+        #INPUT - SEASON SELECTION
+        with col2:
+                season = st.number_input('Season', value=2025, step=1)
+  
         ######################################################################################################################
         ######################################################################################################################
         #BUTTON #1 - SESSION STATE - DATA PULL
