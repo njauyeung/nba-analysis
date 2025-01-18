@@ -59,15 +59,14 @@ with st.sidebar:
 ######################################################################################################################
 ######################################################################################################################
 
-#TEAMS SESSION STATES
-#BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
-#BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
-#BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
-#BUTTON #6 - DATABASE - ADD AWAY MONEYLINE BET TO MODEL TRACKER
-#BUTTON #7 - DATABASE - ADD HOME MONEYLINE BET TO MODEL TRACKER
-#BUTTON #8 - DATABASE - ADD FAVORITE COVER BET TO MODEL TRACKER
-#BUTTON #9 - DATABASE - ADD UNDERDOG COVER BET TO MODEL TRACKER
+#SHARED SESSION STATES
+#INITIALIZE SESSION STATE FOR TEAMS API PULL
+if 'teams_data' not in st.session_state:
+        st.session_state.teams_data = None
 
+######################################################################################################################
+
+#TEAMS SESSION STATES
 #BUTTON #1 - INITIALIZE SESSION STATE
 if 'teams_api_pull_button_count' not in st.session_state:
         st.session_state.teams_api_pull_button_count = 0
@@ -115,12 +114,6 @@ if 'teams_button_press_states' not in st.session_state:
 ######################################################################################################################
 
 #PLAYERS SESSION STATES
-#BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
-#BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
-#BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
-#BUTTON #4 - DATABASE - ADD OVER BET TO MODEL TRACKER
-#BUTTON #5 - DATABASE - ADD UNDER BET TO MODEL TRACKER
-
 #BUTTON #1 - INITIALIZE SESSION STATE
 if 'players_api_pull_button_count' not in st.session_state:
         st.session_state.players_api_pull_button_count = 0
@@ -168,13 +161,6 @@ if 'players_button_press_states' not in st.session_state:
 #INITIALIZE PLAYER PROP IN SESSION STATE
 if 'player_prop' not in st.session_state:
         st.session_state.player_prop = None
-
-######################################################################################################################
-
-#SHARED SESSION STATES
-#INITIALIZE SESSION STATE FOR TEAMS API PULL
-if 'teams_data' not in st.session_state:
-        st.session_state.teams_data = None
 
 ######################################################################################################################
 ######################################################################################################################
