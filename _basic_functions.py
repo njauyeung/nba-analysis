@@ -1296,10 +1296,24 @@ def get_players_data(league_selection: str,
 
 ######################################################################################################
 
+#FUNCTION TO CALCULATE HOME OFF / HOME DEF / AWAY OFF / AWAY DEF
+def calculate_off_def(gamelog_df: pd.DataFrame,
+                      merge_df: pd.DataFrame,
+                      bb_calc_cols: list):
+
+        calculated_df = gamelog_df.groupby('Team_Name')[bb_calc_cols].median().reset_index()
+        calculated_df['Team_Name'] = calculated_df['Team_Name'].astype(str)
+        calculated_df = pd.merge(merge_df, gamelog_df, how='left', left_on='Team_Name', right_on='Team_Name')
+                             
+        return calculated_df
+
+######################################################################################################
+
 #FUNCTION TO GET BASKETBALL TEAMS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
 def get_teams_data(league_selection: str, 
                    bb_teams_drop_cols: list, 
                    bb_col_headers: list, 
+                   bb_calc_cols: list,
                    season: int):    
                      
         ######################################################################################################
@@ -1362,7 +1376,11 @@ def get_teams_data(league_selection: str,
         #OFFENSIVE STATISTICS - AWAY
         df_away_off = gamelogs[['Game_ID', 'Team_Name', 'Home_Away'] + bb_calc_cols]
         df_away_off = df_away_off.rename(columns=bb_off_def_rename_dict)
-        
+
+        avg_away_off = calculate_off_def(gamelog_df=away_gamelogs,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
+                           
         avg_away_off = away_gamelogs.groupby('Team_Name')[bb_calc_cols].median().reset_index()
         avg_away_off['Team_Name'] = avg_away_off['Team_Name'].astype(str)
         avg_away_off = pd.merge(teams, avg_away_off, how='left', left_on='Team_Name', right_on='Team_Name')
@@ -1370,10 +1388,10 @@ def get_teams_data(league_selection: str,
         #OFFENSIVE STATISTICS - HOME
         df_home_off = gamelogs[['Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
         df_home_off = df_home_off.rename(columns=bb_off_def_rename_dict)
-        
-        avg_home_off = home_gamelogs.groupby('Team_Name')[bb_calc_cols].median().reset_index()
-        avg_home_off['Team_Name'] = avg_home_off['Team_Name'].astype(str)
-        avg_home_off = pd.merge(teams, avg_home_off, how='left', left_on='Team_Name', right_on='Team_Name')
+
+        avg_home_off = calculate_off_def(gamelog_df=home_gamelogs,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
 
         ######################################################################################################
         #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
@@ -1382,18 +1400,18 @@ def get_teams_data(league_selection: str,
         #DEFENSIVE STATISTICS - AWAY
         df_away_def = gamelogs[['Game_ID', 'Team_Name', 'Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
         df_away_def = df_away_def.rename(columns=bb_off_def_rename_dict)
-        
-        avg_away_def = df_away_def.groupby('Team_Name')[bb_calc_cols].median().reset_index()
-        avg_away_def['Team_Name'] = avg_away_def['Team_Name'].astype(str)
-        avg_away_def = pd.merge(teams, avg_away_def, how='left', left_on='Team_Name', right_on='Team_Name')
+
+        avg_away_def = calculate_off_def(gamelog_df=df_away_def,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
 
         #DEFENSIVE STATISTICS - HOME
         df_home_def = gamelogs[['Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] + bb_calc_cols]
         df_home_def = df_home_def.rename(columns=bb_off_def_rename_dict)
-        
-        avg_home_def = df_home_def.groupby('Team_Name')[bb_calc_cols].median().reset_index()
-        avg_home_def['Team_Name'] = avg_home_def['Team_Name'].astype(str)
-        avg_home_def = pd.merge(teams, avg_home_def, how='left', left_on='Team_Name', right_on='Team_Name')
+
+        avg_home_def = calculate_off_def(gamelog_df=df_home_def,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
 
         ######################################################################################################
         #RESULTS DICT
