@@ -3141,7 +3141,7 @@ elif option == 'Players':
                                                          max_alpha=max_alpha,
                                                          last_three_weighting=last_three_weighting,
                                                          injury_weighting=injury_weighting,
-                                                         game_density_factor=game_density_factor,
+                                                         game_density_factor_threshold=game_density_factor_threshold,
                                                          fatigue_effects=fatigue_effects,
                                                          min_threshold_30=min_threshold_30,
                                                          min_ranges=min_ranges,
