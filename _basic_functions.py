@@ -1303,7 +1303,7 @@ def calculate_off_def(gamelog_df: pd.DataFrame,
 
         calculated_df = gamelog_df.groupby('Team_Name')[bb_calc_cols].median().reset_index()
         calculated_df['Team_Name'] = calculated_df['Team_Name'].astype(str)
-        calculated_df = pd.merge(merge_df, gamelog_df, how='left', left_on='Team_Name', right_on='Team_Name')
+        calculated_df = pd.merge(merge_df, calculated_df, how='left', left_on='Team_Name', right_on='Team_Name')
                              
         return calculated_df
 
