@@ -39,7 +39,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             injury_weighting: float,
                             game_density_factor: float,
                             fatigue_effects: dict,
-                            min_threshold_30 = None,
+                            min_threshold_30: int,
                             min_ranges: dict,
                             min_adj: dict
                             ):
