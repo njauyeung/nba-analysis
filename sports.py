@@ -309,7 +309,6 @@ if option == 'Backtest':
         player_prop_calculation_results = []     
 
         for idx, row in model_tracker.iterrows():
-
                 odds = row['Odds_Type']
                 game_date = row['Bet_Date']          
                 
@@ -357,7 +356,6 @@ if option == 'Backtest':
                                 under_line = row['Odds']
                                 over_line = None
 
-
                 #MONEYLINE & SPREAD BET             
                 elif row['Prop_Category'] in ('Moneyline', 'Spread'):
                         home_team = gamelog['Opp_Team_Name'][(gamelog['Game_Date'] == game_date) & 
@@ -367,9 +365,6 @@ if option == 'Backtest':
                         away_team = gamelog['Team_Name'][(gamelog['Game_Date'] == game_date) &
                                                          (gamelog['Opp_Team_Name'] == row['Player_Team']) |
                                                          (gamelog['Team_Name'] == row['Player_Team'])]
-
-                
-   
                 
                 #GAMELOG / HOME OFF / HOME DEF / AWAY OFF / AWAY DEF
                 gamelog = gamelog[gamelog['Game_Date'] < game_date]                                     
@@ -377,7 +372,7 @@ if option == 'Backtest':
                 df_away_off = df_away_off[df_away_off['Game_Date'] < game_date]
                 df_home_def = df_home_def[df_home_def['Game_Date'] < game_date]
                 df_away_def = df_away_def[df_away_def['Game_Date'] < game_date]
-                        
+          
                 avg_away_def = calculate_off_def(gamelog_df=,
                                                  merge_df=
                                                  bb_calc_cols=bb_calc_cols)
