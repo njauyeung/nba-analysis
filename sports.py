@@ -373,16 +373,26 @@ if option == 'Backtest':
                 
                 #GAMELOG / HOME OFF / HOME DEF / AWAY OFF / AWAY DEF
                 gamelog = gamelog[gamelog['Game_Date'] < game_date]                                     
-
                 df_home_off = df_home_off[df_home_off['Game_Date'] < game_date]
                 df_away_off = df_away_off[df_away_off['Game_Date'] < game_date]
                 df_home_def = df_home_def[df_home_def['Game_Date'] < game_date]
                 df_away_def = df_away_def[df_away_def['Game_Date'] < game_date]
-
-                avg_away_def
-                avg_home_def
-                avg_away_off
-                avg_home_off
+                        
+                avg_away_def = calculate_off_def(gamelog_df=,
+                                                 merge_df=
+                                                 bb_calc_cols=bb_calc_cols)
+                        
+                avg_home_def = calculate_off_def(gamelog_df=,
+                                                 merge_df=
+                                                 bb_calc_cols=bb_calc_cols)
+                        
+                avg_away_off = calculate_off_def(gamelog_df=,
+                                                 merge_df=
+                                                 bb_calc_cols=bb_calc_cols)
+                        
+                avg_home_off = calculate_off_def(gamelog_df=,
+                                                 merge_df=
+                                                 bb_calc_cols=bb_calc_cols)
                 
                 ######################################################################################################
                 #BOX SCORES CALCULATION
