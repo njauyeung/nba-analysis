@@ -54,6 +54,131 @@ with st.sidebar:
         icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=1)
 
+
+
+
+##############################################################################################################
+#BUTTONS
+#BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
+#BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+#BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
+#BUTTON #6 - DATABASE - ADD AWAY MONEYLINE BET TO MODEL TRACKER
+#BUTTON #7 - DATABASE - ADD HOME MONEYLINE BET TO MODEL TRACKER
+#BUTTON #8 - DATABASE - ADD FAVORITE COVER BET TO MODEL TRACKER
+#BUTTON #9 - DATABASE - ADD UNDERDOG COVER BET TO MODEL TRACKER
+##############################################################################################################
+
+#BUTTON #1 - INITIALIZE SESSION STATE
+if 'teams_api_pull_button_count' not in st.session_state:
+    st.session_state.teams_api_pull_button_count = 0
+
+#BUTTON #2 - INITIALIZE SESSION STATE
+if 'teams_db_pull_button_count' not in st.session_state:
+    st.session_state.teams_db_pull_button_count = 0 
+
+#BUTTON #3 - INITIALIZE SESSION STATE
+if 'update_api_db_bets_button_count' not in st.session_state:
+    st.session_state.update_api_db_bets_button_count = 0
+
+#BUTTON #6 - INITIALIZE SESSION STATE
+if 'append_db_away_ml_bets_button_count' not in st.session_state:
+    st.session_state.append_db_away_ml_bets_button_count = 0
+
+#BUTTON #7 - INITIALIZE SESSION STATE
+if 'append_db_home_ml_bets_button_count' not in st.session_state:
+    st.session_state.append_db_home_ml_bets_button_count = 0        
+
+#BUTTON #8 - INITIALIZE SESSION STATE
+if 'append_db_fav_cov_bets_button_count' not in st.session_state:
+    st.session_state.append_db_fav_cov_bets_button_count = 0         
+
+#BUTTON #9 - INITIALIZE SESSION STATE
+if 'append_db_ud_cov_bets_button_count' not in st.session_state:
+    st.session_state.append_db_ud_cov_bets_button_count = 0       
+
+#INITIALIZE SESSION STATE FOR TEAMS API PULL
+if 'teams_data' not in st.session_state:
+    st.session_state.teams_data = None
+    
+#INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
+if 'database_data' not in st.session_state:
+    st.session_state.database_data = None  
+
+#INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
+if 'teams_odds_results' not in st.session_state:
+    st.session_state.teams_odds_results = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
+if 'teams_page_number' not in st.session_state:
+    st.session_state.teams_page_number = 1
+
+#INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
+if 'teams_button_press_states' not in st.session_state:
+    st.session_state['teams_button_press_states'] = {}
+
+##############################################################################################################
+#BUTTONS
+#BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
+#BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
+#BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
+#BUTTON #4 - DATABASE - ADD OVER BET TO MODEL TRACKER
+#BUTTON #5 - DATABASE - ADD UNDER BET TO MODEL TRACKER
+##############################################################################################################
+
+#BUTTON #1 - INITIALIZE SESSION STATE
+if 'players_api_pull_button_count' not in st.session_state:
+    st.session_state.players_api_pull_button_count = 0
+
+#BUTTON #2 - INITIALIZE SESSION STATE
+if 'players_db_pull_button_count' not in st.session_state:
+    st.session_state.players_db_pull_button_count = 0        
+
+#BUTTON #3 - INITIALIZE SESSION STATE
+if 'update_api_db_bets_button_count' not in st.session_state:
+    st.session_state.update_api_db_bets_button_count = 0
+
+#BUTTON #4 - INITIALIZE SESSION STATE
+if 'append_db_over_bets_button_count' not in st.session_state:
+    st.session_state.append_db_over_bets_button_count = 0
+
+#BUTTON #5 - INITIALIZE SESSION STATE
+if 'append_db_under_bets_button_count' not in st.session_state:
+    st.session_state.append_db_under_bets_button_count = 0        
+
+#INITIALIZE SESSION STATE FOR TEAMS API PULL
+if 'teams_data' not in st.session_state:
+    st.session_state.teams_data = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS API PULL
+if 'players_data' not in st.session_state:
+    st.session_state.players_data = None
+
+#INITIALIZE SESSION STATE FOR INJURIES API PULL  
+if 'injury_data' not in st.session_state:
+    st.session_state.injury_data = None
+
+#INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
+if 'database_data' not in st.session_state:
+    st.session_state.database_data = None       
+
+#INITIALIZE SESSION STATE FOR ODDS RESULTS
+if 'players_odds_results' not in st.session_state:
+    st.session_state.players_odds_results = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
+if 'players_page_number' not in st.session_state:
+    st.session_state.players_page_number = 1
+
+#INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
+if 'players_button_press_states' not in st.session_state:
+    st.session_state['players_button_press_states'] = {}
+
+#INITIALIZE PLAYER PROP IN SESSION STATE
+if 'player_prop' not in st.session_state:
+    st.session_state.player_prop = None
+
+
+
 ######################################################################################################################
 ######################################################################################################################
 #BACKTESTING
@@ -343,65 +468,6 @@ if option == 'Teams':
         
         with st.container():
                 st.markdown(disclaimer)
-        
-        ##############################################################################################################
-        #BUTTONS
-        #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
-        #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
-        #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
-        #BUTTON #6 - DATABASE - ADD AWAY MONEYLINE BET TO MODEL TRACKER
-        #BUTTON #7 - DATABASE - ADD HOME MONEYLINE BET TO MODEL TRACKER
-        #BUTTON #8 - DATABASE - ADD FAVORITE COVER BET TO MODEL TRACKER
-        #BUTTON #9 - DATABASE - ADD UNDERDOG COVER BET TO MODEL TRACKER
-        ##############################################################################################################
-
-        #BUTTON #1 - INITIALIZE SESSION STATE
-        if 'teams_api_pull_button_count' not in st.session_state:
-                st.session_state.teams_api_pull_button_count = 0
-
-        #BUTTON #2 - INITIALIZE SESSION STATE
-        if 'teams_db_pull_button_count' not in st.session_state:
-                st.session_state.teams_db_pull_button_count = 0 
-
-        #BUTTON #3 - INITIALIZE SESSION STATE
-        if 'update_api_db_bets_button_count' not in st.session_state:
-                st.session_state.update_api_db_bets_button_count = 0
-        
-        #BUTTON #6 - INITIALIZE SESSION STATE
-        if 'append_db_away_ml_bets_button_count' not in st.session_state:
-                st.session_state.append_db_away_ml_bets_button_count = 0
-
-        #BUTTON #7 - INITIALIZE SESSION STATE
-        if 'append_db_home_ml_bets_button_count' not in st.session_state:
-                st.session_state.append_db_home_ml_bets_button_count = 0        
-
-        #BUTTON #8 - INITIALIZE SESSION STATE
-        if 'append_db_fav_cov_bets_button_count' not in st.session_state:
-                st.session_state.append_db_fav_cov_bets_button_count = 0         
-
-        #BUTTON #9 - INITIALIZE SESSION STATE
-        if 'append_db_ud_cov_bets_button_count' not in st.session_state:
-                st.session_state.append_db_ud_cov_bets_button_count = 0       
-    
-        #INITIALIZE SESSION STATE FOR TEAMS API PULL
-        if 'teams_data' not in st.session_state:
-                st.session_state.teams_data = None
-                
-        #INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
-        if 'database_data' not in st.session_state:
-                st.session_state.database_data = None  
-
-        #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
-        if 'teams_odds_results' not in st.session_state:
-                st.session_state.teams_odds_results = None
-        
-        #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
-        if 'teams_page_number' not in st.session_state:
-                st.session_state.teams_page_number = 1
-        
-        #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
-        if 'teams_button_press_states' not in st.session_state:
-                st.session_state['teams_button_press_states'] = {}
             
         ##############################################################################################################
         #INPUTS
@@ -1848,67 +1914,6 @@ elif option == 'Players':
 
         with st.container():
                 st.markdown(disclaimer)
-          
-        ##############################################################################################################
-        #BUTTONS
-        #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
-        #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
-        #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
-        #BUTTON #4 - DATABASE - ADD OVER BET TO MODEL TRACKER
-        #BUTTON #5 - DATABASE - ADD UNDER BET TO MODEL TRACKER
-        ##############################################################################################################
-
-        #BUTTON #1 - INITIALIZE SESSION STATE
-        if 'players_api_pull_button_count' not in st.session_state:
-                st.session_state.players_api_pull_button_count = 0
-
-        #BUTTON #2 - INITIALIZE SESSION STATE
-        if 'players_db_pull_button_count' not in st.session_state:
-                st.session_state.players_db_pull_button_count = 0        
-
-        #BUTTON #3 - INITIALIZE SESSION STATE
-        if 'update_api_db_bets_button_count' not in st.session_state:
-                st.session_state.update_api_db_bets_button_count = 0
-        
-        #BUTTON #4 - INITIALIZE SESSION STATE
-        if 'append_db_over_bets_button_count' not in st.session_state:
-                st.session_state.append_db_over_bets_button_count = 0
-
-        #BUTTON #5 - INITIALIZE SESSION STATE
-        if 'append_db_under_bets_button_count' not in st.session_state:
-                st.session_state.append_db_under_bets_button_count = 0        
-
-        #INITIALIZE SESSION STATE FOR TEAMS API PULL
-        if 'teams_data' not in st.session_state:
-                st.session_state.teams_data = None
-
-        #INITIALIZE SESSION STATE FOR PLAYERS API PULL
-        if 'players_data' not in st.session_state:
-                st.session_state.players_data = None
-
-        #INITIALIZE SESSION STATE FOR INJURIES API PULL  
-        if 'injury_data' not in st.session_state:
-                st.session_state.injury_data = None
-
-        #INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
-        if 'database_data' not in st.session_state:
-                st.session_state.database_data = None       
-
-        #INITIALIZE SESSION STATE FOR ODDS RESULTS
-        if 'players_odds_results' not in st.session_state:
-                st.session_state.players_odds_results = None
-
-        #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
-        if 'players_page_number' not in st.session_state:
-                st.session_state.players_page_number = 1
-
-        #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
-        if 'players_button_press_states' not in st.session_state:
-                st.session_state['players_button_press_states'] = {}
-
-        #INITIALIZE PLAYER PROP IN SESSION STATE
-        if 'player_prop' not in st.session_state:
-                st.session_state.player_prop = None
         
         ##############################################################################################################
         #INPUTS
