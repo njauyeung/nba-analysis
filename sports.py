@@ -186,7 +186,7 @@ if 'season' not in st.session_state:
 
 #INITIALIZE SESSION STATE FOR PROGRESS BAR
 if 'progress_col' not in st.session_state:
-        st.session_state.progress_col = None
+        st.session_state.progress_col = st.columns(1)
 
 
 
