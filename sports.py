@@ -188,7 +188,7 @@ if 'season' not in st.session_state:
 if 'progress_col' not in st.session_state:
         st.session_state.progress_col = st.columns(1)
 
-
+progress_col = st.columns(1)
 
 
 
