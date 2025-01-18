@@ -353,7 +353,7 @@ if st.session_state.players_api_pull_button_count > 0:
 if st.session_state.players_db_pull_button_count > 0:
         st.session_state.players_api_pull_button_count = 0
 
-        with st.progress_col[0]:
+        with progress_col[0]:
                 db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
                 
         #TABLE PULL FUNCTION
