@@ -189,11 +189,11 @@ if option == 'Backtest':
             st.button('Pull DB', on_click=players_db_pull_button)
 
         #INPUT - NBA OR NCAAB
-        with col1:
+        with button_col3:
                 nba_ncaab = st.selectbox('NBA or NCAAB', options=list(league_selection_dict.keys()))
                 
         #INPUT - SEASON SELECTION
-        with col2:
+        with button_col4:
                 season = st.number_input('Season', value=2025, step=1)
   
         ######################################################################################################################
