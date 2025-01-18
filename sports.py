@@ -1189,6 +1189,7 @@ if option == 'Teams':
                         bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
                                                     bb_teams_drop_cols=bb_teams_drop_cols,
                                                     bb_col_headers=bb_col_headers,
+                                                    bb_calc_cols=bb_calc_cols,
                                                     season=season)   
 
                         #STORING THE RESULTS IN SESSION STATE TO AVOID REPEATED API PULLS
@@ -2652,6 +2653,7 @@ elif option == 'Players':
                         bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
                                                     bb_teams_drop_cols=bb_teams_drop_cols,
                                                     bb_col_headers=bb_col_headers,
+                                                    bb_calc_cols=bb_calc_cols,
                                                     season=season)   
 
                         #UPDATE PROGRESS BAR
