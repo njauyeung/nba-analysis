@@ -28,7 +28,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             num_simulations: int, 
                             stat: str,
                             selected_player: str,
-                            selected_props: str 
+                            selected_props: str
+
+                            #LEVERS
+                            
                             ):
                               
         ######################################################################################################
