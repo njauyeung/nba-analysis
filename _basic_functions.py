@@ -1380,8 +1380,6 @@ def get_teams_data(league_selection: str,
         avg_away_off = calculate_off_def(gamelog_df=away_gamelogs,
                                          merge_df=teams,
                                          bb_calc_cols=bb_calc_cols)
-                           
-        st.write(avg_away_off)
 
         #OFFENSIVE STATISTICS - HOME
         df_home_off = gamelogs[['Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
