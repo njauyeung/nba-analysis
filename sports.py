@@ -584,7 +584,7 @@ if option == 'Teams':
 
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
-                        st.session_state.players_api_pull_button_count = 0
+                        st.session_state.teams_api_pull_button_count = 0
 
                         #RESET THE PROGRESS BAR
                         api_pull_progress_bar.empty()
