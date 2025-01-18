@@ -23,7 +23,7 @@ from names_props_list import *
 
 ######################################################################################################################
 ######################################################################################################################
-#SETTINGS
+#SETTINGS & OPTION MENU
 ######################################################################################################################
 ######################################################################################################################
 
@@ -46,46 +46,12 @@ disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
-######################################################################################################################
-######################################################################################################################
-#OPTION MENU
-######################################################################################################################
-######################################################################################################################
-
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
         icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=1)
-
-if option == 'Backtest':
-        st.subheader(option)
-
-        #PROGRESS COLUMN INITIALIZATION
-        progress_col = st.columns(1)
-
-elif option == 'Dashboard':
-        st.subheader(option)
-
-elif option == 'Teams':
-        st.subheader(option)
-
-        #PROGRESS COLUMN INITIALIZATION
-        progress_col = st.columns(1)      
-
-        with st.expander('Disclaimers'):
-                st.markdown(disclaimer)
-
-
-elif option == 'Players':
-        st.subheader(option)
-                
-        #PROGRESS COLUMN INITIALIZATION
-        progress_col = st.columns(1)  
-
-        with st.expander('Disclaimers'):
-                st.markdown(disclaimer)
 
 ######################################################################################################################
 ######################################################################################################################
@@ -217,6 +183,11 @@ if 'teams_data' not in st.session_state:
 ######################################################################################################################
 
 if option == 'Backtest':
+        st.subheader(option)
+  
+        #PROGRESS COLUMN INITIALIZATION
+        progress_col = st.columns(1)    
+  
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
 
@@ -534,7 +505,9 @@ if option == 'Backtest':
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Dashboard':               
+if option == 'Dashboard':    
+        st.subheader(option)
+
         #INITIALIZE DELETE BET BUTTON
         if 'delete_null_bet' not in st.session_state:
                 st.session_state.delete_null_bet_button_count = False
@@ -796,7 +769,12 @@ if option == 'Dashboard':
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Teams':            
+if option == 'Teams':   
+        st.subheader(option)
+
+        with st.expander('Disclaimers'):
+                st.markdown(disclaimer)
+  
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
@@ -2085,7 +2063,6 @@ if option == 'Teams':
                                                         odds_type = 'Decimal'
                                                         odds = fav_cover_spread_decimal_odds
                                                         calculated_edge = fav_cover_spread_expected_value
-                                                        nba_ncaab = nba_ncaab
                                         
                                                         bet_data = {'ID': [id],
                                                                     'Bet_Date': [bet_date],
@@ -2246,7 +2223,12 @@ if option == 'Teams':
 ######################################################################################################################
 ######################################################################################################################
 
-elif option == 'Players':        
+elif option == 'Players':    
+        st.subheader(option)
+
+        with st.expander('Disclaimers'):
+                st.markdown(disclaimer)
+  
         ##############################################################################################################
         #INPUTS
         ##############################################################################################################
