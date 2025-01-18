@@ -47,18 +47,19 @@ disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
-#MENU BAR
+#OMENU BAR
 with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
         icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=1)
 
+######################################################################################################################
+######################################################################################################################
+#TEAMS BUTTONS & SESSION STATES
+######################################################################################################################
+######################################################################################################################
 
-
-
-##############################################################################################################
-#BUTTONS
 #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
 #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
 #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
@@ -66,118 +67,120 @@ with st.sidebar:
 #BUTTON #7 - DATABASE - ADD HOME MONEYLINE BET TO MODEL TRACKER
 #BUTTON #8 - DATABASE - ADD FAVORITE COVER BET TO MODEL TRACKER
 #BUTTON #9 - DATABASE - ADD UNDERDOG COVER BET TO MODEL TRACKER
-##############################################################################################################
 
 #BUTTON #1 - INITIALIZE SESSION STATE
 if 'teams_api_pull_button_count' not in st.session_state:
-    st.session_state.teams_api_pull_button_count = 0
+        st.session_state.teams_api_pull_button_count = 0
 
 #BUTTON #2 - INITIALIZE SESSION STATE
 if 'teams_db_pull_button_count' not in st.session_state:
-    st.session_state.teams_db_pull_button_count = 0 
+        st.session_state.teams_db_pull_button_count = 0 
 
 #BUTTON #3 - INITIALIZE SESSION STATE
-if 'update_api_db_bets_button_count' not in st.session_state:
-    st.session_state.update_api_db_bets_button_count = 0
+if 'teams_update_api_db_bets_button_count' not in st.session_state:
+        st.session_state.teams_update_api_db_bets_button_count = 0
 
 #BUTTON #6 - INITIALIZE SESSION STATE
 if 'append_db_away_ml_bets_button_count' not in st.session_state:
-    st.session_state.append_db_away_ml_bets_button_count = 0
+        st.session_state.append_db_away_ml_bets_button_count = 0
 
 #BUTTON #7 - INITIALIZE SESSION STATE
 if 'append_db_home_ml_bets_button_count' not in st.session_state:
-    st.session_state.append_db_home_ml_bets_button_count = 0        
+        st.session_state.append_db_home_ml_bets_button_count = 0        
 
 #BUTTON #8 - INITIALIZE SESSION STATE
 if 'append_db_fav_cov_bets_button_count' not in st.session_state:
-    st.session_state.append_db_fav_cov_bets_button_count = 0         
+        st.session_state.append_db_fav_cov_bets_button_count = 0         
 
 #BUTTON #9 - INITIALIZE SESSION STATE
 if 'append_db_ud_cov_bets_button_count' not in st.session_state:
-    st.session_state.append_db_ud_cov_bets_button_count = 0       
-
-#INITIALIZE SESSION STATE FOR TEAMS API PULL
-if 'teams_data' not in st.session_state:
-    st.session_state.teams_data = None
+        st.session_state.append_db_ud_cov_bets_button_count = 0       
     
 #INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
-if 'database_data' not in st.session_state:
-    st.session_state.database_data = None  
+if 'teams_database_data' not in st.session_state:
+        st.session_state.teams_database_data = None  
 
 #INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
 if 'teams_odds_results' not in st.session_state:
-    st.session_state.teams_odds_results = None
+        st.session_state.teams_odds_results = None
 
 #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
 if 'teams_page_number' not in st.session_state:
-    st.session_state.teams_page_number = 1
+        st.session_state.teams_page_number = 1
 
 #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
 if 'teams_button_press_states' not in st.session_state:
-    st.session_state['teams_button_press_states'] = {}
+        st.session_state['teams_button_press_states'] = {}
 
-##############################################################################################################
-#BUTTONS
+######################################################################################################################
+######################################################################################################################
+#PLAYERS SESSION STATES
+######################################################################################################################
+######################################################################################################################
+
 #BUTTON #1 - API DATA PULL - SPORTSDATAVERSE/BASKETBALL REFERENCE
 #BUTTON #2 - DATABASE DATA PULL - SUPABASE SQL DATABASE
 #BUTTON #3 - DATABASE - UPDATE DATABASE BETS WITH NULL RESULTS WITH THE API DATA PULL
 #BUTTON #4 - DATABASE - ADD OVER BET TO MODEL TRACKER
 #BUTTON #5 - DATABASE - ADD UNDER BET TO MODEL TRACKER
-##############################################################################################################
 
 #BUTTON #1 - INITIALIZE SESSION STATE
 if 'players_api_pull_button_count' not in st.session_state:
-    st.session_state.players_api_pull_button_count = 0
+        st.session_state.players_api_pull_button_count = 0
 
 #BUTTON #2 - INITIALIZE SESSION STATE
 if 'players_db_pull_button_count' not in st.session_state:
-    st.session_state.players_db_pull_button_count = 0        
+        st.session_state.players_db_pull_button_count = 0        
 
 #BUTTON #3 - INITIALIZE SESSION STATE
-if 'update_api_db_bets_button_count' not in st.session_state:
-    st.session_state.update_api_db_bets_button_count = 0
+if 'players_update_api_db_bets_button_count' not in st.session_state:
+        st.session_state.players_update_api_db_bets_button_count = 0
 
 #BUTTON #4 - INITIALIZE SESSION STATE
 if 'append_db_over_bets_button_count' not in st.session_state:
-    st.session_state.append_db_over_bets_button_count = 0
+        st.session_state.append_db_over_bets_button_count = 0
 
 #BUTTON #5 - INITIALIZE SESSION STATE
 if 'append_db_under_bets_button_count' not in st.session_state:
-    st.session_state.append_db_under_bets_button_count = 0        
-
-#INITIALIZE SESSION STATE FOR TEAMS API PULL
-if 'teams_data' not in st.session_state:
-    st.session_state.teams_data = None
+        st.session_state.append_db_under_bets_button_count = 0        
 
 #INITIALIZE SESSION STATE FOR PLAYERS API PULL
 if 'players_data' not in st.session_state:
-    st.session_state.players_data = None
+        st.session_state.players_data = None
 
 #INITIALIZE SESSION STATE FOR INJURIES API PULL  
 if 'injury_data' not in st.session_state:
-    st.session_state.injury_data = None
+        st.session_state.injury_data = None
 
 #INITIALIZE SESSION STATE FOR DATABASE DATA PULL  
-if 'database_data' not in st.session_state:
-    st.session_state.database_data = None       
+if 'players_database_data' not in st.session_state:
+        st.session_state.players_database_data = None       
 
 #INITIALIZE SESSION STATE FOR ODDS RESULTS
 if 'players_odds_results' not in st.session_state:
-    st.session_state.players_odds_results = None
-
+        st.session_state.players_odds_results = None
+        
 #INITIALIZE SESSION STATE FOR PLAYERS PAGE NUMBER
 if 'players_page_number' not in st.session_state:
-    st.session_state.players_page_number = 1
+        st.session_state.players_page_number = 1
 
 #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
 if 'players_button_press_states' not in st.session_state:
-    st.session_state['players_button_press_states'] = {}
+        st.session_state['players_button_press_states'] = {}
 
 #INITIALIZE PLAYER PROP IN SESSION STATE
 if 'player_prop' not in st.session_state:
-    st.session_state.player_prop = None
+        st.session_state.player_prop = None
 
+######################################################################################################################
+######################################################################################################################
+#TEAMS & PLAYERS SESSION STATES
+######################################################################################################################
+######################################################################################################################
 
+#INITIALIZE SESSION STATE FOR TEAMS API PULL
+if 'teams_data' not in st.session_state:
+        st.session_state.teams_data = None
 
 ######################################################################################################################
 ######################################################################################################################
@@ -637,8 +640,8 @@ if option == 'Teams':
                         df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
 
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
-                        st.session_state.database_data = bb_results
-                        st.session_state.players_db_pull_button_count = 0
+                        st.session_state.teams_database_data = bb_results
+                        st.session_state.teams_db_pull_button_count = 0
 
                         #RESET THE PROGRESS BAR
                         db_pull_progress_bar.empty()
@@ -664,20 +667,20 @@ if option == 'Teams':
                         df_away_off = st.session_state.teams_data['df_away_off']
 
                 #DB PULL - TEAMS DATA
-                elif 'database_data' in st.session_state and st.session_state.database_data is not None:
-                        teams_df = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                elif 'teams_database_data' in st.session_state and st.session_state.teams_database_data is not None:
+                        teams_df = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
                         
-                        gamelog = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                        box_scores = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-                        avg_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-                        avg_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-                        avg_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-                        avg_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-                        df_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-                        df_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-                        df_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-                        df_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+                        gamelog = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = st.session_state.teams_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
 
                 #WARNING - PULL DATA
                 else:
@@ -693,7 +696,7 @@ if option == 'Teams':
                         with button_col3:
                                 st.button('Update DB Bets', on_click=update_api_db_bets_button) 
                     
-                if (st.session_state.update_api_db_bets_button_count > 0 and box_scores is not None):
+                if (st.session_state.teams_update_api_db_bets_button_count > 0 and box_scores is not None):
 
                         with progress_col[0]:
                                 update_bets_progress_bar = st.progress(0, 'Updating Bets') 
@@ -707,7 +710,7 @@ if option == 'Teams':
                         update_bets_progress_bar.progress(1 / 1)
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                        st.session_state.update_api_db_bets_button_count = 0
+                        st.session_state.teams_update_api_db_bets_button_count = 0
 
                         #RESET THE PROGRESS BAR
                         update_bets_progress_bar.empty()
@@ -717,7 +720,7 @@ if option == 'Teams':
                 ###################################################################################################### 
 
                 if ('teams_data' in st.session_state and st.session_state.teams_data is not None) or \
-                   ('database_data' in st.session_state and st.session_state.database_data is not None):
+                   ('teams_database_data' in st.session_state and st.session_state.teams_database_data is not None):
                         with button_col4:
                                auto_odds = st.toggle('Auto Odds')
                     
@@ -2144,7 +2147,7 @@ elif option == 'Players':
                         players_list = players_roster['Player'].tolist()
 
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
-                        st.session_state.database_data = bb_results
+                        st.session_state.players_database_data = bb_results
                         st.session_state.players_db_pull_button_count = 0
 
                         #RESET THE PROGRESS BAR
@@ -2182,32 +2185,32 @@ elif option == 'Players':
                         injury_report = st.session_state.injury_data
 
                 #DB PULL - TEAMS & PLAYERS DATA
-                elif 'database_data' in st.session_state and st.session_state.database_data is not None:
+                elif 'players_database_data' in st.session_state and st.session_state.players_database_data is not None:
                         
                         #ACCESS SESSION STATE - TEAMS DATA
-                        teams_df = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                        teams_df = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
                         teams_list = teams_df['Team_Name'].tolist()
                         
-                        gamelog = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                        box_scores = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-                        avg_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-                        avg_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-                        avg_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-                        avg_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-                        df_home_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-                        df_away_def = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-                        df_home_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-                        df_away_off = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+                        gamelog = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                        box_scores = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                        avg_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                        avg_home_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                        avg_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                        avg_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                        df_home_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                        df_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                        df_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                        df_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
 
                         #HANDLE CASES WHERE DATABASE DATA WAS PULLED FOR TEAMS DATA BUT NOT FOR PLAYERS DATA YET
                         try:
                                 #ACCESS SESSION STATE - PLAYERS DATA
-                                players_stats = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
-                                players_roster = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
+                                players_stats = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
+                                players_roster = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
                                 players_list = players_roster['Player'].tolist()
                                 
                                 #ACCESS SESSION STATE - INJURIES DATA
-                                injury_report = st.session_state.database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                                injury_report = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
                                 
                         except KeyError:
                                 st.warning('Pull Data')
@@ -2229,7 +2232,7 @@ elif option == 'Players':
                         with button_col3:
                                 st.button('Update DB Bets', on_click=update_api_db_bets_button) 
                 
-                if (st.session_state.update_api_db_bets_button_count > 0 and 
+                if (st.session_state.players_update_api_db_bets_button_count > 0 and 
                     box_scores is not None):
                             
                         with progress_col[0]:         
@@ -2245,7 +2248,7 @@ elif option == 'Players':
                         update_bets_progress_bar.progress(1 / 1)
                             
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                        st.session_state.update_api_db_bets_button_count = 0
+                        st.session_state.players_update_api_db_bets_button_count = 0
 
                         #RESET THE PROGRESS BAR
                         update_bets_progress_bar.empty()
@@ -2257,7 +2260,7 @@ elif option == 'Players':
                 if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
                    ('players_data' in st.session_state and st.session_state.players_data is not None) and
                    ('injury_data' in st.session_state and st.session_state.injury_data is not None)) or \
-                   ('database_data' in st.session_state and st.session_state.database_data is not None):
+                   ('players_database_data' in st.session_state and st.session_state.players_database_data is not None):
                         with button_col4:
                                 auto_odds = st.toggle('Auto Odds')
                 
