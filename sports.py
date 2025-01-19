@@ -530,6 +530,7 @@ if option == 'Backtest':
                 #PROGRESS BAR & TIMING
                 with progress_col[0]:
                         ev_progress_bar = st.progress(0, 'Calculating EV')  
+                        progress_placeholder = st.empty()
         
                 #RECORD START TIME
                 start_time = time.time()
@@ -901,14 +902,10 @@ if option == 'Backtest':
                 
                                 model_tracker.at[idx, 'New_Expected_Value'] = expected_value
                 
-                                #SHOW PROGRESS BAR COMPLETED
+                                #SUCCESS - SHOW PROGRESS BAR COMPLETED
                                 ev_progress_bar.progress((idx + 1) / len(model_tracker))
-        
-                                #WRITE PROGRESS
-                                with progress_col[0]:
-                                        st.write(f'{idx + 1} of {len(model_tracker)}')
-                        
-        
+                                progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
+                            
                         except (KeyError, ValueError, IndexError) as e:
         
                                 teams_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}'
@@ -934,6 +931,10 @@ if option == 'Backtest':
                                                 
                                         else:
                                                 error_logs.append(f'Error (Key Prop Bet Mismatch) - {players_error_string}') 
+
+                                #ERROR - SHOW PROGRESS BAR COMPLETED
+                                ev_progress_bar.progress((idx + 1) / len(model_tracker))
+                                progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                                 
                 #RESET THE PROGRESS BAR WHEN COMPLETED
                 ev_progress_bar.empty()
@@ -957,6 +958,9 @@ if option == 'Backtest':
                 final_model_tracker = model_tracker[['Bet_Date', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
                 final_model_tracker.set_index('Bet_Date', inplace=True)
                 st.dataframe(final_model_tracker)
+
+                #RESET CALCULATE EV BUTTON FOR SUBSEQUENT RUNS
+                st.session_state.calculate_backtest_model_tracker = False
 
         #INFO - CLICK CALCULATE EV
         else:
