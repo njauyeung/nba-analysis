@@ -387,7 +387,7 @@ if option == 'Backtest':
                 game_datetime = datetime.strptime(raw_game_date, '%Y-%m-%d')
                 game_date = game_datetime.date()
 
-                game_date = date(2025, 1, 17)
+                game_date = dt.date(2025, 1, 17)
 
                 ##############################################################################################################
                 #PLAYER PROP BET VARIABLES
