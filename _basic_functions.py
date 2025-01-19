@@ -1374,7 +1374,7 @@ def get_teams_data(league_selection: str,
         ######################################################################################################
         
         #OFFENSIVE STATISTICS - AWAY
-        df_away_off = gamelogs[['Game_ID', 'Team_Name', 'Home_Away'] + bb_calc_cols]
+        df_away_off = gamelogs[['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + bb_calc_cols]
         df_away_off = df_away_off.rename(columns=bb_off_def_rename_dict)
 
         avg_away_off = calculate_off_def(gamelog_df=away_gamelogs,
@@ -1382,7 +1382,7 @@ def get_teams_data(league_selection: str,
                                          bb_calc_cols=bb_calc_cols)
 
         #OFFENSIVE STATISTICS - HOME
-        df_home_off = gamelogs[['Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
+        df_home_off = gamelogs[['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
         df_home_off = df_home_off.rename(columns=bb_off_def_rename_dict)
 
         avg_home_off = calculate_off_def(gamelog_df=home_gamelogs,
@@ -1394,7 +1394,7 @@ def get_teams_data(league_selection: str,
         ######################################################################################################
         
         #DEFENSIVE STATISTICS - AWAY
-        df_away_def = gamelogs[['Game_ID', 'Team_Name', 'Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
+        df_away_def = gamelogs[['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
         df_away_def = df_away_def.rename(columns=bb_off_def_rename_dict)
 
         avg_away_def = calculate_off_def(gamelog_df=df_away_def,
@@ -1402,7 +1402,7 @@ def get_teams_data(league_selection: str,
                                          bb_calc_cols=bb_calc_cols)
 
         #DEFENSIVE STATISTICS - HOME
-        df_home_def = gamelogs[['Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] + bb_calc_cols]
+        df_home_def = gamelogs[['Game_Date','Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] + bb_calc_cols]
         df_home_def = df_home_def.rename(columns=bb_off_def_rename_dict)
 
         avg_home_def = calculate_off_def(gamelog_df=df_home_def,
