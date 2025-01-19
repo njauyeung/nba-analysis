@@ -2495,6 +2495,8 @@ elif option == 'Players':
                         df_away_def = bb_results['df_away_def']
                         df_home_off = bb_results['df_home_off']
                         df_away_off = bb_results['df_away_off']
+                        away_gamelogs = bb_results['away_gamelogs']
+                        home_gamelogs = bb_results['home_gamelogs']
 
                         #PLAYERS DATA
                         players_stats = bb_players_results['players_stats']
