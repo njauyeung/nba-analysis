@@ -409,7 +409,6 @@ if option == 'Backtest':
         
                                 #FINDING HOME/AWAY/PLAYER TEAM
                                 filtered_player_stats = players_stats[(players_stats['Player'] == selected_player) &
-                                                                      (players_stats['Team_Name'] == row['Player_Team']) &
                                                                       (players_stats['Game_Date'] == game_date)]
 
                                 st.write(selected_player_stats_df)
@@ -461,6 +460,11 @@ if option == 'Backtest':
                                         fav_ud = row['Over_Under']
 
 
+
+
+
+
+                  
                         if row['Prop_Category'] == 'Player Prop':
                                 st.write(f'Player: {selected_player}')
                                 st.write(f'Player Prop: {player_prop}')
