@@ -266,7 +266,7 @@ if option == 'Backtest':
                 with injury_col1:
                         g_PTS = st.number_input('Injury (G) PTS', value=stat_pos_weights['G']['PTS'])
                         g_AST = st.number_input('Injury (G) AST', value=stat_pos_weights['G']['AST'])
-                        g_3PM = st.number_input('Injury (G) 3PM', value=stat_pos_weights['G']['3PM'])
+                        g_3PM = st.number_input('Injury (G) 3PM', value=stat_pos_weights['G']['3P'])
                         g_STL = st.number_input('Injury (G) STL', value=stat_pos_weights['G']['STL'])
                         
                 with injury_col2:
