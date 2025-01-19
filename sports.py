@@ -938,6 +938,7 @@ if option == 'Backtest':
                                 
                 #RESET THE PROGRESS BAR WHEN COMPLETED
                 ev_progress_bar.empty()
+                progress_placeholder.empty()
         
                 #RECORD END TIME & CALCULATE TIME
                 end_time = time.time()
