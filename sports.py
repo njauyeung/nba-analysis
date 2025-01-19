@@ -479,12 +479,13 @@ if option == 'Backtest':
 
                 try:
                         st.write(team)
+                        st.write(home_or_away)
                 except NameError:
                         pass
                 
                 st.write(home_team)
                 st.write(away_team)
-                st.write(home_or_away)
+
 
 
 
