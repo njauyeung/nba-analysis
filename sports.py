@@ -184,13 +184,16 @@ if option == 'Backtest':
   
         with st.expander('Inputs'):
                 st.button('Pull Data', on_click=players_db_pull_button)
-
+                
                 #PROGRESS COLUMN INITIALIZATION
                 progress_col = st.columns(1)        
 
                 st.divider()
                 
+                ######################################################################################################                
                 #INPUT COLUMNS
+                ######################################################################################################
+                
                 st.markdown('**Inputs**')
                 input_col1, input_col2, input_col3 = st.columns(3)                
 
@@ -205,8 +208,11 @@ if option == 'Backtest':
 
                 st.divider()
 
-                #LEVERS
-                st.markdown('**Levers**')
+                ######################################################################################################
+                #GENERAL LEVERS
+                ######################################################################################################
+                
+                st.markdown('**General Levers**')
                 lever_col1, lever_col2, lever_col3 = st.columns(3)   
                 
                 with lever_col1:
@@ -224,6 +230,56 @@ if option == 'Backtest':
                         decay_factor = st.number_input('Decay', value=decay_factor)
                         max_alpha = st.number_input('Max Alpha', value=max_alpha)
                         injury_weighting = st.number_input('Injury Weighting', value=injury_weighting)
+
+                st.divider()
+
+                ######################################################################################################
+                #FATIGUE LEVERS
+                ######################################################################################################
+                
+                st.markdown('**Fatigue Levers**')
+                fatigue_col1, fatigue_col2, fatigue_col3 = st.columns(3)
+
+                with fatigue_col1:
+                        fe_MP = st.number_input('Fatigue MP', value=fatigue_effects['MP'])
+                        fe_AST = st.number_input('Fatigue AST', value=fatigue_effects['AST'])
+                        fe_STL = st.number_input('Fatigue STL', value=fatigue_effects['STL'])
+                        
+                with fatigue_col2:
+                        fe_PTS = st.number_input('Fatigue PTS', value=fatigue_effects['PTS'])                        
+                        fe_3PM = st.number_input('Fatigue 3PM', value=fatigue_effects['3PM'])
+                        fe_TOV = st.number_input('Fatigue TOV', value=fatigue_effects['TOV'])
+                
+                with fatigue_col3:
+                        fe_TRB = st.number_input('Fatigue TRB', value=fatigue_effects['TRB'])
+                        fe_BLK = st.number_input('Fatigue BLK', value=fatigue_effects['BLK'])
+                        
+                st.divider()
+                
+                ######################################################################################################
+                #INJURY LEVERS
+                ######################################################################################################
+                
+                st.markdown('**Injury Levers**')
+                injury_col1, injury_col2, injury_col3 = st.columns(3)
+                
+                with injury_col1:
+                        g_PTS = st.number_input('Injury (G) PTS', value=stat_pos_weights['G']['PTS'])
+                        g_AST = st.number_input('Injury (G) AST', value=stat_pos_weights['G']['AST'])
+                        g_3PM = st.number_input('Injury (G) 3PM', value=stat_pos_weights['G']['3PM'])
+                        g_STL = st.number_input('Injury (G) STL', value=stat_pos_weights['G']['STL'])
+                        
+                with injury_col2:
+                        f_PTS = st.number_input('Injury (F) PTS', value=stat_pos_weights['F']['PTS'])
+                        f_TRB = st.number_input('Injury (F) TRB', value=stat_pos_weights['F']['TRB'])
+                        f_AST = st.number_input('Injury (F) AST', value=stat_pos_weights['F']['AST'])
+                        f_FG = st.number_input('Injury (F) FG', value=stat_pos_weights['F']['FG'])
+                        f_STL = st.number_input('Injury (F) STL', value=stat_pos_weights['F']['STL'])
+                        
+                with injury_col3:                
+                        c_PTS = st.number_input('Injury (C) PTS', value=stat_pos_weights['C']['PTS'])
+                        c_TRB = st.number_input('Injury (C) TRB', value=stat_pos_weights['C']['TRB'])
+                        c_BLK = st.number_input('Injury (C) BLK', value=stat_pos_weights['C']['BLK'])
                         
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
@@ -726,47 +782,6 @@ if option == 'Backtest':
         final_model_tracker.set_index('Bet_Date', inplace=True)
   
         st.dataframe(final_model_tracker)
-                    
-
-                
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ######################################################################################################################
 ######################################################################################################################
