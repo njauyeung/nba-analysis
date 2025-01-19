@@ -190,36 +190,37 @@ if option == 'Backtest':
 
                 st.divider()
                 
-                #COLUMNS
-                col1, col2, col3 = st.columns(3)                
-   
-                #INPUTS
+                #INPUT COLUMNS
                 st.markdown('**Inputs**')
-                with col1:
+                input_col1, input_col2, input_col3 = st.columns(3)                
+
+                with input_col1:
                         nba_ncaab = st.selectbox('League', options=list(league_selection_dict.keys()))
                         
-                with col2:
+                with input_col2:
                         season = st.number_input('Season', value=2025, step=1)
 
-                with col3:
+                with input_col3:
                         num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
 
                 st.divider()
 
                 #LEVERS
                 st.markdown('**Levers**')
-                with col1:
+                lever_col1, lever_col2, lever_col3 = st.columns(3)   
+                
+                with lever_col1:
                         adj_ob_tips = st.number_input('OB Tips', value=adj_ob_tips)    
                         min_alpha = st.number_input('Min Alpha', value=min_alpha)
                         league_avg_per = st.number_input('League Avg PER', value=league_avg_per)
                         game_density_factor_threshold = st.number_input('Game Density Threshold', value=game_density_factor_threshold)
                         
-                with col2:
+                with lever_col2:
                         adj_ft_poss = st.number_input('FT Poss', value=adj_ft_poss)
                         base_alpha = st.number_input('Base Alpha', value=base_alpha)
                         last_three_weighting = st.number_input('Rolling Weighting', value=last_three_weighting)
                         
-                with col3:
+                with lever_col3:
                         decay_factor = st.number_input('Decay', value=decay_factor)
                         max_alpha = st.number_input('Max Alpha', value=max_alpha)
                         injury_weighting = st.number_input('Injury Weighting', value=injury_weighting)
