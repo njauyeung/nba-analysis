@@ -423,12 +423,12 @@ if option == 'Backtest':
                                                 home_team = filtered_player_stats['Opp_Team_Name'].iloc[0]
                                                 away_team = filtered_player_stats['Team_Name'].iloc[0]
         
-                                #TEAM AS HOME TEAM OR AWAY TEAM
-                                if team == home_team:
-                                        home_or_away = 'Home'
-        
-                                else:
-                                        home_or_away = 'Away'
+                                        #TEAM AS HOME TEAM OR AWAY TEAM
+                                        if team == home_team:
+                                                home_or_away = 'Home'
+                
+                                        else:
+                                                home_or_away = 'Away'
                                         
                         ##############################################################################################################
                         #MONEYLINE & SPREAD BET VARIABLES     
