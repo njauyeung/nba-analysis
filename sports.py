@@ -471,31 +471,7 @@ if option == 'Backtest':
                 avg_home_off = calculate_off_def(gamelog_df=home_gamelogs, merge_df=teams_df, bb_calc_cols=bb_calc_cols)
 
                 st.write(df_home_off)
-                st.write(odds)
-                st.write(bet_line)
-                st.write(bet_wager)
-                st.write(game_date)
-                st.divider()
-
-                try:
-                        st.write(team)
-                        st.write(home_or_away)
-                except NameError:
-                        pass
-                
-                st.write(home_team)
-                st.write(away_team)
-
-
-
-
-
-
-
-
-
-                
-          
+                         
                 ##############################################################################################################
                 #ODDS CONVERSION - AMERICAN TO DECIMAL
                 ##############################################################################################################
@@ -534,24 +510,18 @@ if option == 'Backtest':
                                                            )
 
                 ##############################################################################################################
-                #TEAMS EXPECTED VALUE CALCULATION
-                ############################################################################################################## 
-                
-                if row['Prop_Category'] in ('Moneyline', 'Spread'):
+                #TEAMS SPREAD EXPECTED VALUE CALCULATION
+                ##############################################################################################################
+
+                if row['Prop_Category'] == 'Spread':
 
                         #OBTAIN DATA
                         spread = scores_simulation_dict['spread']
-                        home_wins_count = scores_simulation_dict['home_wins_count']
-                        away_wins_count = scores_simulation_dict['away_wins_count']
-        
+
                         ######################################################################################################
-                        #HOME & AWAY WIN % / SPREAD COVERAGE - CALCULATION
-                        ######################################################################################################
-                        
-                        #MONEYLINE WIN PERCENTAGE
-                        home_win_per = home_wins_count / num_simulations
-                        away_win_per = away_wins_count / num_simulations
-        
+                        #SPREADS EXPECTED VALUE (EV) - CALCULATION
+                        ###################################################################################################### 
+
                         #SPREAD COVERAGE COUNT
                         fav_cover_spread_count = np.sum(spread > spread_selection)
                         ud_cover_spread_count = np.sum(spread < spread_selection)
@@ -560,23 +530,37 @@ if option == 'Backtest':
                         fav_cover_spread_per = fav_cover_spread_count / num_simulations
                         ud_cover_spread_per = ud_cover_spread_count / num_simulations
                         
-                        ######################################################################################################
-                        #MONEYLINE & SPREADS - EXPECTED VALUE (EV) - CALCULATION
-                        ######################################################################################################                
-                                
-                        #EXPECTED VALUE MONEYLINE
-                        if home_or_away == 'Home':
-                                expected_value = (home_win_per * bet_line * bet_wager) - (away_win_per * bet_wager)
-
-                        elif home_or_away == 'Away':
-                                expected_value = (away_win_per * bet_line * bet_wager) - (home_win_per * bet_wager)
-
                         #EXPECTED VALue SPREADS
                         if fav_ud == 'Underdog':
                                 expected_value = (fav_cover_spread_per * bet_line * bet_wager) - (ud_cover_spread_per * bet_wager)
 
                         elif fav_ud == 'Favorite':                       
                                 expected_value = (ud_cover_spread_per * bet_line * bet_wager) - (fav_cover_spread_per * bet_wager)
+
+                ##############################################################################################################
+                #TEAMS MONEYLINE EXPECTED VALUE CALCULATION
+                ##############################################################################################################
+                
+                if row['Prop_Category'] == 'Moneyline':
+
+                        #OBTAIN DATA
+                        home_wins_count = scores_simulation_dict['home_wins_count']
+                        away_wins_count = scores_simulation_dict['away_wins_count']
+        
+                        ######################################################################################################
+                        #MONEYLINE EXPECTED VALUE (EV) - CALCULATION
+                        ######################################################################################################
+                        
+                        #MONEYLINE WIN PERCENTAGE
+                        home_win_per = home_wins_count / num_simulations
+                        away_win_per = away_wins_count / num_simulations
+                        
+                        #EXPECTED VALUE MONEYLINE
+                        if row['Player_Team'] == home_team:
+                                expected_value = (home_win_per * bet_line * bet_wager) - (away_win_per * bet_wager)
+
+                        elif row['Player_Team'] == away_team:
+                                expected_value = (away_win_per * bet_line * bet_wager) - (home_win_per * bet_wager)
 
                 ##############################################################################################################
                 #PLAYERS EXPECTED VALUE CALCULATION
@@ -730,7 +714,21 @@ if option == 'Backtest':
                 ev_progress_bar.progress((idx + 1) / len(model_tracker))
 
                 st.write(expected_value)
+                st.write(odds)
+                st.write(bet_line)
+                st.write(bet_wager)
+                st.write(game_date)
 
+                try:
+                        st.write(team)
+                        st.write(home_or_away)
+                except NameError:
+                        pass
+                
+                st.write(home_team)
+                st.write(away_team)
+                st.divider()
+                
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
 
