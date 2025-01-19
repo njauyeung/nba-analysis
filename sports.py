@@ -1274,8 +1274,9 @@ if option == 'Teams':
 
                 #WARNING - PULL DATA
                 else:
-                        st.warning('Pull Data')
-                        st.stop()
+                        with progress_col[0]:
+                                st.warning('Pull Data')
+                                st.stop()
 
                 ######################################################################################################
                 #BUTTON #3 - SESSION STATE & BUTTON INITIALIZATION
