@@ -439,7 +439,13 @@ if option == 'Backtest':
                         bet_wager = row['Bet_Wager']
         
                         #CONVERT GAME DATE
-                        raw_game_date = row['Bet_Date']       
+                        raw_game_date = row['Bet_Date']    
+                        st.markdown(raw_game_date)
+                        st.markdown(type(raw_game_date))
+                        st.markdown(players_stats['Game_Date'])
+                        st.markdown(type(players_stats['Game_Date']))
+                        st.markdown(gamelog['Game_Date'])
+                        st.markdown(type(gamelog['Game_Date']))
                         game_datetime = datetime.strptime(raw_game_date, '%Y-%m-%d')
                         game_date = game_datetime.date()
         
