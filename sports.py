@@ -410,9 +410,6 @@ if option == 'Backtest':
                                 #FINDING HOME/AWAY/PLAYER TEAM
                                 filtered_player_stats = players_stats[(players_stats['Player'] == selected_player) &
                                                                       (players_stats['Game_Date'] == game_date)]
-
-                                st.write(selected_player_stats_df)
-                                st.write(filtered_player_stats)
                                 
                                 
                                 if not filtered_player_stats.empty:
@@ -721,7 +718,7 @@ if option == 'Backtest':
                                                                  max_alpha=max_alpha,
                                                                  last_three_weighting=last_three_weighting,
                                                                  injury_weighting=injury_weighting,
-                                                                 game_density_factor=game_density_factor,
+                                                                 game_density_factor_threshold=game_density_factor_threshold,
                                                                  fatigue_effects=fatigue_effects,
                                                                  min_threshold_30=min_threshold_30,
                                                                  min_ranges=min_ranges,
