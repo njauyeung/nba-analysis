@@ -305,8 +305,6 @@ if option == 'Backtest':
                         st.stop()
 
         st.dataframe(model_tracker)
-        st.dataframe(gamelog)
-        st.dataframe(players_stats)
 
         ######################################################################################################################
         #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
@@ -319,6 +317,9 @@ if option == 'Backtest':
                 game_date = row['Bet_Date']
                 bet_line = row['Odds']
                 bet_wager = row['Bet_Wager']
+
+                st.write(type(game_date))
+                st.write(type(gamelog['Game_Date']))
 
                 ##############################################################################################################
                 #PLAYER PROP BET VARIABLES
@@ -599,7 +600,8 @@ if option == 'Backtest':
                                                          min_ranges=min_ranges,
                                                          min_adj=min_adj
                                                          )
-                        
+
+                        #OBTAIN DATA
                         count_above_threshold = result['count_above_threshold']
                         count_below_threshold = result['count_below_threshold']
                 
@@ -1580,18 +1582,18 @@ if option == 'Teams':
                         #EXPECTED VALUE OF BETS - CONVERTING ODDS
                         #MONEYLINES - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
                         try:
-                                #EXPECTED VALUE MONEYLINE
-                                home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
-                                away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
-        
                                 #KELLY CRITERION
-                                home_team_kelly = ((home_ml_decimal_odds * home_win_per - away_win_per) / home_ml_decimal_odds)
-                                away_team_kelly = ((away_ml_decimal_odds * away_win_per - home_win_per) / away_ml_decimal_odds)
+                                home_team_kelly = ((home_ml_decimal_odds - 1) * home_win_per - (1 - away_win_per)) / (home_ml_decimal_odds - 1)
+                                away_team_kelly = ((away_ml_decimal_odds - 1) * away_win_per - (1 - home_win_per)) / (away_ml_decimal_odds - 1)
         
                                 #OPTIMAL BETTING SIZES
                                 optimal_home_kelly = 0.05 * home_team_kelly * bankroll
                                 optimal_away_kelly = 0.05 * away_team_kelly * bankroll
-        
+
+                                #EXPECTED VALUE MONEYLINE
+                                home_expected_value = (home_win_per * home_ml_decimal_odds * optimal_home_kelly) - (away_win_per * optimal_home_kelly)
+                                away_expected_value = (away_win_per * away_ml_decimal_odds * optimal_away_kelly) - (home_win_per * optimal_away_kelly)
+                  
                         except (TypeError, ZeroDivisionError):
                                 home_expected_value = None
                                 away_expected_value = None
@@ -1602,18 +1604,18 @@ if option == 'Teams':
         
                         #SPREADS - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED                
                         try:
-                                #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
-                                fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per * ud_cover_spread_decimal_odds)
-                                ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per * fav_cover_spread_decimal_odds)
-                
                                 #KELLY CRITERION
-                                fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds * fav_cover_spread_per - ud_cover_spread_per) / fav_cover_spread_decimal_odds)
-                                ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds * ud_cover_spread_per - fav_cover_spread_per) / ud_cover_spread_decimal_odds)
+                                fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds - 1) * fav_cover_spread_per - (1 - ud_cover_spread_per)) / (fav_cover_spread_decimal_odds - 1)
+                                ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds - 1) * ud_cover_spread_per - (1 - fav_cover_spread_per)) / (ud_cover_spread_decimal_odds - 1)
         
                                 #OPTIMAL BETTING SIZES
                                 optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
                                 optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
-        
+
+                                #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
+                                fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds * optimal_fav_cov_kelly) - (ud_cover_spread_per * optimal_fav_cov_kelly)
+                                ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds * optimal_ud_cov_kelly) - (fav_cover_spread_per * optimal_ud_cov_kelly)
+                  
                         except (TypeError, ZeroDivisionError):
                                 fav_cover_spread_expected_value = None
                                 ud_cover_spread_expected_value = None                        
@@ -3257,10 +3259,9 @@ elif option == 'Players':
                         #KELLY CRITERION OVER - TRY/EXCEPT STATEMENT
                         try:                        
                                 #KELLY CRITERION - OVER ODDS
-                                kelly_criterion_over = ((ol_decimal_odds * over_per - under_per) / ol_decimal_odds)
+                                kelly_criterion_over = ((ol_decimal_odds - 1) * over_per - (1 - over_per)) / (ol_decimal_odds - 1)
                                 optimal_over_kelly = 0.05 * kelly_criterion_over * bankroll
                                 over_expected_value = (over_per * ol_decimal_odds * optimal_over_kelly) - (under_per * optimal_over_kelly)
-
 
                         #IN CASES WHERE THE LINES RETURNED ARE NONE TYPE
                         except (TypeError, ZeroDivisionError):
@@ -3283,9 +3284,9 @@ elif option == 'Players':
                         #KELLY CRITERION UNDER - TRY/EXCEPT STATEMENT
                         try:
                                 #KELLY CRITERION
-                                kelly_criterion_under = ((ul_decimal_odds * under_per - over_per) / ul_decimal_odds)
-                                under_expected_value = (under_per * ul_decimal_odds) - (over_per)
+                                kelly_criterion_under = ((ul_decimal_odds - 1) * under_per - (1 - over_per)) / (ul_decimal_odds - 1)
                                 optimal_under_kelly = 0.05 * kelly_criterion_under * bankroll
+                                under_expected_value = (under_per * ul_decimal_odds * optimal_under_kelly) - (over_per * optimal_under_kelly)
 
                         #IN CASES WHERE THE LINES RETURNED ARE NONE TYPE
                         except (TypeError, ZeroDivisionError):
