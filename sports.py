@@ -294,9 +294,6 @@ if option == 'Backtest':
                 stat_pos_weights = {'G': {'PTS': g_PTS, 'AST': g_AST, '3P': g_3PM, 'STL': g_STL},
                                     'F': {'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, 'FG': f_FG, 'STL': f_STL},
                                     'C': {'PTS': c_PTS, 'TRB': c_TRB, 'BLK': c_BLK}}
-
-                st.write(fatigue_effects)
-                st.write(stat_pos_weights)
           
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
