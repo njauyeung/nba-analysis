@@ -455,39 +455,6 @@ if option == 'Backtest':
                                 if row['Prop_Category'] == 'Spread':
                                         spread_selection = row['Prop']
                                         fav_ud = row['Over_Under']
-
-
-
-
-
-
-                  
-                        if row['Prop_Category'] == 'Player Prop':
-                                st.write(f'Player: {selected_player}')
-                                st.write(f'Player Prop: {player_prop}')
-                                st.write(f'Selected Props: {selected_props}')
-                                st.write(f'Team: {team}')
-                                st.write(f'Home or Away: {home_or_away}')
-                                st.write(filtered_player_stats)
-                  
-                        st.write(f'Odds: {odds}')
-                        st.write(f'Bet Line: {bet_line}')
-                        st.write(f'Bet Wager: {bet_wager}')
-                        st.write(f'Game Date: {game_date}')
-                        st.write(f'Home Team: {home_team}')
-                        st.write(f'Away Team: {away_team}')
-
-                        st.divider()
-                  
-
-                                
-
-                        
-
-
-
-
-
                   
                         ##############################################################################################################
                         #GENERAL VARIABLES           
@@ -754,12 +721,32 @@ if option == 'Backtest':
         
                         st.write(expected_value)
 
-                except IndexError as e:
-                        if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                st.warning(f'Error (Index) - {row['Bet_Date']} - {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
+                except (ValueError, IndexError) as e:
 
-                        else:
-                                st.warning(f'Error (Index) - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
+                        if isinstance(e, IndexError):
+                                if row['Prop_Category'] in ('Moneyline', 'Spread'):
+                                        st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
+        
+                                else:
+                                        st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
+
+                        elif isinstance(ValueError) as e:
+                                if row['Prop_Category'] == 'Player Prop':
+                                        st.write(f'Player: {selected_player}')
+                                        st.write(f'Player Prop: {player_prop}')
+                                        st.write(f'Selected Props: {selected_props}')
+                                        st.write(f'Team: {team}')
+                                        st.write(f'Home or Away: {home_or_away}')
+                                        st.write(filtered_player_stats)
+                          
+                                st.write(f'Odds: {odds}')
+                                st.write(f'Bet Line: {bet_line}')
+                                st.write(f'Bet Wager: {bet_wager}')
+                                st.write(f'Game Date: {game_date}')
+                                st.write(f'Home Team: {home_team}')
+                                st.write(f'Away Team: {away_team}')
+        
+                                st.divider()
                                 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
