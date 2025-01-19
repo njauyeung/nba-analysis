@@ -174,6 +174,48 @@ if option == 'Backtest':
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
 
+        ######################################################################################################
+        #DELETE PENDING BET RESULTS
+        ######################################################################################################
+        
+        with st.expander('Pending Bet Results'):
+                if not model_null_results.empty:
+
+                        #INITIALIZE OPTIONS
+                        null_bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop_Type']}"
+                                            if row['Prop_Type'] == 'Moneyline' else
+                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop']} {row['Prop_Type']}"
+                                            if row['Prop_Type'] == 'Spread' else
+                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
+                                            for _, row in model_null_results.iterrows()
+                                           ]
+
+                        selected_null_bet_option = st.selectbox('Select Bet', null_bet_options)
+
+                        #EXTRACT THE ID FROM THE SELECTED OPTION
+                        selected_null_bet_id = int(selected_null_bet_option.split(' - ')[0])
+
+                        if st.button('Delete Bet'):
+                                st.session_state.delete_null_bet_button_count = True
+
+                                #DELETE THE SELECTED BET
+                                delete_db_rows(engine=engine,
+                                               table_name='model_tracker',
+                                               row_id=selected_null_bet_id)
+
+                                #SHOW SUCCESS
+                                st.success(f'Row {selected_null_bet_option} Deleted')
+
+                                #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
+                                st.session_state.delete_null_bet_button_count = False
+
+                else:
+                        st.info('Bets Fully Updated')  
+
+        ######################################################################################################
+        #INPUTS  
+        ######################################################################################################
+  
         with st.expander('Inputs'):
                 st.button('Pull Data', on_click=players_db_pull_button)
 
@@ -198,10 +240,8 @@ if option == 'Backtest':
                         num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
 
                 ######################################################################################################################
-                ######################################################################################################################
-                #BUTTON #2 - SESSION STATE
+                #DATABASE BUTTON PULL
                 ######################################################################################################################            
-                ######################################################################################################################
                 
                 if st.session_state.players_db_pull_button_count > 0:
                         st.session_state.players_api_pull_button_count = 0
@@ -405,8 +445,12 @@ if option == 'Backtest':
                 st.write(bet_wager)
                 st.write(game_date)
                 st.divider()
+
+                try:
+                        st.write(team)
+                except NameError:
+                        pass
                 
-                st.write(team)
                 st.write(home_team)
                 st.write(away_team)
                 st.write(home_or_away)
@@ -416,6 +460,9 @@ if option == 'Backtest':
 
 
 
+
+
+                
           
                 ##############################################################################################################
                 #ODDS CONVERSION - AMERICAN TO DECIMAL
@@ -722,42 +769,7 @@ if option == 'Dashboard':
         #NULL BETS QUERY
         model_null_results = get_db_null_table(engine=engine,
                                                table_name='model_tracker',
-                                               column_name='Result')
-
-        #EMPTY ROWS DATAFRAME AND DELETION
-        with st.expander('Pending Bet Results'):
-                if not model_null_results.empty:
-
-                        #INITIALIZE OPTIONS
-                        null_bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop_Type']}"
-                                            if row['Prop_Type'] == 'Moneyline' else
-                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop']} {row['Prop_Type']}"
-                                            if row['Prop_Type'] == 'Spread' else
-                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
-                                            for _, row in model_null_results.iterrows()
-                                           ]
-
-                        selected_null_bet_option = st.selectbox('Select Bet', null_bet_options)
-
-                        #EXTRACT THE ID FROM THE SELECTED OPTION
-                        selected_null_bet_id = int(selected_null_bet_option.split(' - ')[0])
-
-                        if st.button('Delete Bet'):
-                                st.session_state.delete_null_bet_button_count = True
-
-                                #DELETE THE SELECTED BET
-                                delete_db_rows(engine=engine,
-                                               table_name='model_tracker',
-                                               row_id=selected_null_bet_id)
-
-                                #SHOW SUCCESS
-                                st.success(f'Row {selected_null_bet_option} Deleted')
-
-                                #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
-                                st.session_state.delete_null_bet_button_count = False
-
-                else:
-                        st.info('Bets Fully Updated')           
+                                               column_name='Result')         
         
         #AVERAGE STATISTICS
         with st.expander('Basic Statistics'):
