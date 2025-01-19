@@ -411,6 +411,10 @@ if option == 'Backtest':
                                 filtered_player_stats = players_stats[(players_stats['Player'] == selected_player) &
                                                                       (players_stats['Team_Name'] == row['Player_Team']) &
                                                                       (players_stats['Game_Date'] == game_date)]
+
+                                st.write(selected_player_stats_df)
+                                st.write(filtered_player_stats)
+                                
                                 
                                 if not filtered_player_stats.empty:
                                         team = filtered_player_stats['Team_Name'].iloc[0]
@@ -455,7 +459,33 @@ if option == 'Backtest':
                                 if row['Prop_Category'] == 'Spread':
                                         spread_selection = row['Prop']
                                         fav_ud = row['Over_Under']
-        
+
+
+
+                        st.write(f'Odds: {odds}')
+                        st.write(f'Bet Line: {bet_line}')
+                        st.write(f'Bet Wager: {bet_wager}')
+                        st.write(f'Game Date: {game_date}')
+                        st.write(f'Home Team: {home_team}')
+                        st.write(f'Away Team: {away_team}')
+
+                        st.divider()
+                  
+                        if row['Prop_Category'] == 'Player Prop':
+                                st.write(f'Player: {selected_player}')
+                                st.write(f'Player Prop: {player_prop}')
+                                st.write(f'Selected Props: {selected_props}')
+                                st.write(f'Team: {team}')
+                                st.write(f'Home or Away: {home_or_away}')
+                                
+
+                        
+
+
+
+
+
+                  
                         ##############################################################################################################
                         #GENERAL VARIABLES           
                         ##############################################################################################################
@@ -717,20 +747,6 @@ if option == 'Backtest':
                         ev_progress_bar.progress((idx + 1) / len(model_tracker))
         
                         st.write(expected_value)
-                        st.write(odds)
-                        st.write(bet_line)
-                        st.write(bet_wager)
-                        st.write(game_date)
-        
-                        try:
-                                st.write(team)
-                                st.write(home_or_away)
-                        except NameError:
-                                pass
-                        
-                        st.write(home_team)
-                        st.write(away_team)
-                        st.divider()
 
                 except IndexError as e:
                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
