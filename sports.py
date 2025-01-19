@@ -468,8 +468,7 @@ if option == 'Backtest':
                                 st.write(f'Selected Props: {selected_props}')
                                 st.write(f'Team: {team}')
                                 st.write(f'Home or Away: {home_or_away}')
-
-                        st.divider()
+                                st.write(filtered_player_stats)
                   
                         st.write(f'Odds: {odds}')
                         st.write(f'Bet Line: {bet_line}')
@@ -738,8 +737,11 @@ if option == 'Backtest':
                                 under_per = count_below_threshold / num_simulations
         
                                 #EXPECTED VALUE CALCULATION
-                                over_expected_value = (over_per * bet_line * bet_wager) - (under_per * bet_wager)
-                                under_expected_value = (under_per * bet_line * bet_wager) - (over_per * bet_wager)                        
+                                if row['Over_Under'] == 'Over':
+                                        expected_value = (over_per * bet_line * bet_wager) - (under_per * bet_wager)
+
+                                elif row['Over_Under'] == 'Under':
+                                        expected_value = (under_per * bet_line * bet_wager) - (over_per * bet_wager)                        
                                 
                         ######################################################################################################
                         #RESULTS DICTIONARY - CONSOLIDATION
