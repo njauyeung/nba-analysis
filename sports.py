@@ -388,8 +388,6 @@ if option == 'Backtest':
                 gamelog = gamelog[gamelog['Game_Date'] < game_date]
                 home_gamelogs = home_gamelogs[home_gamelogs['Game_Date'] < game_date]
                 away_gamelogs = away_gamelogs[away_gamelogs['Game_Date'] < game_date]
-
-                st.write(df_home_off)
                 df_home_off = df_home_off[df_home_off['Game_Date'] < game_date]
                 df_away_off = df_away_off[df_away_off['Game_Date'] < game_date]
                 df_home_def = df_home_def[df_home_def['Game_Date'] < game_date]
@@ -401,6 +399,15 @@ if option == 'Backtest':
                 avg_away_off = calculate_off_def(gamelog_df=away_gamelogs, merge_df=teams_df, bb_calc_cols=bb_calc_cols)
                 avg_home_off = calculate_off_def(gamelog_df=home_gamelogs, merge_df=teams_df, bb_calc_cols=bb_calc_cols)
 
+                st.write(df_home_off)
+                st.write(home_team)
+
+
+
+
+
+
+          
                 ##############################################################################################################
                 #ODDS CONVERSION - AMERICAN TO DECIMAL
                 ##############################################################################################################
