@@ -437,17 +437,7 @@ if option == 'Backtest':
                         odds = row['Odds_Type']
                         bet_line = row['Odds']
                         bet_wager = row['Bet_Wager']
-        
-                        #CONVERT GAME DATE
-                        raw_game_date = row['Bet_Date']    
-                        st.markdown(raw_game_date)
-                        st.markdown(type(raw_game_date))
-                        st.markdown(players_stats['Game_Date'].iloc[0])
-                        st.markdown(type(players_stats['Game_Date'].iloc[0]))
-                        st.markdown(gamelog['Game_Date'].iloc[0])
-                        st.markdown(type(gamelog['Game_Date'].iloc[0]))
-                        game_datetime = datetime.strptime(raw_game_date, '%Y-%m-%d')
-                        game_date = game_datetime.date()
+                        game_date = row['Bet_Date']    
         
                         ##############################################################################################################
                         #PLAYER PROP BET VARIABLES
