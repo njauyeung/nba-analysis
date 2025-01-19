@@ -428,13 +428,22 @@ if option == 'Backtest':
                 ##############################################################################################################
                 
                 elif row['Prop_Category'] in ('Moneyline', 'Spread'):
-                        home_team = gamelog[(gamelog['Game_Date'] == game_date) & 
-                                             ((gamelog['Opp_Team_Name'] == row['Player_Team']) |
-                                             (gamelog['Team_Name'] == row['Player_Team'])), 'Opp_Team_Name'].iloc[0]
-        
-                        away_team = gamelog.loc[(gamelog['Game_Date'] == game_date) &
-                                                ((gamelog['Opp_Team_Name'] == row['Player_Team']) |
-                                                 (gamelog['Team_Name'] == row['Player_Team'])), 'Team_Name'].iloc[0]
+                        
+                        #CHECK IF PLAYER_TEAM IS IN TEAM_NAME COLUMN
+                        if not gamelog[(gamelog['Game_Date'] == game_date) &
+                                       (gamelog['Team_Name'] == row['Player_Team'])].empty:
+
+                                #PLAYER_TEAM IS AWAY TEAM
+                                away_team = row['Player_Team']
+                                home_team = gamelog.loc[(gamelog['Game_Date'] == game_date) &
+                                                        (gamelog['Team_Name'] == row['Player_Team']), 'Opp_Team_Name'].iloc[0]
+
+                        #CHECK IF PLAYER_TEAM IS IN OPP_TEAM_NAME COLUMN
+                        else:
+                                #PLAYER_TEAM IS HOME TEAM
+                                home_team = row['Player_Team']
+                                away_team = gamelog.loc[(gamelog['Game_Date'] == game_date) &
+                                                        (gamelog['Opp_Team_Name'] == row['Player_Team']), 'Team_Name'].iloc[0]
 
                         if row['Prop_Category'] == 'Spread':
                                 spread_selection = row['Prop']
