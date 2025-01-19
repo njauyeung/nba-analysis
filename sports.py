@@ -734,10 +734,10 @@ if option == 'Backtest':
 
                 except IndexError as e:
                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                st.warning(f'Error (Index) - {row['Game_Date']} - {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
+                                st.warning(f'Error (Index) - {row['Bet_Date']} - {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
 
                         else:
-                                st.warning(f'Error (Index) - {row['Game_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
+                                st.warning(f'Error (Index) - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
                                 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
