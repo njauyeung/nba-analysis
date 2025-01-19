@@ -219,7 +219,6 @@ if option == 'Backtest':
                         adj_ob_tips = st.number_input('OB Tips', value=adj_ob_tips)    
                         min_alpha = st.number_input('Min Alpha', value=min_alpha)
                         league_avg_per = st.number_input('League Avg PER', value=league_avg_per)
-                        game_density_factor_threshold = st.number_input('Game Density Threshold', value=game_density_factor_threshold)
                         
                 with lever_col2:
                         adj_ft_poss = st.number_input('FT Poss', value=adj_ft_poss)
@@ -241,19 +240,21 @@ if option == 'Backtest':
                 fatigue_col1, fatigue_col2, fatigue_col3 = st.columns(3)
 
                 with fatigue_col1:
+                        game_density_factor_threshold = st.number_input('Game Density Threshold', value=game_density_factor_threshold)                  
                         fe_MP = st.number_input('Fatigue MP', value=fatigue_effects['MP'])
                         fe_AST = st.number_input('Fatigue AST', value=fatigue_effects['AST'])
-                        fe_STL = st.number_input('Fatigue STL', value=fatigue_effects['STL'])
+
                         
                 with fatigue_col2:
                         fe_PTS = st.number_input('Fatigue PTS', value=fatigue_effects['PTS'])                        
                         fe_3PM = st.number_input('Fatigue 3PM', value=fatigue_effects['3PM'])
-                        fe_TOV = st.number_input('Fatigue TOV', value=fatigue_effects['TOV'])
+                        fe_STL = st.number_input('Fatigue STL', value=fatigue_effects['STL'])
                 
                 with fatigue_col3:
                         fe_TRB = st.number_input('Fatigue TRB', value=fatigue_effects['TRB'])
                         fe_BLK = st.number_input('Fatigue BLK', value=fatigue_effects['BLK'])
-                        
+                        fe_TOV = st.number_input('Fatigue TOV', value=fatigue_effects['TOV'])      
+                  
                 st.divider()
                 
                 ######################################################################################################
