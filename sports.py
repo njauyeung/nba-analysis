@@ -171,6 +171,14 @@ if 'player_prop' not in st.session_state:
 if option == 'Backtest':
         st.subheader(option) 
   
+        #INITIALIZE DELETE BET BUTTON
+        if 'delete_null_bet' not in st.session_state:
+                st.session_state.delete_null_bet_button_count = False
+          
+        #NULL BETS QUERY
+        model_null_results = get_db_null_table(engine=engine,
+                                               table_name='model_tracker',
+                                               column_name='Result')     
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
 
@@ -753,11 +761,7 @@ if option == 'Backtest':
 
 if option == 'Dashboard':    
         st.subheader(option)
-
-        #INITIALIZE DELETE BET BUTTON
-        if 'delete_null_bet' not in st.session_state:
-                st.session_state.delete_null_bet_button_count = False
-                
+               
         ##############################################################################################################
         #QUERIES
         ##############################################################################################################
@@ -765,12 +769,7 @@ if option == 'Dashboard':
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
         model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
-
-        #NULL BETS QUERY
-        model_null_results = get_db_null_table(engine=engine,
-                                               table_name='model_tracker',
-                                               column_name='Result')         
-        
+ 
         #AVERAGE STATISTICS
         with st.expander('Basic Statistics'):
                 
