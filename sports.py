@@ -178,52 +178,6 @@ if 'player_prop' not in st.session_state:
 if option == 'Backtest':
         st.subheader(option) 
 
-        '''
-        #NULL BETS QUERY
-        model_null_results = get_db_null_table(engine=engine,
-                                               table_name='model_tracker',
-                                               column_name='Result')     
-        '''
-
-        ######################################################################################################
-        #DELETE PENDING BET RESULTS
-        ######################################################################################################
-        '''
-        with st.expander('Pending Bet Results'):
-                if not model_null_results.empty:
-
-                        #INITIALIZE OPTIONS
-                        null_bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop_Type']}"
-                                            if row['Prop_Type'] == 'Moneyline' else
-                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop']} {row['Prop_Type']}"
-                                            if row['Prop_Type'] == 'Spread' else
-                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
-                                            for _, row in model_null_results.iterrows()
-                                           ]
-
-                        selected_null_bet_option = st.selectbox('Select Bet', null_bet_options)
-
-                        #EXTRACT THE ID FROM THE SELECTED OPTION
-                        selected_null_bet_id = int(selected_null_bet_option.split(' - ')[0])
-
-                        if st.button('Delete Bet'):
-                                st.session_state.delete_null_bet_button_count = True
-
-                                #DELETE THE SELECTED BET
-                                delete_db_rows(engine=engine,
-                                               table_name='model_tracker',
-                                               row_id=selected_null_bet_id)
-
-                                #SHOW SUCCESS
-                                st.success(f'Row {selected_null_bet_option} Deleted')
-
-                                #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
-                                st.session_state.delete_null_bet_button_count = False
-
-                else:
-                        st.info('Bets Fully Updated')  
-
-        '''
         ######################################################################################################
         #INPUTS  
         ######################################################################################################
@@ -720,44 +674,37 @@ if option == 'Backtest':
                         ev_progress_bar.progress((idx + 1) / len(model_tracker))
 
                 except (KeyError, ValueError, IndexError) as e:
-
-                        if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
-
-                        else:
-                                st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
+                        teams_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}'
+                        players_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}'
+                  
+                        if isinstance(e, IndexError):
+                                if row['Prop_Category'] in ('Moneyline', 'Spread'):
+                                        st.warning(f'Error (Index) - {teams_error_string}')
+        
+                                else:
+                                        st.warning(f'Error (Index) - {players_error_string}')
 
                         if isinstance(e, ValueError):
-                                if row['Prop_Category'] == 'Player Prop':
-                                        st.write(f'Player: {selected_player}')
-                                        st.write(f'Player Prop: {player_prop}')
-                                        st.write(f'Selected Props: {selected_props}')
-                                        st.write(f'Team: {team}')
-                                        st.write(f'Home or Away: {home_or_away}')
-                                        st.write(filtered_player_stats)
-                          
-                                st.write(f'Odds: {odds}')
-                                st.write(f'Bet Line: {bet_line}')
-                                st.write(f'Bet Wager: {bet_wager}')
-                                st.write(f'Game Date: {game_date}')
-                                st.write(f'Home Team: {home_team}')
-                                st.write(f'Away Team: {away_team}')
+                                if row['Prop_Category'] in ('Moneyline', 'Spread'):
+                                        st.warning(f'Error (Value Empty Dataframe) - {teams_error_string}')
+        
+                                else:
+                                        st.warning(f'Error (Value Empty Dataframe) - {players_error_string}')                                
 
                         if isinstance(e, KeyError):
                                 if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                        st.write('Check Database Prop Bet Naming Convention')
-                                        st.error(f'Error (Key): {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
+                                        st.error(f'Error (Key Prop Bet Mismatch) - {teams_error_string}')
+                                        
                                 else:
-                                        st.error(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
-
-                                
-                        st.divider() 
+                                        st.error(f'Error (Key Prop Bet Mismatch) - {players_error_string}') 
                         
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
 
         #DISPLAY THE GAMETIME DATA
         final_model_tracker = model_tracker[['Bet_Date', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
+        final_model_tracker.set_index('Bet_Date', inplace=True)
+  
         st.dataframe(final_model_tracker)
                     
 
@@ -809,7 +756,7 @@ if option == 'Backtest':
 
 if option == 'Dashboard':    
         st.subheader(option)
-               
+  
         ##############################################################################################################
         #QUERIES
         ##############################################################################################################
@@ -817,7 +764,50 @@ if option == 'Dashboard':
         #MODEL TRACKER QUERY
         model_tracker = select_table(table_name='model_tracker', engine=engine)
         model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
- 
+
+        #NULL BETS QUERY
+        model_null_results = get_db_null_table(engine=engine,
+                                               table_name='model_tracker',
+                                               column_name='Result')     
+
+        ######################################################################################################
+        #DELETE PENDING BET RESULTS
+        ######################################################################################################
+
+        with st.expander('Pending Bet Results'):
+                if not model_null_results.empty:
+
+                        #INITIALIZE OPTIONS
+                        null_bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop_Type']}"
+                                            if row['Prop_Type'] == 'Moneyline' else
+                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop']} {row['Prop_Type']}"
+                                            if row['Prop_Type'] == 'Spread' else
+                                            f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
+                                            for _, row in model_null_results.iterrows()
+                                           ]
+
+                        selected_null_bet_option = st.selectbox('Select Bet', null_bet_options)
+
+                        #EXTRACT THE ID FROM THE SELECTED OPTION
+                        selected_null_bet_id = int(selected_null_bet_option.split(' - ')[0])
+
+                        if st.button('Delete Bet'):
+                                st.session_state.delete_null_bet_button_count = True
+
+                                #DELETE THE SELECTED BET
+                                delete_db_rows(engine=engine,
+                                               table_name='model_tracker',
+                                               row_id=selected_null_bet_id)
+
+                                #SHOW SUCCESS
+                                st.success(f'Row {selected_null_bet_option} Deleted')
+
+                                #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
+                                st.session_state.delete_null_bet_button_count = False
+
+                else:
+                        st.info('Bets Fully Updated')  
+  
         #AVERAGE STATISTICS
         with st.expander('Basic Statistics'):
                 
