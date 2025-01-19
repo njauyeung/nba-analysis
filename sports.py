@@ -68,7 +68,7 @@ if 'teams_data' not in st.session_state:
 if 'delete_null_bet' not in st.session_state:
         st.session_state.delete_null_bet_button_count = False
 
-if 'backtest_model_tracker' not in st.session_State:
+if 'backtest_model_tracker' not in st.session_state:
         st.session_state.backtest_model_tracker = None
 
 ######################################################################################################################
