@@ -388,6 +388,7 @@ if option == 'Backtest':
                 game_date = game_datetime.date()
 
                 game_date = dt.date(2025, 1, 17)
+                st.write(game_date)
 
                 ##############################################################################################################
                 #PLAYER PROP BET VARIABLES
