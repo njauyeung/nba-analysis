@@ -262,39 +262,42 @@ if option == 'Backtest':
                 ######################################################################################################
                 
                 st.markdown('**Injury Levers**')
-                injury_col1, injury_col2, injury_col3 = st.columns(3)
+                injury_toggle = st.toggle('Injuries')
                 
-                with injury_col1:
-                        g_PTS = st.number_input('Injury (G) PTS', value=stat_pos_weights['G']['PTS'])
-                        g_AST = st.number_input('Injury (G) AST', value=stat_pos_weights['G']['AST'])
-                        g_3PM = st.number_input('Injury (G) 3PM', value=stat_pos_weights['G']['3P'])
-                        g_STL = st.number_input('Injury (G) STL', value=stat_pos_weights['G']['STL'])
+                if injury_toggle:
+                        injury_col1, injury_col2, injury_col3 = st.columns(3)
                         
-                with injury_col2:
-                        f_PTS = st.number_input('Injury (F) PTS', value=stat_pos_weights['F']['PTS'])
-                        f_TRB = st.number_input('Injury (F) TRB', value=stat_pos_weights['F']['TRB'])
-                        f_AST = st.number_input('Injury (F) AST', value=stat_pos_weights['F']['AST'])
-                        f_FG = st.number_input('Injury (F) FG', value=stat_pos_weights['F']['FG'])
-                        f_STL = st.number_input('Injury (F) STL', value=stat_pos_weights['F']['STL'])
-                        
-                with injury_col3:                
-                        c_PTS = st.number_input('Injury (C) PTS', value=stat_pos_weights['C']['PTS'])
-                        c_TRB = st.number_input('Injury (C) TRB', value=stat_pos_weights['C']['TRB'])
-                        c_BLK = st.number_input('Injury (C) BLK', value=stat_pos_weights['C']['BLK'])
-
-                #REZIP THE INJURY & FATIGUE LEVERS
-                fatigue_effects = {'MP': fe_MP,
-                                   '3PM': fe_3PM,
-                                   'PTS': fe_PTS,
-                                   'TRB': fe_TRB,
-                                   'AST': fe_AST,
-                                   'BLK': fe_BLK,
-                                   'STL': fe_STL,
-                                   'TOV': fe_TOV}
-
-                stat_pos_weights = {'G': {'PTS': g_PTS, 'AST': g_AST, '3P': g_3PM, 'STL': g_STL},
-                                    'F': {'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, 'FG': f_FG, 'STL': f_STL},
-                                    'C': {'PTS': c_PTS, 'TRB': c_TRB, 'BLK': c_BLK}}
+                        with injury_col1:
+                                g_PTS = st.number_input('Injury (G) PTS', value=stat_pos_weights['G']['PTS'])
+                                g_AST = st.number_input('Injury (G) AST', value=stat_pos_weights['G']['AST'])
+                                g_3PM = st.number_input('Injury (G) 3PM', value=stat_pos_weights['G']['3P'])
+                                g_STL = st.number_input('Injury (G) STL', value=stat_pos_weights['G']['STL'])
+                                
+                        with injury_col2:
+                                f_PTS = st.number_input('Injury (F) PTS', value=stat_pos_weights['F']['PTS'])
+                                f_TRB = st.number_input('Injury (F) TRB', value=stat_pos_weights['F']['TRB'])
+                                f_AST = st.number_input('Injury (F) AST', value=stat_pos_weights['F']['AST'])
+                                f_FG = st.number_input('Injury (F) FG', value=stat_pos_weights['F']['FG'])
+                                f_STL = st.number_input('Injury (F) STL', value=stat_pos_weights['F']['STL'])
+                                
+                        with injury_col3:                
+                                c_PTS = st.number_input('Injury (C) PTS', value=stat_pos_weights['C']['PTS'])
+                                c_TRB = st.number_input('Injury (C) TRB', value=stat_pos_weights['C']['TRB'])
+                                c_BLK = st.number_input('Injury (C) BLK', value=stat_pos_weights['C']['BLK'])
+        
+                        #REZIP THE INJURY & FATIGUE LEVERS
+                        fatigue_effects = {'MP': fe_MP,
+                                           '3PM': fe_3PM,
+                                           'PTS': fe_PTS,
+                                           'TRB': fe_TRB,
+                                           'AST': fe_AST,
+                                           'BLK': fe_BLK,
+                                           'STL': fe_STL,
+                                           'TOV': fe_TOV}
+        
+                        stat_pos_weights = {'G': {'PTS': g_PTS, 'AST': g_AST, '3P': g_3PM, 'STL': g_STL},
+                                            'F': {'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, 'FG': f_FG, 'STL': f_STL},
+                                            'C': {'PTS': c_PTS, 'TRB': c_TRB, 'BLK': c_BLK}}
           
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
