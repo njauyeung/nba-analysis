@@ -822,6 +822,12 @@ def pie_chart_visualization(df: pd.DataFrame,
 ######################################################################################################
 ######################################################################################################
 
+#CALCULATE EV IN BACKTEST MODEL
+def calculate_backtest_model_tracker_button():
+        st.session_state.calculate_backtest_model_tracker = True
+
+######################################################################################################
+
 #RESET PLAYERS PAGE NUMBER
 def reset_players_page_number():
         st.session_state.players_page_number = 1
