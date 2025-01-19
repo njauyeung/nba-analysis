@@ -183,7 +183,7 @@ if option == 'Backtest':
                 st.divider()
                 
                 #LEVER COLUMNS
-                col1, col2, col3, col4 = st.columns(4)                
+                col1, col2, col3 = st.columns(3)                
    
                 #INPUT - LEAGUE
                 with col1:
@@ -400,7 +400,16 @@ if option == 'Backtest':
                 avg_home_off = calculate_off_def(gamelog_df=home_gamelogs, merge_df=teams_df, bb_calc_cols=bb_calc_cols)
 
                 st.write(df_home_off)
+                st.write(odds)
+                st.write(bet_line)
+                st.write(bet_wager)
+                st.write(game_date)
+                st.divider()
+                
+                st.write(team)
                 st.write(home_team)
+                st.write(away_team)
+                st.write(home_or_away)
 
 
 
