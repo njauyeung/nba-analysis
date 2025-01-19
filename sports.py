@@ -287,6 +287,8 @@ if option == 'Backtest':
                         df_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
                         df_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
                         df_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+                        home_gamelogs = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}']
+                        away_gamelogs = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_away_gamelogs_{season}']
                 
                         #ACCESS SESSION STATE - PLAYERS DATA
                         players_stats = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
@@ -303,8 +305,6 @@ if option == 'Backtest':
                 else:
                         st.warning('Pull Data')
                         st.stop()
-
-
 
         ######################################################################################################################
         #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
@@ -627,7 +627,7 @@ if option == 'Backtest':
                 #RESULTS DICTIONARY - CONSOLIDATION
                 ###################################################################################################### 
 
-                model_tracker.at[idx, 'New_expected_Value'] = expected_value
+                model_tracker.at[idx, 'New_Expected_Value'] = expected_value
 
                 #SHOW PROGRESS COMPLETED
                 ev_progress_bar.progress((idx + 1) / len(model_tracker))
@@ -635,6 +635,9 @@ if option == 'Backtest':
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
 
+        #DISPLAY THE GAMETIME DATA
+        final_model_tracker = model_tracker[['Bet_Date', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
+        st.dataframe(final_model_tracker)
                     
 
                 
