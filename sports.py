@@ -314,12 +314,12 @@ if option == 'Backtest':
 
         for idx, row in model_tracker.iterrows():
                 odds = row['Odds_Type']
-                game_date = row['Bet_Date']
                 bet_line = row['Odds']
                 bet_wager = row['Bet_Wager']
 
-                st.write(type(game_date))
-                st.write(type(gamelog['Game_Date']))
+                #CONVERT GAME DATE
+                raw_game_date = row['Bet_Date']       
+                game_date = datetime.strptime(raw_game_date, '%Y-%m-%d')
 
                 ##############################################################################################################
                 #PLAYER PROP BET VARIABLES
