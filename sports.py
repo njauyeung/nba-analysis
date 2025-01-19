@@ -222,8 +222,8 @@ if option == 'Backtest':
                                        f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}',
                                        f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}',
                                        f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}',
-                                       f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}',
-                                       f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}',
+                                       f'{league_selection_dict[nba_ncaab]}_away_gamelogs_{season}',
                 
                                        #PLAYERS TABLE NAMES
                                        f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
@@ -255,8 +255,8 @@ if option == 'Backtest':
                         df_away_def = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
                         df_home_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
                         df_away_off = bb_results[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
-                        home_gamelogs = bb_results[f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}']
-                        away_gamelogs = bb_results[f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}']
+                        home_gamelogs = bb_results[f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}']
+                        away_gamelogs = bb_results[f'{league_selection_dict[nba_ncaab]}_away_gamelogs_{season}']
                 
                         #PLAYERS DATA
                         players_stats = bb_results[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
@@ -1032,8 +1032,8 @@ if option == 'Teams':
                                 #UPDATE PROGRESS BAR
                                 api_pull_progress_bar.progress(3 / 7)
                           
-                                append_db_table_rows(new_df=away_gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}', 
+                                append_db_table_rows(new_df=away_gamelogs, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelogs_{season}', 
                                                      key_column_name='Game_ID',                                                     
                                                      engine=engine)
                           
@@ -1041,7 +1041,7 @@ if option == 'Teams':
                                 api_pull_progress_bar.progress(4 / 7)
                           
                                 append_db_table_rows(new_df=home_gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}', 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}', 
                                                      key_column_name='Game_ID',                                                     
                                                      engine=engine)
                           
@@ -2531,16 +2531,16 @@ elif option == 'Players':
                                 #UPDATE PROGRESS BAR
                                 api_pull_progress_bar.progress(5 / 10)
                           
-                                append_db_table_rows(new_df=away_gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelog_{season}', 
+                                append_db_table_rows(new_df=away_gamelogs, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelogs_{season}', 
                                                      key_column_name='Game_ID',                                                     
                                                      engine=engine)
                           
                                 #UPDATE PROGRESS BAR
                                 api_pull_progress_bar.progress(6 / 10)
                           
-                                append_db_table_rows(new_df=home_gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelog_{season}', 
+                                append_db_table_rows(new_df=home_gamelogs, 
+                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}', 
                                                      key_column_name='Game_ID',                                                     
                                                      engine=engine)
                           
