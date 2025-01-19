@@ -878,8 +878,13 @@ if option == 'Backtest':
         
                         model_tracker.at[idx, 'New_Expected_Value'] = expected_value
         
-                        #SHOW PROGRESS COMPLETED
+                        #SHOW PROGRESS BAR COMPLETED
                         ev_progress_bar.progress((idx + 1) / len(model_tracker))
+
+                        #WRITE PROGRESS
+                        with progress_col[0]:
+                                st.write(f'{idx + 1} of {len(model_tracker)}')
+                
 
                 except (KeyError, ValueError, IndexError) as e:
 
