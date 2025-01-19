@@ -196,14 +196,11 @@ if option == 'Backtest':
                 
                 st.markdown('**Inputs**')
                 input_col1, input_col2, input_col3 = st.columns(3)                
-
-                with input_col1:
-                        nba_ncaab = st.selectbox('League', options=list(league_selection_dict.keys()))
                         
-                with input_col2:
+                with input_col1:
                         season = st.number_input('Season', value=2025, step=1)
 
-                with input_col3:
+                with input_col2:
                         num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
 
                 st.divider()
