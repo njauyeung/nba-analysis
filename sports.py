@@ -64,13 +64,6 @@ with st.sidebar:
 if 'teams_data' not in st.session_state:
         st.session_state.teams_data = None
 
-#INITIALIZE DELETE BET BUTTON
-if 'delete_null_bet' not in st.session_state:
-        st.session_state.delete_null_bet_button_count = False
-
-if 'backtest_model_tracker' not in st.session_state:
-        st.session_state.backtest_model_tracker = None
-
 ######################################################################################################################
 
 #TEAMS SESSION STATES
@@ -170,6 +163,24 @@ if 'player_prop' not in st.session_state:
         st.session_state.player_prop = None
 
 ######################################################################################################################
+
+#MODEL TRACKER SESSION STATES
+#INITIALIZE DELETE BET BUTTON
+if 'delete_null_bet' not in st.session_state:
+        st.session_state.delete_null_bet_button_count = False
+
+######################################################################################################################
+
+#BACKTEST TRACKER SESSION STATES
+#INITIALIZE MODEL TRACKER BUTTON
+if 'backtest_model_tracker' not in st.session_state:
+        st.session_state.backtest_model_tracker = None
+
+#INITIALIZE CALCULATE BUTTON
+if 'calculate_backtest_model_tracker' not in st.session_state:
+        st.session_state.calculate_backtest_model_tracker = False
+
+######################################################################################################################
 ######################################################################################################################
 #BACKTESTING
 ######################################################################################################################
@@ -183,7 +194,13 @@ if option == 'Backtest':
         ######################################################################################################
   
         with st.expander('Inputs'):
-                st.button('Pull Data', on_click=players_db_pull_button)
+                backtest_button_col1, backtest_button_col2, backtest_button_col3 = st.columns(3)
+
+                with backtest_button_col1:
+                        st.button('Pull Data', on_click=players_db_pull_button)
+
+                with backtest_button_col2:
+                        st.button('Calculate EV', on_click=calculate_backtest_model_tracker_button)
                 
                 #PROGRESS COLUMN INITIALIZATION
                 progress_col = st.columns(1)        
