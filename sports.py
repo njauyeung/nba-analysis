@@ -509,7 +509,7 @@ if option == 'Backtest':
                 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
-                        with progress_col[0]:
+                        with backtest_button_col3:
                                 st.warning('Pull Data')
                                 st.stop()
 
@@ -960,7 +960,7 @@ if option == 'Backtest':
 
         #INFO - CLICK CALCULATE EV
         else:
-                with progress_col[0]:
+                with backtest_button_col3:
                         st.info('Calculate EV')
                         st.stop()
 
