@@ -719,16 +719,15 @@ if option == 'Backtest':
                         #SHOW PROGRESS COMPLETED
                         ev_progress_bar.progress((idx + 1) / len(model_tracker))
 
-                except (ValueError, IndexError) as e:
+                except (KeyError, ValueError, IndexError) as e:
 
-                        if isinstance(e, IndexError):
-                                if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                        st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
-        
-                                else:
-                                        st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
+                        if row['Prop_Category'] in ('Moneyline', 'Spread'):
+                                st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
 
-                        elif isinstance(e, ValueError):
+                        else:
+                                st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
+
+                        if isinstance(e, ValueError):
                                 if row['Prop_Category'] == 'Player Prop':
                                         st.write(f'Player: {selected_player}')
                                         st.write(f'Player Prop: {player_prop}')
@@ -743,9 +742,17 @@ if option == 'Backtest':
                                 st.write(f'Game Date: {game_date}')
                                 st.write(f'Home Team: {home_team}')
                                 st.write(f'Away Team: {away_team}')
-        
-                                st.divider()
+
+                        if isinstance(e, KeyError):
+                                if row['Prop_Category'] in ('Moneyline', 'Spread'):
+                                        st.write('Check Database Prop Bet Naming Convention')
+                                        st.error(f'Error (Key): {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}')
+                                else:
+                                        st.error(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
+
                                 
+                        st.divider() 
+                        
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
 
