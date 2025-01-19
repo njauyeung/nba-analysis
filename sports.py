@@ -280,7 +280,28 @@ if option == 'Backtest':
                         c_PTS = st.number_input('Injury (C) PTS', value=stat_pos_weights['C']['PTS'])
                         c_TRB = st.number_input('Injury (C) TRB', value=stat_pos_weights['C']['TRB'])
                         c_BLK = st.number_input('Injury (C) BLK', value=stat_pos_weights['C']['BLK'])
-                        
+
+                stat_pos_weights = {
+                    'G': {
+                        'PTS': st.number_input('G - PTS', value=stat_pos_weights['G']['PTS']),
+                        'AST': st.number_input('G - AST', value=stat_pos_weights['G']['AST']),
+                        '3P': st.number_input('G - 3P', value=stat_pos_weights['G']['3P']),
+                        'STL': st.number_input('G - STL', value=stat_pos_weights['G']['STL'])
+                    },
+                    'F': {
+                        'PTS': st.number_input('F - PTS', value=stat_pos_weights['F']['PTS']),
+                        'TRB': st.number_input('F - TRB', value=stat_pos_weights['F']['TRB']),
+                        'AST': st.number_input('F - AST', value=stat_pos_weights['F']['AST']),
+                        'FG': st.number_input('F - FG', value=stat_pos_weights['F']['FG']),
+                        'STL': st.number_input('F - STL', value=stat_pos_weights['F']['STL'])
+                    },
+                    'C': {
+                        'PTS': st.number_input('C - PTS', value=stat_pos_weights['C']['PTS']),
+                        'TRB': st.number_input('C - TRB', value=stat_pos_weights['C']['TRB']),
+                        'BLK': st.number_input('C - BLK', value=stat_pos_weights['C']['BLK'])
+                    }
+                }
+                
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
                 ######################################################################################################################            
@@ -393,8 +414,9 @@ if option == 'Backtest':
                 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
-                        st.warning('Pull Data')
-                        st.stop()
+                        with progress_col[0]:
+                                st.warning('Pull Data')
+                                st.stop()
 
         ######################################################################################################################
         #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
@@ -1289,9 +1311,8 @@ if option == 'Teams':
 
                 #WARNING - PULL DATA
                 else:
-                        with progress_col[0]:
-                                st.warning('Pull Data')
-                                st.stop()
+                        st.warning('Pull Data')
+                        st.stop()
 
                 ######################################################################################################
                 #BUTTON #3 - SESSION STATE & BUTTON INITIALIZATION
