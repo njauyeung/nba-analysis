@@ -513,6 +513,7 @@ if option == 'Backtest':
                                 st.warning('Pull Data')
                                 st.stop()
 
+        if st.session_state.calculate_backtest_model_tracker = True:
         ######################################################################################################################
         #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
         ######################################################################################################################
