@@ -461,7 +461,15 @@ if option == 'Backtest':
                                         fav_ud = row['Over_Under']
 
 
+                        if row['Prop_Category'] == 'Player Prop':
+                                st.write(f'Player: {selected_player}')
+                                st.write(f'Player Prop: {player_prop}')
+                                st.write(f'Selected Props: {selected_props}')
+                                st.write(f'Team: {team}')
+                                st.write(f'Home or Away: {home_or_away}')
 
+                        st.divider()
+                  
                         st.write(f'Odds: {odds}')
                         st.write(f'Bet Line: {bet_line}')
                         st.write(f'Bet Wager: {bet_wager}')
@@ -471,12 +479,7 @@ if option == 'Backtest':
 
                         st.divider()
                   
-                        if row['Prop_Category'] == 'Player Prop':
-                                st.write(f'Player: {selected_player}')
-                                st.write(f'Player Prop: {player_prop}')
-                                st.write(f'Selected Props: {selected_props}')
-                                st.write(f'Team: {team}')
-                                st.write(f'Home or Away: {home_or_away}')
+
                                 
 
                         
