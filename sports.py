@@ -304,14 +304,19 @@ if option == 'Backtest':
                         st.warning('Pull Data')
                         st.stop()
 
-        st.dataframe(model_tracker)
+
 
         ######################################################################################################################
         #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
         ######################################################################################################################
   
-        calculation_results = []     
-
+        model_tracker['New_Expected_Value'] = 0   
+        st.dataframe(model_tracker)
+        
+        #PROGRESS BAR
+        with progress_col[0]:
+                ev_progress_bar = st.progress(0, 'Calculating EV')  
+        
         for idx, row in model_tracker.iterrows():
                 odds = row['Odds_Type']
                 bet_line = row['Odds']
@@ -620,9 +625,14 @@ if option == 'Backtest':
                 ######################################################################################################
                 #RESULTS DICTIONARY - CONSOLIDATION
                 ###################################################################################################### 
-                
-                results_dict = {'expected_value': expected_value}       
-                calculation_results.append(results_dict)  
+
+                model_tracker.at[idx, 'New_expected_Value'] = expected_value
+
+                #SHOW PROGRESS COMPLETED
+                ev_progress_bar.progress((idx + 1) / len(model_tracker))
+
+        #RESET THE PROGRESS BAR WHEN COMPLETED
+        ev_progress_bar.empty()
 
                     
 
