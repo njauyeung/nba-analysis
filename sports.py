@@ -946,7 +946,7 @@ if option == 'Backtest':
                 minutes, seconds = divmod(total_time_seconds, 60)
         
                 #DISPLAY END TIME AND START TIME
-                with progress_col[0]:
+                with backtest_button_col3:
                         st.success(f'Total Run Time: {int(minutes)}M:{seconds:.2f}S')
           
                 #DISPLAY THE ERROR LOGS
