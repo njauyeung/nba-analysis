@@ -68,6 +68,9 @@ if 'teams_data' not in st.session_state:
 if 'delete_null_bet' not in st.session_state:
         st.session_state.delete_null_bet_button_count = False
 
+if 'backtest_model_tracker' not in st.session_State:
+        st.session_state.backtest_model_tracker = None
+
 ######################################################################################################################
 
 #TEAMS SESSION STATES
@@ -181,8 +184,6 @@ if option == 'Backtest':
                                                table_name='model_tracker',
                                                column_name='Result')     
         '''
-        #MODEL TRACKER QUERY
-        model_tracker = select_table(table_name='model_tracker', engine=engine)
 
         ######################################################################################################
         #DELETE PENDING BET RESULTS
@@ -254,12 +255,16 @@ if option == 'Backtest':
                 #DATABASE BUTTON PULL
                 ######################################################################################################################            
                 
-                if st.session_state.players_db_pull_button_count > 0:
-                        st.session_state.players_api_pull_button_count = 0
-                
+                if st.session_state.players_db_pull_button_count > 0:                
                         with progress_col[0]:
                                 db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
-                                
+
+                        #MODEL TRACKER QUERY
+                        model_tracker = select_table(table_name='model_tracker', engine=engine)
+                        
+                        #UPDATE PROGRESS BAR
+                        db_pull_progress_bar.progress(1 / 2)
+                        
                         #TABLE PULL FUNCTION
                         table_names = [#TEAMS TABLE NAMES
                                        f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
@@ -287,7 +292,7 @@ if option == 'Backtest':
                                                   engine=engine)
                 
                         #UPDATE PROGRESS BAR
-                        db_pull_progress_bar.progress(1 / 1)
+                        db_pull_progress_bar.progress(1 / 2)
                         
                         #INJURIES DATA
                         injury_report = bb_results[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
@@ -316,6 +321,7 @@ if option == 'Backtest':
                 
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.players_database_data = bb_results
+                        st.session_state.backtest_model_tracker = model_tracker
                         st.session_state.players_db_pull_button_count = 0
                 
                         #RESET THE PROGRESS BAR
@@ -351,6 +357,9 @@ if option == 'Backtest':
                         
                         #ACCESS SESSION STATE - INJURIES DATA
                         injury_report = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+
+                        #BACKTESTING MODEL TRACKER
+                        model_tracker = st.session_state.backtest_model_tracker
                 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
@@ -419,9 +428,9 @@ if option == 'Backtest':
                 ##############################################################################################################
                 
                 elif row['Prop_Category'] in ('Moneyline', 'Spread'):
-                        home_team = gamelog.loc[(gamelog['Game_Date'] == game_date) & 
-                                                ((gamelog['Opp_Team_Name'] == row['Player_Team']) |
-                                                 (gamelog['Team_Name'] == row['Player_Team'])), 'Opp_Team_Name'].iloc[0]
+                        home_team = gamelog[(gamelog['Game_Date'] == game_date) & 
+                                             ((gamelog['Opp_Team_Name'] == row['Player_Team']) |
+                                             (gamelog['Team_Name'] == row['Player_Team'])), 'Opp_Team_Name'].iloc[0]
         
                         away_team = gamelog.loc[(gamelog['Game_Date'] == game_date) &
                                                 ((gamelog['Opp_Team_Name'] == row['Player_Team']) |
@@ -707,6 +716,8 @@ if option == 'Backtest':
 
                 #SHOW PROGRESS COMPLETED
                 ev_progress_bar.progress((idx + 1) / len(model_tracker))
+
+                st.write(expected_value)
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
