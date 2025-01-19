@@ -388,6 +388,8 @@ if option == 'Backtest':
                 gamelog = gamelog[gamelog['Game_Date'] < game_date]
                 home_gamelogs = home_gamelogs[home_gamelogs['Game_Date'] < game_date]
                 away_gamelogs = away_gamelogs[away_gamelogs['Game_Date'] < game_date]
+
+                st.write(df_home_off)
                 df_home_off = df_home_off[df_home_off['Game_Date'] < game_date]
                 df_away_off = df_away_off[df_away_off['Game_Date'] < game_date]
                 df_home_def = df_home_def[df_home_def['Game_Date'] < game_date]
