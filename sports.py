@@ -310,7 +310,7 @@ if option == 'Backtest':
         #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
         ######################################################################################################################
   
-        model_tracker['New_Expected_Value'] = 0   
+        model_tracker['New_Expected_Value'] = None
         st.dataframe(model_tracker)
         
         #PROGRESS BAR
@@ -324,7 +324,8 @@ if option == 'Backtest':
 
                 #CONVERT GAME DATE
                 raw_game_date = row['Bet_Date']       
-                game_date = datetime.strptime(raw_game_date, '%Y-%m-%d')
+                game_datetime = datetime.strptime(raw_game_date, '%Y-%m-%d')
+                game_date = game_datetime.date()
 
                 ##############################################################################################################
                 #PLAYER PROP BET VARIABLES
