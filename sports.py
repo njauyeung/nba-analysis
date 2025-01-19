@@ -730,7 +730,7 @@ if option == 'Backtest':
                                 else:
                                         st.warning(f'Error (Index) - {row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}')
 
-                        elif isinstance(ValueError) as e:
+                        elif isinstance(ValueError):
                                 if row['Prop_Category'] == 'Player Prop':
                                         st.write(f'Player: {selected_player}')
                                         st.write(f'Player Prop: {player_prop}')
