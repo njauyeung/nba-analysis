@@ -420,7 +420,7 @@ if option == 'Backtest':
         ######################################################################################################################
   
         model_tracker['New_Expected_Value'] = None
-        st.dataframe(model_tracker)
+        error_logs = []
         
         #PROGRESS BAR
         with progress_col[0]:
@@ -639,10 +639,10 @@ if option == 'Backtest':
                                 avg_away_def_pace = avg_away_def_adj['Possessions'].median()
                         
                                 ######################################################################################################
-                                #INJURIES - DEFINED VARIABLES
+                                #INJURIES (IF APPLICABLE) - DEFINED VARIABLES
                                 ###################################################################################################### 
                         
-                                if not injury_report.empty:
+                                if injury_toggle:
                                         #HOME TEAM - ROSTERS AND INJURY REPORT
                                         home_roster = players_roster[players_roster['Team_Name'] == home_team]
                                         home_injury_report = injury_report[injury_report['Team'] == home_team]
@@ -697,7 +697,7 @@ if option == 'Backtest':
                                                 player_injury_df = away_roster_injuries
                         
                                 else:
-                                        player_injury_df = injury_report
+                                        player_injury_df = pd.DataFrame()
                         
                                 ######################################################################################################
                                 #PLAYER PROP - CALCULATION
@@ -769,34 +769,41 @@ if option == 'Backtest':
                         ev_progress_bar.progress((idx + 1) / len(model_tracker))
 
                 except (KeyError, ValueError, IndexError) as e:
+
                         teams_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}'
                         players_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}'
                   
                         if isinstance(e, IndexError):
                                 if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                        st.warning(f'Error (Index) - {teams_error_string}')
+                                        error_logs.append(f'Error (Index) - {teams_error_string}')
         
                                 else:
-                                        st.warning(f'Error (Index) - {players_error_string}')
+                                        error_logs.append(f'Error (Index) - {players_error_string}')
 
                         if isinstance(e, ValueError):
                                 if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                        st.warning(f'Error (Value Empty Dataframe) - {teams_error_string}')
+                                        error_logs.append(f'Error (Value Empty Dataframe) - {teams_error_string}')
         
                                 else:
-                                        st.warning(f'Error (Value Empty Dataframe) - {players_error_string}')                                
+                                        error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string}')                                
 
                         if isinstance(e, KeyError):
                                 if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                        st.error(f'Error (Key Prop Bet Mismatch) - {teams_error_string}')
+                                        error_logs.append(f'Error (Key Prop Bet Mismatch) - {teams_error_string}')
                                         
                                 else:
-                                        st.error(f'Error (Key Prop Bet Mismatch) - {players_error_string}') 
+                                        error_logs.append(f'Error (Key Prop Bet Mismatch) - {players_error_string}') 
                         
         #RESET THE PROGRESS BAR WHEN COMPLETED
         ev_progress_bar.empty()
 
-        #DISPLAY THE GAMETIME DATA
+        #DISPLAY THE ERROR LOGS
+        if error_logs:
+                with st.expander('Error Logs'):
+                        for error in error_logs:
+                                st.warning(error)
+
+        #DISPLAY THE UPDATED EXPECTED VALUES
         final_model_tracker = model_tracker[['Bet_Date', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
         final_model_tracker.set_index('Bet_Date', inplace=True)
   
