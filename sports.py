@@ -734,7 +734,7 @@ if option == 'Backtest':
 
                 except IndexError as e:
                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                st.warning(f'Error (Index) - {game_date} - {away_team} @ {home_team} - {row['Prop_Type'}')
+                                st.warning(f'Error (Index) - {game_date} - {away_team} @ {home_team} - {row['Prop_Type']}')
 
                         else:
                                 st.warning(f'Error (Index) - {game_date} - {away_team} @ {home_team} - {selected_player} {row['Over_Under']} {selected_props} {player_prop} ')
