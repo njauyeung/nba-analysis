@@ -1002,7 +1002,7 @@ if option == 'Backtest':
                 ######################################################################################################################
                 
                 #GRAPHING - PROFIT/LOSS LINE GRAPH
-                final_model_tracker = final_model_Tracker.reset_index()
+                final_model_tracker = final_model_tracker.reset_index()
                 final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] if row['Result'] == 'WON' else 0, axis=1)
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] if row['New_Result'] == 'WON' else 0, axis=1)
                 
