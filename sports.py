@@ -969,7 +969,7 @@ if option == 'Backtest':
 
                 #DISPLAY END TIME AND START TIME
                 with backtest_button_col3:
-                        st.success(f'Total Run Time: {int(minutes)}M:{seconds:.2f}S')
+                        st.success(f'Run Time: {int(minutes)}M:{seconds:.2f}S')
 
                 ######################################################################################################################
                 #ERROR LOGS
@@ -996,7 +996,7 @@ if option == 'Backtest':
                                                                                    if row['New_Result'] == 'WON' else 0, axis=1)
           
                 with st.expander('Results'):
-                        results_df = final_model_tracker.set_index('Bet_Date', inplace=True)
+                        results_df = final_model_tracker.set_index('Bet_Date')
                         st.dataframe(results_df)
 
                 ######################################################################################################################
