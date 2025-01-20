@@ -528,15 +528,6 @@ if option == 'Backtest':
         
         if st.session_state.calculate_backtest_model_tracker == True:
 
-
-
-                model_tracker = model_tracker.head(23)
-
-
-
-
-
-                
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
