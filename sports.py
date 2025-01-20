@@ -982,26 +982,28 @@ if option == 'Backtest':
                                         st.warning(error)
 
                 ######################################################################################################################
-                #TABLE RESULTS FROM BACKTEST
+                #CLEAN UP RESULTS FROM BACKTEST
                 ######################################################################################################################
                 
                 #DISPLAY THE UPDATED EXPECTED VALUES
-                final_model_tracker = model_tracker[['Bet_Date', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
-                final_model_tracker.set_index('Bet_Date', inplace=True)
+                final_model_tracker = model_tracker[['Bet_Date', 'Bet_Wager', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
                 final_model_tracker = final_model_tracker.dropna(subset=['New_Expected_Value'])
                 final_model_tracker['New_Result'] = final_model_tracker.apply(calculate_new_ev_result, axis=1)
-
+                final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] 
+                                                                                        if row['Result'] == 'WON' else 0, axis=1)
+          
+                final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] 
+                                                                                   if row['New_Result'] == 'WON' else 0, axis=1)
+          
                 with st.expander('Results'):
-                        st.dataframe(final_model_tracker)
+                        results_df = final_model_tracker.set_index('Bet_Date', inplace=True)
+                        st.dataframe(results_df)
 
                 ######################################################################################################################
                 #GRAPHING - PROFIT/LOSS LINE GRAPH
                 ######################################################################################################################
                 
                 final_model_tracker = final_model_tracker.reset_index()
-                final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] if row['Result'] == 'WON' else 0, axis=1)
-                final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] if row['New_Result'] == 'WON' else 0, axis=1)
-
                 st.dataframe(final_model_tracker)
                 
                 final_model_tracker['Bet_Index'] = final_model_tracker.index + 1
