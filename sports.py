@@ -530,21 +530,6 @@ if option == 'Backtest':
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
 
-
-
-
-
-
-                #TEST TO REMOVE
-                model_tracker = model_tracker.head(10)
-
-
-
-
-
-
-
-                
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker['New_Expected_Value'] = None
                 error_logs = []
