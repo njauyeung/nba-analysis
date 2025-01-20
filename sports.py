@@ -45,6 +45,7 @@ disclaimer = '''
 
 backtest_disclaimer = '''
                       1. Injury Data Unavailable
+                      2. Ensure All Bets are Updated
                       ''' 
 
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
@@ -531,6 +532,7 @@ if option == 'Backtest':
                 ######################################################################################################################
 
                 #LOGS & PRE-DEFINED VARIABLES
+                model_tracker = model_tracker.dropna(subset=['Result'])
                 model_tracker['New_Expected_Value'] = None
                 error_logs = []
                 
