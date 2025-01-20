@@ -5,6 +5,7 @@ import datetime as dt
 import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import pytz
 import re
 import requests
@@ -526,6 +527,15 @@ if option == 'Backtest':
         #############################################################################################################################
         
         if st.session_state.calculate_backtest_model_tracker == True:
+
+
+
+                model_tracker = model_tracker.head(23)
+
+
+
+
+
                 
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
@@ -1020,17 +1030,24 @@ if option == 'Backtest':
                 #RESET INDEX FOR CUMULATIVE SUM OF TOTAL RETURNS
                 profit_loss_data = final_model_tracker.reset_index()
                 profit_loss_data['Bet_Index'] = profit_loss_data.index + 1
-
+                
                 #CALCULATE CUMULATIVE RETURNS FOR ORIGINAL AND NEW PROFIT/LOSS
                 profit_loss_data['Original_Cumulative_Return'] = profit_loss_data['Original_Profit_Loss'].cumsum()
                 profit_loss_data['New_Cumulative_Return'] = profit_loss_data['New_Profit_Loss'].cumsum()
 
-                #PROFIT LOSS CUMULATIVE RETURN GRAPHING
-                cumulative_profit_loss_data = profit_loss_data.melt(id_vars=['Bet_Index'],
-                                                                    value_vars=['Original_Cumulative_Return', 'New_Cumulative_Return'],
-                                                                    var_name='Return_Type',
-                                                                    value_name='Cumulative_Return')
+                #DOWNSAMPLED DATA - DISPLAYING NTH DATAPOINT IN THE GRAPH AND FIRST AND LAST DATA POINTS
+                downsampled_profit_loss_data = profit_loss_data.iloc[::5]
+                downsampled_profit_loss_data = pd.concat([profit_loss_data.head(1), 
+                                                          downsampled_profit_loss_data,
+                                                          profit_loss_data.tail(1)])
 
+                #PROFIT LOSS CUMULATIVE RETURN GRAPHING
+                cumulative_profit_loss_data = downsampled_profit_loss_data.melt(id_vars=['Bet_Index'],
+                                                                                value_vars=['Original_Cumulative_Return', 'New_Cumulative_Return'],
+                                                                                var_name='Return_Type',
+                                                                                value_name='Cumulative_Return')
+
+                #DEFINE THE FIGURE GRAPH
                 cumulative_profit_loss_fig = px.line(cumulative_profit_loss_data,
                                                      x='Bet_Index',
                                                      y='Cumulative_Return',
@@ -1039,8 +1056,16 @@ if option == 'Backtest':
                                                      labels={'Bet_Index': 'Bet Index', 'Cumulative_Return': 'Cumulative Return'},
                                                      markers=True)
 
+                #ADD HORIZONTAL LINE AT X = 0 FOR BREAK-EVEN
+                cumulative_profit_loss_fig.add_trace(go.Scatter(x=cumulative_profit_loss_data['Bet_Index'],
+                                                                y=[0] * len(cumulative_profit_loss_data),
+                                                                mode='lines',
+                                                                name='Break-Even',
+                                                                line=dict(dash='dash', color='red')))
+                
+                #UPDATE THE FIGURE LAYOUT
                 cumulative_profit_loss_fig.update_layout(legend_title_text='EV Calculation',
-                                                         xaxis_title='Bet Index',
+                                                         xaxis_title='Bet Number',
                                                          yaxis_title='Cumulative Return')
                 
                 with st.expander('Profit & Loss'):
