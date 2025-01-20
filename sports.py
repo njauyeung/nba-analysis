@@ -995,10 +995,9 @@ if option == 'Backtest':
                         st.dataframe(final_model_tracker)
 
                 ######################################################################################################################
-                #GRAPH RESULTS FROM BACKTEST
+                #GRAPHING - PROFIT/LOSS LINE GRAPH
                 ######################################################################################################################
                 
-                #GRAPHING - PROFIT/LOSS LINE GRAPH
                 final_model_tracker = final_model_tracker.reset_index()
                 final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] if row['Result'] == 'WON' else 0, axis=1)
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] if row['New_Result'] == 'WON' else 0, axis=1)
@@ -1024,26 +1023,30 @@ if option == 'Backtest':
                 
                 with st.expander('Profit & Loss'):
                         st.write(profit_loss_fig)  
-
+                        
+                ######################################################################################################################
                 #GRAPHING - WIN/LOSS PERCENTAGE PIE CHART
+                ######################################################################################################################
+                
                 initial_wl_fig = px.pie(final_model_tracker,
                                         names='Result',
                                         title='Initial Win/Loss %',
-                                        hole=0.4,
                                         color_discrete_map={'WON': 'green', 'LOST': 'red'})
 
                 new_wl_fig = px.pie(final_model_tracker,
                                     names='New_Result',
                                     title='New Win/Loss %',
-                                    hole=0.4,
                                     color_discrete_map={'WON': 'green', 'LOST': 'red'})
 
                 with st.expander('Win/Loss %'):
                         st.write(initial_wl_fig)
                         st.divider()
                         st.write(new_wl_fig)
-
+                        
+                ######################################################################################################################
                 #GRAPHING - NET RETURN BAR CHART
+                ######################################################################################################################
+                
                 summary_data = {'Metric': ['Original Return', 'New Return', 'Total Wager'],
                                 'Amount': [final_model_tracker['Original_Profit_Loss'].sum(),
                                            final_model_tracker['New_Profit_Loss'].sum(),
