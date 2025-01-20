@@ -1055,8 +1055,15 @@ if option == 'Backtest':
                                         title='Initial Win/Loss %')
 
                 #NEW WIN LOSS PERCENTAGE
-                new_wl_fig = px.pie(final_model_tracker,
-                                    names='New_Result',
+                final_model_tracker['Valid_New_Result'] = final_model_tracker.apply(lambda row:
+                                                                                    'WON' if row['New_Result'] == 'WON' and row['New_Expected_Value'] > 0 else
+                                                                                    ('LOST' if row['New_Result'] == 'LOST' and row['Result'] == 'WON' and row['New_Expected_value'] <= 0
+                                                                                    else None), axis=1)
+                
+                valid_results_df = final_model_tracker.dropna(subset(['Valid_New_Result'])
+          
+                new_wl_fig = px.pie(valid_results_df,
+                                    names='Valid_New_Result',
                                     title='New Win/Loss %')
 
                 with st.expander('Win/Loss %'):
