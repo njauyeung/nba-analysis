@@ -984,6 +984,18 @@ def calc_median_stats(df: pd.DataFrame,
 
 ######################################################################################################
 
+#FUNCTION CALCULATE NEW EV RESULTS COLUMN
+def calculate_new_ev_result(row):
+        if ((row['New_Expected_Value'] < 0 and row['Result'] == 'LOST') |
+           (row['New_Expected_Value'] > 0 and row['Result'] == 'WON')):
+                return 'WON'
+        
+        elif ((row['New_Expected_Value'] > 0 and row['Result'] == 'LOST') |
+             (row['New_Expected_Value'] < 0 and row['Result'] == 'WON')):
+                return 'LOST'
+
+######################################################################################################
+
 #CALCULATING GAME DENSITY FACTOR
 def calculate_game_density_factor(df: pd.DataFrame):
         game_density_factors = []
