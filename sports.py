@@ -991,14 +991,17 @@ if option == 'Backtest':
                 final_model_tracker['New_Result'] = final_model_tracker.apply(calculate_new_ev_result, axis=1)
 
                 #ORIGINAL PROFIT & LOSS COLUMN
-                final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] 
-                                                                                        if row['Result'] == 'WON' else 0, axis=1)
+                final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
+                                                                                        row['Calculated_Edge'] if row['Result'] == 'WON' 
+                                                                                        else -row['Bet_Wager'] if row['Result'] == 'LOST',
+                                                                                        axis=1)
 
                 #NEW PROFIT & LOSS COLUMN
-                final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] 
-                                                                                   if row['New_Result'] == 'WON' and row['Result'] != 'LOST'
-                                                                                   else row['Bet_Wager'] if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
-                                                                                   else 0, 
+                final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: 
+                                                                                   row['New_Expected_Value'] if row['New_Result'] == 'WON' and row['Result'] == 'WON'
+                                                                                   else 0 if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
+                                                                                   else -row['Bet_Wager'] if row['New_Result'] == 'LOST' and row['Result'] == 'LOST'
+                                                                                   else 0 if row['New_Result'] == 'LOST' and row['Result'] == 'WON',
                                                                                    axis=1)
 
                 ######################################################################################################################
@@ -1041,34 +1044,6 @@ if option == 'Backtest':
                 
                 with st.expander('Profit & Loss'):
                         st.write(cumulative_profit_loss_fig)  
-                        
-                ######################################################################################################################
-                #GRAPHING - NET RETURN BAR CHART
-                ######################################################################################################################
-                
-                summary_data = {'Metric': ['Original Return', 'New Return', 'Total Wager'],
-                                'Amount': [final_model_tracker['Original_Profit_Loss'].sum(),
-                                           final_model_tracker['New_Profit_Loss'].sum(),
-                                           final_model_tracker['Bet_Wager'].sum()]}
-
-                summary_df = pd.DataFrame(summary_data)
-
-                net_return_fig = px.bar(summary_df,
-                                        x='Metric',
-                                        y='Amount',
-                                        title='Total Bet Return & Wager Comparison',
-                                        labels={'Amount': 'Amount', 'Metric': 'Metric'},
-                                        text='Amount',
-                                        color='Metric',
-                                        color_discrete_sequence=px.colors.qualitative.Set2)
-
-                net_return_fig.update_layout(template='plotly_white',
-                                             xaxis_title='Metric',
-                                             yaxis_title='Amount',
-                                             showlegend=False)
-
-                with st.expander('Net Return'):
-                        st.write(net_return_fig)
 
                 ######################################################################################################################
                 #GRAPHING - WIN/LOSS PERCENTAGE PIE CHART
