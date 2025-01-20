@@ -993,16 +993,16 @@ if option == 'Backtest':
                 #ORIGINAL PROFIT & LOSS COLUMN
                 final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
                                                                                         row['Calculated_Edge'] if row['Result'] == 'WON' 
-                                                                                        else -row['Bet_Wager'] if row['Result'] == 'LOST',
-                                                                                        axis=1)
+                                                                                        else -row['Bet_Wager'] if row['Result'] == 'LOST'
+                                                                                        else 0, axis=1)
 
                 #NEW PROFIT & LOSS COLUMN
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: 
                                                                                    row['New_Expected_Value'] if row['New_Result'] == 'WON' and row['Result'] == 'WON'
                                                                                    else 0 if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
                                                                                    else -row['Bet_Wager'] if row['New_Result'] == 'LOST' and row['Result'] == 'LOST'
-                                                                                   else 0 if row['New_Result'] == 'LOST' and row['Result'] == 'WON',
-                                                                                   axis=1)
+                                                                                   else 0 if row['New_Result'] == 'LOST' and row['Result'] == 'WON'
+                                                                                   else 0, axis=1)
 
                 ######################################################################################################################
                 #TABLE - RESULTS
