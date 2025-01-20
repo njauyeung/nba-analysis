@@ -1146,6 +1146,38 @@ def general_position(pos: list):
 
 ######################################################################################################
 
+#FUNCTION TO DETERMINE NBA SEASON YEAR
+def get_nba_season_year(current_date,
+                        current_year):
+        
+        #NBA SEASON RUNS FROM OCTOBER TO MAY
+        if current_date.month >= 10: #OCTOBER TO DECEMBER (NBA SEASON START)
+                return current_year + 1
+
+        elif current_date.month <= 5: #JANUARY TO MAY (ONGOING NBA SEASON)
+                return current_year
+
+        else:
+                return current_year #NOT IN NBA SEASON
+
+######################################################################################################
+
+#FUNCTION TO DETERMINE NCAAB SEASON YEAR
+def get_ncaab_season_year(current_date,
+                          current_year):
+
+        #NCAAB SEASON RUNS FROM NOVEMBER TO APRIL
+        if current_date.month >= 11: #NOVEMBER TO DECEMBER (NCAAB SEASON START)
+                return current_year + 1
+
+        elif current_date.month <= 4: #JANUARY TO APRIL (ONGOING NCAAB SEASON)
+                return current_year
+
+        else:
+                return current_year #NOT IN NCAAB SEASON
+
+######################################################################################################
+
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
 def get_injury_data(players_roster: pd.DataFrame):
         #BASKETBALL REFERENCE WEB SCRAPING URL
