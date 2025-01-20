@@ -43,6 +43,10 @@ disclaimer = '''
              3. Wait for Code to Complete Running to Prevent Crashes
              '''
 
+backtest_disclaimer = '''
+                      1. Injury Data Unavailable
+                      ''' 
+
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
@@ -189,6 +193,9 @@ if 'calculate_backtest_model_tracker' not in st.session_state:
 if option == 'Backtest':
         st.subheader(option) 
 
+        with st.expander('Disclaimers'):
+                st.write(backtest_disclaimer)
+  
         ######################################################################################################
         #INPUTS  
         ######################################################################################################
@@ -977,16 +984,6 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #TABLE RESULTS FROM BACKTEST
                 ######################################################################################################################
-
-                #FUNCTION CALCULATE NEW EV RESULTS COLUMN
-                def calculate_new_ev_result(row):
-                        if ((row['New_Expected_Value'] < 0 and row['Result'] == 'LOST') |
-                           (row['New_Expected_Value'] > 0 and row['Result'] == 'WON')):
-                                return 'WON'
-                        
-                        elif ((row['New_Expected_Value'] > 0 and row['Result'] == 'LOST') |
-                             (row['New_Expected_Value'] < 0 and row['Result'] == 'WON')):
-                                return 'LOST'
                 
                 #DISPLAY THE UPDATED EXPECTED VALUES
                 final_model_tracker = model_tracker[['Bet_Date', 'Bet_Wager', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
