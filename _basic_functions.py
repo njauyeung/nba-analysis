@@ -8,6 +8,7 @@ from nba_api.stats.endpoints import commonallplayers
 import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import requests
 import sportsdataverse as sdv
 from sqlalchemy import create_engine, inspect, text
