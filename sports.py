@@ -522,7 +522,22 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
-        
+
+
+
+
+
+
+                #TEST TO REMOVE
+                model_tracker = model_tracker.head(10)
+
+
+
+
+
+
+
+                
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker['New_Expected_Value'] = None
                 error_logs = []
@@ -944,22 +959,118 @@ if option == 'Backtest':
                 end_time = time.time()
                 total_time_seconds = end_time - start_time
                 minutes, seconds = divmod(total_time_seconds, 60)
-        
+
                 #DISPLAY END TIME AND START TIME
                 with backtest_button_col3:
                         st.success(f'Total Run Time: {int(minutes)}M:{seconds:.2f}S')
-          
+
+                ######################################################################################################################
+                #ERROR LOGS
+                ######################################################################################################################
+                
                 #DISPLAY THE ERROR LOGS
                 if error_logs:
                         with st.expander('Error Logs'):
                                 for error in error_logs:
                                         st.warning(error)
-        
-                #DISPLAY THE UPDATED EXPECTED VALUES
-                final_model_tracker = model_tracker[['Bet_Date', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
-                final_model_tracker.set_index('Bet_Date', inplace=True)
-                st.dataframe(final_model_tracker)
 
+                ######################################################################################################################
+                #TABLE RESULTS FROM BACKTEST
+                ######################################################################################################################
+
+                #FUNCTION CALCULATE NEW EV RESULTS COLUMN
+                def calculate_new_ev_result(row):
+                        if ((row['New_Expected_Value'] < 0 and row['Result'] == 'LOST') |
+                           (row['New_Expected_Value'] > 0 and row['Result'] == 'WON'])):
+                                return 'WON'
+                        
+                        elif ((row['New_Expected_Value'] > 0 and row['Result'] == 'LOST') |
+                             (row['New_Expected_Value'] < 0 and row['Result'] == 'WON')):
+                                return 'LOST'
+                
+                #DISPLAY THE UPDATED EXPECTED VALUES
+                final_model_tracker = model_tracker[['Bet_Date', 'Bet_Wager', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
+                final_model_tracker.set_index('Bet_Date', inplace=True)
+                final_model_tracker = final_model_tracker.dropna(subset=['New_Expected_Value'])
+                final_model_tracker['New_Result'] = final_model_tracker.apply(calculate_new_ev_result, axis=1)
+
+                with st.expander('Results'):
+                        st.dataframe(final_model_tracker)
+
+                ######################################################################################################################
+                #GRAPH RESULTS FROM BACKTEST
+                ######################################################################################################################
+                
+                #GRAPHING - PROFIT/LOSS LINE GRAPH
+                final_model_tracker = final_model_Tracker.reset_index()
+                final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] if row['Result'] == 'WON' else 0, axis=1)
+                final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] if row['New_Result'] == 'WON' else 0, axis=1)
+                
+                final_model_tracker['Bet_Index'] = final_model_tracker.index + 1
+                profit_loss_data = final_model_tracker.melt(id_vars=['Bet_Index'],
+                                                            value_vars=['Original_Profit_Loss', 'New_Profit_Loss'],
+                                                            var_name='Profit_Loss_Type',
+                                                            value_name='Profit_Loss')
+
+                profit_loss_fig = px.line(profit_loss_data,
+                                          x='Bet_Index',
+                                          y='Profit_Loss',
+                                          color='Profit_Loss_Type',
+                                          title='Profit & Loss Comparison',
+                                          labels={'Bet_Index': 'Bet Index', 'Profit_Loss': 'Profit/Loss'},
+                                          markers=True)
+
+                profit_loss_fig.update_layout(template='plotly_white',
+                                              legend_title_text='Profit/Loss Type',
+                                              xaxis_title='Bet_Index',
+                                              yaxis_title='Profit/Loss')
+                
+                with st.expander('Profit & Loss'):
+                        st.write(profit_loss_fig)  
+
+                #GRAPHING - WIN/LOSS PERCENTAGE PIE CHART
+                initial_wl_fig = px.pie(final_model_tracker,
+                                        names='Result',
+                                        title='Initial Win/Loss %',
+                                        hole=0.4,
+                                        color_discrete_map={'WON': 'green', 'LOST': 'red'})
+
+                new_wl_fig = px.pie(final_model_tracker,
+                                    names='New_Result',
+                                    title='New Win/Loss %',
+                                    hole=0.4,
+                                    color_discrete_map={'WON': 'green', 'LOST': 'red'})
+
+                with st.expander('Win/Loss %'):
+                        st.write(initial_wl_fig)
+                        st.divider()
+                        st.write(new_wl_fig)
+
+                #GRAPHING - NET RETURN BAR CHART
+                summary_data = {'Metric': ['Original Return', 'New Return', 'Total Wager'],
+                                'Amount': [final_model_tracker['Original_Profit_Loss'].sum(),
+                                           final_model_tracker['New_Profit_Loss'].sum(),
+                                           final_model_tracker['Bet_Wager'].sum()]}
+
+                summary_df = pd.DataFrame(summary_data)
+
+                net_return_fig = px.bar(summary_df,
+                                        x='Metric',
+                                        y='Amount',
+                                        title='Total Bet Return & Wager Comparison',
+                                        labels={'Amount': 'Amount', 'Metric': 'Metric'},
+                                        text='Amount',
+                                        color='Metric',
+                                        color_discrete_sequence=px.colors.qualitative.Set2)
+
+                net_return_fig.update_layout(template='plotly_white',
+                                             xaxis_title='Metric',
+                                             yaxis_title='Amount',
+                                             showlegend=False)
+
+                with st.expander('Net Return'):
+                        st.write(net_return_fig)
+                
                 #RESET CALCULATE EV BUTTON FOR SUBSEQUENT RUNS
                 st.session_state.calculate_backtest_model_tracker = False
 
