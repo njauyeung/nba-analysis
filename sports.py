@@ -981,7 +981,7 @@ if option == 'Backtest':
                 #FUNCTION CALCULATE NEW EV RESULTS COLUMN
                 def calculate_new_ev_result(row):
                         if ((row['New_Expected_Value'] < 0 and row['Result'] == 'LOST') |
-                           (row['New_Expected_Value'] > 0 and row['Result'] == 'WON'])):
+                           (row['New_Expected_Value'] > 0 and row['Result'] == 'WON')):
                                 return 'WON'
                         
                         elif ((row['New_Expected_Value'] > 0 and row['Result'] == 'LOST') |
