@@ -986,7 +986,7 @@ if option == 'Backtest':
                 ######################################################################################################################
                 
                 #DISPLAY THE UPDATED EXPECTED VALUES
-                final_model_tracker = model_tracker[['Bet_Date', 'Bet_Wager', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
+                final_model_tracker = model_tracker[['Bet_Date', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
                 final_model_tracker.set_index('Bet_Date', inplace=True)
                 final_model_tracker = final_model_tracker.dropna(subset=['New_Expected_Value'])
                 final_model_tracker['New_Result'] = final_model_tracker.apply(calculate_new_ev_result, axis=1)
@@ -1001,6 +1001,8 @@ if option == 'Backtest':
                 final_model_tracker = final_model_tracker.reset_index()
                 final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] if row['Result'] == 'WON' else 0, axis=1)
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] if row['New_Result'] == 'WON' else 0, axis=1)
+
+                st.dataframe(final_model_tracker)
                 
                 final_model_tracker['Bet_Index'] = final_model_tracker.index + 1
                 profit_loss_data = final_model_tracker.melt(id_vars=['Bet_Index'],
@@ -1016,9 +1018,8 @@ if option == 'Backtest':
                                           labels={'Bet_Index': 'Bet Index', 'Profit_Loss': 'Profit/Loss'},
                                           markers=True)
 
-                profit_loss_fig.update_layout(template='plotly_white',
-                                              legend_title_text='Profit/Loss Type',
-                                              xaxis_title='Bet_Index',
+                profit_loss_fig.update_layout(legend_title_text='Profit/Loss Type',
+                                              xaxis_title='Bet Index',
                                               yaxis_title='Profit/Loss')
                 
                 with st.expander('Profit & Loss'):
@@ -1027,16 +1028,16 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #GRAPHING - WIN/LOSS PERCENTAGE PIE CHART
                 ######################################################################################################################
-                
+
+                #INITIAL WIN LOSS PERCENTAGE
                 initial_wl_fig = px.pie(final_model_tracker,
                                         names='Result',
-                                        title='Initial Win/Loss %',
-                                        color_discrete_map={'WON': 'green', 'LOST': 'red'})
+                                        title='Initial Win/Loss %')
 
+                #NEW WIN LOSS PERCENTAGE
                 new_wl_fig = px.pie(final_model_tracker,
                                     names='New_Result',
-                                    title='New Win/Loss %',
-                                    color_discrete_map={'WON': 'green', 'LOST': 'red'})
+                                    title='New Win/Loss %')
 
                 with st.expander('Win/Loss %'):
                         st.write(initial_wl_fig)
