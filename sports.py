@@ -28,6 +28,9 @@ from names_props_list import *
 ######################################################################################################################
 ######################################################################################################################
 
+#SET PAGE CONFIG
+st.set_page_config(layout='wide')
+
 #DATE & SET TIMEZONE
 est = pytz.timezone('US/Eastern')
 utc_now = datetime.now(dt.timezone.utc)
@@ -37,18 +40,11 @@ today = est_now.strftime('%Y-%m-%d')
 #CURRENT SEASON
 current_date = datetime.strptime(today, '%Y-%m-%d')
 current_year = current_date.year
-
-st.markdown(current_date)
-st.markdown(current_year)
-
 nba_season_year = get_nba_season_year(current_date=current_date, current_year=current_year)
 ncaab_season_year = get_ncaab_season_year(current_date=current_date, current_year=current_year)
 
 st.markdown(nba_season_year)
 st.markdown(ncaab_season_year)
-
-#SET PAGE CONFIG
-st.set_page_config(layout='wide')
 
 #DISCLAIMER FOR BETS
 disclaimer = '''
