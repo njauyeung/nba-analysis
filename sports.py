@@ -992,16 +992,30 @@ if option == 'Backtest':
 
                 #ORIGINAL PROFIT & LOSS COLUMN
                 final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
+                                                                                        #CASE 1 - ROW RESULT WAS WON (EXPECTED VALUE)
                                                                                         row['Calculated_Edge'] if row['Result'] == 'WON' 
+
+                                                                                        #CASE 2 - ROW RESULT WAS LOST (LOST WAGER)
                                                                                         else -row['Bet_Wager'] if row['Result'] == 'LOST'
+
+                                                                                        #CASE 3 - OTHER CASES
                                                                                         else 0, axis=1)
 
                 #NEW PROFIT & LOSS COLUMN
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: 
+                                                                                   #CASE 1 - ORIGINAL AND NEW RESULTS WERE BOTH WON (EXPECTED VALUE)
                                                                                    row['New_Expected_Value'] if row['New_Result'] == 'WON' and row['Result'] == 'WON'
+
+                                                                                   #CASE 2 - ORIGINAL RESULT WAS WON AND NEW RESULT WAS LOST (SAVED BET)
                                                                                    else 0 if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
+
+                                                                                   #CASE 3 - ORIGINAL AND NEW RESULTS WERE BOTH LOST (NEGATIVE BET WAGER)
                                                                                    else -row['Bet_Wager'] if row['New_Result'] == 'LOST' and row['Result'] == 'LOST'
+
+                                                                                   #CASE 4 - ORIGINAL RESULT WAS WON AND NEW RESULT WAS LOST (SAVED BET)
                                                                                    else 0 if row['New_Result'] == 'LOST' and row['Result'] == 'WON'
+
+                                                                                   #CASE 5 - OTHER CASES
                                                                                    else 0, axis=1)
 
                 ######################################################################################################################
@@ -1056,8 +1070,19 @@ if option == 'Backtest':
 
                 #NEW WIN LOSS PERCENTAGE
                 final_model_tracker['Valid_New_Result'] = final_model_tracker.apply(lambda row:
+                                                                                    #CASE 1 - NEW RESULT WAS WON AND EXPECTED VALUE > 0 (WON BET)
                                                                                     'WON' if row['New_Result'] == 'WON' and row['New_Expected_Value'] > 0
-                                                                                    else 'LOST' if row['New_Result'] == 'LOST' and row['Result'] == 'WON' and row['New_Expected_value'] <= 0
+
+                                                                                    #CASE 2 - ORIGINAL AND NEW RESULTS WERE LOST (LOST BET)
+                                                                                    else 'LOST' if row['New_Result'] == 'LOST' and row['Result'] == 'LOST'
+                                                                                    
+                                                                                    #CASE 3 - NEW RESULT WAS WON AND EXPECTED VALUE <= 0 (SAVED BET)
+                                                                                    else None if row['New_Result'] == 'WON' and row['New_Expected_Value'] <= 0
+
+                                                                                    #CASE 4 - NEW RESULT WAS LOST AND ORIGINAL RESULT WAS WON (SAVED BET)
+                                                                                    else None if row['New_Result'] == 'LOST' and row['Result'] == 'WON'
+
+                                                                                    #CASE 5 - OTHER CASES
                                                                                     else None, axis=1)
                 
                 valid_results_df = final_model_tracker.dropna(subset=['Valid_New_Result'])
