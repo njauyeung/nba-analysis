@@ -989,11 +989,21 @@ if option == 'Backtest':
                 final_model_tracker = model_tracker[['Bet_Date', 'Bet_Wager', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
                 final_model_tracker = final_model_tracker.dropna(subset=['New_Expected_Value'])
                 final_model_tracker['New_Result'] = final_model_tracker.apply(calculate_new_ev_result, axis=1)
+
+                #ORIGINAL PROFIT & LOSS COLUMN
                 final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: row['Calculated_Edge'] 
                                                                                         if row['Result'] == 'WON' else 0, axis=1)
-          
+
+                #NEW PROFIT & LOSS COLUMN
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: row['New_Expected_Value'] 
-                                                                                   if row['New_Result'] == 'WON' else 0, axis=1)
+                                                                                   if row['New_Result'] == 'WON' and row['Result'] != 'LOST'
+                                                                                   else row['Bet_Wager'] if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
+                                                                                   else 0, 
+                                                                                   axis=1)
+
+                ######################################################################################################################
+                #TABLE - RESULTS
+                ######################################################################################################################
           
                 with st.expander('Results'):
                         results_df = final_model_tracker.set_index('Bet_Date')
@@ -1028,25 +1038,6 @@ if option == 'Backtest':
                         st.write(profit_loss_fig)  
                         
                 ######################################################################################################################
-                #GRAPHING - WIN/LOSS PERCENTAGE PIE CHART
-                ######################################################################################################################
-
-                #INITIAL WIN LOSS PERCENTAGE
-                initial_wl_fig = px.pie(final_model_tracker,
-                                        names='Result',
-                                        title='Initial Win/Loss %')
-
-                #NEW WIN LOSS PERCENTAGE
-                new_wl_fig = px.pie(final_model_tracker,
-                                    names='New_Result',
-                                    title='New Win/Loss %')
-
-                with st.expander('Win/Loss %'):
-                        st.write(initial_wl_fig)
-                        st.divider()
-                        st.write(new_wl_fig)
-                        
-                ######################################################################################################################
                 #GRAPHING - NET RETURN BAR CHART
                 ######################################################################################################################
                 
@@ -1073,6 +1064,25 @@ if option == 'Backtest':
 
                 with st.expander('Net Return'):
                         st.write(net_return_fig)
+
+                ######################################################################################################################
+                #GRAPHING - WIN/LOSS PERCENTAGE PIE CHART
+                ######################################################################################################################
+
+                #INITIAL WIN LOSS PERCENTAGE
+                initial_wl_fig = px.pie(final_model_tracker,
+                                        names='Result',
+                                        title='Initial Win/Loss %')
+
+                #NEW WIN LOSS PERCENTAGE
+                new_wl_fig = px.pie(final_model_tracker,
+                                    names='New_Result',
+                                    title='New Win/Loss %')
+
+                with st.expander('Win/Loss %'):
+                        st.write(initial_wl_fig)
+                        st.divider()
+                        st.write(new_wl_fig)
                 
                 #RESET CALCULATE EV BUTTON FOR SUBSEQUENT RUNS
                 st.session_state.calculate_backtest_model_tracker = False
