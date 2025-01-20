@@ -765,7 +765,7 @@ def update_bets_results(engine: Engine,
 
 ######################################################################################################
 ######################################################################################################
-# VISUALIZATION FUNCTIONS
+# VISUALIZATION & BACKTEST FUNCTIONS
 ######################################################################################################
 ######################################################################################################
 
@@ -815,6 +815,54 @@ def pie_chart_visualization(df: pd.DataFrame,
                      title=chart_title)
 
         return fig
+
+######################################################################################################
+
+#FUNCTION TO CALCULATE CUMULATIVE PROFIT & LOSS AND RETURN FIGURE
+def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame):
+
+        #RESET INDEX FOR CUMULATIVE SUM OF TOTAL RETURNS
+        profit_loss_data = filtered_model_tracker.reset_index()
+        profit_loss_data['Bet_Index'] = profit_loss_data.index + 1
+        
+        #CALCULATE CUMULATIVE RETURNS FOR ORIGINAL AND NEW PROFIT/LOSS
+        profit_loss_data['Original_Cumulative_Return'] = profit_loss_data['Original_Profit_Loss'].cumsum()
+        profit_loss_data['New_Cumulative_Return'] = profit_loss_data['New_Profit_Loss'].cumsum()
+
+        #DOWNSAMPLED DATA - DISPLAYING NTH DATAPOINT IN THE GRAPH AND FIRST AND LAST DATA POINTS
+        downsampled_profit_loss_data = profit_loss_data.iloc[::5]
+        downsampled_profit_loss_data = pd.concat([profit_loss_data.head(1), 
+                                                  downsampled_profit_loss_data,
+                                                  profit_loss_data.tail(1)]).drop_duplicates()
+
+        #PROFIT LOSS CUMULATIVE RETURN GRAPHING
+        cumulative_profit_loss_data = downsampled_profit_loss_data.melt(id_vars=['Bet_Index'],
+                                                                        value_vars=['Original_Cumulative_Return', 'New_Cumulative_Return'],
+                                                                        var_name='Return_Type',
+                                                                        value_name='Cumulative_Return')
+
+        #DEFINE THE FIGURE GRAPH
+        cumulative_profit_loss_fig = px.line(cumulative_profit_loss_data,
+                                             x='Bet_Index',
+                                             y='Cumulative_Return',
+                                             color='Return_Type',
+                                             title='Profit & Loss Cumulative Comparison',
+                                             labels={'Bet_Index': 'Bet Index', 'Cumulative_Return': 'Cumulative Return'},
+                                             markers=True)
+
+        #ADD HORIZONTAL LINE AT X = 0 FOR BREAK-EVEN
+        cumulative_profit_loss_fig.add_trace(go.Scatter(x=cumulative_profit_loss_data['Bet_Index'],
+                                                        y=[0] * len(cumulative_profit_loss_data),
+                                                        mode='lines',
+                                                        name='Break-Even',
+                                                        line=dict(dash='dash', color='red')))
+        
+        #UPDATE THE FIGURE LAYOUT
+        cumulative_profit_loss_fig.update_layout(legend_title_text='EV Calculation',
+                                                 xaxis_title='Bet Number',
+                                                 yaxis_title='Cumulative Return')
+
+        return cumulative_profit_loss_fig
 
 ######################################################################################################
 ######################################################################################################
