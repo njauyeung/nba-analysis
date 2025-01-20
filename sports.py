@@ -1009,6 +1009,8 @@ if option == 'Backtest':
                                                                                    #CASE 5 - OTHER CASES
                                                                                    else 0, axis=1)
 
+                st.divider()
+          
                 ######################################################################################################################
                 #TABLE - RESULTS
                 ######################################################################################################################
@@ -1026,7 +1028,9 @@ if option == 'Backtest':
 
                 with st.expander('Total Profit & Loss'):
                         st.write(cumulative_profit_loss_fig)  
-                
+
+                st.divider()
+          
                 #DEFINE PROFIT & LOSS CATEGORIES
                 prop_types = final_model_tracker['Prop_Type'].unique()
                 prop_figs = {}
@@ -1040,7 +1044,9 @@ if option == 'Backtest':
                         if fig:
                                 with st.expander(f'{prop} - Profit & Loss'):
                                         st.write(fig)
-                
+
+                st.divider()
+          
                 ######################################################################################################################
                 #GRAPHING - WIN/LOSS PERCENTAGE PIE CHART
                 ######################################################################################################################
