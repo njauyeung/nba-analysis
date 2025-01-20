@@ -1012,30 +1012,35 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #GRAPHING - PROFIT/LOSS LINE GRAPH
                 ######################################################################################################################
-                
-                final_model_tracker = final_model_tracker.reset_index()
-                st.dataframe(final_model_tracker)
-                
-                final_model_tracker['Bet_Index'] = final_model_tracker.index + 1
-                profit_loss_data = final_model_tracker.melt(id_vars=['Bet_Index'],
-                                                            value_vars=['Original_Profit_Loss', 'New_Profit_Loss'],
-                                                            var_name='Profit_Loss_Type',
-                                                            value_name='Profit_Loss')
 
-                profit_loss_fig = px.line(profit_loss_data,
-                                          x='Bet_Index',
-                                          y='Profit_Loss',
-                                          color='Profit_Loss_Type',
-                                          title='Profit & Loss Comparison',
-                                          labels={'Bet_Index': 'Bet Index', 'Profit_Loss': 'Profit/Loss'},
-                                          markers=True)
+                #RESET INDEX FOR CUMULATIVE SUM OF TOTAL RETURNS
+                profit_loss_data = final_model_tracker.reset_index()
+                profit_loss_data['Bet_Index'] = profit_loss_data.index + 1
 
-                profit_loss_fig.update_layout(legend_title_text='Profit/Loss Type',
-                                              xaxis_title='Bet Index',
-                                              yaxis_title='Profit/Loss')
+                #CALCULATE CUMULATIVE RETURNS FOR ORIGINAL AND NEW PROFIT/LOSS
+                profit_loss_data['Original_Cumulative_Return'] = profit_loss_data['Original_Profit_Loss'].cumsum()
+                profit_loss_data['New_Cumulative_Return'] = profit_loss_data['New_Profit_Loss'].cumsum()
+
+                #PROFIT LOSS CUMULATIVE RETURN GRAPHING
+                cumulative_profit_loss_data = profit_loss_data.melt(id_vars=['Bet_Index'],
+                                                                    value_vars=['Original_Cumulative_Return', 'New_Cumulative_Return'],
+                                                                    var_name='Return_Type',
+                                                                    value_name='Cumulative_Return')
+
+                cumulative_profit_loss_fig = px.line(cumulative_profit_loss_data,
+                                                     x='Bet_Index',
+                                                     y='Cumulative_Return',
+                                                     color='Return_Type',
+                                                     title='Profit & Loss Cumulative Comparison',
+                                                     labels={'Bet_Index': 'Bet Index', 'Cumulative_Return': 'Cumulative Return'},
+                                                     markers=True)
+
+                cumulative_profit_loss_fig.update_layout(legend_title_text='EV Calculation',
+                                                         xaxis_title='Bet Index',
+                                                         yaxis_title='Cumulative Return')
                 
                 with st.expander('Profit & Loss'):
-                        st.write(profit_loss_fig)  
+                        st.write(cumulative_profit_loss_fig)  
                         
                 ######################################################################################################################
                 #GRAPHING - NET RETURN BAR CHART
