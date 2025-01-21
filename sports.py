@@ -554,7 +554,19 @@ if option == 'Backtest':
                 #RENAME COLUMNS
                 nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
                 mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
-                
+
+
+
+
+
+                model_tracker = model_tracker.head(16)
+
+
+
+
+
+
+          
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
@@ -1042,7 +1054,7 @@ if option == 'Backtest':
                 #ORIGINAL PROFIT & LOSS COLUMN
                 final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
                                                                                         #CASE 1 - ROW RESULT WAS WON (EXPECTED VALUE)
-                                                                                        row['Odds'] * row['Bet_Wager'] if row['Result'] == 'WON'
+                                                                                        (row['Odds'] * row['Bet_Wager'] - row['Bet_Wager']) if row['Result'] == 'WON'
 
                                                                                         #CASE 2 - ROW RESULT WAS LOST (LOST WAGER)
                                                                                         else -row['Bet_Wager'] if row['Result'] == 'LOST'
@@ -1053,7 +1065,7 @@ if option == 'Backtest':
                 #NEW PROFIT & LOSS COLUMN
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: 
                                                                                    #CASE 1 - ORIGINAL AND NEW RESULTS WERE BOTH WON (EXPECTED VALUE)
-                                                                                   row['Odds'] * row['New_Optimal_Bet_Size'] if row['New_Result'] == 'WON' and row['Result'] == 'WON'
+                                                                                   (row['Odds'] * row['New_Optimal_Bet_Size'] - row['New_Optimal_Bet_Size']) if row['New_Result'] == 'WON' and row['Result'] == 'WON'
 
                                                                                    #CASE 2 - ORIGINAL RESULT WAS WON AND NEW RESULT WAS LOST (SAVED BET)
                                                                                    else 0 if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
