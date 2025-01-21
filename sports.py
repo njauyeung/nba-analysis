@@ -561,7 +561,7 @@ if option == 'Backtest':
 
 
 
-                model_tracker = model_tracker.head(10)
+                model_tracker = model_tracker.head(23)
 
 
 
