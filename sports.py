@@ -235,7 +235,7 @@ if option == 'Backtest':
                         num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
 
                 with input_col2:
-                        bankroll = float(st.text_input("Bankroll", value="100"))                           
+                        bankroll = float(st.number_input("Bankroll", value="100"))                           
 
                 st.divider()
 
