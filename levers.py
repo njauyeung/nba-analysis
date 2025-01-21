@@ -68,7 +68,7 @@ partial_kelly_factor = 0.10
 ######################################################################################################
 
 last_three_weighting = 0.315
-injury_weighting = 0.125
+injury_weighting = 0.0975
 
 ######################################################################################################
 #LEVER #5 - FATIGUE AND GAME DENSITY OF PLAYER IN PAST WEEK
