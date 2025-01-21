@@ -554,16 +554,8 @@ if option == 'Backtest':
                 #RENAME COLUMNS
                 nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
                 mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
-                st.dataframe(nba_injury_report)
-                st.dataframe(mbb_injury_report)
-
-
-
                 
                 model_tracker = model_tracker.head(6)
-
-
-
                 
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
@@ -997,6 +989,8 @@ if option == 'Backtest':
                                                 error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string}')                                
         
                                 if isinstance(e, KeyError):
+                                        st.write(e)
+                                  
                                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
                                                 error_logs.append(f'Error (Key Prop Bet Mismatch) - {teams_error_string}')
                                                 
