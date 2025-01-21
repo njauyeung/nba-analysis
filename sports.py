@@ -45,9 +45,11 @@ ncaab_season_year = get_ncaab_season_year(current_date=current_date, current_yea
 
 #DISCLAIMER FOR BETS
 disclaimer = '''
-             1. Only +ve & High EV Bets placed for Margin of Error
-             2. Only Same-Day Bets should be placed
-             3. Wait for Code to Complete Running to Prevent Crashes
+             1. Only +ve EV & +ve Kelly Criterion Bets placed
+             2. Higher +ve EV Bets should be placed for Margin of Error
+             3. Only Same-Day Bets should be placed
+             4. Bets should not be placed during the game
+             5. Wait for Code to Complete Running to Prevent Crashes
              '''
 
 backtest_disclaimer = '''
@@ -537,7 +539,7 @@ if option == 'Backtest':
 
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker = model_tracker.dropna(subset=['Result'])
-                model_tracker['New_Expected_Value'] = None
+                model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
                 error_logs = []
                 
                 #PROGRESS BAR & TIMING
@@ -769,11 +771,14 @@ if option == 'Backtest':
                                         
                                         #EXPECTED VALUE MONEYLINE
                                         if row['Player_Team'] == home_team:
-                                                expected_value = (home_win_per * bet_line * bet_wager) - (away_win_per * bet_wager)
-                
+                                                kelly_criterion = ()
+                                                expected_value = (home_win_per * bet_line) - (away_win_per)
+                                                optimal_bet_size = ()
+                                                
                                         elif row['Player_Team'] == away_team:
-                                                expected_value = (away_win_per * bet_line * bet_wager) - (home_win_per * bet_wager)
-                
+                                                kelly_criterion = ()                                              
+                                                expected_value = (away_win_per * bet_line) - (home_win_per)
+                                                optimal_bet_size = ()                
                                 ##############################################################################################################
                                 #PLAYERS EXPECTED VALUE CALCULATION
                                 ##############################################################################################################                 
@@ -904,17 +909,23 @@ if option == 'Backtest':
                 
                                         #EXPECTED VALUE CALCULATION
                                         if row['Over_Under'] == 'Over':
-                                                expected_value = (over_per * bet_line * bet_wager) - (under_per * bet_wager)
-        
-                                        elif row['Over_Under'] == 'Under':
-                                                expected_value = (under_per * bet_line * bet_wager) - (over_per * bet_wager)                        
+                                                kelly_criterion = ()                                              
+                                                expected_value = (over_per * bet_line) - (under_per)
+                                                optimal_bet_size = ()  
                                         
+                                        elif row['Over_Under'] == 'Under':
+                                                kelly_criterion = ()          
+                                                expected_value = (under_per * bet_line) - (over_per)                        
+                                                optimal_bet_size = () 
+                                                
                                 ######################################################################################################
                                 #RESULTS DICTIONARY - CONSOLIDATION
                                 ###################################################################################################### 
-                
+
+                                model_tracker.at[idx, 'New_Kelly_Criterion'] = kelly_criterion
                                 model_tracker.at[idx, 'New_Expected_Value'] = expected_value
-                
+                                model_tracker.at[idx, 'New_Optimal_Bet_Size'] = optimal_bet_size
+                                
                                 #SUCCESS - SHOW PROGRESS BAR COMPLETED
                                 ev_progress_bar.progress((idx + 1) / len(model_tracker))
                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
@@ -977,7 +988,18 @@ if option == 'Backtest':
                 ######################################################################################################################
                 
                 #DISPLAY THE UPDATED EXPECTED VALUES
-                final_model_tracker = model_tracker[['Bet_Date', 'Bet_Wager', 'Player_Team', 'Prop_Type', 'Prop', 'Result', 'Calculated_Edge', 'New_Expected_Value']]
+                final_model_tracker = model_tracker[['Bet_Date', 
+                                                     'Bet_Wager', 
+                                                     'Player_Team', 
+                                                     'Prop_Type', 
+                                                     'Prop', 
+                                                     'Result', 
+                                                     'Calculated_Edge', 
+                                                     'New_Expected_Value',
+                                                     'New_Kelly_Criterion',
+                                                     'New_Optimal_Bet_Size'
+                                                    ]]
+                
                 final_model_tracker = final_model_tracker.dropna(subset=['New_Expected_Value'])
                 final_model_tracker['New_Result'] = final_model_tracker.apply(calculate_new_ev_result, axis=1)
 
@@ -2015,14 +2037,22 @@ if option == 'Teams':
                                 #KELLY CRITERION
                                 home_team_kelly = ((home_ml_decimal_odds - 1) * home_win_per - (1 - away_win_per)) / (home_ml_decimal_odds - 1)
                                 away_team_kelly = ((away_ml_decimal_odds - 1) * away_win_per - (1 - home_win_per)) / (away_ml_decimal_odds - 1)
-        
-                                #OPTIMAL BETTING SIZES
-                                optimal_home_kelly = 0.05 * home_team_kelly * bankroll
-                                optimal_away_kelly = 0.05 * away_team_kelly * bankroll
 
                                 #EXPECTED VALUE MONEYLINE
-                                home_expected_value = (home_win_per * home_ml_decimal_odds * optimal_home_kelly) - (away_win_per * optimal_home_kelly)
-                                away_expected_value = (away_win_per * away_ml_decimal_odds * optimal_away_kelly) - (home_win_per * optimal_away_kelly)
+                                home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
+                                away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
+
+                                #OPTIMAL BETTING SIZES
+                                if home_team_kelly > 0 and home_expected_value > 0:
+                                        optimal_home_kelly = 0.05 * home_team_kelly * bankroll
+                                else:
+                                        optimal_home_kelly = 0
+
+                                if away_team_kelly > 0 and away_expected_value > 0:
+                                        optimal_away_kelly = 0.05 * away_team_kelly * bankroll
+
+                                else:
+                                        optimal_away_kelly = 0
                   
                         except (TypeError, ZeroDivisionError):
                                 home_expected_value = None
@@ -2037,15 +2067,22 @@ if option == 'Teams':
                                 #KELLY CRITERION
                                 fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds - 1) * fav_cover_spread_per - (1 - ud_cover_spread_per)) / (fav_cover_spread_decimal_odds - 1)
                                 ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds - 1) * ud_cover_spread_per - (1 - fav_cover_spread_per)) / (ud_cover_spread_decimal_odds - 1)
-        
-                                #OPTIMAL BETTING SIZES
-                                optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
-                                optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
 
                                 #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
-                                fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds * optimal_fav_cov_kelly) - (ud_cover_spread_per * optimal_fav_cov_kelly)
-                                ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds * optimal_ud_cov_kelly) - (fav_cover_spread_per * optimal_ud_cov_kelly)
-                  
+                                fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per)
+                                ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per)
+
+                                #OPTIMAL BETTING SIZES
+                                if fav_cover_spread_kelly > 0 and fav_cover_spread_expected_value > 0:
+                                        optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
+                                else:
+                                        optimal_fav_cov_kelly = 0
+
+                                if ud_cover_spread_kelly > 0 and ud_cover_spread_expected_value > 0:
+                                        optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
+                                else:
+                                        optimal_ud_cov_kelly = 0
+                        
                         except (TypeError, ZeroDivisionError):
                                 fav_cover_spread_expected_value = None
                                 ud_cover_spread_expected_value = None                        
@@ -2196,11 +2233,30 @@ if option == 'Teams':
                                         game_date_est = game_date_utc_time.astimezone(est)
                                         game_date = game_date_est.strftime('%Y-%m-%d')
                                         
-                                        #EXPECTED VALUE CALCULATION
-                                        home_colour = "green" if home_expected_value is not None and home_expected_value >= 0 else "red"
-                                        away_colour = "green" if away_expected_value is not None and away_expected_value >= 0 else "red"
-                                        fav_cover_spread_colour = "green" if fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value >= 0 else "red"
-                                        ud_cover_spread_colour = "green" if ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value >= 0 else "red"   
+                                        #EV & KELLY CRITERION CONDITIONAL FORMATTING
+                                        home_colour = ("green" if home_expected_value is not None 
+                                                               and home_expected_value > 0 
+                                                               and home_team_kelly is not None
+                                                               and home_team_kelly > 0
+                                                        else "red")
+                                        
+                                        away_colour = ("green" if away_expected_value is not None 
+                                                               and away_expected_value > 0
+                                                               and away_team_kelly is not None
+                                                               and away_team_kelly > 0
+                                                        else "red")
+                                        
+                                        fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
+                                                                           and fav_cover_spread_expected_value > 0 
+                                                                           and fav_cover_spread_kelly is not None
+                                                                           and fav_cover_spread_kelly > 0
+                                                                    else "red")
+                                        
+                                        ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
+                                                                          and ud_cover_spread_expected_value > 0
+                                                                          and ud_cover_spread_kelly is not None
+                                                                          and ud_cover_spread_kelly > 0
+                                                                   else "red") 
 
                                         ######################################################################
                                         #DATA COLUMN - DISPLAY PLAYER DATA
@@ -2252,8 +2308,9 @@ if option == 'Teams':
                                                 if st.button(f'{home_team} ML', key=button_key_home):
                                                         st.session_state['teams_button_press_states'][button_key_home] = True
                                                         
-                                                        if home_expected_value < 0:
-                                                                st.warning(f'{home_team} ML EV < 0 - Bet Not Added')
+                                                        if ((home_expected_value is not None and home_expected_value < 0) or
+                                                            (home_team_kelly is not None and home_team_kelly < 0)):
+                                                                st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
 
                                                         elif home_expected_value is None:
                                                                 st.warning(f'{home_team} ML Unavailable - Bet Not Added')
@@ -2309,8 +2366,9 @@ if option == 'Teams':
                                                 if st.button(f'{away_team} ML', key=button_key_away):
                                                         st.session_state['teams_button_press_states'][button_key_away] = True
                 
-                                                        if away_expected_value < 0:
-                                                                st.warning(f'{away_team} ML EV < 0 - Bet Not Added')
+                                                        if ((away_expected_value is not None and away_expected_value < 0) or
+                                                            (away_team_kelly is not None and away_team_kelly < 0)):
+                                                                st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
                                                                 
                                                         elif away_expected_value is None:
                                                                 st.warning(f'{away_team} ML Unavailable - Bet Not Added')                
@@ -2365,8 +2423,9 @@ if option == 'Teams':
                                                 if st.button(f'{fav_team} Spread', key=button_key_fav):
                                                         st.session_state['teams_button_press_states'][button_key_fav] = True
                 
-                                                        if fav_cover_spread_expected_value < 0:
-                                                                st.warning(f'{fav_team} Spread EV < 0 - Bet Not Added')
+                                                        if ((fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value < 0) or
+                                                            (fav_cover_spread_kelly is not None and fav_cover_spread_kelly < 0)):
+                                                                st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
 
                                                         elif fav_cover_spread_expected_value is None:
                                                                 st.warning(f'{fav_team} Spread Unavailable - Bet Not Added')
@@ -2422,8 +2481,9 @@ if option == 'Teams':
                                                 if st.button(f'{ud_team} Spread', key=button_key_ud):
                                                         st.session_state['teams_button_press_states'][button_key_ud] = True
                 
-                                                        if ud_cover_spread_expected_value < 0:
-                                                                st.warning(f'{ud_team} ML EV < 0 - Bet Not Added')
+                                                        if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
+                                                            (ud_cover_spread_kelly is not None and ud_cover_spread_kelly < 0)):
+                                                                st.warning(f'{ud_team} ML EV and/or Kelly < 0 - Bet Not Added')
                                                                 
                                                         elif ud_cover_spread_expected_value is None:
                                                                 st.warning(f'{ud_team} Spread Unavailable - Bet Not Added')  
@@ -2497,12 +2557,32 @@ if option == 'Teams':
                 ######################################################################################################  
                 
                 with st.expander('Results'):
-                        st.markdown('**EV**')                        
-                        #EXPECTED VALUE CALCULATION
-                        home_colour = "green" if home_expected_value >= 0 else "red"
-                        away_colour = "green" if away_expected_value >= 0 else "red"
-                        fav_cover_spread_colour = "green" if fav_cover_spread_expected_value >= 0 else "red"
-                        ud_cover_spread_colour = "green" if ud_cover_spread_expected_value >= 0 else "red"                        
+                        st.markdown('**EV**')               
+                        
+                        #EV & KELLY CRITERION CONDITIONAL FORMATTING
+                        home_colour = ("green" if home_expected_value is not None 
+                                               and home_expected_value > 0 
+                                               and home_team_kelly is not None
+                                               and home_team_kelly > 0
+                                        else "red")
+                        
+                        away_colour = ("green" if away_expected_value is not None 
+                                               and away_expected_value > 0
+                                               and away_team_kelly is not None
+                                               and away_team_kelly > 0
+                                        else "red")
+                        
+                        fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
+                                                           and fav_cover_spread_expected_value > 0 
+                                                           and fav_cover_spread_kelly is not None
+                                                           and fav_cover_spread_kelly > 0
+                                                    else "red")
+                        
+                        ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
+                                                          and ud_cover_spread_expected_value > 0
+                                                          and ud_cover_spread_kelly is not None
+                                                          and ud_cover_spread_kelly > 0
+                                                   else "red")                      
         
                         #BET COLUMNS
                         ml_spread_col1, ml_spread_col2, ml_spread_col3 = st.columns(3)
@@ -2526,8 +2606,9 @@ if option == 'Teams':
                                                 st.session_state.append_db_fav_cov_bets_button_count = 0
                                                 st.session_state.append_db_ud_cov_bets_button_count = 0
         
-                                                if home_expected_value < 0:
-                                                        st.warning(f'{home_team} ML EV < 0 - Bet Not Added')
+                                                if ((home_expected_value is not None and home_expected_value < 0) or
+                                                    (home_team_kelly is not None and home_team_kelly < 0)):
+                                                        st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
                                                         
                                                 else:
                                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -2592,8 +2673,9 @@ if option == 'Teams':
                                                 st.session_state.append_db_fav_cov_bets_button_count = 0
                                                 st.session_state.append_db_ud_cov_bets_button_count = 0
         
-                                                if away_expected_value < 0:
-                                                        st.warning(f'{away_team} ML EV < 0 - Bet Not Added')
+                                                if ((away_expected_value is not None and away_expected_value < 0) or
+                                                    (away_team_kelly is not None and away_team_kelly < 0)):
+                                                        st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
                                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -2659,8 +2741,9 @@ if option == 'Teams':
                                                 st.session_state.append_db_home_ml_bets_button_count = 0
                                                 st.session_state.append_db_ud_cov_bets_button_count = 0
         
-                                                if fav_cover_spread_expected_value < 0:
-                                                        st.warning(f'{fav_team} Spread EV < 0 - Bet Not Added')
+                                                if ((fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value < 0) or
+                                                    (fav_cover_spread_kelly is not None and fav_cover_spread_kelly < 0)):
+                                                        st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
                                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -2725,8 +2808,9 @@ if option == 'Teams':
                                                 st.session_state.append_db_home_ml_bets_button_count = 0
                                                 st.session_state.append_db_fav_cov_bets_button_count = 0
         
-                                                if ud_cover_spread_expected_value < 0:
-                                                        st.warning(f'{ud_team} Spread EV < 0 - Bet Not Added')
+                                                if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
+                                                    (ud_cover_spread_kelly is not None and ud_cover_spread_kelly < 0):
+                                                        st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
                                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -3694,10 +3778,16 @@ elif option == 'Players':
 
                         #KELLY CRITERION OVER - TRY/EXCEPT STATEMENT
                         try:                        
-                                #KELLY CRITERION - OVER ODDS
+                                #KELLY CRITERION/EXPECTED VALUE & OPTIMAL OVER BET SIZE - OVER ODDS
                                 kelly_criterion_over = ((ol_decimal_odds - 1) * over_per - (1 - over_per)) / (ol_decimal_odds - 1)
-                                optimal_over_kelly = 0.05 * kelly_criterion_over * bankroll
-                                over_expected_value = (over_per * ol_decimal_odds * optimal_over_kelly) - (under_per * optimal_over_kelly)
+                                over_expected_value = (over_per * ol_decimal_odds) - (under_per)
+
+                                #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
+                                if over_expected_value > 0 and kelly_criterion_over > 0:
+                                        optimal_over_kelly = 0.05 * kelly_criterion_over * bankroll
+                                else:
+                                        optimal_over_kelly = 0
+
 
                         #IN CASES WHERE THE LINES RETURNED ARE NONE TYPE
                         except (TypeError, ZeroDivisionError):
@@ -3721,8 +3811,13 @@ elif option == 'Players':
                         try:
                                 #KELLY CRITERION
                                 kelly_criterion_under = ((ul_decimal_odds - 1) * under_per - (1 - over_per)) / (ul_decimal_odds - 1)
-                                optimal_under_kelly = 0.05 * kelly_criterion_under * bankroll
-                                under_expected_value = (under_per * ul_decimal_odds * optimal_under_kelly) - (over_per * optimal_under_kelly)
+                                under_expected_value = (under_per * ul_decimal_odds) - (over_per)
+
+                                #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
+                                if under_expected_value > 0 and kelly_criterion_under > 0:
+                                        optimal_under_kelly = 0.05 * kelly_criterion_under * bankroll
+                                else:
+                                        optimal_under_kelly = 0
 
                         #IN CASES WHERE THE LINES RETURNED ARE NONE TYPE
                         except (TypeError, ZeroDivisionError):
@@ -3848,9 +3943,18 @@ elif option == 'Players':
                                         stat_mean = player_data['stat_mean']
                                         min_mean = player_data['min_mean']
 
-                                        #EV - CONDITIONAL FORMATTING FOR THE COLOURS
-                                        over_colour = "green" if over_expected_value >= 0 and over_expected_value is not None else "red"
-                                        under_colour = "green" if under_expected_value >= 0 and under_expected_value is not None else "red"
+                                        #EV & KELLY CRITERION - CONDITIONAL FORMATTING FOR THE COLOURS
+                                        over_colour = ("green" if over_expected_value > 0 
+                                                               and over_expected_value is not None 
+                                                               and kelly_criterion_over > 0 
+                                                               and kelly_criterion_over is not None
+                                                        else "red")
+                                        
+                                        under_colour = ("green" if under_expected_value > 0 
+                                                                and under_expected_value is not None 
+                                                                and kelly_criterion_under > 0
+                                                                and kelly_criterion_under is not None
+                                                         else "red")
 
                                         #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
                                         game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
@@ -3896,8 +4000,9 @@ elif option == 'Players':
                                                 if st.button(f'{selected_player} Over {player_prop} {selected_props}', key=button_key_over):
                                                         st.session_state['players_button_press_states'][button_key_over] = True
                                                         
-                                                        if over_expected_value is not None and over_expected_value < 0:
-                                                                st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
+                                                        if ((over_expected_value is not None and over_expected_value < 0) or 
+                                                            (kelly_criterion_over is not None and kelly_criterion_over < 0)):
+                                                                st.warning(f'{selected_player} Over {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
                 
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -3950,8 +4055,9 @@ elif option == 'Players':
                                                 if st.button(f'{selected_player} Under {player_prop} {selected_props}', key=button_key_under):
                                                         st.session_state['players_button_press_states'][button_key_under] = True
                 
-                                                        if under_expected_value is not None and under_expected_value < 0:
-                                                                st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
+                                                        if ((under_expected_value is not None and under_expected_value < 0) or
+                                                            (kelly_criterion_under is not None and kelly_criterion_under < 0)):
+                                                                st.warning(f'{selected_player} Under {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
                 
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -4018,9 +4124,19 @@ elif option == 'Players':
         else:        
                 with st.expander('Results'):
                         st.markdown('**EV**')
-                        #CONDITIONAL FORMATTING FOR THE COLOURS
-                        over_colour = "green" if over_expected_value >= 0 else "red"
-                        under_colour = "green" if under_expected_value >= 0 else "red"
+                        
+                        #EV & KELLY CRITERION - CONDITIONAL FORMATTING FOR THE COLOURS
+                        over_colour = ("green" if over_expected_value > 0 
+                                               and over_expected_value is not None 
+                                               and kelly_criterion_over > 0 
+                                               and kelly_criterion_over is not None
+                                        else "red")
+                        
+                        under_colour = ("green" if under_expected_value > 0 
+                                                and under_expected_value is not None 
+                                                and kelly_criterion_under > 0
+                                                and kelly_criterion_under is not None
+                                         else "red")
         
                         #BET COLUMNS
                         bet_col1, bet_col2, bet_col3 = st.columns(3)
@@ -4043,8 +4159,9 @@ elif option == 'Players':
                                         if st.session_state.append_db_over_bets_button_count > 0:
                                                 st.session_state.append_db_under_bets_button_count = 0
         
-                                                if over_expected_value < 0:
-                                                        st.warning(f'{selected_player} Over {player_prop} {selected_props} EV < 0 - Bet Not Added')
+                                                if ((over_expected_value is not None and over_expected_value < 0) or
+                                                    (kelly_criterion_over is not None and kelly_criterion_over < 0)):
+                                                        st.warning(f'{selected_player} Over {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
                                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
@@ -4108,8 +4225,9 @@ elif option == 'Players':
                                         if st.session_state.append_db_under_bets_button_count > 0:
                                                 st.session_state.append_db_over_bets_button_count = 0
         
-                                                if under_expected_value < 0:
-                                                        st.warning(f'{selected_player} Under {player_prop} {selected_props} EV < 0 - Bet Not Added')
+                                                if ((under_expected_value is not None and under_expected_value < 0) or
+                                                    (kelly_criterion_under is not None and kelly_criterion_under < 0)):
+                                                        st.warning(f'{selected_player} Under {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
                                                         id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
