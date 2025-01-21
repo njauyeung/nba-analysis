@@ -400,9 +400,6 @@ if option == 'Backtest':
                         #NBA DATA
                         ###########################################################################################
                         
-                        #INJURIES DATA
-                        nba_injury_report = bb_results[f'nba_injuries_{nba_season_year}']
-                        
                         #TEAMS DATA
                         nba_teams_df = bb_results[f'nba_teams_table_{nba_season_year}']
                         nba_teams_list = nba_teams_df['Team_Name'].tolist()
@@ -428,9 +425,6 @@ if option == 'Backtest':
                         ###########################################################################################
                         #NCAAB DATA
                         ###########################################################################################
-
-                        #INJURIES DATA
-                        mbb_injury_report = bb_results[f'mbb_injuries_{ncaab_season_year}']
                         
                         #TEAMS DATA
                         mbb_teams_df = bb_results[f'mbb_teams_table_{ncaab_season_year}']
@@ -500,9 +494,6 @@ if option == 'Backtest':
                     
                         nba_players_roster = st.session_state.players_database_data[f'nba_players_roster_{nba_season_year}']  
                         nba_players_list = nba_players_roster['Player'].tolist()
-                        
-                        #ACCESS SESSION STATE - INJURIES DATA
-                        nba_injury_report = st.session_state.players_database_data[f'nba_injuries_{nba_season_year}']
 
                         ###########################################################################################
                         #NCAAB DATA - ACCESS SESSION STATE
@@ -535,10 +526,7 @@ if option == 'Backtest':
                         mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date
                     
                         mbb_players_roster = st.session_state.players_database_data[f'mbb_players_roster_{ncaab_season_year}']  
-                        mbb_players_list = mbb_players_roster['Player'].tolist()
-                        
-                        #ACCESS SESSION STATE - INJURIES DATA
-                        mbb_injury_report = st.session_state.players_database_data[f'mbb_injuries_{ncaab_season_year}']
+                        mbb_players_list = mbb_players_roster['Player'].tolist()             
                         
                         #BACKTESTING MODEL TRACKER
                         model_tracker = st.session_state.backtest_model_tracker
@@ -555,6 +543,25 @@ if option == 'Backtest':
         
         if st.session_state.calculate_backtest_model_tracker == True:
 
+                ######################################################################################################################
+                #CALCULATE HISTORICAL INJURY REPORT
+                ######################################################################################################################
+                
+                nba_injury_report = nba_players_stats[nba_players_stats['Did_Not_Play'] == 'TRUE'][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
+                mbb_injury_report = mbb_players_stats[mbb_players_stats['Did_Not_Play'] == 'TRUE'][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
+
+
+                st.dataframe(nba_injury_report)
+                st.dataframe(mbb_injury_report)
+
+
+
+                
+                model_tracker = model_tracker.head(6)
+
+
+
+                
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
