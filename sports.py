@@ -834,13 +834,13 @@ if option == 'Backtest':
                                                 home_roster = players_roster[players_roster['Team_Name'] == home_team]
                                                 home_injury_report = injury_report[injury_report['Team'] == home_team]
                                                 home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-                                                home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
+                                                home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date']], on='Player', how='left')
                                         
                                                 #HOME TEAM - ROSTERS AND INJURY REPORT
                                                 away_roster = players_roster[players_roster['Team_Name'] == away_team]
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-                                                away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
+                                                away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date']], on='Player', how='left') 
                                         
                                                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
                                                 relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
