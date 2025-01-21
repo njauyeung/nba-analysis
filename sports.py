@@ -556,6 +556,17 @@ if option == 'Backtest':
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
 
+
+
+
+
+
+                model_tracker = model_tracker.head(10)
+
+
+
+
+                
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker = model_tracker.dropna(subset=['Result'])
                 model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
@@ -1068,6 +1079,21 @@ if option == 'Backtest':
                 ######################################################################################################################
           
                 with st.expander('Results'):
+                        st.markdown('**Win/Loss %**')
+                        original_win_count = (final_model_tracker['Result'] == 'WON').sum()
+                        original_loss_count = (final_model_tracker['Result'] == 'LOST').sum()
+                        original_win_per = round(original_win_count/(original_win_count + original_loss_count), 4) * 100
+
+                        new_win_count = (final_model_tracker['New_Result'] == 'WON').sum()
+                        new_loss_count = (final_model_tracker['New_Result'] == 'LOST').sum()
+                        new_win_per = round(new_win_count/(new_win_count + new_loss_count), 4) * 100
+                        
+                        st.markdown(f'**Original Win/Loss**: {original_win_per}%')
+                        st.markdown(f'**New Win/Loss**: {new_win_per}%')
+                        
+                        st.divider()
+                        
+                        st.markdown('**Results Table**')
                         results_df = final_model_tracker.set_index('Bet_Date')
                         st.dataframe(results_df)
 
@@ -1096,8 +1122,6 @@ if option == 'Backtest':
                         if fig:
                                 with st.expander(f'{prop} - Profit & Loss'):
                                         st.write(fig)
-
-                st.divider()
                 
                 #RESET CALCULATE EV BUTTON FOR SUBSEQUENT RUNS
                 st.session_state.calculate_backtest_model_tracker = False
