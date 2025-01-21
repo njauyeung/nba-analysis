@@ -1036,13 +1036,13 @@ def calc_median_stats(df: pd.DataFrame,
 #FUNCTION CALCULATE NEW EV RESULTS COLUMN
 def calculate_new_ev_result(row):
         #CASE 1: EV OR KELLY CRITERION SUGGESTS LOST AND RESULT IS LOST OR WIN AND RESULT IS WIN
-        if ((row['New_Expected_Value'] < 0 or row['New_Kelly_Criterion'] < 0) and row['Result'] == 'LOST') or \
-           ((row['New_Expected_Value'] > 0 and row['New_Kelly_Criterion'] > 0) and row['Result'] == 'WON')):
+        if (((row['New_Expected_Value'] < 0 or row['New_Kelly_Criterion'] < 0) and row['Result'] == 'LOST') or \
+           ((row['New_Expected_Value'] > 0 and row['New_Kelly_Criterion'] > 0) and row['Result'] == 'WON'))):
                 return 'WON'
 
         #CASE 2: EV OR KELLY CRITERION SUGGESTS LOST AND RESULT IS WIN OR WIN AND RESULT IS LOST
-        elif ((row['New_Expected_Value'] < 0 or row['New_Kelly_Criterion'] < 0) and row['Result'] == 'WON') or \
-             ((row['New_Expected_Value'] > 0 and row['New_Kelly_Criterion'] > 0) and row['Result'] == 'LOST')):
+        elif (((row['New_Expected_Value'] < 0 or row['New_Kelly_Criterion'] < 0) and row['Result'] == 'WON') or \
+             ((row['New_Expected_Value'] > 0 and row['New_Kelly_Criterion'] > 0) and row['Result'] == 'LOST'))):
                 return 'LOST'
 
 ######################################################################################################
