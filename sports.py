@@ -637,7 +637,7 @@ if option == 'Backtest':
                                         injury_report = mbb_injury_report          
 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
-                                injury_report = injury_report[injury_report['Date'] == game_date]]
+                                injury_report = injury_report[injury_report['Date'] == game_date]
 
                                 st.write(injury_report)
                 
