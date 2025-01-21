@@ -238,7 +238,7 @@ if option == 'Backtest':
                         bankroll = float(st.number_input("Bankroll", value=100))     
 
                 with input_col3:
-                        partial_kelly_factor = float(st.number_input("Partial Kelly", value=partial_kelly_factor)
+                        partial_kelly_factor = float(st.number_input("Partial Kelly", value=partial_kelly_factor))
 
                 st.divider()
 
