@@ -235,7 +235,10 @@ if option == 'Backtest':
                         num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
 
                 with input_col2:
-                        bankroll = float(st.number_input("Bankroll", value=100))                           
+                        bankroll = float(st.number_input("Bankroll", value=100))     
+
+                with input_col3:
+                        partial_kelly_factor = float(st.number_input("Partial Kelly", value=partial_kelly_factor)
 
                 st.divider()
 
@@ -954,7 +957,7 @@ if option == 'Backtest':
                                 ######################################################################################################
                                 
                                 if kelly_criterion > 0 and expected_value > 0:
-                                        optimal_bet_size = 0.25 * kelly_criterion * bankroll 
+                                        optimal_bet_size = partial_kelly_factor * kelly_criterion * bankroll 
                                 else:
                                         optimal_bet_size = 0
                                 
@@ -2061,12 +2064,12 @@ if option == 'Teams':
 
                                 #OPTIMAL BETTING SIZES
                                 if home_team_kelly > 0 and home_expected_value > 0:
-                                        optimal_home_kelly = 0.25 * home_team_kelly * bankroll
+                                        optimal_home_kelly = partial_kelly_factor * home_team_kelly * bankroll
                                 else:
                                         optimal_home_kelly = 0
 
                                 if away_team_kelly > 0 and away_expected_value > 0:
-                                        optimal_away_kelly = 0.25 * away_team_kelly * bankroll
+                                        optimal_away_kelly = partial_kelly_factor * away_team_kelly * bankroll
 
                                 else:
                                         optimal_away_kelly = 0
@@ -2091,12 +2094,12 @@ if option == 'Teams':
 
                                 #OPTIMAL BETTING SIZES
                                 if fav_cover_spread_kelly > 0 and fav_cover_spread_expected_value > 0:
-                                        optimal_fav_cov_kelly = 0.25 * fav_cover_spread_kelly * bankroll
+                                        optimal_fav_cov_kelly = partial_kelly_factor * fav_cover_spread_kelly * bankroll
                                 else:
                                         optimal_fav_cov_kelly = 0
 
                                 if ud_cover_spread_kelly > 0 and ud_cover_spread_expected_value > 0:
-                                        optimal_ud_cov_kelly = 0.25 * ud_cover_spread_kelly * bankroll
+                                        optimal_ud_cov_kelly = partial_kelly_factor * ud_cover_spread_kelly * bankroll
                                 else:
                                         optimal_ud_cov_kelly = 0
                         
@@ -3801,7 +3804,7 @@ elif option == 'Players':
 
                                 #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
                                 if over_expected_value > 0 and kelly_criterion_over > 0:
-                                        optimal_over_kelly = 0.25 * kelly_criterion_over * bankroll
+                                        optimal_over_kelly = partial_kelly_factor * kelly_criterion_over * bankroll
                                 else:
                                         optimal_over_kelly = 0
 
@@ -3832,7 +3835,7 @@ elif option == 'Players':
 
                                 #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
                                 if under_expected_value > 0 and kelly_criterion_under > 0:
-                                        optimal_under_kelly = 0.25 * kelly_criterion_under * bankroll
+                                        optimal_under_kelly = partial_kelly_factor * kelly_criterion_under * bankroll
                                 else:
                                         optimal_under_kelly = 0
 
