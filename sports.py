@@ -296,7 +296,7 @@ if option == 'Backtest':
                 ######################################################################################################
                 
                 st.markdown('**Injury Levers**')
-                injury_toggle = st.toggle('Injuries')
+                injury_toggle = st.toggle('Injuries', value=True)
                 
                 if injury_toggle:
                         injury_col1, injury_col2, injury_col3 = st.columns(3)
@@ -555,8 +555,6 @@ if option == 'Backtest':
                 nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
                 mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
                 
-                model_tracker = model_tracker.head(6)
-                
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
@@ -630,8 +628,6 @@ if option == 'Backtest':
 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
-
-                                st.write(injury_report)
                 
                                 ##############################################################################################################
                                 #PLAYER PROP BET VARIABLES
