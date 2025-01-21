@@ -547,8 +547,8 @@ if option == 'Backtest':
                 #CALCULATE HISTORICAL INJURY REPORT
                 ######################################################################################################################
                 
-                nba_injury_report = nba_players_stats[nba_players_stats['Did_Not_Play'] == 'TRUE'][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
-                mbb_injury_report = mbb_players_stats[mbb_players_stats['Did_Not_Play'] == 'TRUE'][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
+                nba_injury_report = nba_players_stats[nba_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
+                mbb_injury_report = mbb_players_stats[mbb_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
 
 
                 st.dataframe(nba_injury_report)
