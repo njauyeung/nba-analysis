@@ -634,7 +634,12 @@ if option == 'Backtest':
                                         players_stats = mbb_players_stats
                                         players_roster = mbb_players_roster
                                         players_list = mbb_players_list
-                                        injury_report = mbb_injury_report                             
+                                        injury_report = mbb_injury_report          
+
+                                #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
+                                injury_report = injury_report[injury_report['Date'] == game_date]]
+
+                                st.write(injury_report)
                 
                                 ##############################################################################################################
                                 #PLAYER PROP BET VARIABLES
