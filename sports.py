@@ -476,8 +476,16 @@ if option == 'Backtest':
                         nba_df_away_def = st.session_state.players_database_data[f'nba_df_away_def_{nba_season_year}']
                         nba_df_home_off = st.session_state.players_database_data[f'nba_df_home_off_{nba_season_year}']
                         nba_df_away_off = st.session_state.players_database_data[f'nba_df_away_off_{nba_season_year}']
-                        nba_home_gamelogs = st.session_state.players_database_data[f'nba_home_gamelogs_{nba_season_year}']
-                        nba_away_gamelogs = st.session_state.players_database_data[f'nba_away_gamelogs_{nba_season_year}']
+
+                        #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
+                        try:
+                                nba_home_gamelogs = st.session_state.players_database_data[f'nba_home_gamelogs_{nba_season_year}']
+                                nba_away_gamelogs = st.session_state.players_database_data[f'nba_away_gamelogs_{nba_season_year}']
+
+                        except KeyError as e:
+                                with backtest_button_col3:
+                                        st.warning('Pull Data')
+                                        st.stop()      
                 
                         #ACCESS SESSION STATE - PLAYERS DATA
                         nba_players_stats = st.session_state.players_database_data[f'nba_players_stats_{nba_season_year}']
@@ -504,8 +512,16 @@ if option == 'Backtest':
                         mbb_df_away_def = st.session_state.players_database_data[f'mbb_df_away_def_{ncaab_season_year}']
                         mbb_df_home_off = st.session_state.players_database_data[f'mbb_df_home_off_{ncaab_season_year}']
                         mbb_df_away_off = st.session_state.players_database_data[f'mbb_df_away_off_{ncaab_season_year}']
-                        mbb_home_gamelogs = st.session_state.players_database_data[f'mbb_home_gamelogs_{ncaab_season_year}']
-                        mbb_away_gamelogs = st.session_state.players_database_data[f'mbb_away_gamelogs_{ncaab_season_year}']
+                        
+                        #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
+                        try:
+                                mbb_home_gamelogs = st.session_state.players_database_data[f'mbb_home_gamelogs_{ncaab_season_year}']
+                                mbb_away_gamelogs = st.session_state.players_database_data[f'mbb_away_gamelogs_{ncaab_season_year}']
+
+                        except KeyError as e:
+                                with backtest_button_col3:
+                                        st.warning('Pull Data')
+                                        st.stop()                                        
                 
                         #ACCESS SESSION STATE - PLAYERS DATA
                         mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{ncaab_season_year}']
