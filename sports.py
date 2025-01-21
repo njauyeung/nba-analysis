@@ -748,9 +748,11 @@ if option == 'Backtest':
                                         
                                         #EXPECTED VALue SPREADS
                                         if fav_ud == 'Underdog':
+                                                kelly_criterion = ((bet_line - 1) * ud_cover_spread_per - (1 - ud_cover_spread_per)) / (bet_line - 1)  
                                                 expected_value = (fav_cover_spread_per * bet_line) - (ud_cover_spread_per)
                 
-                                        elif fav_ud == 'Favorite':                       
+                                        elif fav_ud == 'Favorite': 
+                                                kelly_criterion = ((bet_line - 1) * fav_cover_spread_per - (1 - fav_cover_spread_per)) / (bet_line - 1) 
                                                 expected_value = (ud_cover_spread_per * bet_line) - (fav_cover_spread_per)
                 
                                 ##############################################################################################################
@@ -771,16 +773,15 @@ if option == 'Backtest':
                                         home_win_per = home_wins_count / num_simulations
                                         away_win_per = away_wins_count / num_simulations
                                         
-                                        #EXPECTED VALUE MONEYLINE
+                                        #EXPECTED VALUE & KELLY CRITERION MONEYLINE
                                         if row['Player_Team'] == home_team:
-                                                kelly_criterion = ()
+                                                kelly_criterion = ((bet_line - 1) * home_win_per - (1 - home_win_per)) / (bet_line - 1)  
                                                 expected_value = (home_win_per * bet_line) - (away_win_per)
-                                                optimal_bet_size = ()
                                                 
                                         elif row['Player_Team'] == away_team:
-                                                kelly_criterion = ()                                              
+                                                kelly_criterion = ((bet_line - 1) * away_win_per - (1 - away_win_per)) / (bet_line - 1)                                              
                                                 expected_value = (away_win_per * bet_line) - (home_win_per)
-                                                optimal_bet_size = ()                
+                          
                                 ##############################################################################################################
                                 #PLAYERS EXPECTED VALUE CALCULATION
                                 ##############################################################################################################                 
@@ -911,19 +912,26 @@ if option == 'Backtest':
                 
                                         #EXPECTED VALUE CALCULATION
                                         if row['Over_Under'] == 'Over':
-                                                kelly_criterion = ()                                              
-                                                expected_value = (over_per * bet_line) - (under_per)
-                                                optimal_bet_size = ()  
+                                                kelly_criterion = ((bet_line - 1) * over_per - (1 - over_per)) / (bet_line - 1)                                            
+                                                expected_value = (over_per * bet_line) - (under_per)  
                                         
                                         elif row['Over_Under'] == 'Under':
-                                                kelly_criterion = ()          
+                                                kelly_criterion = ((bet_line - 1) * under_per - (1 - under_per)) / (bet_line - 1)       
                                                 expected_value = (under_per * bet_line) - (over_per)                        
-                                                optimal_bet_size = () 
-                                                
+
+                                ######################################################################################################
+                                #OPTIMAL BET SIZING
+                                ######################################################################################################
+                                
+                                if kelly_criterion > 0 and expected_value > 0:
+                                        optimal_bet_size = 0.25 * kelly_criterion * bankroll 
+                                else:
+                                        optimal_bet_size = 0
+                                
                                 ######################################################################################################
                                 #RESULTS DICTIONARY - CONSOLIDATION
                                 ###################################################################################################### 
-
+                                        
                                 model_tracker.at[idx, 'New_Kelly_Criterion'] = kelly_criterion
                                 model_tracker.at[idx, 'New_Expected_Value'] = expected_value
                                 model_tracker.at[idx, 'New_Optimal_Bet_Size'] = optimal_bet_size
@@ -1020,13 +1028,13 @@ if option == 'Backtest':
                 #NEW PROFIT & LOSS COLUMN
                 final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: 
                                                                                    #CASE 1 - ORIGINAL AND NEW RESULTS WERE BOTH WON (EXPECTED VALUE)
-                                                                                   row['Odds'] * row['Bet_Wager'] if row['New_Result'] == 'WON' and row['Result'] == 'WON'
+                                                                                   row['Odds'] * row['New_Optimal_Bet_Size'] if row['New_Result'] == 'WON' and row['Result'] == 'WON'
 
                                                                                    #CASE 2 - ORIGINAL RESULT WAS WON AND NEW RESULT WAS LOST (SAVED BET)
                                                                                    else 0 if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
 
                                                                                    #CASE 3 - ORIGINAL AND NEW RESULTS WERE BOTH LOST (NEGATIVE BET WAGER)
-                                                                                   else -row['Bet_Wager'] if row['New_Result'] == 'LOST' and row['Result'] == 'LOST'
+                                                                                   else -row['New_Optimal_Bet_Size'] if row['New_Result'] == 'LOST' and row['Result'] == 'LOST'
 
                                                                                    #CASE 4 - ORIGINAL RESULT WAS WON AND NEW RESULT WAS LOST (SAVED BET)
                                                                                    else 0 if row['New_Result'] == 'LOST' and row['Result'] == 'WON'
@@ -1996,13 +2004,13 @@ if option == 'Teams':
                         ######################################################################################################
                         #EXPECTED VALUE (EV) / KELLY CRITERION - CALCULATION
                         ######################################################################################################  
-                        
+
                         #EXPECTED VALUE OF BETS - CONVERTING ODDS
                         #MONEYLINES - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
                         try:
                                 #KELLY CRITERION
-                                home_team_kelly = ((home_ml_decimal_odds - 1) * home_win_per - (1 - away_win_per)) / (home_ml_decimal_odds - 1)
-                                away_team_kelly = ((away_ml_decimal_odds - 1) * away_win_per - (1 - home_win_per)) / (away_ml_decimal_odds - 1)
+                                home_team_kelly = ((home_ml_decimal_odds - 1) * home_win_per - (1 - home_win_per)) / (home_ml_decimal_odds - 1)
+                                away_team_kelly = ((away_ml_decimal_odds - 1) * away_win_per - (1 - away_win_per)) / (away_ml_decimal_odds - 1)
 
                                 #EXPECTED VALUE MONEYLINE
                                 home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
@@ -2010,12 +2018,12 @@ if option == 'Teams':
 
                                 #OPTIMAL BETTING SIZES
                                 if home_team_kelly > 0 and home_expected_value > 0:
-                                        optimal_home_kelly = 0.05 * home_team_kelly * bankroll
+                                        optimal_home_kelly = 0.25 * home_team_kelly * bankroll
                                 else:
                                         optimal_home_kelly = 0
 
                                 if away_team_kelly > 0 and away_expected_value > 0:
-                                        optimal_away_kelly = 0.05 * away_team_kelly * bankroll
+                                        optimal_away_kelly = 0.25 * away_team_kelly * bankroll
 
                                 else:
                                         optimal_away_kelly = 0
@@ -2031,8 +2039,8 @@ if option == 'Teams':
                         #SPREADS - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED                
                         try:
                                 #KELLY CRITERION
-                                fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds - 1) * fav_cover_spread_per - (1 - ud_cover_spread_per)) / (fav_cover_spread_decimal_odds - 1)
-                                ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds - 1) * ud_cover_spread_per - (1 - fav_cover_spread_per)) / (ud_cover_spread_decimal_odds - 1)
+                                fav_cover_spread_kelly = ((fav_cover_spread_decimal_odds - 1) * fav_cover_spread_per - (1 - fav_cover_spread_per)) / (fav_cover_spread_decimal_odds - 1)
+                                ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds - 1) * ud_cover_spread_per - (1 - ud_cover_spread_per)) / (ud_cover_spread_decimal_odds - 1)
 
                                 #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
                                 fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per)
@@ -2040,12 +2048,12 @@ if option == 'Teams':
 
                                 #OPTIMAL BETTING SIZES
                                 if fav_cover_spread_kelly > 0 and fav_cover_spread_expected_value > 0:
-                                        optimal_fav_cov_kelly = 0.05 * fav_cover_spread_kelly * bankroll
+                                        optimal_fav_cov_kelly = 0.25 * fav_cover_spread_kelly * bankroll
                                 else:
                                         optimal_fav_cov_kelly = 0
 
                                 if ud_cover_spread_kelly > 0 and ud_cover_spread_expected_value > 0:
-                                        optimal_ud_cov_kelly = 0.05 * ud_cover_spread_kelly * bankroll
+                                        optimal_ud_cov_kelly = 0.25 * ud_cover_spread_kelly * bankroll
                                 else:
                                         optimal_ud_cov_kelly = 0
                         
@@ -3750,7 +3758,7 @@ elif option == 'Players':
 
                                 #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
                                 if over_expected_value > 0 and kelly_criterion_over > 0:
-                                        optimal_over_kelly = 0.05 * kelly_criterion_over * bankroll
+                                        optimal_over_kelly = 0.25 * kelly_criterion_over * bankroll
                                 else:
                                         optimal_over_kelly = 0
 
@@ -3776,12 +3784,12 @@ elif option == 'Players':
                         #KELLY CRITERION UNDER - TRY/EXCEPT STATEMENT
                         try:
                                 #KELLY CRITERION
-                                kelly_criterion_under = ((ul_decimal_odds - 1) * under_per - (1 - over_per)) / (ul_decimal_odds - 1)
+                                kelly_criterion_under = ((ul_decimal_odds - 1) * under_per - (1 - under_per)) / (ul_decimal_odds - 1)
                                 under_expected_value = (under_per * ul_decimal_odds) - (over_per)
 
                                 #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
                                 if under_expected_value > 0 and kelly_criterion_under > 0:
-                                        optimal_under_kelly = 0.05 * kelly_criterion_under * bankroll
+                                        optimal_under_kelly = 0.25 * kelly_criterion_under * bankroll
                                 else:
                                         optimal_under_kelly = 0
 
