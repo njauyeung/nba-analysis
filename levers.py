@@ -49,6 +49,12 @@ max_alpha = 0.08
 league_avg_per = 15
 
 ######################################################################################################
+#PARTIAL KELLY FACTOR FOR BET ADJUSTMENTS
+######################################################################################################
+
+partial_kelly_factor = 0.2
+
+######################################################################################################
 #LEVER #4 - HIGHER WEIGHTING ON LAST 3 GAMES COMPARED TO HISTORICAL GAMES PLAYED
 #MINUTES CALCULATION - (1 - FOUL-OUT PERCENTAGE [AUTO-CALCULATED]) x (
 #                      (1 - LAST-3 WEIGHTING - INJURY WEIGHTING) x MINUTES SIMULATION + 
