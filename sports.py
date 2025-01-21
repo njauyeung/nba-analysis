@@ -558,17 +558,6 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
-
-
-
-
-
-
-                model_tracker = model_tracker.head(23)
-
-
-
-
                 
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker = model_tracker.dropna(subset=['Result'])
@@ -1033,6 +1022,7 @@ if option == 'Backtest':
                 #DISPLAY THE UPDATED EXPECTED VALUES
                 final_model_tracker = model_tracker[['Bet_Date', 
                                                      'Bet_Wager',
+                                                     'Over_Under',
                                                      'Odds',
                                                      'Player_Team', 
                                                      'Prop_Type', 
