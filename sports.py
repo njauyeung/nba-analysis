@@ -1673,7 +1673,7 @@ if option == 'Teams':
                         
                         with col1:
                                 #BANKROLL SIZE FOR optimal BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll", value="100"))
+                                bankroll = float(st.number_input("Bankroll", value=100))       
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
@@ -1809,7 +1809,7 @@ if option == 'Teams':
                                 
                         with col2:
                                 #INPUT - BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll", value="100"))                
+                                bankroll = float(st.number_input("Bankroll", value=100))              
                         
                         ######################################################################################################
                         #ODDS CONVERSION
@@ -3379,7 +3379,7 @@ elif option == 'Players':
                             
                         with col2:            
                                 #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll", value="100"))            
+                                bankroll = float(st.number_input("Bankroll", value=100))          
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
@@ -3428,7 +3428,7 @@ elif option == 'Players':
         
                         with col2:   
                                 #BANKROLL SIZE FOR optimal BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.text_input("Bankroll", value="100"))
+                                bankroll = float(st.number_input("Bankroll", value=100))
         
                                 #TRY/EXCEPT - ERROR IF PLAYER IS NO LONGER ACTIVE
                                 try:
