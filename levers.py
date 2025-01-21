@@ -52,7 +52,7 @@ league_avg_per = 15
 #PARTIAL KELLY FACTOR FOR BET ADJUSTMENTS
 ######################################################################################################
 
-partial_kelly_factor = 0.2
+partial_kelly_factor = 0.10
 
 ######################################################################################################
 #LEVER #4 - HIGHER WEIGHTING ON LAST 3 GAMES COMPARED TO HISTORICAL GAMES PLAYED
