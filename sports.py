@@ -65,7 +65,7 @@ with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
         icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
-        default_index=1)
+        default_index=0)
 
 ######################################################################################################################
 ######################################################################################################################
