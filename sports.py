@@ -1647,7 +1647,7 @@ if option == 'Teams':
                 if 'teams_data' in st.session_state and st.session_state.teams_data is not None:
                         #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
                         with button_col3:
-                                st.button('[+] Bets', on_click=update_api_db_bets_button) 
+                                st.button('[+] Bets', on_click=teams_update_api_db_bets_button) 
                     
                 if (st.session_state.teams_update_api_db_bets_button_count > 0 and box_scores is not None):
 
@@ -3273,7 +3273,7 @@ elif option == 'Players':
                    ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
                         #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
                         with button_col3:
-                                st.button('[+] Bets', on_click=update_api_db_bets_button) 
+                                st.button('[+] Bets', on_click=players_update_api_db_bets_button) 
                 
                 if (st.session_state.players_update_api_db_bets_button_count > 0 and 
                     box_scores is not None):
