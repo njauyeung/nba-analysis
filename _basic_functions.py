@@ -923,9 +923,15 @@ def players_db_pull_button():
 
 ######################################################################################################
 
-#BUTTON FUNCTION - UPDATE DATABASE BETS WITH API DATA (W/L)
-def update_api_db_bets_button():
-        st.session_state.update_api_db_bets_button_count += 1
+#BUTTON FUNCTION - UPDATE TEAMS DATABASE BETS WITH API DATA (W/L)
+def teams_update_api_db_bets_button():
+        st.session_state.teams_update_api_db_bets_button_count += 1
+
+######################################################################################################
+
+#BUTTON FUNCTION - UPDATE PLAYERS DATABASE BETS WITH API DATA (W/L)
+def players_update_api_db_bets_button():
+        st.session_state.players_update_api_db_bets_button_count += 1
 
 ######################################################################################################
 
