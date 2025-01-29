@@ -539,6 +539,20 @@ def set_id_column_table(table_name: str,
 
 ######################################################################################################
 
+#FUNCTION TO UPLOAD DATABASE FUNCTIONALITY TO UPLOAD TABLES TO DATABASE
+def upload_csv_to_db(uploaded_file, table_name):
+        if uploaded_file is not None:
+                df = pd.read_csv(uploaded_file)
+
+                df.to_sql(table_name, con=engine, if_exists='replace', index=False)
+
+                st.success(f'{table_name} Uploaded to DB')
+
+        else:
+                st.warning('Upload CSV')
+
+######################################################################################################
+
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
 def update_bets_results(engine: Engine, 
                         player_api_df: pd.DataFrame = None,
