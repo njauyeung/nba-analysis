@@ -1135,17 +1135,6 @@ if option == 'Backtest':
 
 if option == 'Dashboard':    
         st.subheader(option)
-
-        def upload_csv_to_db(uploaded_file, table_name):
-                if uploaded_file is not None:
-                        df = pd.read_csv(uploaded_file)
-
-                        df.to_sql(table_name, con=engine, if_exists='replace', index=False)
-
-                        st.success(f'{table_name} Uploaded to DB')
-
-                else:
-                        st.warning('Upload CSV')
         
         try:
                 ##############################################################################################################
@@ -1166,7 +1155,7 @@ if option == 'Dashboard':
                                                               table_name='model_tracker')
         
                                 else:
-                                        st.warning('Upload CSV')
+                                        st.warning('Upload CSV - Refresh Dashboard')
                 st.stop()
 
         #NULL BETS QUERY
