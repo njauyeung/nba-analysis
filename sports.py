@@ -582,7 +582,9 @@ if option == 'Backtest':
                         
                                 odds = row['Odds_Type']
                                 bet_line = row['Odds']
-                                game_date = row['Bet_Date'] 
+                                game_date = row['Bet_Date']
+                                st.write(game_date)
+                                st.write(type(game_date)
         
                                 ##############################################################################################################
                                 #DEFINING LEAGUE
