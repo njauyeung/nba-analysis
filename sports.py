@@ -1135,14 +1135,39 @@ if option == 'Backtest':
 
 if option == 'Dashboard':    
         st.subheader(option)
-  
-        ##############################################################################################################
-        #QUERIES
-        ##############################################################################################################
 
-        #MODEL TRACKER QUERY
-        model_tracker = select_table(table_name='model_tracker', engine=engine)
-        model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
+        def upload_csv_to_db(uploaded_file, table_name):
+                if uploaded_file is not None:
+                        df = pd.read_csv(uploaded_file)
+
+                        df.to_sql(table_name, con=engine, if_exists='replace', index=False)
+
+                        st.success(f'{table_name} Uploaded to DB')
+
+                else:
+                        st.warning('Upload CSV')
+        
+        try:
+                ##############################################################################################################
+                #QUERIES
+                ##############################################################################################################
+        
+                #MODEL TRACKER QUERY
+                model_tracker = select_table(table_name='model_tracker', engine=engine)
+                model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
+
+        except:
+                with st.expander('Upload Tracker'):
+                        uploaded_file = st.file_uploader('Upload CSV', type=['csv'])
+        
+                        if st.button('Upload to DB'):
+                                if uploaded_file and table_name:
+                                        df = upload_csv_to_db(uploaded_file=uploaded_file, 
+                                                              table_name='model_tracker')
+        
+                                else:
+                                        st.warning('Upload CSV')
+                st.stop()
 
         #NULL BETS QUERY
         model_null_results = get_db_null_table(engine=engine,
