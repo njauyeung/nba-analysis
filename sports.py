@@ -1161,7 +1161,7 @@ if option == 'Dashboard':
                         uploaded_file = st.file_uploader('Upload CSV', type=['csv'])
         
                         if st.button('Upload to DB'):
-                                if uploaded_file and table_name:
+                                if uploaded_file:
                                         df = upload_csv_to_db(uploaded_file=uploaded_file, 
                                                               table_name='model_tracker')
         
