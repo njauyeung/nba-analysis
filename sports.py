@@ -1135,7 +1135,9 @@ if option == 'Backtest':
 
 if option == 'Dashboard':    
         st.subheader(option)
-        
+
+        #UPLOAD MODEL TRACKER TO DATABASE - TRY/EXCEPT STATEMENT
+        #ON FIRST-TIME RUNS WITH A NEW DATABASE INSTANCE, NEED TO CHECK IF THE DATABASE HAS THE TABLE MODEL TRACKER
         try:
                 ##############################################################################################################
                 #QUERIES
