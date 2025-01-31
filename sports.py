@@ -233,6 +233,8 @@ if option == 'Backtest':
                         
                 with input_col1:                        
                         num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000))
+                        min_threshold_30 = int(st.number_input("Blowout PTS Threshold", value=min_threshold_30))
+
 
                 with input_col2:
                         bankroll = float(st.number_input("Bankroll", value=100))     
