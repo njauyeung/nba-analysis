@@ -586,6 +586,7 @@ if option == 'Backtest':
                                 bet_line = row['Odds']
                                 game_date_str = row['Bet_Date']
                                 game_date = datetime.strptime(game_date_str,'%Y-%m-%d').date()
+                                game_date_year = game_date.year
         
                                 ##############################################################################################################
                                 #DEFINING LEAGUE
@@ -612,7 +613,7 @@ if option == 'Backtest':
                                         injury_report = nba_injury_report
 
                                         #CHECK FOR GAME DATE AND SEASON
-                                        game_date_season = get_nba_season_year(current_date=game_date, current_year=current_year)
+                                        game_date_season = get_nba_season_year(current_date=game_date, current_year=game_date_year)
                                         if nba_season_year != game_date_season:
 
                                                 model_tracker.at[idx, 'New_Kelly_Criterion'] = None
@@ -644,7 +645,7 @@ if option == 'Backtest':
                                         injury_report = mbb_injury_report          
 
                                         #CHECK FOR GAME DATE AND SEASON
-                                        game_date_season = get_ncaab_season_year(current_date=game_date, current_year=current_year)
+                                        game_date_season = get_ncaab_season_year(current_date=game_date, current_year=game_date_year)
                                         if ncaab_season_year != game_date_sason:
 
                                                 model_tracker.at[idx, 'New_Kelly_Criterion'] = None
