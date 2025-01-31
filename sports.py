@@ -237,10 +237,12 @@ if option == 'Backtest':
 
 
                 with input_col2:
-                        bankroll = float(st.number_input("Bankroll", value=100))     
+                        bankroll = float(st.number_input("Bankroll", value=100)) 
+                        nba_season_year = int(st.number_input("NBA Season", value=nba_season_year))
 
                 with input_col3:
                         partial_kelly_factor = float(st.number_input("Partial Kelly", value=partial_kelly_factor))
+                        ncaab_season_year = int(st.number_input("NCAAB Season", value=ncaab_season_year))
 
                 st.divider()
 
