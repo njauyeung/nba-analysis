@@ -560,7 +560,7 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
-                
+
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker = model_tracker.dropna(subset=['Result'])
                 model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
@@ -610,7 +610,21 @@ if option == 'Backtest':
                                         players_roster = nba_players_roster
                                         players_list = nba_players_list
                                         injury_report = nba_injury_report
+
+                                        #CHECK FOR GAME DATE AND SEASON
+                                        game_date_season = get_nba_season_year(current_date=game_date, current_year=current_year)
+                                        if nba_season_year != game_date_season:
+
+                                                model_tracker.at[idx, 'New_Kelly_Criterion'] = None
+                                                model_tracker.at[idx, 'New_Expected_Value'] = None
+                                                model_tracker.at[idx, 'New_Optimal_Bet_Size'] = None
+                                                
+                                                #SUCCESS - SHOW PROGRESS BAR COMPLETED
+                                                ev_progress_bar.progress((idx + 1) / len(model_tracker))
+                                                progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                                         
+                                                continue
+                                
                                 elif bet_league == 'NCAAB':
                                         teams_df = mbb_teams_df
                                         gamelog = mbb_gamelog
@@ -629,6 +643,20 @@ if option == 'Backtest':
                                         players_list = mbb_players_list
                                         injury_report = mbb_injury_report          
 
+                                        #CHECK FOR GAME DATE AND SEASON
+                                        game_date_season = get_ncaab_season_year(current_date=game_date, current_year=current_year)
+                                        if ncaab_season_year != game_date_sason:
+
+                                                model_tracker.at[idx, 'New_Kelly_Criterion'] = None
+                                                model_tracker.at[idx, 'New_Expected_Value'] = None
+                                                model_tracker.at[idx, 'New_Optimal_Bet_Size'] = None
+                                                
+                                                #SUCCESS - SHOW PROGRESS BAR COMPLETED
+                                                ev_progress_bar.progress((idx + 1) / len(model_tracker))
+                                                progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
+                                                
+                                                continue
+                                
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
                 
