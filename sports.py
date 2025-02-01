@@ -2350,7 +2350,7 @@ if option == 'Teams':
                                                                                 unsafe_allow_html=True)   
 
                                                         st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
-                                                        st.markdown(f'**{ud_team} ML Bet Size**: ${round(optimal_ud_cov_kelly, 2)}') 
+                                                        st.markdown(f'**{ud_team} Spread Bet Size**: ${round(optimal_ud_cov_kelly, 2)}') 
                                                 
                                                 except (TypeError, ZeroDivisionError):
                                                         st.markdown(f'**{fav_team} Spread EV:** {None}')
@@ -2545,7 +2545,7 @@ if option == 'Teams':
                 
                                                         if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
                                                             (ud_cover_spread_kelly is not None and ud_cover_spread_kelly < 0)):
-                                                                st.warning(f'{ud_team} ML EV and/or Kelly < 0 - Bet Not Added')
+                                                                st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
                                                                 
                                                         elif ud_cover_spread_expected_value is None:
                                                                 st.warning(f'{ud_team} Spread Unavailable - Bet Not Added')  
