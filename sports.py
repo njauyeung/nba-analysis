@@ -1554,7 +1554,7 @@ if option == 'Teams':
                                 #UPDATE PROGRESS BAR
                                 api_pull_progress_bar.progress(4 / 7)
                           
-                                append_db_table_rows(new_df=home_gamelog, 
+                                append_db_table_rows(new_df=home_gamelogs, 
                                                      table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}', 
                                                      key_column_name='Game_ID',                                                     
                                                      engine=engine)
