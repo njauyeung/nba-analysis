@@ -1803,7 +1803,7 @@ if option == 'Teams':
                         ##############################################################################################
 
                         #NUMBER OF ROWS TO DISPLAY PER PAGE
-                        rows_per_page = 5
+                        rows_per_page = 10
 
                         #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
                         start_index = (st.session_state.teams_page_number - 1) * rows_per_page
@@ -3455,7 +3455,7 @@ elif option == 'Players':
                         ##############################################################################################
 
                         #NUMBER OF ROWS TO DISPLAY PER PAGE
-                        rows_per_page = 5
+                        rows_per_page = 10
 
                         #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
                         start_index = (st.session_state.players_page_number - 1) * rows_per_page
