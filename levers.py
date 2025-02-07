@@ -17,11 +17,11 @@ stat_pos_weights = {
 
 ######################################################################################################
 #LEVER #2 - POSSESSIONS CALCULATION (OFFENSE & DEFENSE)
-# 96% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
+# 97% IS FOR TIPS OUT OF BOUNDS BY DEFENSIVE PLAYERS W/O OFFENSIVE REBOUND
 # 44% IS FOR NOT ALL FT'S MAKING UP POSSESSIONS LIKE AND-1'S, TECHNICAL FOULS, AND >2 FT'S PER POSS
 ######################################################################################################
 
-adj_ob_tips = 0.96
+adj_ob_tips = 0.97
 adj_ft_poss = 0.44
 
 ######################################################################################################
@@ -35,12 +35,12 @@ adj_ft_poss = 0.44
 ######################################################################################################
 
 #BASE ALPHA AND DECAY FACTORS
-base_alpha = 0.07
+base_alpha = 0.03
 decay_factor = 0.1
 
 #UPPER AND LOWER BOUNDS FOR EXTREME ALPHA CASE HANDLING
-min_alpha = 0.06
-max_alpha = 0.08
+min_alpha = 0.02
+max_alpha = 0.04
 
 ######################################################################################################
 #LEAGUE AVERAGE PLAYER EFFICIENCY RATING (PER)
@@ -67,7 +67,7 @@ partial_kelly_factor = 0.05
 #                       INJURY WEIGHTING x INJURY STAT/MIN SIMULATION +
 ######################################################################################################
 
-last_three_weighting = 0.315
+last_three_weighting = 0.47
 injury_weighting = 0.37
 
 ######################################################################################################
@@ -88,7 +88,7 @@ fatigue_effects = {
                    'STL': 0.10,  
                    'TRB': 0.13,
                    'BLK': 0.14,                
-                   'TOV': -0.21
+                   'TOV': -0.09
                    }
 
 ######################################################################################################
