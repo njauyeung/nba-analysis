@@ -3776,44 +3776,53 @@ elif option == 'Players':
                         #PLAYER PROP - CALCULATION
                         ###################################################################################################### 
 
-                        st.write(selected_player_stats_df)
-                        #PLAYER PROP PASSED AS A VARIABLE
-                        result = player_prop_calculation(#PLAYER & INJURY DATAFRAMES
-                                                         selected_player_stats_df=selected_player_stats_df,
-                                                         injury_df=player_injury_df,
-                                                         avg_home_off_adj=avg_home_off_adj,
-                                                         avg_home_def_adj=avg_home_def_adj,
-                                                         avg_away_off_adj=avg_away_off_adj,
-                                                         avg_away_def_adj=avg_away_def_adj,
-                
-                                                         #SCORES SIMULATION ARRAYS
-                                                         home_total_pts_array=home_total_pts_array,
-                                                         away_total_pts_array=away_total_pts_array,   
-                
-                                                         #INPUTS
-                                                         home_or_away=home_or_away, 
-                                                         home_team=home_team,
-                                                         away_team=away_team,
-                                                         num_simulations=num_simulations, 
-                                                         stat=player_prop,
-                                                         selected_player=selected_player,
-                                                         selected_props=selected_props,
-
-                                                         #LEVERS
-                                                         base_alpha=base_alpha,
-                                                         league_avg_per=league_avg_per,    
-                                                         decay_factor=decay_factor,
-                                                         min_alpha=min_alpha,
-                                                         max_alpha=max_alpha,
-                                                         last_three_weighting=last_three_weighting,
-                                                         injury_weighting=injury_weighting,
-                                                         game_density_factor_threshold=game_density_factor_threshold,
-                                                         fatigue_effects=fatigue_effects,
-                                                         min_threshold_30=min_threshold_30,
-                                                         min_ranges=min_ranges,
-                                                         min_adj=min_adj
-                                                         )
+                        try:
+                                #PLAYER PROP PASSED AS A VARIABLE
+                                result = player_prop_calculation(#PLAYER & INJURY DATAFRAMES
+                                                                 selected_player_stats_df=selected_player_stats_df,
+                                                                 injury_df=player_injury_df,
+                                                                 avg_home_off_adj=avg_home_off_adj,
+                                                                 avg_home_def_adj=avg_home_def_adj,
+                                                                 avg_away_off_adj=avg_away_off_adj,
+                                                                 avg_away_def_adj=avg_away_def_adj,
                         
+                                                                 #SCORES SIMULATION ARRAYS
+                                                                 home_total_pts_array=home_total_pts_array,
+                                                                 away_total_pts_array=away_total_pts_array,   
+                        
+                                                                 #INPUTS
+                                                                 home_or_away=home_or_away, 
+                                                                 home_team=home_team,
+                                                                 away_team=away_team,
+                                                                 num_simulations=num_simulations, 
+                                                                 stat=player_prop,
+                                                                 selected_player=selected_player,
+                                                                 selected_props=selected_props,
+        
+                                                                 #LEVERS
+                                                                 base_alpha=base_alpha,
+                                                                 league_avg_per=league_avg_per,    
+                                                                 decay_factor=decay_factor,
+                                                                 min_alpha=min_alpha,
+                                                                 max_alpha=max_alpha,
+                                                                 last_three_weighting=last_three_weighting,
+                                                                 injury_weighting=injury_weighting,
+                                                                 game_density_factor_threshold=game_density_factor_threshold,
+                                                                 fatigue_effects=fatigue_effects,
+                                                                 min_threshold_30=min_threshold_30,
+                                                                 min_ranges=min_ranges,
+                                                                 min_adj=min_adj
+                                                                 )
+
+                        except NameError as e:
+                                #TRADED PLAYER ERROR
+                                st.warning(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}')
+                                        
+                                #SHOW PROGRESS COMPLETED
+                                player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
+                                
+                                continue
+                                        
                         count_above_threshold = result['count_above_threshold']
                         count_below_threshold = result['count_below_threshold']
                         stat_mean = result['stat_mean']
