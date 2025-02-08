@@ -3816,7 +3816,7 @@ elif option == 'Players':
 
                         except NameError as e:
                                 #TRADED PLAYER ERROR
-                                st.warning(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}')
+                                st.warning(f'{selected_player} Recently Traded Error - {away_team} @ {home_team}')
                                         
                                 #SHOW PROGRESS COMPLETED
                                 player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
