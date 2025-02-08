@@ -3765,7 +3765,8 @@ elif option == 'Players':
                         else:
                                 player_injury_df = injury_report
 
-                        st.write(selected_player_stats_df)
+
+                        st.write(team)
                         st.write(home_roster_injuries)
                         st.write(away_roster_injuries)
                         st.write(player_injury_df)
