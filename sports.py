@@ -3501,8 +3501,10 @@ elif option == 'Players':
         
                                 #TRY/EXCEPT - ERROR IF PLAYER IS NO LONGER ACTIVE
                                 try:
-                                        #TEAM
-                                        team = selected_player_stats_df['Team_Name'].iloc[-1]
+                                        #FINDING THE LATEST GAME DATE AND ROW
+                                        latest_game_date = selected_player_stats_df['Game_Date'].max()
+                                        latest_game_row = selected_player_stats_df[selected_player_stats_df['Game_Date'] == latest_game_date]
+                                        team = latest_game_row['Team_Name'].iloc[0]
                                 except IndexError as e:
                                         st.warning('Player Not Active')
                                         st.stop()
@@ -3604,7 +3606,12 @@ elif option == 'Players':
         
                         if auto_odds:
                                 selected_player_stats_df = players_stats[players_stats['Player'] == selected_player]
-                                team = selected_player_stats_df['Team_Name'].iloc[-1]
+
+                                #FINDING THE LATEST GAME DATE AND ROW
+                                latest_game_date = selected_player_stats_df['Game_Date'].max()
+                                latest_game_row = selected_player_stats_df[selected_player_stats_df['Game_Date'] == latest_game_date]
+                                team = latest_game_row['Team_Name'].iloc[0]
+                                
                                 bookmaker = player_prop_dict['bookmaker']
                                 odds = 'Decimal'
                                 game_date = player_prop_dict['game_date']
@@ -3628,7 +3635,6 @@ elif option == 'Players':
                                 home_or_away = player_prop_dict['home_or_away']
                                 game_date = today  
 
-                        st.write(selected_player_stats_df)
                         ######################################################################################################
                         #BOX SCORES CALCULATION
                         ######################################################################################################       
