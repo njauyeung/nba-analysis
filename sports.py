@@ -3764,6 +3764,8 @@ elif option == 'Players':
                 
                         else:
                                 player_injury_df = injury_report
+
+                        st.write(injury_report)
                         
                         ######################################################################################################
                         #PLAYER PROP - CALCULATION
