@@ -261,12 +261,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         #MEAN MINUTES & STD DEVIATION - LAST-3 GAMES
-        last_three_mean_min = selected_player_stats_df['MP'][-3:].mean()
-        last_three_std_min = selected_player_stats_df['MP'][-3:].std()
+        last_three_mean_min = selected_player_stats_df['MP'][-rolling_games:].mean()
+        last_three_std_min = selected_player_stats_df['MP'][-rolling_games:].std()
 
         #MEAN STAT/MIN & STD DEVIATION - LAST 3 GAMES
-        last_three_mean_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].mean()
-        last_three_std_stat_min = selected_player_stats_df.tail(3)[f'{stat}/Min'].std()
+        last_three_mean_stat_min = selected_player_stats_df.tail(rolling_games)[f'{stat}/Min'].mean()
+        last_three_std_stat_min = selected_player_stats_df.tail(rolling_games)[f'{stat}/Min'].std()
                                     
         #SIMULATION
         minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_mean_min, scale=last_three_std_min, size=num_simulations))
