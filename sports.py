@@ -664,8 +664,6 @@ if option == 'Backtest':
                                 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
-
-                                st.write(injury_report)
                 
                                 ##############################################################################################################
                                 #PLAYER PROP BET VARIABLES
@@ -916,6 +914,9 @@ if option == 'Backtest':
                                 
                                         else:
                                                 player_injury_df = pd.DataFrame()
+
+                                        st.write(player_injury_df)
+                                        st.markdown(team)
                                 
                                         ######################################################################################################
                                         #PLAYER PROP - CALCULATION
