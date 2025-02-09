@@ -867,22 +867,21 @@ if option == 'Backtest':
                                                 home_injury_report = injury_report[injury_report['Team'] == home_team]
                                                 home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date']], on='Player', how='left')
-                                        
+                                          
                                                 #HOME TEAM - ROSTERS AND INJURY REPORT
                                                 away_roster = players_roster[players_roster['Team_Name'] == away_team]
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date']], on='Player', how='left') 
-                                        
+
+                                                st.write(players_roster)
+                                                st.markdown(team) 
+                                          
                                                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
                                                 relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
                                                 relevant_stats = ['MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
                                                 stats_to_avg = players_stats[relevant_columns]
-                                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()
-
-                                                st.write(away_roster_injuries)
-                                                st.write(avg_stats_by_player)
-                                                st.markdown(team)  
+                                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
                                           
                                                 #MERGE AVG STATS TO ROSTERS
                                                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
