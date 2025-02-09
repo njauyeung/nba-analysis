@@ -560,17 +560,11 @@ if option == 'Backtest':
                 #RENAME COLUMNS
                 nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
                 mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
-
-                ######################################################################################################################
-                #CALCULATE HISTORICAL PLAYER ROSTER
-                ######################################################################################################################          
-
-                st.dataframe(nba_players_stats)
           
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
-
+                
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker = model_tracker.dropna(subset=['Result'])
                 model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
@@ -597,7 +591,7 @@ if option == 'Backtest':
                                 game_date_str = row['Bet_Date']
                                 game_date = datetime.strptime(game_date_str,'%Y-%m-%d').date()
                                 game_date_year = game_date.year
-        
+                          
                                 ##############################################################################################################
                                 #DEFINING LEAGUE
                                 ##############################################################################################################                        
@@ -621,6 +615,8 @@ if option == 'Backtest':
                                         players_roster = nba_players_roster
                                         players_list = nba_players_list
                                         injury_report = nba_injury_report
+                                        
+                                        st.dataframe(players_roster)
 
                                         #CHECK FOR GAME DATE AND SEASON
                                         game_date_season = get_nba_season_year(current_date=game_date, current_year=game_date_year)
@@ -705,7 +701,21 @@ if option == 'Backtest':
                                                         home_or_away = 'Home'
                         
                                                 else:
-                                                        home_or_away = 'Away'                       
+                                                        home_or_away = 'Away'      
+                                                        
+                                        ######################################################################################################################
+                                        #CALCULATE HISTORICAL PLAYER ROSTER
+                                        ######################################################################################################################                                            
+                                                        
+                                        if bet_league == 'NBA':
+                                                players_roster = nba_players_stats[(nba_players_stats['Game_Date'] == game_date) &
+                                                                                   (nba_players_stats['Team'] == team)]
+                                                st.dataframe(players_roster)     
+
+                                        elif bet_league == 'NCAAB':
+                                                players_roster = nba_players_stats[(mbb_players_stats['Game_Date'] == game_date) &
+                                                                                   (mbb_players_stats['Team'] == team)]
+                                                st.dataframe(players_roster)  
                                                 
                                 ##############################################################################################################
                                 #MONEYLINE & SPREAD BET VARIABLES     
