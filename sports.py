@@ -879,13 +879,12 @@ if option == 'Backtest':
                                                 relevant_stats = ['MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
                                                 stats_to_avg = players_stats[relevant_columns]
                                                 avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()
-                                        
+
+                                                st.write(away_roster_injuries)
+                                                st.write(avg_stats_by_player)
                                                 #MERGE AVG STATS TO ROSTERS
                                                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
                                                 away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-
-                                                st.dataframe(home_roster_injuries)
-                                                st.dataframe(away_roster_injuries)
                                         
                                                 #LIST OF INJURED PLAYERS
                                                 home_injured_list = home_roster_injuries['Player'].tolist()
