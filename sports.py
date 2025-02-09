@@ -664,6 +664,8 @@ if option == 'Backtest':
                                 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
+
+                                st.write(injury_report)
                 
                                 ##############################################################################################################
                                 #PLAYER PROP BET VARIABLES
