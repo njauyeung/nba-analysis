@@ -696,8 +696,7 @@ if option == 'Backtest':
                                         ######################################################################################################################                                            
                                                         
                                         players_roster = players_stats[(players_stats['Game_Date'] == game_date)]
-                                        players_roster = players_roster[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
-                                        st.dataframe(players_roster)     
+                                        players_roster = players_roster[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]   
                                                 
                                 ##############################################################################################################
                                 #MONEYLINE & SPREAD BET VARIABLES     
