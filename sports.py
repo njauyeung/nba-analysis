@@ -14,6 +14,7 @@ import statistics
 import streamlit as st
 from streamlit_option_menu import option_menu
 import time
+import traceback
 
 #FUNCTIONS & DICTIONARIES
 from _basic_functions import *
@@ -698,9 +699,7 @@ if option == 'Backtest':
                                                         home_or_away = 'Home'
                         
                                                 else:
-                                                        home_or_away = 'Away'
-
-                                        st.write(f'{selected_player} on {team}')                          
+                                                        home_or_away = 'Away'                       
                                                 
                                 ##############################################################################################################
                                 #MONEYLINE & SPREAD BET VARIABLES     
@@ -1001,6 +1000,7 @@ if option == 'Backtest':
                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                             
                         except (KeyError, ValueError, IndexError) as e:
+                                st.code(traceback.format_exc())
         
                                 teams_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}'
                                 players_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}'
