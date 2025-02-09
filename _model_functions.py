@@ -292,7 +292,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 injury_std_min = std_min
         
                 #MEAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
-                st.write(injury_df)
+                st.write(injury_df) 
           
                 injury_mean_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
                 injury_mean_stat_min = injury_mean_stat / injury_mean_min
