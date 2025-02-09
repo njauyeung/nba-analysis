@@ -708,13 +708,13 @@ if option == 'Backtest':
                                         ######################################################################################################################                                            
                                                         
                                         if bet_league == 'NBA':
-                                                players_roster = nba_players_stats[(nba_players_stats['Game_Date'] == game_date) &
-                                                                                   (nba_players_stats['Team'] == team)]
+                                                players_roster = nba_players_stats[(nba_players_stats['Game_Date'] == game_date)]
+                                                players_roster = players_roster[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
                                                 st.dataframe(players_roster)     
 
                                         elif bet_league == 'NCAAB':
-                                                players_roster = nba_players_stats[(mbb_players_stats['Game_Date'] == game_date) &
-                                                                                   (mbb_players_stats['Team'] == team)]
+                                                players_roster = nba_players_stats[(mbb_players_stats['Game_Date'] == game_date)]
+                                                players_roster = players_roster[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot']]
                                                 st.dataframe(players_roster)  
                                                 
                                 ##############################################################################################################
