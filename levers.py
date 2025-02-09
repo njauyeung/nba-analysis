@@ -67,6 +67,7 @@ partial_kelly_factor = 0.05
 #                       INJURY WEIGHTING x INJURY STAT/MIN SIMULATION +
 ######################################################################################################
 
+rolling_games = 3
 last_three_weighting = 0.42
 injury_weighting = 0.37
 
