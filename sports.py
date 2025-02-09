@@ -562,6 +562,12 @@ if option == 'Backtest':
                 mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
 
                 ######################################################################################################################
+                #CALCULATE HISTORICAL PLAYER ROSTER
+                ######################################################################################################################          
+
+                st.dataframe(nba_gamelog)
+          
+                ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
 
@@ -873,9 +879,6 @@ if option == 'Backtest':
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date']], on='Player', how='left') 
-
-                                                st.write(players_roster)
-                                                st.markdown(team) 
                                           
                                                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
                                                 relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
