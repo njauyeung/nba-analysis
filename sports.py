@@ -1008,23 +1008,23 @@ if option == 'Backtest':
                                                 error_logs.append(f'Error (Index) - {teams_error_string}')
                 
                                         else:
-                                                error_logs.append(f'Error (Index) - {players_error_string}')
+                                                error_logs.append(f'Error (Index) - {players_error_string} {e}')
         
                                 if isinstance(e, ValueError):
                                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                                error_logs.append(f'Error (Value Empty Dataframe) - {teams_error_string}')
+                                                error_logs.append(f'Error (Value Empty Dataframe) - {teams_error_string} {e}')
                 
                                         else:
-                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string}')                                
+                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} {e}')                                
         
                                 if isinstance(e, KeyError):
                                         st.write(e)
                                   
                                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                                error_logs.append(f'Error (Key Prop Bet Mismatch) - {teams_error_string}')
+                                                error_logs.append(f'Error (Key Prop Bet Mismatch) - {teams_error_string} {e}')
                                                 
                                         else:
-                                                error_logs.append(f'Error (Key Prop Bet Mismatch) - {players_error_string}') 
+                                                error_logs.append(f'Error (Key Prop Bet Mismatch) - {players_error_string} {e}') 
 
                                 #ERROR - SHOW PROGRESS BAR COMPLETED
                                 ev_progress_bar.progress((idx + 1) / len(model_tracker))
