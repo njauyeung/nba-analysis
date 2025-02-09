@@ -883,6 +883,9 @@ if option == 'Backtest':
                                                 #MERGE AVG STATS TO ROSTERS
                                                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
                                                 away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
+
+                                                st.dataframe(home_roster_injuries)
+                                                st.dataframe(away_roster_injuries)
                                         
                                                 #LIST OF INJURED PLAYERS
                                                 home_injured_list = home_roster_injuries['Player'].tolist()
