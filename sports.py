@@ -699,6 +699,8 @@ if option == 'Backtest':
                         
                                                 else:
                                                         home_or_away = 'Away'
+
+                                        st.write(f'{selected_player} on {team}')                          
                                                 
                                 ##############################################################################################################
                                 #MONEYLINE & SPREAD BET VARIABLES     
