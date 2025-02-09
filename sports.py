@@ -45,11 +45,11 @@ ncaab_season_year = get_ncaab_season_year(current_date=current_date, current_yea
 
 #DISCLAIMER FOR BETS
 disclaimer = '''
-             1. Only +ve EV & +ve Kelly Criterion Bets placed
-             2. Higher +ve EV Bets should be placed for Margin of Error
-             3. Only Same-Day Bets should be placed
-             4. Bets should not be placed during the game
-             5. Wait for Code to Complete Running to Prevent Crashes
+             1. +ve EV & +ve Kelly Criterion bets placed
+             2. Higher +ve EV bets placed for Margin of Error
+             3. Same day bets placed
+             4. Model inaccruacy for live odds
+             5. Traded Players require multiple games on new team
              '''
 
 backtest_disclaimer = '''
