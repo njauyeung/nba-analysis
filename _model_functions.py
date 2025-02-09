@@ -297,6 +297,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 injury_std_stat_min = std_stat_min
 
                 st.write(injury_df) 
+                st.write(selected_player)
                 st.markdown(injury_mean_stat)
                 st.divider()
           
