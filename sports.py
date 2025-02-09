@@ -565,7 +565,7 @@ if option == 'Backtest':
                 #CALCULATE HISTORICAL PLAYER ROSTER
                 ######################################################################################################################          
 
-                st.dataframe(nba_gamelog)
+                st.dataframe(nba_players_stats)
           
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
