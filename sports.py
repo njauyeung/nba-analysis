@@ -882,6 +882,8 @@ if option == 'Backtest':
 
                                                 st.write(away_roster_injuries)
                                                 st.write(avg_stats_by_player)
+                                                st.markdown(team)  
+                                          
                                                 #MERGE AVG STATS TO ROSTERS
                                                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
                                                 away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
@@ -916,10 +918,7 @@ if option == 'Backtest':
                                 
                                         else:
                                                 player_injury_df = pd.DataFrame()
-
-                                        st.write(player_injury_df)
-                                        st.markdown(team)
-                                
+                                                                  
                                         ######################################################################################################
                                         #PLAYER PROP - CALCULATION
                                         ###################################################################################################### 
