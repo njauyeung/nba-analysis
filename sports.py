@@ -2298,26 +2298,26 @@ if option == 'Teams':
                                         #EV & KELLY CRITERION CONDITIONAL FORMATTING
                                         home_colour = ("green" if home_expected_value is not None 
                                                                and home_expected_value > 0 
-                                                               and home_team_kelly is not None
-                                                               and home_team_kelly > 0
+                                                               and optimal_home_kelly is not None
+                                                               and optimal_home_kelly > 0
                                                         else "red")
                                         
                                         away_colour = ("green" if away_expected_value is not None 
                                                                and away_expected_value > 0
-                                                               and away_team_kelly is not None
-                                                               and away_team_kelly > 0
+                                                               and optimal_away_kelly is not None
+                                                               and optimal_away_kelly > 0
                                                         else "red")
                                         
                                         fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
                                                                            and fav_cover_spread_expected_value > 0 
-                                                                           and fav_cover_spread_kelly is not None
-                                                                           and fav_cover_spread_kelly > 0
+                                                                           and optimal_fav_cov_kelly is not None
+                                                                           and optimal_fav_cov_kelly > 0
                                                                     else "red")
                                         
                                         ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
                                                                           and ud_cover_spread_expected_value > 0
-                                                                          and ud_cover_spread_kelly is not None
-                                                                          and ud_cover_spread_kelly > 0
+                                                                          and optimal_ud_cov_kelly is not None
+                                                                          and optimal_ud_cov_kelly > 0
                                                                    else "red") 
 
                                         ######################################################################
@@ -2371,7 +2371,7 @@ if option == 'Teams':
                                                         st.session_state['teams_button_press_states'][button_key_home] = True
                                                         
                                                         if ((home_expected_value is not None and home_expected_value < 0) or
-                                                            (home_team_kelly is not None and home_team_kelly < 0)):
+                                                            (optimal_home_kelly is not None and optimal_home_kelly < 0)):
                                                                 st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
 
                                                         elif home_expected_value is None:
@@ -2429,7 +2429,7 @@ if option == 'Teams':
                                                         st.session_state['teams_button_press_states'][button_key_away] = True
                 
                                                         if ((away_expected_value is not None and away_expected_value < 0) or
-                                                            (away_team_kelly is not None and away_team_kelly < 0)):
+                                                            (optimal_away_kelly is not None and optimal_away_kelly < 0)):
                                                                 st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
                                                                 
                                                         elif away_expected_value is None:
@@ -2486,7 +2486,7 @@ if option == 'Teams':
                                                         st.session_state['teams_button_press_states'][button_key_fav] = True
                 
                                                         if ((fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value < 0) or
-                                                            (fav_cover_spread_kelly is not None and fav_cover_spread_kelly < 0)):
+                                                            (optimal_fav_cov_kelly is not None and optimal_fav_cov_kelly < 0)):
                                                                 st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
 
                                                         elif fav_cover_spread_expected_value is None:
@@ -2544,7 +2544,7 @@ if option == 'Teams':
                                                         st.session_state['teams_button_press_states'][button_key_ud] = True
                 
                                                         if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
-                                                            (ud_cover_spread_kelly is not None and ud_cover_spread_kelly < 0)):
+                                                            (optimal_ud_cov_kelly is not None and optimal_ud_cov_kelly < 0)):
                                                                 st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
                                                                 
                                                         elif ud_cover_spread_expected_value is None:
@@ -2624,26 +2624,26 @@ if option == 'Teams':
                         #EV & KELLY CRITERION CONDITIONAL FORMATTING
                         home_colour = ("green" if home_expected_value is not None 
                                                and home_expected_value > 0 
-                                               and home_team_kelly is not None
-                                               and home_team_kelly > 0
+                                               and optimal_home_kelly is not None
+                                               and optimal_home_kelly > 0
                                         else "red")
                         
                         away_colour = ("green" if away_expected_value is not None 
                                                and away_expected_value > 0
-                                               and away_team_kelly is not None
-                                               and away_team_kelly > 0
+                                               and optimal_away_kelly is not None
+                                               and optimal_away_kelly > 0
                                         else "red")
                         
                         fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
                                                            and fav_cover_spread_expected_value > 0 
-                                                           and fav_cover_spread_kelly is not None
-                                                           and fav_cover_spread_kelly > 0
+                                                           and optimal_fav_cov_kelly is not None
+                                                           and optimal_fav_cov_kelly > 0
                                                     else "red")
                         
                         ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
                                                           and ud_cover_spread_expected_value > 0
-                                                          and ud_cover_spread_kelly is not None
-                                                          and ud_cover_spread_kelly > 0
+                                                          and optimal_ud_cov_kelly is not None
+                                                          and optimal_ud_cov_kelly > 0
                                                    else "red")                      
         
                         #BET COLUMNS
@@ -2669,7 +2669,7 @@ if option == 'Teams':
                                                 st.session_state.append_db_ud_cov_bets_button_count = 0
         
                                                 if ((home_expected_value is not None and home_expected_value < 0) or
-                                                    (home_team_kelly is not None and home_team_kelly < 0)):
+                                                    (optimal_home_kelly is not None and optimal_home_kelly < 0)):
                                                         st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
                                                         
                                                 else:
@@ -2736,7 +2736,7 @@ if option == 'Teams':
                                                 st.session_state.append_db_ud_cov_bets_button_count = 0
         
                                                 if ((away_expected_value is not None and away_expected_value < 0) or
-                                                    (away_team_kelly is not None and away_team_kelly < 0)):
+                                                    (optimal_away_kelly is not None and optimal_away_kelly < 0)):
                                                         st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
@@ -2804,7 +2804,7 @@ if option == 'Teams':
                                                 st.session_state.append_db_ud_cov_bets_button_count = 0
         
                                                 if ((fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value < 0) or
-                                                    (fav_cover_spread_kelly is not None and fav_cover_spread_kelly < 0)):
+                                                    (optimal_fav_cov_kelly is not None and optimal_fav_cov_kelly < 0)):
                                                         st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
@@ -2871,7 +2871,7 @@ if option == 'Teams':
                                                 st.session_state.append_db_fav_cov_bets_button_count = 0
         
                                                 if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
-                                                    (ud_cover_spread_kelly is not None and ud_cover_spread_kelly < 0)):
+                                                    (optimal_ud_cov_kelly is not None and optimal_ud_cov_kelly < 0)):
                                                         st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
@@ -4026,14 +4026,14 @@ elif option == 'Players':
                                         #EV & KELLY CRITERION - CONDITIONAL FORMATTING FOR THE COLOURS
                                         over_colour = ("green" if over_expected_value > 0 
                                                                and over_expected_value is not None 
-                                                               and kelly_criterion_over > 0 
-                                                               and kelly_criterion_over is not None
+                                                               and optimal_over_kelly > 0 
+                                                               and optimal_over_kelly is not None
                                                         else "red")
                                         
                                         under_colour = ("green" if under_expected_value > 0 
                                                                 and under_expected_value is not None 
-                                                                and kelly_criterion_under > 0
-                                                                and kelly_criterion_under is not None
+                                                                and optimal_under_kelly > 0
+                                                                and optimal_under_kelly is not None
                                                          else "red")
 
                                         #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
@@ -4081,7 +4081,7 @@ elif option == 'Players':
                                                         st.session_state['players_button_press_states'][button_key_over] = True
                                                         
                                                         if ((over_expected_value is not None and over_expected_value < 0) or 
-                                                            (kelly_criterion_over is not None and kelly_criterion_over < 0)):
+                                                            (optimal_over_kelly is not None and optimal_over_kelly < 0)):
                                                                 st.warning(f'{selected_player} Over {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
                 
                                                         else:
@@ -4136,7 +4136,7 @@ elif option == 'Players':
                                                         st.session_state['players_button_press_states'][button_key_under] = True
                 
                                                         if ((under_expected_value is not None and under_expected_value < 0) or
-                                                            (kelly_criterion_under is not None and kelly_criterion_under < 0)):
+                                                            (optimal_under_kelly is not None and optimal_under_kelly < 0)):
                                                                 st.warning(f'{selected_player} Under {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
                 
                                                         else:
@@ -4208,14 +4208,14 @@ elif option == 'Players':
                         #EV & KELLY CRITERION - CONDITIONAL FORMATTING FOR THE COLOURS
                         over_colour = ("green" if over_expected_value > 0 
                                                and over_expected_value is not None 
-                                               and kelly_criterion_over > 0 
-                                               and kelly_criterion_over is not None
+                                               and optimal_over_kelly > 0 
+                                               and optimal_over_kelly is not None
                                         else "red")
                         
                         under_colour = ("green" if under_expected_value > 0 
                                                 and under_expected_value is not None 
-                                                and kelly_criterion_under > 0
-                                                and kelly_criterion_under is not None
+                                                and optimal_under_kelly > 0
+                                                and optimal_under_kelly is not None
                                          else "red")
         
                         #BET COLUMNS
@@ -4240,7 +4240,7 @@ elif option == 'Players':
                                                 st.session_state.append_db_under_bets_button_count = 0
         
                                                 if ((over_expected_value is not None and over_expected_value < 0) or
-                                                    (kelly_criterion_over is not None and kelly_criterion_over < 0)):
+                                                    (optimal_over_kelly is not None and optimal_over_kelly < 0)):
                                                         st.warning(f'{selected_player} Over {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
@@ -4306,7 +4306,7 @@ elif option == 'Players':
                                                 st.session_state.append_db_over_bets_button_count = 0
         
                                                 if ((under_expected_value is not None and under_expected_value < 0) or
-                                                    (kelly_criterion_under is not None and kelly_criterion_under < 0)):
+                                                    (optimal_under_kelly is not None and optimal_under_kelly < 0)):
                                                         st.warning(f'{selected_player} Under {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
