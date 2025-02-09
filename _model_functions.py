@@ -35,7 +35,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             decay_factor: float,
                             min_alpha: float,
                             max_alpha: float,
-                            last_three_weighting: float,
+                            _weighting: float,
                             injury_weighting: float,
                             game_density_factor_threshold: float,
                             fatigue_effects: dict,
