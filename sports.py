@@ -952,7 +952,8 @@ if option == 'Backtest':
                                                                          fatigue_effects=fatigue_effects,
                                                                          min_threshold_30=min_threshold_30,
                                                                          min_ranges=min_ranges,
-                                                                         min_adj=min_adj
+                                                                         min_adj=min_adj,
+                                                                         rolling_games=rolling_games
                                                                          )
                 
                                         #OBTAIN DATA
@@ -3812,7 +3813,8 @@ elif option == 'Players':
                                                                  fatigue_effects=fatigue_effects,
                                                                  min_threshold_30=min_threshold_30,
                                                                  min_ranges=min_ranges,
-                                                                 min_adj=min_adj
+                                                                 min_adj=min_adj,
+                                                                 rolling_games=rolling_games
                                                                  )
 
                         except NameError as e:
