@@ -261,7 +261,8 @@ if option == 'Backtest':
                 with lever_col2:
                         adj_ft_poss = st.number_input('FT Poss', value=adj_ft_poss)
                         base_alpha = st.number_input('Base Alpha', value=base_alpha)
-                        last_three_weighting = st.number_input('Rolling 3-Games Weighting', value=last_three_weighting)
+                        last_three_weighting = st.number_input('Rolling Games Weighting', value=last_three_weighting)
+                        rolling_games = st.number_input('Rolling Games', value=rolling_games)
                         
                 with lever_col3:
                         decay_factor = st.number_input('Decay', value=decay_factor)
