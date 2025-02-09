@@ -1000,7 +1000,6 @@ if option == 'Backtest':
                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                             
                         except (KeyError, ValueError, IndexError) as e:
-                                st.code(traceback.format_exc())
         
                                 teams_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Prop_Type']}'
                                 players_error_string = f'{row['Bet_Date']} - ID: {row['ID']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}'
