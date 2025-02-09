@@ -878,7 +878,7 @@ if option == 'Backtest':
                                                 relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
                                                 relevant_stats = ['MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
                                                 stats_to_avg = players_stats[relevant_columns]
-                                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].median()
+                                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()
                                         
                                                 #MERGE AVG STATS TO ROSTERS
                                                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
@@ -3738,7 +3738,7 @@ elif option == 'Players':
                                 relevant_columns = ['Player', 'MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
                                 relevant_stats = ['MP', 'FG', 'FGA', '3PM', '3PA', 'FT', 'FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
                                 stats_to_avg = players_stats[relevant_columns]
-                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].median()
+                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()
                         
                                 #MERGE AVG STATS TO ROSTERS
                                 home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
