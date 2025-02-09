@@ -292,12 +292,14 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 injury_std_min = std_min
         
                 #MEAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
-                st.write(injury_df) 
-          
                 injury_mean_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
                 injury_mean_stat_min = injury_mean_stat / injury_mean_min
                 injury_std_stat_min = std_stat_min
-                                            
+
+                st.write(injury_df) 
+                st.markdown(injury_mean_stat)
+                st.divider()
+          
                 #SIMULATION
                 injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_mean_min, scale=injury_std_min, size=num_simulations))
                 injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_mean_stat_min, scale=injury_std_stat_min, size=num_simulations))
