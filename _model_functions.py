@@ -279,12 +279,14 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                  minutes_simulations=minutes_last3_simulations,
                                                  mp_optimal=last_three_mean_min,
                                                  alpha=alpha)
-                              
-        ######################################################################################################
-        # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEAN & NORMAL STANDARD DEVIATION
-        ######################################################################################################
+                            
 
         if not injury_df.empty:
+
+                ######################################################################################################
+                # 3. NORMAL DISTRIBUTION (INJURY REDISTRIBUTION) - REDISTRIBUTED MEAN & NORMAL STANDARD DEVIATION
+                ######################################################################################################   
+                
                 #MEAN MINUTES & STD DEVIATION - INJURY REDISTRIBUTION
                 injury_mean_min = injury_df.loc[injury_df['Player'] == selected_player, 'MP'].mean()
                 injury_std_min = std_min
@@ -305,12 +307,11 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                           mp_optimal=injury_mean_min,
                                                           alpha=alpha)
                                      
-        ######################################################################################################
-        #WEIGHTED-AVERAGE OF MINUTES & STAT/MIN INCLUDING FOUL-OUT PERCENTAGE
-        ######################################################################################################                                    
+                ######################################################################################################
+                #WEIGHTED-AVERAGE OF MINUTES & STAT/MIN INCLUDING FOUL-OUT PERCENTAGE
+                ######################################################################################################                                    
 
-        #MINUTES WEIGHTING
-        if not injury_df.empty:
+                #MINUTES WEIGHTING
                 minutes_weighted_simulations = (1 - foul_out_percentage) * ( 
                                                (1 - last_three_weighting - injury_weighting) * minutes_simulations + 
                                                 last_three_weighting * minutes_last3_simulations + 
