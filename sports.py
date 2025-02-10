@@ -3815,7 +3815,8 @@ elif option == 'Players':
                                                                  rolling_games=rolling_games
                                                                  )
 
-                        except NameError as e:
+                        except (NameError, ValueError) as e:
+                          
                                 #TRADED PLAYER ERROR
                                 st.warning(f'{selected_player} Recently Traded Error - {away_team} @ {home_team}')
                                         
