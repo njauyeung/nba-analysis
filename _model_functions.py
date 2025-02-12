@@ -45,11 +45,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             rolling_games: int,
                             teams_stat_factor: float,
                             ):                  
-                                    
-        st.write(avg_home_off_adj)
-        st.write(avg_home_def_adj)       
-        st.write(avg_away_off_adj) 
-        st.write(avg_away_def_adj)                                     
+                                                                       
         ######################################################################################################
         #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
         ###################################################################################################### 
@@ -158,7 +154,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         #CALCULATING THE TEAM STATS IMPACT ON INDIVIDUAL STATS
+        st.write(selected_player_stats_df)
         selected_player_stats_df[f'{stat}/Min'] = stat_diametric_efficiency * teams_stat_factor
+        st.write(stat_diametric_efficiency)
         st.write(selected_player_stats_df[f'{stat}/Min'])
                                     
         #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
