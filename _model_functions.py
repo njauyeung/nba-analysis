@@ -395,12 +395,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                 injury_df[stat] = injury_df['STL'] + injury_df['BLK']         
 
         try:
-                st.write(stat_diametric_efficiency)
-                st.write(pts_diametric_efficiency)
-                st.write(ast_diametric_efficiency)
-                st.write(trb_diametric_efficiency)
-                st.write(stl_diametric_efficiency)
-                st.write(blk_diametric_efficiency)
+                st.write(max(min_team_factor, min((stat_diametric_efficiency * teams_stat_factor), max_team_factor)))
+                st.write(max(min_team_factor, min((pts_diametric_efficiency * teams_stat_factor), max_team_factor)))
+                st.write(max(min_team_factor, min((ast_diametric_efficiency * teams_stat_factor), max_team_factor)))
+                st.write(max(min_team_factor, min((trb_diametric_efficiency * teams_stat_factor), max_team_factor)))
+                st.write(max(min_team_factor, min((stl_diametric_efficiency * teams_stat_factor), max_team_factor)))
+                st.write(max(min_team_factor, min((blk_diametric_efficiency * teams_stat_factor), max_team_factor)))
         except:
                 pass
                 
