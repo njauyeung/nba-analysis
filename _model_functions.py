@@ -391,7 +391,17 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] + selected_player_stats_df['BLK']) / selected_player_stats_df['MP']       
                         if not injury_df.empty:
                                 injury_df[stat] = injury_df['STL'] + injury_df['BLK']         
-                                    
+
+        try:
+                st.write(stat_diametric_efficiency)
+                st.write(pts_diametric_efficiency)
+                st.write(ast_diametric_efficiency)
+                st.write(trb_diametric_efficiency)
+                st.write(stl_diametric_efficiency)
+                st.write(blk_diametric_efficiency)
+        except:
+                pass
+                
         ######################################################################################################
         #FOUL-OUT PERCENTAGE - CALCULATION
         ######################################################################################################
