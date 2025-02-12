@@ -269,7 +269,7 @@ if option == 'Backtest':
                         decay_factor = st.number_input('Decay', value=decay_factor)
                         max_alpha = st.number_input('Max Alpha', value=max_alpha)
                         injury_weighting = st.number_input('Injury Weighting', value=injury_weighting)
-                        team_stat_factor = float(st.number_input('Team Stat Factor', value=team_stat_factor))
+                        teams_stat_factor = float(st.number_input('Team Stat Factor', value=teams_stat_factor))
 
                 st.divider()
 
