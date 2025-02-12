@@ -44,7 +44,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             min_adj: dict,
                             rolling_games: int
                             ):
-                              
+        st.write(avg_home_off_adj)
+        st.write(avg_home_def_adj)       
+        st.write(avg_away_off_adj) 
+        st.write(avg_away_def_adj)                                     
         ######################################################################################################
         #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
         ###################################################################################################### 
