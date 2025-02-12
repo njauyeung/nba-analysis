@@ -42,7 +42,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             min_threshold_30: int,
                             min_ranges: dict,
                             min_adj: dict,
-                            rolling_games: int
+                            rolling_games: int,
+                            teams_stat_factor: float,
                             ):                  
                                     
         st.write(avg_home_off_adj)
@@ -155,9 +156,13 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
         #SPECIFIC STAT ADJUSTMENTS - CALCULATIONS
         ######################################################################################################
+
+        #CALCULATING THE TEAM STATS IMPACT ON INDIVIDUAL STATS
+        selected_player_stats_df[f'{stat}/Min'] = stat_diametric_efficiency * teams_stat_factor
+        st.write(selected_player_stats_df[f'{stat}/Min'])
                                     
         #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
-        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):
+        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):          
                 if fatigue_factor:
                         #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
                         fatigue_impact = fatigue_effects[stat]
@@ -167,7 +172,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                 injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
                                 injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
                 else:
-                        selected_player_stats_df[f'{stat}/Min'] = selected_player_stats_df[stat] / selected_player_stats_df['MP']                 
+                        selected_player_stats_df[f'{stat}/Min'] = selected_player_stats_df[stat] / selected_player_stats_df['MP']   
                 
         #POINTS/ASSISTS/REBOUNDS
         elif stat == 'PTS_AST_TRB':
