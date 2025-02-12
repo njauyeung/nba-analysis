@@ -55,7 +55,7 @@ league_avg_per = 18
 partial_kelly_factor = 0.05
 
 ######################################################################################################
-#LEVER #4 - HIGHER WEIGHTING ON LAST 3 GAMES COMPARED TO HISTORICAL GAMES PLAYED
+#LEVER #4A - HIGHER WEIGHTING ON LAST 3 GAMES COMPARED TO HISTORICAL GAMES PLAYED
 #MINUTES CALCULATION - (1 - FOUL-OUT PERCENTAGE [AUTO-CALCULATED]) x (
 #                      (1 - LAST-3 WEIGHTING - INJURY WEIGHTING) x MINUTES SIMULATION + 
 #                      LAST-3 WEIGHTING x LAST-3 MINUTES SIMULATION +
@@ -70,7 +70,15 @@ partial_kelly_factor = 0.05
 rolling_games = 3
 last_three_weighting = 0.42
 injury_weighting = 0.37
+
+######################################################################################################
+#LEVER #4B - TEAM-SPECIFIC CALCULATION OF StATISTICS
+
 teams_stat_factor = 1.00
+
+#UPPER AND LOWER BOUNDS FOR EXTREME TEAM-STAT FACTOR HANDLING
+min_team_factor = 0.85
+max_team_factor = 1.15
 
 ######################################################################################################
 #LEVER #5 - FATIGUE AND GAME DENSITY OF PLAYER IN PAST WEEK
