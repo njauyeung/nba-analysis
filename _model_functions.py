@@ -132,10 +132,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                     
         ######################################################################################################
         #SPECIFIC STAT ADJUSTMENTS - CALCULATIONS
-        ######################################################################################################
-
-        #CALCULATING THE TEAM STATS IMPACT ON INDIVIDUAL STATS
-        st.write(selected_player_stats_df[stat])     
+        ######################################################################################################    
                                     
         #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
         if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):
