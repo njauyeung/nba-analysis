@@ -44,6 +44,13 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             min_adj: dict,
                             rolling_games: int
                             ):
+
+        stat_diametric_efficiency = avg_home_off_adj[(avg_home_off_adj['Team_Name'] == home_team) &
+                                                     (avg_home_off_adj[stat] == stat)]
+        st.write(home_team)
+        st.write(away_team)
+        st.write(stat_diametric_efficiency)
+                                    
         st.write(avg_home_off_adj)
         st.write(avg_home_def_adj)       
         st.write(avg_away_off_adj) 
