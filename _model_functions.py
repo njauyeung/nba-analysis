@@ -44,6 +44,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             min_adj: dict,
                             rolling_games: int,
                             teams_stat_factor: float,
+                            max_team_factor: float,
+                            min_team_factor: float
                             ):                  
                                                                        
         ######################################################################################################
@@ -150,7 +152,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         #STAT DIAMETRIC EFFICIENCY - AWAY
                         stat_diametric_efficiency = away_team_stat_off_avg / home_team_stat_def_avg
 
-                selected_player_stats_df[stat] = selected_player_stats_df[stat] * stat_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df[stat] = selected_player_stats_df[stat] * max(min_team_factor, min((stat_diametric_efficiency * teams_stat_factor), max_team_factor))
                 
                 #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS                 
                 if fatigue_factor:
@@ -196,10 +198,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         pts_diametric_efficiency = away_team_pts_off_avg / home_team_pts_def_avg
                         ast_diametric_efficiency = away_team_ast_off_avg / home_team_ast_def_avg
                         trb_diametric_efficiency = away_team_trb_off_avg / home_team_trb_def_avg
-
-                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * pts_diametric_efficiency * teams_stat_factor
-                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * ast_diametric_efficiency * teams_stat_factor
-                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * trb_diametric_efficiency * teams_stat_factor
+            
+                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * max(min_team_factor, min((pts_diametric_efficiency * teams_stat_factor), max_team_factor))
+                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * max(min_team_factor, min((ast_diametric_efficiency * teams_stat_factor), max_team_factor))
+                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * max(min_team_factor, min((trb_diametric_efficiency * teams_stat_factor), max_team_factor))
                 
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
@@ -244,8 +246,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         pts_diametric_efficiency = away_team_pts_off_avg / home_team_pts_def_avg
                         ast_diametric_efficiency = away_team_ast_off_avg / home_team_ast_def_avg
 
-                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * pts_diametric_efficiency * teams_stat_factor
-                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * ast_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * max(min_team_factor, min((pts_diametric_efficiency * teams_stat_factor), max_team_factor))
+                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * max(min_team_factor, min((ast_diametric_efficiency * teams_stat_factor), max_team_factor))
                 
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
@@ -288,8 +290,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         ast_diametric_efficiency = away_team_ast_off_avg / home_team_ast_def_avg
                         trb_diametric_efficiency = away_team_trb_off_avg / home_team_trb_def_avg
 
-                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * ast_diametric_efficiency * teams_stat_factor
-                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * trb_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * max(min_team_factor, min((ast_diametric_efficiency * teams_stat_factor), max_team_factor))
+                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * max(min_team_factor, min((trb_diametric_efficiency * teams_stat_factor), max_team_factor))
                 
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
@@ -332,8 +334,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         pts_diametric_efficiency = away_team_pts_off_avg / home_team_pts_def_avg
                         trb_diametric_efficiency = away_team_trb_off_avg / home_team_trb_def_avg
 
-                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * pts_diametric_efficiency * teams_stat_factor
-                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * trb_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * max(min_team_factor, min((pts_diametric_efficiency * teams_stat_factor), max_team_factor))
+                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * max(min_team_factor, min((trb_diametric_efficiency * teams_stat_factor), max_team_factor))
                         
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
@@ -376,8 +378,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         stl_diametric_efficiency = away_team_stl_off_avg / home_team_stl_def_avg
                         blk_diametric_efficiency = away_team_blk_off_avg / home_team_blk_def_avg
 
-                selected_player_stats_df['STL'] = selected_player_stats_df['STL'] * stl_diametric_efficiency * teams_stat_factor
-                selected_player_stats_df['BLK'] = selected_player_stats_df['BLK'] * blk_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['STL'] = selected_player_stats_df['STL'] * max(min_team_factor, min((stl_diametric_efficiency * teams_stat_factor), max_team_factor))
+                selected_player_stats_df['BLK'] = selected_player_stats_df['BLK'] * max(min_team_factor, min((blk_diametric_efficiency * teams_stat_factor), max_team_factor))
                         
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] * (1 - fatigue_effects['STL']) + \
