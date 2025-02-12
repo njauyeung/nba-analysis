@@ -952,7 +952,8 @@ if option == 'Backtest':
                                                                          min_threshold_30=min_threshold_30,
                                                                          min_ranges=min_ranges,
                                                                          min_adj=min_adj,
-                                                                         rolling_games=rolling_games
+                                                                         rolling_games=rolling_games,
+                                                                         teams_stat_factor=teams_stat_factor
                                                                          )
                 
                                         #OBTAIN DATA
@@ -3813,7 +3814,8 @@ elif option == 'Players':
                                                                  min_threshold_30=min_threshold_30,
                                                                  min_ranges=min_ranges,
                                                                  min_adj=min_adj,
-                                                                 rolling_games=rolling_games
+                                                                 rolling_games=rolling_games,
+                                                                 teams_stat_factor=teams_stat_factor
                                                                  )
 
                         except (NameError, ValueError) as e:
