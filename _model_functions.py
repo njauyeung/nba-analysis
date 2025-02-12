@@ -49,6 +49,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                      (avg_home_off_adj[stat] == stat)]
         st.write(home_team)
         st.write(away_team)
+        st.write(stat)
         st.write(stat_diametric_efficiency)
                                     
         st.write(avg_home_off_adj)
