@@ -43,27 +43,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             min_ranges: dict,
                             min_adj: dict,
                             rolling_games: int
-                            ):
-
-        home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]
-        home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]                              
-        away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]                              
-        away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]
-                              
-        if home_or_away == 'Home':               
-                stat_diametric_efficiency = home_team_stat_off_avg / away_team_stat_def_avg
-
-        elif home_or_away == 'Away':
-                stat_diametric_efficiency = away_team_stat_off_avg / home_team_stat_def_avg    
-                
-        st.write(home_team)
-        st.write(away_team)
-        st.write(home_team_stat_off_avg)
-        st.write(away_team_stat_off_avg)
-        st.write(home_team_stat_def_avg)
-        st.write(away_team_stat_def_avg)
-                              
-        st.write(stat_diametric_efficiency)
+                            ):                  
                                     
         st.write(avg_home_off_adj)
         st.write(avg_home_def_adj)       
@@ -128,12 +108,34 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #LEAGUE AVERAGE PACE
         league_avg_home_pace = (avg_home_off_adj['Possessions'].median() + avg_away_def_adj['Possessions'].median())/2
         league_avg_away_pace = (avg_away_off_adj['Possessions'].median() + avg_home_def_adj['Possessions'].median())/2
-                              
-        #PACE ADJUSTMENT
+
+        ######################################################################################################
+        #STAT - TEAM-SPECIFIC ADJUSTMENTS
+        ######################################################################################################
+                                    
+        home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]
+        home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]                              
+        away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]                              
+        away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]
+                                    
+        ######################################################################################################
+        #HOME OR AWAY ADJUSTMENT
+        ######################################################################################################
+                                    
         if home_or_away == 'Home':
+                #PACE ADJUSTMENT - HOME
                 pace_adj = home_team_pace / league_avg_home_pace
+                
+                #STAT DIAMETRIC EFFICIENCY - HOME
+                stat_diametric_efficiency = home_team_stat_off_avg / away_team_stat_def_avg
+                
         elif home_or_away == 'Away':
+
+                #PACE ADJUSTMENT - AWAY
                 pace_adj = away_team_pace / league_avg_away_pace
+                
+                #STAT DIAMETRIC EFFICIENCY - AWAY
+                stat_diametric_efficiency = away_team_stat_off_avg / home_team_stat_def_avg  
                                     
         ######################################################################################################
         #FATIGUE FACTOR - CALCULATION
@@ -149,7 +151,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         else:
                 fatigue_factor = False
-
+                                    
         ######################################################################################################
         #SPECIFIC STAT ADJUSTMENTS - CALCULATIONS
         ######################################################################################################
@@ -160,7 +162,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
                         fatigue_impact = fatigue_effects[stat]
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df[stat] * (1 - fatigue_impact)) / \
-                                                        (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
+                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
                         if not injury_df.empty:
                                 injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
                                 injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
@@ -171,9 +173,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         elif stat == 'PTS_AST_TRB':
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                         selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                         selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
+                                                                   selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
+                                                                   selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
+                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
                         if not injury_df.empty:
                                 injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                   injury_df['AST'] * (1 - fatigue_effects['AST']) + \
@@ -188,8 +190,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         elif stat == 'PTS_AST':
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                         selected_player_stats_df['AST'] * (1 - fatigue_effects['AST'])) / \
-                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
+                                                                   selected_player_stats_df['AST'] * (1 - fatigue_effects['AST'])) / \
+                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
                         if not injury_df.empty:
                                 injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                   injury_df['AST'] * (1 - fatigue_effects['AST'])
@@ -203,8 +205,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         elif stat == 'AST_TRB':
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                         selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))     
+                                                                   selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
+                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))     
                         if not injury_df.empty:
                                 injury_df[stat] = injury_df['AST'] * (1 - fatigue_effects['AST']) + \
                                                   injury_df['TRB'] * (1 - fatigue_effects['TRB']) 
@@ -218,8 +220,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         elif stat == 'PTS_TRB':
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                         selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))   
+                                                                   selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
+                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))   
                         if not injury_df.empty:
                                 injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                   injury_df['TRB'] * (1 - fatigue_effects['TRB'])
@@ -233,8 +235,8 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         elif stat == 'STL_BLK':
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] * (1 - fatigue_effects['STL']) + \
-                                                         selected_player_stats_df['BLK'] * (1 - fatigue_effects['BLK'])) / \
-                                                         (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))  
+                                                                   selected_player_stats_df['BLK'] * (1 - fatigue_effects['BLK'])) / \
+                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))  
                         if not injury_df.empty:
                                 injury_df[stat] = injury_df['STL'] * (1 - fatigue_effects['STL']) + \
                                                   injury_df['BLK'] * (1 - fatigue_effects['BLK'])  
