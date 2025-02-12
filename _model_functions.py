@@ -154,11 +154,12 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         #CALCULATING THE TEAM STATS IMPACT ON INDIVIDUAL STATS
-        selected_player_stats_df[f'{stat}/Min'] = selected_player_stats_df[stat] / selected_player_stats_df['MP'] * stat_diametric_efficiency * teams_stat_factor
-        st.write(selected_player_stats_df[f'{stat}/Min'])
+        st.write(selected_player_stats_df[stat])                
+        selected_player_stats_df[stat] = selected_player_stats_df[stat] * stat_diametric_efficiency * teams_stat_factor
+        st.write(selected_player_stats_df[stat])
                                     
         #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
-        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):          
+        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):   
                 if fatigue_factor:
                         #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
                         fatigue_impact = fatigue_effects[stat]
