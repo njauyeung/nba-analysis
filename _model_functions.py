@@ -119,77 +119,77 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #POINTS/ASSISTS/REBOUNDS                                    
         elif stat == 'PTS_AST_TRB':    
-                home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
+                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
                                          avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0])
                 
-                home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
+                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
                                          avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0] 
+                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]) 
                 
-                away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
+                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
                                          avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] +
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
                 
-                away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
+                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
                                          avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
 
         #POINTS/ASSISTS
         elif stat == 'PTS_AST':
-                home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]  
+                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
+                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0])  
                 
-                home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]
+                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
+                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0])
 
-                away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
+                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0])
 
-                away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
+                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0])
                 
         #ASSISTS/REBOUNDS
         elif stat == 'AST_TRB':
-                home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
+                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0])
                 
-                home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0] 
+                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
+                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]) 
                 
-                away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] +
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] +
+                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
                 
-                away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] + 
+                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
                 
         #POINTS/REBOUNDS
         elif stat == 'PTS_TRB':
-                home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
+                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0])
                 
-                home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0] 
+                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
+                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]) 
                 
-                away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
+                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
                 
-                away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
+                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
                 
         #STEALS/BLOCKS
         elif stat == 'STL_BLK':
-                home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'STL/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0]
+                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'STL/Poss'].values[0] + 
+                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0])
                 
-                home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'STL/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0]
+                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'STL/Poss'].values[0] + 
+                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0])
                 
-                away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'STL/Poss'].values[0] + 
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0]
+                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'STL/Poss'].values[0] + 
+                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0])
                 
-                away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'STL/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0]               
+                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'STL/Poss'].values[0] + 
+                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0])               
 
         st.write(home_team_stat_off_avg)
         st.write(home_team_stat_def_avg)
