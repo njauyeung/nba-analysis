@@ -155,7 +155,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #CALCULATING THE TEAM STATS IMPACT ON INDIVIDUAL STATS
         st.write(selected_player_stats_df)
-        selected_player_stats_df[f'{stat}/Min'] = stat_diametric_efficiency * teams_stat_factor
+        selected_player_stats_df[f'{stat}/Min'] = selected_player_stats_df[f'{stat}/Min'] * stat_diametric_efficiency * teams_stat_factor
         st.write(stat_diametric_efficiency)
         st.write(selected_player_stats_df[f'{stat}/Min'])
                                     
