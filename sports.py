@@ -258,19 +258,21 @@ if option == 'Backtest':
                         adj_ob_tips = st.number_input('OB Tips', value=adj_ob_tips)    
                         min_alpha = st.number_input('Min Alpha', value=min_alpha)
                         league_avg_per = st.number_input('League Avg PER', value=league_avg_per)
+                        min_team_factor = float(st.number_input('Min Team Stat Factor', value=min_team_factor))                  
                         
                 with lever_col2:
                         adj_ft_poss = st.number_input('FT Poss', value=adj_ft_poss)
                         base_alpha = st.number_input('Base Alpha', value=base_alpha)
                         last_three_weighting = st.number_input('Rolling Games Weighting', value=last_three_weighting)
+                        teams_stat_factor = float(st.number_input('Team Stat Factor', value=teams_stat_factor))                  
                         rolling_games = st.number_input('Rolling Games', value=rolling_games)
                         
                 with lever_col3:
                         decay_factor = st.number_input('Decay', value=decay_factor)
                         max_alpha = st.number_input('Max Alpha', value=max_alpha)
                         injury_weighting = st.number_input('Injury Weighting', value=injury_weighting)
-                        teams_stat_factor = float(st.number_input('Team Stat Factor', value=teams_stat_factor))
-
+                        max_team_factor = float(st.number_input('Min Team Stat Factor', value=max_team_factor))   
+                  
                 st.divider()
 
                 ######################################################################################################
@@ -953,7 +955,9 @@ if option == 'Backtest':
                                                                          min_ranges=min_ranges,
                                                                          min_adj=min_adj,
                                                                          rolling_games=rolling_games,
-                                                                         teams_stat_factor=teams_stat_factor
+                                                                         teams_stat_factor=teams_stat_factor,
+                                                                         max_team_factor=max_team_factor,
+                                                                         min_team_factor=min_team_factor
                                                                          )
                 
                                         #OBTAIN DATA
@@ -3815,7 +3819,9 @@ elif option == 'Players':
                                                                  min_ranges=min_ranges,
                                                                  min_adj=min_adj,
                                                                  rolling_games=rolling_games,
-                                                                 teams_stat_factor=teams_stat_factor
+                                                                 teams_stat_factor=teams_stat_factor,
+                                                                 max_team_factor=max_team_factor,
+                                                                 min_team_factor=min_team_factor
                                                                  )
 
                         except (NameError, ValueError) as e:
