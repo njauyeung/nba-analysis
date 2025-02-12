@@ -104,115 +104,16 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #LEAGUE AVERAGE PACE
         league_avg_home_pace = (avg_home_off_adj['Possessions'].median() + avg_away_def_adj['Possessions'].median())/2
-        league_avg_away_pace = (avg_away_off_adj['Possessions'].median() + avg_home_def_adj['Possessions'].median())/2
-
-        ######################################################################################################
-        #STAT - TEAM-SPECIFIC ADJUSTMENTS
-        ######################################################################################################
-
-        #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
-        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'): 
-                home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]
-                home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]                              
-                away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]                              
-                away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]
-
-        #POINTS/ASSISTS/REBOUNDS                                    
-        elif stat == 'PTS_AST_TRB':    
-                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0])
-                
-                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]) 
-                
-                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] +
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
-                
-                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
-
-        #POINTS/ASSISTS
-        elif stat == 'PTS_AST':
-                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0])  
-                
-                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0])
-
-                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0])
-
-                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0])
-                
-        #ASSISTS/REBOUNDS
-        elif stat == 'AST_TRB':
-                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0])
-                
-                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]) 
-                
-                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] +
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
-                
-                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
-                
-        #POINTS/REBOUNDS
-        elif stat == 'PTS_TRB':
-                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0])
-                
-                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]) 
-                
-                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
-                
-                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0])
-                
-        #STEALS/BLOCKS
-        elif stat == 'STL_BLK':
-                home_team_stat_off_avg = (avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'STL/Poss'].values[0] + 
-                                         avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0])
-                
-                home_team_stat_def_avg = (avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'STL/Poss'].values[0] + 
-                                         avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0])
-                
-                away_team_stat_off_avg = (avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'STL/Poss'].values[0] + 
-                                         avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0])
-                
-                away_team_stat_def_avg = (avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'STL/Poss'].values[0] + 
-                                         avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0])               
-
-        st.write(home_team_stat_off_avg)
-        st.write(home_team_stat_def_avg)
-        st.write(away_team_stat_off_avg)
-        st.write(away_team_stat_def_avg)
-        ######################################################################################################
-        #HOME OR AWAY ADJUSTMENT
-        ######################################################################################################
+        league_avg_away_pace = (avg_away_off_adj['Possessions'].median() + avg_home_def_adj['Possessions'].median())/2              
                                     
         if home_or_away == 'Home':
                 #PACE ADJUSTMENT - HOME
                 pace_adj = home_team_pace / league_avg_home_pace
                 
-                #STAT DIAMETRIC EFFICIENCY - HOME
-                stat_diametric_efficiency = home_team_stat_off_avg / away_team_stat_def_avg
-                
         elif home_or_away == 'Away':
 
                 #PACE ADJUSTMENT - AWAY
-                pace_adj = away_team_pace / league_avg_away_pace
-                
-                #STAT DIAMETRIC EFFICIENCY - AWAY
-                stat_diametric_efficiency = away_team_stat_off_avg / home_team_stat_def_avg  
+                pace_adj = away_team_pace / league_avg_away_pace 
                                     
         ######################################################################################################
         #FATIGUE FACTOR - CALCULATION
@@ -234,14 +135,28 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         #CALCULATING THE TEAM STATS IMPACT ON INDIVIDUAL STATS
-        st.write(selected_player_stats_df[stat])                
-        selected_player_stats_df[stat] = selected_player_stats_df[stat] * stat_diametric_efficiency * teams_stat_factor
-        st.write(selected_player_stats_df[stat])
+        st.write(selected_player_stats_df[stat])     
                                     
         #POINTS, 3PM, REBOUNDS, ASSISTS, BLOCKS, STEALS, TURNOVERS
-        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):   
+        if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):
+                #INDIVIDUAL STATS FROM TEAM STATS
+                home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]
+                home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]                              
+                away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]                              
+                away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]
+                
+                if home_or_away == 'Home':                                    
+                        #STAT DIAMETRIC EFFICIENCY - HOME
+                        stat_diametric_efficiency = home_team_stat_off_avg / away_team_stat_def_avg
+        
+                elif home_or_away == 'Away':
+                        #STAT DIAMETRIC EFFICIENCY - AWAY
+                        stat_diametric_efficiency = away_team_stat_off_avg / home_team_stat_def_avg
+
+                selected_player_stats_df[stat] = selected_player_stats_df[stat] * stat_diametric_efficiency * teams_stat_factor
+                
+                #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS                 
                 if fatigue_factor:
-                        #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS  
                         fatigue_impact = fatigue_effects[stat]
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df[stat] * (1 - fatigue_impact)) / \
                                                                   (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
@@ -253,6 +168,42 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 
         #POINTS/ASSISTS/REBOUNDS
         elif stat == 'PTS_AST_TRB':
+                #HOME TEAM OFFENSIVE STATS
+                home_team_pts_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0]
+                home_team_ast_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]
+                home_team_trb_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+
+                #HOME TEAM DEFENSIVE STATS
+                home_team_pts_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0]
+                home_team_ast_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]
+                home_team_trb_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+
+                #AWAY TEAM OFFENSIVE STATS
+                away_team_pts_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0]
+                away_team_ast_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+                away_team_trb_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+
+                #AWAY TEAM DEFENSIVE STATS
+                away_team_pts_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] 
+                away_team_ast_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+                away_team_trb_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                
+                if home_or_away == 'Home':                                    
+                        #STAT DIAMETRIC EFFICIENCY - HOME
+                        pts_diametric_efficiency = home_team_pts_off_avg / away_team_pts_def_avg
+                        ast_diametric_efficiency = home_team_ast_off_avg / away_team_ast_def_avg
+                        trb_diametric_efficiency = home_team_trb_off_avg / away_team_trb_def_avg
+        
+                elif home_or_away == 'Away':
+                        #STAT DIAMETRIC EFFICIENCY - AWAY
+                        pts_diametric_efficiency = away_team_pts_off_avg / home_team_pts_def_avg
+                        ast_diametric_efficiency = away_team_ast_off_avg / home_team_ast_def_avg
+                        trb_diametric_efficiency = away_team_trb_off_avg / home_team_trb_def_avg
+
+                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * stat_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * stat_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * stat_diametric_efficiency * teams_stat_factor
+                
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                                    selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
@@ -270,6 +221,35 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #POINTS/ASSISTS
         elif stat == 'PTS_AST':
+                #HOME TEAM OFFENSIVE STATS
+                home_team_pts_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0]
+                home_team_ast_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]
+                
+                #HOME TEAM DEFENSIVE STATS
+                home_team_pts_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0]
+                home_team_ast_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]
+
+                #AWAY TEAM OFFENSIVE STATS
+                away_team_pts_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0]
+                away_team_ast_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+
+                #AWAY TEAM DEFENSIVE STATS
+                away_team_pts_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] 
+                away_team_ast_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+
+                if home_or_away == 'Home':                                    
+                        #STAT DIAMETRIC EFFICIENCY - HOME
+                        pts_diametric_efficiency = home_team_pts_off_avg / away_team_pts_def_avg
+                        ast_diametric_efficiency = home_team_ast_off_avg / away_team_ast_def_avg
+        
+                elif home_or_away == 'Away':
+                        #STAT DIAMETRIC EFFICIENCY - AWAY
+                        pts_diametric_efficiency = away_team_pts_off_avg / home_team_pts_def_avg
+                        ast_diametric_efficiency = away_team_ast_off_avg / home_team_ast_def_avg
+
+                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * stat_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * stat_diametric_efficiency * teams_stat_factor
+                
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                                    selected_player_stats_df['AST'] * (1 - fatigue_effects['AST'])) / \
@@ -285,6 +265,35 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                     
         #ASSISTS/REBOUNDS
         elif stat == 'AST_TRB':
+                #HOME TEAM OFFENSIVE STATS
+                home_team_ast_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]
+                home_team_trb_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+
+                #HOME TEAM DEFENSIVE STATS
+                home_team_ast_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'AST/Poss'].values[0]
+                home_team_trb_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+
+                #AWAY TEAM OFFENSIVE STATS
+                away_team_ast_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+                away_team_trb_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+
+                #AWAY TEAM DEFENSIVE STATS
+                away_team_ast_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'AST/Poss'].values[0]
+                away_team_trb_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                
+                if home_or_away == 'Home':                                    
+                        #STAT DIAMETRIC EFFICIENCY - HOME
+                        ast_diametric_efficiency = home_team_ast_off_avg / away_team_ast_def_avg
+                        trb_diametric_efficiency = home_team_trb_off_avg / away_team_trb_def_avg
+        
+                elif home_or_away == 'Away':
+                        #STAT DIAMETRIC EFFICIENCY - AWAY
+                        ast_diametric_efficiency = away_team_ast_off_avg / home_team_ast_def_avg
+                        trb_diametric_efficiency = away_team_trb_off_avg / home_team_trb_def_avg
+
+                selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * stat_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * stat_diametric_efficiency * teams_stat_factor
+                
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
                                                                    selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
@@ -300,6 +309,35 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                     
         #POINTS/REBOUNDS
         elif stat == 'PTS_TRB':
+                #HOME TEAM OFFENSIVE STATS
+                home_team_pts_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0]
+                home_team_trb_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+
+                #HOME TEAM DEFENSIVE STATS
+                home_team_pts_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'PTS/Poss'].values[0]
+                home_team_trb_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'TRB/Poss'].values[0]
+
+                #AWAY TEAM OFFENSIVE STATS
+                away_team_pts_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0]
+                away_team_trb_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+
+                #AWAY TEAM DEFENSIVE STATS
+                away_team_pts_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'PTS/Poss'].values[0] 
+                away_team_trb_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'TRB/Poss'].values[0]
+                
+                if home_or_away == 'Home':                                    
+                        #STAT DIAMETRIC EFFICIENCY - HOME
+                        pts_diametric_efficiency = home_team_pts_off_avg / away_team_pts_def_avg
+                        trb_diametric_efficiency = home_team_trb_off_avg / away_team_trb_def_avg
+        
+                elif home_or_away == 'Away':
+                        #STAT DIAMETRIC EFFICIENCY - AWAY
+                        pts_diametric_efficiency = away_team_pts_off_avg / home_team_pts_def_avg
+                        trb_diametric_efficiency = away_team_trb_off_avg / home_team_trb_def_avg
+
+                selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * stat_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * stat_diametric_efficiency * teams_stat_factor
+                        
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
                                                                    selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
@@ -315,6 +353,35 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
         #STEALS/BLOCKS
         elif stat == 'STL_BLK':
+                #HOME TEAM OFFENSIVE STATS
+                home_team_stl_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'STL/Poss'].values[0]
+                home_team_blk_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0]
+
+                #HOME TEAM DEFENSIVE STATS
+                home_team_stl_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'STL/Poss'].values[0]
+                home_team_blk_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, 'BLK/Poss'].values[0]
+
+                #AWAY TEAM OFFENSIVE STATS
+                away_team_stl_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'STL/Poss'].values[0]
+                away_team_blk_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0]
+
+                #AWAY TEAM DEFENSIVE STATS
+                away_team_stl_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'STL/Poss'].values[0] 
+                away_team_blk_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, 'BLK/Poss'].values[0]
+                
+                if home_or_away == 'Home':                                    
+                        #STAT DIAMETRIC EFFICIENCY - HOME
+                        stl_diametric_efficiency = home_team_stl_off_avg / away_team_stl_def_avg
+                        blk_diametric_efficiency = home_team_blk_off_avg / away_team_blk_def_avg
+        
+                elif home_or_away == 'Away':
+                        #STAT DIAMETRIC EFFICIENCY - AWAY
+                        stl_diametric_efficiency = away_team_stl_off_avg / home_team_stl_def_avg
+                        blk_diametric_efficiency = away_team_blk_off_avg / home_team_blk_def_avg
+
+                selected_player_stats_df['STL'] = selected_player_stats_df['STL'] * stat_diametric_efficiency * teams_stat_factor
+                selected_player_stats_df['BLK'] = selected_player_stats_df['BLK'] * stat_diametric_efficiency * teams_stat_factor
+                        
                 if fatigue_factor:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] * (1 - fatigue_effects['STL']) + \
                                                                    selected_player_stats_df['BLK'] * (1 - fatigue_effects['BLK'])) / \
@@ -326,7 +393,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 else:
                         selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] + selected_player_stats_df['BLK']) / selected_player_stats_df['MP']       
                         if not injury_df.empty:
-                                injury_df[stat] = injury_df['STL'] + injury_df['BLK']      
+                                injury_df[stat] = injury_df['STL'] + injury_df['BLK'] 
+                                
+        st.write(selected_player_stats_df[stat])         
                                     
         ######################################################################################################
         #FOUL-OUT PERCENTAGE - CALCULATION
