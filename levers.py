@@ -70,6 +70,7 @@ partial_kelly_factor = 0.05
 rolling_games = 3
 last_three_weighting = 0.42
 injury_weighting = 0.37
+team_stat_factor = 0.1
 
 ######################################################################################################
 #LEVER #5 - FATIGUE AND GAME DENSITY OF PLAYER IN PAST WEEK
