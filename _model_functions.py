@@ -45,19 +45,24 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             rolling_games: int
                             ):
 
-        home_team_stat_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, stat].values[0]
-        away_team_stat_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, stat].values[0]
-
+        home_team_stat_off_avg = avg_home_off_adj.loc[avg_home_off_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]
+        home_team_stat_def_avg = avg_home_def_adj.loc[avg_home_def_adj['Team_Name'] == home_team, f'{stat}/Poss'].values[0]                              
+        away_team_stat_off_avg = avg_away_off_adj.loc[avg_away_off_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]                              
+        away_team_stat_def_avg = avg_away_def_adj.loc[avg_away_def_adj['Team_Name'] == away_team, f'{stat}/Poss'].values[0]
+                              
         if home_or_away == 'Home':               
-                stat_diametric_efficiency = home_team_stat_avg / away_team_stat_avg
+                stat_diametric_efficiency = home_team_stat_off_avg / away_team_stat_def_avg
 
         elif home_or_away == 'Away':
-                stat_diametric_efficiency = away_team_stat_avg / home_team_stat_avg    
+                stat_diametric_efficiency = away_team_stat_off_avg / home_team_stat_def_avg    
                 
         st.write(home_team)
         st.write(away_team)
-        st.write(home_team_stat_avg)
-        st.write(away_team_stat_avg)
+        st.write(home_team_stat_off_avg)
+        st.write(away_team_stat_off_avg)
+        st.write(home_team_stat_def_avg)
+        st.write(away_team_stat_def_avg)
+                              
         st.write(stat_diametric_efficiency)
                                     
         st.write(avg_home_off_adj)
