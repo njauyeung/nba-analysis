@@ -2196,7 +2196,7 @@ if option == 'Teams':
                                                        'optimal_home_kelly': optimal_home_kelly,
                                                        'optimal_away_kelly': optimal_away_kelly,
                                                        'optimal_fav_cov_kelly': optimal_fav_cov_kelly,
-                                                       'optimal_ud_cov_kelly': optimal_ud_cov_kelly,
+                                                       'optimal_ud_cov_kelly': optimal_ud_cov_kelly,                                                                 
                                                         }
                                 
                                 #APPEND THE DICTIONARY TO THE LIST            
@@ -3617,7 +3617,20 @@ elif option == 'Players':
                                 latest_game_date = selected_player_stats_df['Game_Date'].max()
                                 latest_game_row = selected_player_stats_df[selected_player_stats_df['Game_Date'] == latest_game_date]
                                 team = latest_game_row['Team_Name'].iloc[0]
+
+                                #ADDING WARNING TAGS FOR PLAYERS
+                                current_team_player_stats_df = selected_player_stats_df[selected_player_stats_df['Team_Name'] == team]
                                 
+                                if len(selected_player_stats_df) < 15:
+                                        warning_tag = '< 15 Games Played Total'
+
+                                elif len(selected_player_stats_df) >= 15 and len(current_team_player_stats_df) < 15:
+                                        warning_tag = 'Recently Traded'
+
+                                else:
+                                        warning_tag = None
+
+                                #DEFINING ADDITIONAL VARIABLES
                                 bookmaker = player_prop_dict['bookmaker']
                                 odds = 'Decimal'
                                 game_date = player_prop_dict['game_date']
@@ -3945,6 +3958,9 @@ elif option == 'Players':
                                                        #MEDIAN STATS
                                                        'stat_mean': stat_mean,
                                                        'min_mean': min_mean, 
+
+                                                       #WARNING TAGS
+                                                       'warning_tag': warning_tag                                                        
                                                         }
                                 
                                 #APPEND THE DICTIONARY TO THE LIST            
@@ -4046,6 +4062,9 @@ elif option == 'Players':
                                                                 and optimal_under_kelly is not None
                                                          else "red")
 
+                                        #WARNING TAGS
+                                        warning_tag = player_data['warning_tag']
+                                        
                                         #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
                                         game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
                                         game_date_utc_time = pytz.utc.localize(game_date_utc)
@@ -4059,6 +4078,9 @@ elif option == 'Players':
                                         with calculated_data_col:
                                                 st.markdown(f'**{selected_player} | {selected_props} {player_prop}**')
                                                 st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
+
+                                                if warning_tag is not None:
+                                                        st.warning(warning_tag)
 
                                                 try:                                                
                                                         st.markdown(f'**Over EV (Odds - {over_line}):** **<span style="color:{over_colour};">{round(over_expected_value, 4)}</span>**', 
