@@ -3089,7 +3089,7 @@ elif option == 'Players':
                         players_roster = bb_players_results['players_roster']
                         players_list = bb_players_results['players_list']
 
-
+                        st.dataframe(players_stats)
                         #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
                         if nba_ncaab == 'NBA':
                                 injury_report = get_injury_data(players_roster=players_roster)
