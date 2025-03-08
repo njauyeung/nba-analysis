@@ -114,7 +114,7 @@ if 'append_db_ud_cov_bets_button_count' not in st.session_state:
 if 'teams_database_data' not in st.session_state:
         st.session_state.teams_database_data = None  
 
-#INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
+#INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTSF
 if 'teams_odds_results' not in st.session_state:
         st.session_state.teams_odds_results = None
 
