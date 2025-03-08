@@ -3988,11 +3988,11 @@ elif option == 'Players':
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
                         st.markdown(f'**Home Injuries**')
-                        st.dataframe(home_roster_injuries)
+                        st.dataframe(home_injury_report)
 
                         st.divider()                        
                         st.markdown(f'**Home Injuries**')
-                        st.dataframe(away_roster_injuries)
+                        st.dataframe(away_injury_report)
           
                 #RESULTS
                 with st.expander('Results'):
