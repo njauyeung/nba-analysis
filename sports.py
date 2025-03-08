@@ -51,6 +51,7 @@ disclaimer = '''
              3. Same day bets placed
              4. Model inaccruacy for live odds
              5. Traded Players require multiple games on new team
+             6. Clear Cache & Rerun When Switching NBA and NCAAB
              '''
 
 backtest_disclaimer = '''
