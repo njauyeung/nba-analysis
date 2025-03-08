@@ -46,8 +46,8 @@ ncaab_season_year = get_ncaab_season_year(current_date=current_date, current_yea
 
 #DISCLAIMER FOR BETS
 disclaimer = '''
-             1. +ve EV & +ve Kelly Criterion bets placed
-             2. Higher +ve EV bets placed for Margin of Error
+             1. Higher +ve EV & +ve Kelly Criterion bets placed
+             2. Day-To-Day Injuries cause inaccuracies
              3. Same day bets placed
              4. Model inaccruacy for live odds
              5. Traded Players require multiple games on new team
@@ -114,7 +114,7 @@ if 'append_db_ud_cov_bets_button_count' not in st.session_state:
 if 'teams_database_data' not in st.session_state:
         st.session_state.teams_database_data = None  
 
-#INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTS
+#INITIALIZE SESSION STATE FOR TEAMS ODDS RESULTSF
 if 'teams_odds_results' not in st.session_state:
         st.session_state.teams_odds_results = None
 
@@ -125,6 +125,10 @@ if 'teams_page_number' not in st.session_state:
 #INITIALIZE SESSION STATE FOR MULTIPLE BET BUTTON PRESSES
 if 'teams_button_press_states' not in st.session_state:
         st.session_state['teams_button_press_states'] = {}
+
+#INITIALIZE SESSION STATE FOR TEAMS LEAGUE SELECTION
+if 'teams_league_selection' not in st.session_state:
+        st.session_state.teams_league_selection = None
 
 ######################################################################################################################
 
@@ -1758,7 +1762,9 @@ if option == 'Teams':
                         #PULLING ODDS IN SESSION STATE
                         ##############################################################################################
                         
-                        if st.session_state.teams_odds_results is None:
+                        if (st.session_state.teams_odds_results is None or 
+                            st.session_state.teams_league_selection is None or
+                            st.session_state.teams_league_selection != nba_ncaab):
                                 
                                 try:
                                         for key, api_key in odds_api_key_dict.items():
@@ -1778,6 +1784,7 @@ if option == 'Teams':
 
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
                                 st.session_state.teams_odds_results = teams_odds_results
+                                st.session_state.teams_league_selection = nba_ncaab
                             
                         #PULLING THE DATA IN CACHE
                         teams_odds_df = st.session_state.teams_odds_results['odds_df']
