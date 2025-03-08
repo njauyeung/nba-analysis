@@ -3985,6 +3985,15 @@ elif option == 'Players':
         ######################################################################################################  
 
         if auto_odds:
+                #INJURY REPORT FOR REFERENCE
+                with st.expander('Injuries'):
+                        st.markdown(f'**Home Injuries**')
+                        st.dataframe(home_roster_injuries)
+
+                        st.divider()                        
+                        st.markdown(f'**Home Injuries**')
+                        st.dataframe(away_roster_injuries)
+          
                 #RESULTS
                 with st.expander('Results'):
                         st.markdown(f'**{selected_bookmaker} Odds**')
