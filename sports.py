@@ -3987,8 +3987,8 @@ elif option == 'Players':
         if auto_odds:
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
-                        home_injury_splice = home_injury_report[['Player', 'Date', 'Injury Tag']]
-                        away_injury_splice = away_injury_report[['Player', 'Date', 'Injury Tag']]
+                        home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
+                        away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
                         
                         st.markdown(f'**{home_team} Injuries**')
                         st.dataframe(home_injury_splice)
