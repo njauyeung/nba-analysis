@@ -47,7 +47,7 @@ ncaab_season_year = get_ncaab_season_year(current_date=current_date, current_yea
 #DISCLAIMER FOR BETS
 disclaimer = '''
              1. Higher +ve EV & +ve Kelly Criterion bets placed
-             2. Day-To-Day Injuries cause inaccuracies
+             2. Day-to-Day Injury Tag causes model inaccuracies
              3. Same day bets placed
              4. Model inaccruacy for live odds
              5. Traded Players require multiple games on new team
@@ -180,6 +180,10 @@ if 'players_button_press_states' not in st.session_state:
 #INITIALIZE PLAYER PROP IN SESSION STATE
 if 'player_prop' not in st.session_state:
         st.session_state.player_prop = None
+
+#INITIALIZE SESSION STATE FOR TEAMS LEAGUE SELECTION
+if 'players_league_selection' not in st.session_state:
+        st.session_state.players_league_selection = None
 
 ######################################################################################################################
 
@@ -1762,7 +1766,7 @@ if option == 'Teams':
                         #PULLING ODDS IN SESSION STATE
                         ##############################################################################################
                         
-                        if (st.session_state.teams_odds_results is None or 
+                        if (st.session_state.teams_odds_results is None or
                             st.session_state.teams_league_selection is None or
                             st.session_state.teams_league_selection != nba_ncaab):
                                 
@@ -3382,7 +3386,10 @@ elif option == 'Players':
                         #PULLING ODDS IN SESSION STATE
                         ##############################################################################################
                         
-                        if st.session_state.player_prop != player_prop or st.session_state.players_odds_results is None:  
+                        if (st.session_state.player_prop != player_prop or 
+                            st.session_state.players_odds_results is None or
+                            st.session_state.players_league_selection is None or
+                            st.session_state.players_league_selection != nba_ncaab):  
                                 
                                 try:
                                         for key, api_key in odds_api_key_dict.items():
@@ -3403,6 +3410,8 @@ elif option == 'Players':
                                 #DEFINE SESSION STATE VARIABLES FOR SUBSEQUENT RUNS
                                 st.session_state.players_odds_results = players_odds_results
                                 st.session_state.player_prop = player_prop
+                                st.session_state.players_league_selection = nba_ncaab
+                                
                 
                         #PULLING THE DATA IN CACHE
                         players_odds_df = st.session_state.players_odds_results['odds_df']
