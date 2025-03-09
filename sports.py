@@ -2188,6 +2188,7 @@ if option == 'Teams':
                                                        'ud_team': ud_team,
         
                                                        #MONEYLINE & SPREAD ODDS
+                                                       'spread': spread,
                                                        'home_ml_decimal_odds': home_ml_decimal_odds,
                                                        'away_ml_decimal_odds': away_ml_decimal_odds,
                                                        'fav_cover_spread_decimal_odds': fav_cover_spread_decimal_odds,
@@ -2285,6 +2286,7 @@ if option == 'Teams':
                                         button_key_ud = f'ud_button_{ud_team}_{idx}'
                                         
                                         #EXPECTED VALUE RESULTS
+                                        spread = teams_data['spread']
                                         home_expected_value = teams_data['home_expected_value']
                                         away_expected_value = teams_data['away_expected_value']
                                         fav_cover_spread_expected_value = teams_data['fav_cover_spread_expected_value']
@@ -2362,9 +2364,9 @@ if option == 'Teams':
 
                                                 #SPREADS - TRY/EXCEPT MARKDOWNS
                                                 try:
-                                                        st.markdown(f'**{fav_team} Spread EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
+                                                        st.markdown(f'**{fav_team} +{spread} EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
                                                                                 unsafe_allow_html=True)              
-                                                        st.markdown(f'**{ud_team} Spread EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
+                                                        st.markdown(f'**{ud_team} -{spread} EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
                                                                                 unsafe_allow_html=True)   
 
                                                         st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
@@ -2804,7 +2806,7 @@ if option == 'Teams':
                         #MARKDOWN EV - FAVORITE SPREAD
                         with st.container():
                                 with ml_spread_col1:
-                                        st.markdown(f'Favorite Cover Spread EV: **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
+                                        st.markdown(f'Favorite +{spread} EV: **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
                                                     unsafe_allow_html=True)  
                 
                                 with ml_spread_col2:
@@ -2872,7 +2874,7 @@ if option == 'Teams':
                         #MARKDOWN EV - UNDERDOG SPREAD
                         with st.container():
                                 with ml_spread_col1:                   
-                                        st.markdown(f'Underdog Spread EV: **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', unsafe_allow_html=True)                            
+                                        st.markdown(f'Underdog -{spread} EV: **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', unsafe_allow_html=True)                            
                 
                                 with ml_spread_col2:            
                                         
