@@ -2188,7 +2188,7 @@ if option == 'Teams':
                                                        'ud_team': ud_team,
         
                                                        #MONEYLINE & SPREAD ODDS
-                                                       'spread': spread,
+                                                       'spread': spread_selection,
                                                        'home_ml_decimal_odds': home_ml_decimal_odds,
                                                        'away_ml_decimal_odds': away_ml_decimal_odds,
                                                        'fav_cover_spread_decimal_odds': fav_cover_spread_decimal_odds,
