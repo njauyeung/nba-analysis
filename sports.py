@@ -1055,7 +1055,7 @@ if option == 'Backtest':
                 #DISPLAY END TIME AND START TIME
                 with backtest_button_col3:
                         st.success(f'Run Time: {int(minutes)}M:{seconds:.2f}S')
-
+                
                 ######################################################################################################################
                 #ERROR LOGS
                 ######################################################################################################################
@@ -1967,7 +1967,8 @@ if option == 'Teams':
 
         with progress_col[0]:
                 teams_progress_bar = st.progress(0, text='Calculating EV')
-        
+                teams_progress_placeholder = st.empty()      
+                
         #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
         teams_calculation_results = []
         
@@ -2226,6 +2227,7 @@ if option == 'Teams':
                           
                 #SHOW PROGRESS COMPLETED
                 teams_progress_bar.progress((idx + 1) / len(teams_calculation_odds_list))  
+                teams_progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         teams_progress_bar.empty()
@@ -3375,7 +3377,7 @@ elif option == 'Players':
                    ('players_database_data' in st.session_state and st.session_state.players_database_data is not None):
                         with button_col4:
                                 auto_odds = st.toggle('Auto Odds')
-                                summary_toggle = st.toggle('Summary', value=False)
+                                summary_toggle = st.toggle('Summary')
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -3617,7 +3619,8 @@ elif option == 'Players':
 
         with progress_col[0]:
                 player_prop_progress_bar = st.progress(0, 'Calculating EV')
-        
+                player_prop_progress_placeholder = st.empty()
+
         #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
         player_prop_calculation_results = []
 
@@ -4002,13 +4005,14 @@ elif option == 'Players':
                         elif isinstance(e, TypeError):
                                 st.warning(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}')
                                 continue
-                          
+                
                 #SHOW PROGRESS COMPLETED
                 player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
+                player_prop_progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         player_prop_progress_bar.empty()
-        
+
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
