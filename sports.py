@@ -3385,7 +3385,7 @@ elif option == 'Players':
                    ('players_database_data' in st.session_state and st.session_state.players_database_data is not None):
                         with button_col4:
                                 auto_odds = st.toggle('Auto Odds')
-                                summary_toggle = st.toggle('Summary')
+                                summary_toggle = st.toggle('Summary', value=True)
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
