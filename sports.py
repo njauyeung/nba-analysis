@@ -4037,19 +4037,25 @@ elif option == 'Players':
           
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
-                        try:
-                                home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
-                                st.markdown(f'**{home_team} Injuries**')
-                                st.dataframe(home_injury_splice)
-
-                                st.divider()
-                                
-                                away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
-                                st.markdown(f'**{away_team} Injuries**')
-                                st.dataframe(away_injury_splice)    
-                                
-                        except (NameError, KeyError) as e:
-                                st.markdown(f'**Injuries Unavailable**')
+                        if summary_toggle:
+                                injury_report_splice = injury_report[['Player', 'Injury Tag', 'Date']]
+                                st.dataframe(injury_report_splice)
+                        
+                        else:
+                  
+                                try:
+                                        home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
+                                        st.markdown(f'**{home_team} Injuries**')
+                                        st.dataframe(home_injury_splice)
+        
+                                        st.divider()
+                                        
+                                        away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
+                                        st.markdown(f'**{away_team} Injuries**')
+                                        st.dataframe(away_injury_splice)    
+                                        
+                                except (NameError, KeyError) as e:
+                                        st.markdown(f'**Injuries Unavailable**')
           
                 #RESULTS
                 with st.expander('Results'):
