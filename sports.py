@@ -4010,19 +4010,15 @@ elif option == 'Players':
                                 home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
                                 st.markdown(f'**{home_team} Injuries**')
                                 st.dataframe(home_injury_splice)
+
+                                st.divider()
                                 
-                        except (NameError, KeyError) as e:
-                                st.markdown(f'**Home Team Injuries Unavailable**')
-
-                        st.divider()
-
-                        try:
                                 away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
                                 st.markdown(f'**{away_team} Injuries**')
-                                st.dataframe(away_injury_splice)
+                                st.dataframe(away_injury_splice)    
                                 
                         except (NameError, KeyError) as e:
-                                st.markdown(f'**Away Team Injuries Unavailable**')
+                                st.markdown(f'**Injuries Unavailable**')
           
                 #RESULTS
                 with st.expander('Results'):
