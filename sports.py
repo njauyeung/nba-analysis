@@ -3468,10 +3468,10 @@ elif option == 'Players':
                                 match_unique_games = bookmaker_odds_df['match'].drop_duplicates().tolist()
 
                                 if summary_toggle:
-                                        st.write(bookmaker_odds_df)
+                                        bookmaker_odds_list_summary = bookmaker_odds_df.to_dict(orient='records')
+                                        st.write(bookmaker_odds_list_summary)
                                 else:
                                         match_selected_game = st.selectbox('Select Game', match_unique_games)
-        
                                         match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
                                         match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]    
                             
@@ -3485,6 +3485,7 @@ elif option == 'Players':
 
                         if summary_toggle:
                                 st.write(bookmaker_odds_df)
+                                
                         else:
                                 #NUMBER OF ROWS TO DISPLAY PER PAGE
                                 rows_per_page = 10
@@ -3500,10 +3501,12 @@ elif option == 'Players':
                                 if start_index < 0:
                                         start_index = 0
                         
-                        
-                        #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
-                        odds_df_updated = match_odds_df.iloc[start_index:end_index]
-                        player_prop_calculation_odds_list = match_odds_list[start_index:end_index]
+                                #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
+                                odds_df_updated = match_odds_df.iloc[start_index:end_index]
+                                player_prop_calculation_odds_list = match_odds_list[start_index:end_index]
+
+                                st.write(odds_df_updated)
+                                st.write(player_prop_calculation_odds_list)
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
