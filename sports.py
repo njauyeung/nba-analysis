@@ -3469,7 +3469,7 @@ elif option == 'Players':
 
                                 if summary_toggle:
                                         bookmaker_odds_list_summary = bookmaker_odds_df.to_dict(orient='records')
-                                        st.write(bookmaker_odds_list_summary)
+
                                 else:
                                         match_selected_game = st.selectbox('Select Game', match_unique_games)
                                         match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
@@ -3484,7 +3484,8 @@ elif option == 'Players':
                         ##############################################################################################
 
                         if summary_toggle:
-                                st.write(bookmaker_odds_df)
+                                odds_df_updated = bookmaker_odds_df
+                                player_prop_calculation_odds_list = bookmaker_odds_list_summary
                                 
                         else:
                                 #NUMBER OF ROWS TO DISPLAY PER PAGE
@@ -3504,9 +3505,6 @@ elif option == 'Players':
                                 #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                                 odds_df_updated = match_odds_df.iloc[start_index:end_index]
                                 player_prop_calculation_odds_list = match_odds_list[start_index:end_index]
-
-                                st.write(odds_df_updated)
-                                st.write(player_prop_calculation_odds_list)
                 
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
