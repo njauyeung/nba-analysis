@@ -4012,7 +4012,7 @@ elif option == 'Players':
                                 st.dataframe(home_injury_splice)
                                 
                         except (NameError, KeyError) as e:
-                                st.markdown(f'**{home_team} Injuries Unavailable**')
+                                st.markdown(f'**Home Team Injuries Unavailable**')
 
                         st.divider()
 
@@ -4022,7 +4022,7 @@ elif option == 'Players':
                                 st.dataframe(away_injury_splice)
                                 
                         except (NameError, KeyError) as e:
-                                st.markdown(f'**{away_team} Injuries Unavailable**')
+                                st.markdown(f'**Away Team Injuries Unavailable**')
           
                 #RESULTS
                 with st.expander('Results'):
