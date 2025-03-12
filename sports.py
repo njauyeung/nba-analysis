@@ -1055,7 +1055,7 @@ if option == 'Backtest':
                 #DISPLAY END TIME AND START TIME
                 with backtest_button_col3:
                         st.success(f'Run Time: {int(minutes)}M:{seconds:.2f}S')
-                
+          
                 ######################################################################################################################
                 #ERROR LOGS
                 ######################################################################################################################
@@ -1971,6 +1971,7 @@ if option == 'Teams':
                 
         #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
         teams_calculation_results = []
+        error_logs = []
         
         #ITERATE OVER THE TEAMS_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
         for idx, teams_dict in enumerate(teams_calculation_odds_list):
@@ -2218,11 +2219,11 @@ if option == 'Teams':
                         
                 except (TypeError, IndexError) as e:
                         if isinstance(e, IndexError):
-                                st.warning(f'Name Error for {away_team} @ {home_team} - Check')
+                                error_logs.append(f'Name Error for {away_team} @ {home_team} - Check')
                                 continue
                         
                         elif isinstance(e, TypeError):
-                                st.warning(f'N/A Error for {away_team} @ {home_team}')
+                                error_logs.append(f'N/A Error for {away_team} @ {home_team}')
                                 continue
                           
                 #SHOW PROGRESS COMPLETED
@@ -2231,12 +2232,19 @@ if option == 'Teams':
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         teams_progress_bar.empty()
+        teams_progress_placeholder.empty()
         
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
 
         if auto_odds:
+                #DISPLAY THE ERROR LOGS
+                if error_logs:
+                        with st.expander('Error Logs'):
+                                for error in error_logs:
+                                        st.warning(error)
+                
                 #RESULTS
                 with st.expander('Results'):
                         st.markdown(f'**{selected_bookmaker} Odds**')
@@ -3623,7 +3631,8 @@ elif option == 'Players':
 
         #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
         player_prop_calculation_results = []
-
+        error_logs = []
+                  
         #ITERATE OVER THE PLAYER_PROP_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
         for idx, player_prop_dict in enumerate(player_prop_calculation_odds_list):
                     
@@ -3999,11 +4008,11 @@ elif option == 'Players':
 
                 except (TypeError, IndexError) as e:
                         if isinstance(e, IndexError):
-                                st.warning(f'Name Error for {selected_player} - {away_team} @ {home_team} - Check')
+                                error_logs.append(f'Name Error for {selected_player} - {away_team} @ {home_team} - Check')
                                 continue
              
                         elif isinstance(e, TypeError):
-                                st.warning(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}')
+                                error_logs.append(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}')
                                 continue
                 
                 #SHOW PROGRESS COMPLETED
@@ -4012,12 +4021,20 @@ elif option == 'Players':
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         player_prop_progress_bar.empty()
+        player_prop_progress_placehlder.empty()
 
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
 
         if auto_odds:
+                
+                #DISPLAY THE ERROR LOGS
+                if error_logs:
+                        with st.expander('Error Logs'):
+                                for error in error_logs:
+                                        st.warning(error)
+          
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
                         try:
@@ -4268,18 +4285,22 @@ elif option == 'Players':
 
                                 st.divider()    
 
-                        #DISPLAY CURRENT PAGE STATUS
-                        if len(match_odds_list) <= rows_per_page:
-                                st.write(f'**Page {st.session_state.players_page_number}**')                                    
-                    
-                        elif start_index == 0:
-                                st.write('**Page 1**')
-                                
-                        elif end_index >= len(match_odds_list):
-                                st.write(f'**Page {st.session_state.players_page_number}**')  
-
+                        if summary_toggle == False:
+                                #DISPLAY CURRENT PAGE STATUS
+                                if len(match_odds_list) <= rows_per_page:
+                                        st.write(f'**Page {st.session_state.players_page_number}**')                                    
+                            
+                                elif start_index == 0:
+                                        st.write('**Page 1**')
+                                        
+                                elif end_index >= len(match_odds_list):
+                                        st.write(f'**Page {st.session_state.players_page_number}**')  
+        
+                                else:
+                                        st.write(f'**Page {st.session_state.players_page_number}**')
+                                        
                         else:
-                                st.write(f'**Page {st.session_state.players_page_number}**')
+                                pass
         
         ######################################################################################################  
         #RESULTS - INDIVIDUAL PLAYER
