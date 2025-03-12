@@ -4021,7 +4021,7 @@ elif option == 'Players':
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         player_prop_progress_bar.empty()
-        player_prop_progress_placehlder.empty()
+        player_prop_progress_placeholder.empty()
 
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
