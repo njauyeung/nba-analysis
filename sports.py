@@ -3375,6 +3375,7 @@ elif option == 'Players':
                    ('players_database_data' in st.session_state and st.session_state.players_database_data is not None):
                         with button_col4:
                                 auto_odds = st.toggle('Auto Odds')
+                                summary_toggle = st.toggle('Summary', value=False)
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -3465,10 +3466,14 @@ elif option == 'Players':
 
                                 #GAME SELECTION - DROP DUPLICATES
                                 match_unique_games = bookmaker_odds_df['match'].drop_duplicates().tolist()
-                                match_selected_game = st.selectbox('Select Game', match_unique_games)
 
-                                match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
-                                match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]    
+                                if summary_toggle:
+                                        st.write(bookmaker_odds_df)
+                                else:
+                                        match_selected_game = st.selectbox('Select Game', match_unique_games)
+        
+                                        match_odds_df = bookmaker_odds_df[bookmaker_odds_df['match'] == match_selected_game].copy()
+                                        match_odds_list = [game for game in bookmaker_odds_list if game['match'] == match_selected_game]    
                             
                         with col2:            
                                 #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
@@ -3478,19 +3483,23 @@ elif option == 'Players':
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
                         ##############################################################################################
 
-                        #NUMBER OF ROWS TO DISPLAY PER PAGE
-                        rows_per_page = 10
-
-                        #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
-                        start_index = (st.session_state.players_page_number - 1) * rows_per_page
-                        end_index = start_index + rows_per_page
-
-                        #CHECK FOR END_INDEX AND START_INDEX AND MATCH_ODDS_LIST
-                        if end_index > len(match_odds_list):
-                                end_index = len(match_odds_list)
-
-                        if start_index < 0:
-                                start_index = 0
+                        if summary_toggle:
+                                st.write(bookmaker_odds_df)
+                        else:
+                                #NUMBER OF ROWS TO DISPLAY PER PAGE
+                                rows_per_page = 10
+        
+                                #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
+                                start_index = (st.session_state.players_page_number - 1) * rows_per_page
+                                end_index = start_index + rows_per_page
+        
+                                #CHECK FOR END_INDEX AND START_INDEX AND MATCH_ODDS_LIST
+                                if end_index > len(match_odds_list):
+                                        end_index = len(match_odds_list)
+        
+                                if start_index < 0:
+                                        start_index = 0
+                        
                         
                         #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
                         odds_df_updated = match_odds_df.iloc[start_index:end_index]
