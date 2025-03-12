@@ -4006,7 +4006,7 @@ elif option == 'Players':
         if auto_odds:
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
-                        try::
+                        try:
                                 home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
                                 st.markdown(f'**{home_team} Injuries**')
                                 st.dataframe(home_injury_splice)
