@@ -247,7 +247,7 @@ if option == 'Backtest':
 
 
                 with input_col2:
-                        bankroll = float(st.number_input("Bankroll", value=100)) 
+                        bankroll = float(st.number_input("Bankroll", value=bankroll_lever)) 
                         nba_season_year = int(st.number_input("NBA Season", value=nba_season_year))
 
                 with input_col3:
@@ -1757,7 +1757,7 @@ if option == 'Teams':
                         
                         with col1:
                                 #BANKROLL SIZE FOR optimal BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.number_input("Bankroll", value=100))       
+                                bankroll = float(st.number_input("Bankroll", value=bankroll_lever))       
         
                         with col2:   
                                 #NUMBER OF SIMULATIONS
@@ -1896,7 +1896,7 @@ if option == 'Teams':
                                 
                         with col2:
                                 #INPUT - BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.number_input("Bankroll", value=100))              
+                                bankroll = float(st.number_input("Bankroll", value=bankroll_lever))              
                         
                         ######################################################################################################
                         #ODDS CONVERSION
@@ -3472,7 +3472,7 @@ elif option == 'Players':
                             
                         with col2:            
                                 #BANKROLL SIZE FOR OPTIMAL BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.number_input("Bankroll", value=100))          
+                                bankroll = float(st.number_input("Bankroll", value=bankroll_lever))          
 
                         ##############################################################################################
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
@@ -3521,7 +3521,7 @@ elif option == 'Players':
         
                         with col2:   
                                 #BANKROLL SIZE FOR optimal BETTING SIZE - PARTIAL KELLY CRITERION
-                                bankroll = float(st.number_input("Bankroll", value=100))
+                                bankroll = float(st.number_input("Bankroll", value=bankroll_lever))
         
                                 #TRY/EXCEPT - ERROR IF PLAYER IS NO LONGER ACTIVE
                                 try:
