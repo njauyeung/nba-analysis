@@ -2227,7 +2227,7 @@ if option == 'Teams':
                           
                 #SHOW PROGRESS COMPLETED
                 teams_progress_bar.progress((idx + 1) / len(teams_calculation_odds_list))  
-                teams_progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
+                teams_progress_placeholder.write(f'{idx + 1} of {len(teams_calculation_odds_list)}')
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         teams_progress_bar.empty()
@@ -4008,7 +4008,7 @@ elif option == 'Players':
                 
                 #SHOW PROGRESS COMPLETED
                 player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
-                player_prop_progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
+                player_prop_progress_placeholder.write(f'{idx + 1} of {len(player_prop_calculation_odds_list)}')
 
         #RESET THE PROGRESS BAR WHEN COMPLETED
         player_prop_progress_bar.empty()
