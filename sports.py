@@ -4042,24 +4042,28 @@ elif option == 'Players':
                         #PAGINTATION ADJUSTMENTS
                         ######################################################################################
 
-                        #DEFINE COLUMNS
-                        page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
+                        if summary_toggle == False:
+                                #DEFINE COLUMNS
+                                page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
+        
+                                #PREVIOUS PAGE BUTTON
+                                if st.session_state.players_page_number > 1:
+                                        page_col1.button('Previous', key='previous_button', 
+                                                         on_click=lambda: st.session_state.update({'players_page_number': st.session_state.players_page_number - 1}))
+                                else:
+                                        page_col1.button('Previous', disabled=True, key='previous_button_disabled')
+        
+                                #NEXT PAGE BUTTON
+                                if end_index < len(match_odds_list):
+                                        page_col2.button('Next', key='next_button',
+                                                         on_click=lambda: st.session_state.update({'players_page_number': st.session_state.players_page_number + 1}))
+                                else:
+                                        page_col2.button('Next', disabled=True, key='next_button_disabled')
+                                
+                                st.divider()             
 
-                        #PREVIOUS PAGE BUTTON
-                        if st.session_state.players_page_number > 1:
-                                page_col1.button('Previous', key='previous_button', 
-                                                 on_click=lambda: st.session_state.update({'players_page_number': st.session_state.players_page_number - 1}))
                         else:
-                                page_col1.button('Previous', disabled=True, key='previous_button_disabled')
-
-                        #NEXT PAGE BUTTON
-                        if end_index < len(match_odds_list):
-                                page_col2.button('Next', key='next_button',
-                                                 on_click=lambda: st.session_state.update({'players_page_number': st.session_state.players_page_number + 1}))
-                        else:
-                                page_col2.button('Next', disabled=True, key='next_button_disabled')
-                        
-                        st.divider()                       
+                                pass
                         
                         for idx, player_data in enumerate(player_prop_calculation_results):
                                 with st.container():
