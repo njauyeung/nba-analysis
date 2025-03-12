@@ -3632,7 +3632,7 @@ elif option == 'Players':
         #INITIALIZE AN EMPTY LIST TO STORE THE EXPECTED VALUES
         player_prop_calculation_results = []
         error_logs = []
-        st.write(injury_report)
+
         #ITERATE OVER THE PLAYER_PROP_CALCULATION_ODDS_LIST TO PERFORM CALCULATIONS
         for idx, player_prop_dict in enumerate(player_prop_calculation_odds_list):
                     
@@ -4038,7 +4038,7 @@ elif option == 'Players':
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
                         if summary_toggle:
-                                injury_report_splice = injury_report[['Player', 'Injury Tag', 'Date']]
+                                injury_report_splice = injury_report[['Player', 'Team', 'Injury Tag', 'Date']]
                                 st.dataframe(injury_report_splice)
                         
                         else:
