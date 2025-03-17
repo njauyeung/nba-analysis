@@ -239,7 +239,11 @@ with st.sidebar:
 
 if option == 'Test':
         bet_dict_updated = {}
-        
+
+        #INITIALIZE HOME BUTTON
+        if st.button(f'{home_team} ML', key=button_key_home):
+                st.session_state['teams_button_press_states'][button_key_home] = True
+  
         with st.expander('Bets List'):
                 bet_list = [{'A': '1'}, {'B': '2'}, {'C': '3'}]
                 
