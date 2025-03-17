@@ -1740,6 +1740,7 @@ if option == 'Teams':
 
                 except KeyError:
                         st.warning('Pull Data')
+                        st.stop()
 
                 ######################################################################################################
                 #BUTTON #3 - SESSION STATE & BUTTON INITIALIZATION
@@ -3327,70 +3328,75 @@ elif option == 'Players':
                 #ACCESS SESSION STATE - TEAMS DATA    
                 ######################################################################################################
 
-                #API PULL - TEAMS & PLAYERS DATA
-                if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
-                   ('players_data' in st.session_state and st.session_state.players_data is not None) and
-                   ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
-                        
-                        #ACCESS SESSION STATE - TEAMS DATA
-                        teams_list = st.session_state.teams_data['teams_list']
-                        teams_df = st.session_state.teams_data['teams_df']
-                        gamelog = st.session_state.teams_data['gamelogs']
-                        box_scores = st.session_state.teams_data['boxscores']
-                        avg_away_def = st.session_state.teams_data['avg_away_def']
-                        avg_home_def = st.session_state.teams_data['avg_home_def']
-                        avg_away_off = st.session_state.teams_data['avg_away_off']
-                        avg_home_off = st.session_state.teams_data['avg_home_off']
-                        df_home_def = st.session_state.teams_data['df_home_def']
-                        df_away_def = st.session_state.teams_data['df_away_def']
-                        df_home_off = st.session_state.teams_data['df_home_off']
-                        df_away_off = st.session_state.teams_data['df_away_off']
-                        
-                        #ACCESS SESSION STATE - PLAYERS DATA
-                        players_stats = st.session_state.players_data['players_stats']
-                        players_roster = st.session_state.players_data['players_roster']
-                        players_list = st.session_state.players_data['players_list']
-        
-                        #ACCESS SESSION STATE - INJURY DATA
-                        injury_report = st.session_state.injury_data
-
-                #DB PULL - TEAMS & PLAYERS DATA
-                elif 'players_database_data' in st.session_state and st.session_state.players_database_data is not None:
-                        
-                        #ACCESS SESSION STATE - TEAMS DATA
-                        teams_df = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
-                        teams_list = teams_df['Team_Name'].tolist()
-                        
-                        gamelog = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
-                        box_scores = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
-                        avg_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
-                        avg_home_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
-                        avg_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
-                        avg_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
-                        df_home_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
-                        df_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
-                        df_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
-                        df_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
-
-                        #HANDLE CASES WHERE DATABASE DATA WAS PULLED FOR TEAMS DATA BUT NOT FOR PLAYERS DATA YET
-                        try:
+                try:
+                        #API PULL - TEAMS & PLAYERS DATA
+                        if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
+                           ('players_data' in st.session_state and st.session_state.players_data is not None) and
+                           ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
+                                
+                                #ACCESS SESSION STATE - TEAMS DATA
+                                teams_list = st.session_state.teams_data['teams_list']
+                                teams_df = st.session_state.teams_data['teams_df']
+                                gamelog = st.session_state.teams_data['gamelogs']
+                                box_scores = st.session_state.teams_data['boxscores']
+                                avg_away_def = st.session_state.teams_data['avg_away_def']
+                                avg_home_def = st.session_state.teams_data['avg_home_def']
+                                avg_away_off = st.session_state.teams_data['avg_away_off']
+                                avg_home_off = st.session_state.teams_data['avg_home_off']
+                                df_home_def = st.session_state.teams_data['df_home_def']
+                                df_away_def = st.session_state.teams_data['df_away_def']
+                                df_home_off = st.session_state.teams_data['df_home_off']
+                                df_away_off = st.session_state.teams_data['df_away_off']
+                                
                                 #ACCESS SESSION STATE - PLAYERS DATA
-                                players_stats = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
-                                players_roster = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
-                                players_list = players_roster['Player'].tolist()
+                                players_stats = st.session_state.players_data['players_stats']
+                                players_roster = st.session_state.players_data['players_roster']
+                                players_list = st.session_state.players_data['players_list']
+                
+                                #ACCESS SESSION STATE - INJURY DATA
+                                injury_report = st.session_state.injury_data
+        
+                        #DB PULL - TEAMS & PLAYERS DATA
+                        elif 'players_database_data' in st.session_state and st.session_state.players_database_data is not None:
                                 
-                                #ACCESS SESSION STATE - INJURIES DATA
-                                injury_report = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                                #ACCESS SESSION STATE - TEAMS DATA
+                                teams_df = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_teams_table_{season}']
+                                teams_list = teams_df['Team_Name'].tolist()
                                 
-                        except KeyError:
+                                gamelog = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_gamelog_{season}']
+                                box_scores = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_boxscore_{season}']
+                                avg_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}']
+                                avg_home_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}']
+                                avg_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}']
+                                avg_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}']
+                                df_home_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}']
+                                df_away_def = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}']
+                                df_home_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}']
+                                df_away_off = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}']
+        
+                                #HANDLE CASES WHERE DATABASE DATA WAS PULLED FOR TEAMS DATA BUT NOT FOR PLAYERS DATA YET
+                                try:
+                                        #ACCESS SESSION STATE - PLAYERS DATA
+                                        players_stats = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_stats_{season}']
+                                        players_roster = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_players_roster_{season}']  
+                                        players_list = players_roster['Player'].tolist()
+                                        
+                                        #ACCESS SESSION STATE - INJURIES DATA
+                                        injury_report = st.session_state.players_database_data[f'{league_selection_dict[nba_ncaab]}_injuries_{season}']
+                                        
+                                except KeyError:
+                                        st.warning('Pull Data')
+                                        st.stop()
+        
+                        #WARNING - PULL TEAMS & PLAYERS DATA
+                        else:
                                 st.warning('Pull Data')
                                 st.stop()
-
-                #WARNING - PULL TEAMS & PLAYERS DATA
-                else:
+                                
+                except KeyError:
                         st.warning('Pull Data')
                         st.stop()
-
+                
                 ######################################################################################################
                 #BUTTON #3 - SESSION STATE & BUTTON INITIALIZATION
                 ######################################################################################################
