@@ -1843,7 +1843,7 @@ if option == 'Teams':
                         ##############################################################################################
 
                         if summary_toggle:
-                                team_calculation_odds_list = bookmaker_odds_list
+                                teams_calculation_odds_list = bookmaker_odds_list
                                 
                         else:
                                 #NUMBER OF ROWS TO DISPLAY PER PAGE
