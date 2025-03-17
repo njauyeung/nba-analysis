@@ -65,8 +65,8 @@ engine = get_engine(db_url=db_url)
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
-        icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
+        options = ['Test', 'Backtest', 'Dashboard', 'Teams', 'Players'],
+        icons = ['gear-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=0)
 
 ######################################################################################################################
@@ -203,6 +203,24 @@ if 'backtest_model_tracker' not in st.session_state:
 #INITIALIZE CALCULATE BUTTON
 if 'calculate_backtest_model_tracker' not in st.session_state:
         st.session_state.calculate_backtest_model_tracker = False
+
+######################################################################################################################
+######################################################################################################################
+#TEST
+######################################################################################################################
+######################################################################################################################
+
+if option == 'Test':
+        bet_dict = {}
+        
+        bet_list = ['A', 'B', 'C']
+        for i in bet_list:
+                check = st.checkbox(i)
+                if check:
+                        bet_dict[i] = check
+
+        st.write(bet_dict)
+        
 
 ######################################################################################################################
 ######################################################################################################################
