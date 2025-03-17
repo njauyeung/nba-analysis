@@ -76,6 +76,9 @@ if 'teams_data' not in st.session_state:
 if 'league' not in st.session_state:
         st.session_state.league = list(league_selection_dict.keys())[0]
 
+if 'season' not in st.session_state:
+        st.session_state.season = None
+
 ######################################################################################################################
 
 #TEAMS SESSION STATES
@@ -213,6 +216,13 @@ with st.sidebar:
                                                options=list(league_selection_dict.keys()),
                                                index=list(league_selection_dict.keys()).index(st.session_state.league)
                                               )
+
+        #INPUT - SEASON SELECTION
+        if st.session_state.league == 'NBA':
+                st.session_state.season = st.number_input('Season', value=nba_season_year, step=1)
+
+        elif st.session_state.league == 'NCAAB':
+                st.session_state.season = st.number_input('Season', value=ncaab_season_year, step=1)
 
 ######################################################################################################################
 ######################################################################################################################
@@ -1521,15 +1531,12 @@ if option == 'Teams':
                 #INPUT - LEAGUE
                 with col1:
                         nba_ncaab = st.session_state.league
-                        st.markdown(f'**League**: \n\n{nba_ncaab}**')
+                        st.markdown(f'**League**: \n\n{nba_ncaab}')
                         
                 #INPUT - SEASON SELECTION
                 with col2:
-                        if nba_ncaab == 'NBA':
-                                season = st.number_input('Season', value=nba_season_year, step=1)
-
-                        elif nba_ncaab == 'NCAAB':
-                                season = st.number_input('Season', value=ncaab_season_year, step=1)
+                        season = st.session_state.season
+                        st.markdown(f'**Season**: \n\n{season}')
           
                 ######################################################################################################
                 #BUTTON #1 - SESSION STATE - DATA PULL
@@ -3089,19 +3096,15 @@ elif option == 'Players':
                 with col1:
                         #INPUT - LEAGUE
                         nba_ncaab = st.session_state.league
-                        st.markdown(f'**League**: \n\n{nba_ncaab}**')
+                        st.markdown(f'**League**: \n\n{nba_ncaab}')
                             
                         #INPUT - PLAYER PROPS SELECTION
                         player_prop = st.selectbox('Player Prop', options=props, on_change=reset_players_page_number)                    
                         
                 with col2:
-                        #INPUT - SEASON SELECTION
-                        if nba_ncaab == 'NBA':
-                                season = st.number_input('Season', value=nba_season_year, step=1)
-
-                        elif nba_ncaab == 'NCAAB':
-                                season = st.number_input('Season', value=ncaab_season_year, step=1)
-   
+                        season = st.session_state.season
+                        st.markdown(f'**Season**: \n\n{season}')    
+                        
                         #INPUT - NUMBER OF SIMULATIONS
                         num_simulations = int(st.number_input("Simulations", min_value=1000, max_value=1000000, value=1000000)) 
 
