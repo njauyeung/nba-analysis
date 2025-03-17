@@ -2309,7 +2309,8 @@ if option == 'Teams':
 
         else:
                 teams_calculation_results = st.session_state.teams_bet_results
-        
+
+        st.write(st.session_state.teams_bet_results)
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
