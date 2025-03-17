@@ -64,6 +64,8 @@ engine = get_engine(db_url=db_url)
 
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
+        nba_ncaab_1 = st.selectbox('League', options=list(league_selection_dict.keys()))
+  
         option = option_menu(menu_title = None,
         options = ['Test', 'Backtest', 'Dashboard', 'Teams', 'Players'],
         icons = ['gear-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
@@ -1757,7 +1759,10 @@ if option == 'Teams':
                 if ('teams_data' in st.session_state and st.session_state.teams_data is not None) or \
                    ('teams_database_data' in st.session_state and st.session_state.teams_database_data is not None):
                         with button_col4:
-                               auto_odds = st.toggle('Auto Odds')
+                                auto_odds = st.toggle('Auto Odds')
+                                
+                                if auto_odds:
+                                        summary_toggle = st.toggle('Summary', value=True)
                     
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -1837,22 +1842,26 @@ if option == 'Teams':
                         #CALCULATE START & END INDICES FOR CURRENT PAGE & ROWS TO DISPLAY PER PAGE
                         ##############################################################################################
 
-                        #NUMBER OF ROWS TO DISPLAY PER PAGE
-                        rows_per_page = 10
-
-                        #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
-                        start_index = (st.session_state.teams_page_number - 1) * rows_per_page
-                        end_index = start_index + rows_per_page
-
-                        #CHECK FOR END_INDEX AND START_INDEX AND BOOKMAKER_ODDS_LIST
-                        if end_index > len(bookmaker_odds_list):
-                                end_index = len(bookmaker_odds_list)
-
-                        if start_index < 0:
-                                start_index = 0
-
-                        #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
-                        teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
+                        if summary_toggle:
+                                team_calculation_odds_list = bookmaker_odds_list
+                                
+                        else:
+                                #NUMBER OF ROWS TO DISPLAY PER PAGE
+                                rows_per_page = 10
+        
+                                #INITIALIZE THE PAGE NUMBER FOR SESSION STATES
+                                start_index = (st.session_state.teams_page_number - 1) * rows_per_page
+                                end_index = start_index + rows_per_page
+        
+                                #CHECK FOR END_INDEX AND START_INDEX AND BOOKMAKER_ODDS_LIST
+                                if end_index > len(bookmaker_odds_list):
+                                        end_index = len(bookmaker_odds_list)
+        
+                                if start_index < 0:
+                                        start_index = 0
+        
+                                #ENSURE INDICES ARE WITHIN THE BOUNDS OF THE DATAFRAME & THE LIST
+                                teams_calculation_odds_list = bookmaker_odds_list[start_index:end_index]
                  
                 ######################################################################################################
                 #MANUAL REMAINING INPUTS - CALCULATIONS
@@ -2270,24 +2279,28 @@ if option == 'Teams':
                         #PAGINTATION ADJUSTMENTS
                         ######################################################################################
 
-                        #DEFINE COLUMNS
-                        page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
+                        if summary_toggle:
+                                pass
 
-                        #PREVIOUS PAGE BUTTON
-                        if st.session_state.teams_page_number > 1:
-                                page_col1.button('Previous', key='previous_button', 
-                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number - 1}))
                         else:
-                                page_col1.button('Previous', disabled=True, key='previous_button_disabled')
-
-                        #NEXT PAGE BUTTON
-                        if end_index < len(bookmaker_odds_list):
-                                page_col2.button('Next', key='next_button',
-                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
-                        else:
-                                page_col2.button('Next', disabled=True, key='next_button_disabled')                                
-
-                        st.divider()                       
+                                #DEFINE COLUMNS
+                                page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
+        
+                                #PREVIOUS PAGE BUTTON
+                                if st.session_state.teams_page_number > 1:
+                                        page_col1.button('Previous', key='previous_button', 
+                                                         on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number - 1}))
+                                else:
+                                        page_col1.button('Previous', disabled=True, key='previous_button_disabled')
+        
+                                #NEXT PAGE BUTTON
+                                if end_index < len(bookmaker_odds_list):
+                                        page_col2.button('Next', key='next_button',
+                                                         on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
+                                else:
+                                        page_col2.button('Next', disabled=True, key='next_button_disabled')                                
+        
+                                st.divider()                       
                         
                         for idx, teams_data in enumerate(teams_calculation_results):
                                 with st.container():
