@@ -2048,7 +2048,8 @@ if option == 'Teams':
         ###################################################################################################### 
 
         #IF THE RESULTS FROM THE CURRENT SESSION STATE ARE NONE, THEN RERUN THE RESULTS
-        if (st.session_state.teams_bet_results is None or st.session_state.bookmaker != selected_bookmaker):
+        if (st.session_state.teams_bet_results is None or 
+            ('selected_bookmaker' in locals() and st.session_state.bookmaker != selected_bookmaker)):
   
                 with progress_col[0]:
                         teams_progress_bar = st.progress(0, text='Calculating EV')
