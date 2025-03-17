@@ -251,10 +251,6 @@ with st.sidebar:
 
 if option == 'Test':
         bet_dict_updated = {}
-
-        #INITIALIZE HOME BUTTON
-        if st.button(f'{home_team} ML', key=button_key_home):
-                st.session_state['teams_button_press_states'][button_key_home] = True
   
         with st.expander('Bets List'):
                 bet_list = [{'A': '1'}, {'B': '2'}, {'C': '3'}]
@@ -263,18 +259,12 @@ if option == 'Test':
                         key = list(bet.keys())[0]
                         value = bet[key]
                 
-                        check = st.checkbox(f"{key}", key=key)  # Label checkbox with "A: 1", "B: 2", etc.
+                        check = st.checkbox(f"{key}", key=key)
                 
                         if check:
                                 bet_dict_updated[key] = value
-
-        append_db_table_rows(new_df=bet_df,
-                             table_name='model_tracker',
-                             key_column_name='ID',
-                             engine=engine)
         
         st.write(bet_dict_updated)
-        st.success(f'Added Selected Bets')
         
 ######################################################################################################################
 ######################################################################################################################
