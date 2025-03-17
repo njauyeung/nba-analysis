@@ -85,9 +85,17 @@ if 'season' not in st.session_state:
 if 'teams_bet_results' not in st.session_state:
         st.session_state.teams_bet_results = None
 
+#INITIALIZE SESSION STATE FOR TEAMS ERROR LOGS
+if 'teams_error_logs' not in st.session_state:
+        st.session_state.teams_error_logs = None
+
 #INITIALIZE SESSION STATE FOR PLAYERS RESULTS
 if 'players_bet_results' not in st.session_state:
         st.session_state.players_bet_results = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS ERROR LOGS
+if 'players_error_logs' not in st.session_state:
+        st.session_state.players_error_logs = None
 
 ######################################################################################################################
 
@@ -2308,9 +2316,11 @@ if option == 'Teams':
                 teams_progress_placeholder.empty()
 
                 st.session_state.teams_bet_results = teams_calculation_results
+                st.session_state.teams_error_logs = error_logs
 
         else:
                 teams_calculation_results = st.session_state.teams_bet_results
+                error_logs = st.session_state.teams_error_logs
             
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
@@ -4117,9 +4127,11 @@ elif option == 'Players':
                 player_prop_progress_placeholder.empty()
 
                 st.session_state.players_bet_results = player_prop_calculation_results
+                st.session_state.players_error_logs = error_logs
 
         else:
-                player_prop_calculation_results = st.session_state.players_bet_results   
+                player_prop_calculation_results = st.session_state.players_bet_results
+                error_logs = st.session_state.players_error_logs
         
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
