@@ -73,11 +73,21 @@ engine = get_engine(db_url=db_url)
 if 'teams_data' not in st.session_state:
         st.session_state.teams_data = None
 
+#INITIALIZE SESSION STATE FOR LEAGUE
 if 'league' not in st.session_state:
         st.session_state.league = None
 
+#INITIALIZE SESSION STATE FOR SEASON
 if 'season' not in st.session_state:
         st.session_state.season = None
+
+#INITIALIZE SESSION STATE FOR TEAMS RESULTS
+if 'teams_bet_results' not in st.session_state:
+        st.session_state.teams_bet_results = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS RESULTS
+if 'players_bet_results' not in st.session_state:
+        st.session_state.teams_bet_results = None
 
 ######################################################################################################################
 
@@ -229,7 +239,7 @@ with st.sidebar:
 
 if option == 'Test':
         bet_dict_updated = {}
-
+        
         with st.expander('Bets List'):
                 bet_list = [{'A': '1'}, {'B': '2'}, {'C': '3'}]
                 
