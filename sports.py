@@ -64,7 +64,7 @@ engine = get_engine(db_url=db_url)
 
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
-        nba_ncaab_one = st.selectbox('League', options=list(league_selection_dict.keys()))
+        nba_ncaab_one = st.selectbox('League Selection', options=list(league_selection_dict.keys()))
   
         option = option_menu(menu_title = None,
         options = ['Test', 'Backtest', 'Dashboard', 'Teams', 'Players'],
