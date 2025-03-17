@@ -206,7 +206,7 @@ if 'calculate_backtest_model_tracker' not in st.session_state:
 with st.sidebar:
         st.session_state.league = st.selectbox('League Selection', 
                                                options=list(league_selection_dict.keys()),
-                                               index=list(league_selection_dict.keys()).index(st.sessionstate.league)
+                                               index=list(league_selection_dict.keys()).index(st.session_state.league)
                                               )
   
         option = option_menu(menu_title = None,
