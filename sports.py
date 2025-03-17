@@ -81,6 +81,10 @@ if 'league' not in st.session_state:
 if 'season' not in st.session_state:
         st.session_state.season = None
 
+#INITIALIZE SESSION STATE FOR BOOKMAKER
+if 'bookmaker' not in st.session_state:
+        st.session_state.bookmaker = None
+
 #INITIALIZE SESSION STATE FOR TEAMS RESULTS
 if 'teams_bet_results' not in st.session_state:
         st.session_state.teams_bet_results = None
@@ -2044,7 +2048,7 @@ if option == 'Teams':
         ###################################################################################################### 
 
         #IF THE RESULTS FROM THE CURRENT SESSION STATE ARE NONE, THEN RERUN THE RESULTS
-        if st.session_state.teams_bet_results is None:
+        if (st.session_state.teams_bet_results is None or st.session_state.bookmaker != selected_bookmaker):
   
                 with progress_col[0]:
                         teams_progress_bar = st.progress(0, text='Calculating EV')
