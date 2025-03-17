@@ -204,15 +204,15 @@ if 'calculate_backtest_model_tracker' not in st.session_state:
 
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
-        st.session_state.league = st.selectbox('League Selection', 
-                                               options=list(league_selection_dict.keys()),
-                                               index=list(league_selection_dict.keys()).index(st.session_state.league)
-                                              )
-  
         option = option_menu(menu_title = None,
         options = ['Test', 'Backtest', 'Dashboard', 'Teams', 'Players'],
         icons = ['gear-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=1)
+
+        st.session_state.league = st.selectbox('League Selection', 
+                                               options=list(league_selection_dict.keys()),
+                                               index=list(league_selection_dict.keys()).index(st.session_state.league)
+                                              )
 
 ######################################################################################################################
 ######################################################################################################################
