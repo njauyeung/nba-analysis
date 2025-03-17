@@ -212,9 +212,7 @@ with st.sidebar:
         icons = ['gear-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=1)
 
-        st.session_state.league = st.selectbox('League Selection', 
-                                               options=list(league_selection_dict.keys())
-                                              )
+        st.session_state.league = st.selectbox('League Selection', options=list(league_selection_dict.keys()))
 
         #INPUT - SEASON SELECTION
         if st.session_state.league == 'NBA':
