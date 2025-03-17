@@ -2655,18 +2655,22 @@ if option == 'Teams':
 
                                 st.divider() 
 
-                        #DISPLAY CURRENT PAGE STATUS
-                        if len(bookmaker_odds_list) <= rows_per_page:
-                                st.write(f'**Page {st.session_state.teams_page_number}**')                                    
-                    
-                        elif start_index == 0:
-                                st.write(f'**Page 1**')
-
-                        elif end_index >= len(bookmaker_odds_list):
-                                st.write(f'**Page {st.session_state.teams_page_number}**')  
+                        if summary_toggle:
+                                pass
 
                         else:
-                                st.write(f'**Page {st.session_state.teams_page_number}**')  
+                                #DISPLAY CURRENT PAGE STATUS
+                                if len(bookmaker_odds_list) <= rows_per_page:
+                                        st.write(f'**Page {st.session_state.teams_page_number}**')                                    
+                            
+                                elif start_index == 0:
+                                        st.write(f'**Page 1**')
+        
+                                elif end_index >= len(bookmaker_odds_list):
+                                        st.write(f'**Page {st.session_state.teams_page_number}**')  
+        
+                                else:
+                                        st.write(f'**Page {st.session_state.teams_page_number}**')  
             
         ######################################################################################################  
         #RESULTS - INDIVIDUAL TEAM MATCHUPS
