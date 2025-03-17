@@ -1521,7 +1521,7 @@ if option == 'Teams':
                 #INPUT - LEAGUE
                 with col1:
                         nba_ncaab = st.session_state.league
-                        st.markdown(f'**League: {nba_ncaab}**')
+                        st.markdown(f'**League**: \n\n{nba_ncaab}**')
                         
                 #INPUT - SEASON SELECTION
                 with col2:
@@ -3089,7 +3089,7 @@ elif option == 'Players':
                 with col1:
                         #INPUT - LEAGUE
                         nba_ncaab = st.session_state.league
-                        st.markdown(f'**League: {nba_ncaab}**')
+                        st.markdown(f'**League**: \n\n{nba_ncaab}**')
                             
                         #INPUT - PLAYER PROPS SELECTION
                         player_prop = st.selectbox('Player Prop', options=props, on_change=reset_players_page_number)                    
