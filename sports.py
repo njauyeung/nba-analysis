@@ -74,7 +74,7 @@ if 'teams_data' not in st.session_state:
         st.session_state.teams_data = None
 
 if 'league' not in st.session_state:
-        st.session_state.league = list(league_selection_dict.keys())[0]
+        st.session_state.league = None
 
 if 'season' not in st.session_state:
         st.session_state.season = None
@@ -213,8 +213,7 @@ with st.sidebar:
         default_index=1)
 
         st.session_state.league = st.selectbox('League Selection', 
-                                               options=list(league_selection_dict.keys()),
-                                               index=list(league_selection_dict.keys()).index(st.session_state.league)
+                                               options=list(league_selection_dict.keys())
                                               )
 
         #INPUT - SEASON SELECTION
