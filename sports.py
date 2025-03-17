@@ -229,17 +229,18 @@ with st.sidebar:
 
 if option == 'Test':
         bet_dict_updated = {}
-        
-        bet_list = [{'A': '1'}, {'B': '2'}, {'C': '3'}]
-        
-        for bet in bet_list:
-            key = list(bet.keys())[0]  # Extracts 'A', 'B', 'C'
-            value = bet[key]  # Extracts '1', '2', '3'
-        
-            check = st.checkbox(f"{key}: {value}", key=key)  # Label checkbox with "A: 1", "B: 2", etc.
-        
-            if check:
-                bet_dict_updated[key] = value  # Store checked values in dictionary
+
+        with st.expander('Bets List'):
+                bet_list = [{'A': '1'}, {'B': '2'}, {'C': '3'}]
+                
+                for bet in bet_list:
+                        key = list(bet.keys())[0]
+                        value = bet[key]
+                
+                        check = st.checkbox(f"{key}", key=key)  # Label checkbox with "A: 1", "B: 2", etc.
+                
+                        if check:
+                                bet_dict_updated[key] = value
         
         st.write(bet_dict_updated)
         
