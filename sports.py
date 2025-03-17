@@ -62,15 +62,6 @@ backtest_disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
-#OMENU BAR & INITIALIZE DISCLAIMERS
-with st.sidebar:
-        nba_ncaab_one = st.selectbox('League Selection', options=list(league_selection_dict.keys()))
-  
-        option = option_menu(menu_title = None,
-        options = ['Test', 'Backtest', 'Dashboard', 'Teams', 'Players'],
-        icons = ['gear-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
-        default_index=1)
-
 ######################################################################################################################
 ######################################################################################################################
 #SESSION STATES
@@ -81,6 +72,9 @@ with st.sidebar:
 #INITIALIZE SESSION STATE FOR TEAMS API PULL
 if 'teams_data' not in st.session_state:
         st.session_state.teams_data = None
+
+if 'league' not in st.session_state:
+        st.session_state.league = list(league_selection_dict.keys())[0]
 
 ######################################################################################################################
 
@@ -205,6 +199,20 @@ if 'backtest_model_tracker' not in st.session_state:
 #INITIALIZE CALCULATE BUTTON
 if 'calculate_backtest_model_tracker' not in st.session_state:
         st.session_state.calculate_backtest_model_tracker = False
+
+######################################################################################################################
+
+#OMENU BAR & INITIALIZE DISCLAIMERS
+with st.sidebar:
+        st.session_state.league = st.selectbox('League Selection', 
+                                               options=list(league_selection_dict.keys()),
+                                               index=list(league_selection_dict.keys()).index(st.sessionstate.league)
+                                              )
+  
+        option = option_menu(menu_title = None,
+        options = ['Test', 'Backtest', 'Dashboard', 'Teams', 'Players'],
+        icons = ['gear-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
+        default_index=1)
 
 ######################################################################################################################
 ######################################################################################################################
