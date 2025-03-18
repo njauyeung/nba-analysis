@@ -1884,9 +1884,9 @@ if option == 'Teams':
                                 selected_bookmaker = st.selectbox('Select Bookmaker', options=bookmaker_list, on_change=reset_teams_page_number)
 
                         #IF THERE IS AN EMPTY DATAFRAME
-                                else:
-                                        st.warning('No Odds Available')
-                                        st.stop()
+                        else:
+                                st.warning('No Odds Available')
+                                st.stop()
 
                         #SELECTION OF ODDS
                         bookmaker_odds_list = [odds for odds in teams_odds_list if odds['bookmaker'] == selected_bookmaker]
