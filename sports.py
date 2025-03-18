@@ -1876,10 +1876,17 @@ if option == 'Teams':
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
-                    
-                        #BOOKMAKER SELECTION
-                        bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
-                        selected_bookmaker = st.selectbox('Select Bookmaker', options=bookmaker_list, on_change=reset_teams_page_number)
+
+                        #CHECK IF THERE ARE EVEN ODDS AVAILABLE
+                        if not teams_odds_df.empty():
+                                #BOOKMAKER SELECTION
+                                bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
+                                selected_bookmaker = st.selectbox('Select Bookmaker', options=bookmaker_list, on_change=reset_teams_page_number)
+
+                        #IF THERE IS AN EMPTY DATAFRAME
+                                else:
+                                        st.warning('No Odds Available')
+                                        st.stop()
 
                         #SELECTION OF ODDS
                         bookmaker_odds_list = [odds for odds in teams_odds_list if odds['bookmaker'] == selected_bookmaker]
@@ -3562,10 +3569,16 @@ elif option == 'Players':
                         ##############################################################################################
                             
                         with col1:
-                                st.write(extracted_odds_df)
-                                #BOOKMAKER SELECTION
-                                bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
-                                selected_bookmaker = st.selectbox('Select Bookmaker', bookmaker_list, on_change=reset_players_page_number)
+                                #CHECK IF THERE ARE EVEN ODDS AVAILABLE
+                                if not extracted_odds_df.empty():
+                                        #BOOKMAKER SELECTION
+                                        bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
+                                        selected_bookmaker = st.selectbox('Select Bookmaker', bookmaker_list, on_change=reset_players_page_number)
+
+                                #IF THERE IS AN EMPTY DATAFRAME
+                                else:
+                                        st.warning('No Odds Available')
+                                        st.stop()
                                 
                                 #BOOKMAKER GAMES
                                 bookmaker_odds_df = extracted_odds_df[extracted_odds_df['bookmaker'] == selected_bookmaker].copy()
