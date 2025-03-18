@@ -230,8 +230,8 @@ if 'calculate_backtest_model_tracker' not in st.session_state:
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Test', 'Backtest', 'Dashboard', 'Teams', 'Players'],
-        icons = ['gear-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
+        options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
+        icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
         default_index=1)
 
         st.session_state.league = st.selectbox('League Selection', options=list(league_selection_dict.keys()))
@@ -242,29 +242,6 @@ with st.sidebar:
 
         elif st.session_state.league == 'NCAAB':
                 st.session_state.season = st.number_input('Season', value=ncaab_season_year, step=1)
-
-######################################################################################################################
-######################################################################################################################
-#TEST
-######################################################################################################################
-######################################################################################################################
-
-if option == 'Test':
-        bet_dict_updated = {}
-  
-        with st.expander('Bets List'):
-                bet_list = [{'A': '1'}, {'B': '2'}, {'C': '3'}]
-                
-                for bet in bet_list:
-                        key = list(bet.keys())[0]
-                        value = bet[key]
-                
-                        check = st.checkbox(f"{key}", key=key)
-                
-                        if check:
-                                bet_dict_updated[key] = value
-        
-        st.write(bet_dict_updated)
         
 ######################################################################################################################
 ######################################################################################################################
