@@ -2319,6 +2319,7 @@ if option == 'Teams':
                 teams_progress_placeholder.empty()
 
                 st.session_state.teams_bet_results = teams_calculation_results
+                st.session_state.bookmaker = selected_bookmaker
                 st.session_state.teams_error_logs = error_logs
   
         ######################################################################################################  
@@ -3724,9 +3725,20 @@ elif option == 'Players':
         #ITERATION OVER THE PLAYER_PROP_CALCULATION_ODDS_LIST TO EXTRACT ODDS & CALCULATE
         ###################################################################################################### 
         
-        #IF THE RESULTS FROM THE CURRENT SESSION STATE ARE NONE, THEN RERUN THE RESULTS
-        if st.session_state.players_bet_results is None:
-        
+        #IF THE PLAYERS RESULTS/AUTO ODDS/PROP BET/BOOKMAKER FROM THE CURRENT SESSION STATE ARE NOT NONE, THEN RETURN RESULTS
+        if (auto_odds and
+            st.session_state.players_bet_results is not None and
+            st.session_state.players_bet_results and
+            st.session_state.player_prop is not None and
+            st.session_state.player_prop and
+            st.session_state.bookmaker == selected_bookmaker):
+                
+                player_prop_calculation_results = st.session_state.players_bet_results
+                error_logs = st.session_state.players_error_logs
+                
+        #ELSE RERUN THE CODE
+        else:
+          
                 with progress_col[0]:
                         player_prop_progress_bar = st.progress(0, 'Calculating EV')
                         player_prop_progress_placeholder = st.empty()
@@ -4127,10 +4139,6 @@ elif option == 'Players':
 
                 st.session_state.players_bet_results = player_prop_calculation_results
                 st.session_state.players_error_logs = error_logs
-
-        else:
-                player_prop_calculation_results = st.session_state.players_bet_results
-                error_logs = st.session_state.players_error_logs
         
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
