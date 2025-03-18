@@ -2038,7 +2038,7 @@ if option == 'Teams':
         ###################################################################################################### 
 
         #IF THE TEAMS RESULTS/AUTO ODDS/BOOKMAKER FROM THE CURRENT SESSION STATE ACTIVE, THEN RETURN RESULTS
-        if (auto_odds is True and
+        if (auto_odds and
             st.session_state.teams_bet_results is not None and
             st.session_state.bookmaker != selected_bookmaker):
 
