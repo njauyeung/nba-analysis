@@ -148,6 +148,10 @@ if 'teams_error_logs' not in st.session_state:
 if 'teams_summary_toggle' not in st.session_state:
         st.session_state.teams_summary_toggle = None
 
+#INITIALIZE SESSION STATE FOR TEAMS BANKROLL
+if 'teams_bankroll' not in st.session_state:
+        st.session_state.teams_bankroll = None
+
 ######################################################################################################################
 
 #PLAYERS SESSION STATES
@@ -211,9 +215,13 @@ if 'players_bet_results' not in st.session_state:
 if 'players_error_logs' not in st.session_state:
         st.session_state.players_error_logs = None
 
-#INITIALIZE SESSION STATE FOR TEAMS SUMMARY TOGGLE
+#INITIALIZE SESSION STATE FOR PLAYERS SUMMARY TOGGLE
 if 'players_summary_toggle' not in st.session_state:
         st.session_state.players_summary_toggle = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS BANKROLL
+if 'players_bankroll' not in st.session_state:
+        st.session_state.players_bankroll = None
 
 ######################################################################################################################
 
@@ -2035,6 +2043,7 @@ if option == 'Teams':
         if (auto_odds and
             st.session_state.teams_bet_results is not None and
             st.session_state.teams_bet_results and
+            st.session_state.teams_bankroll == bankroll and
             st.session_state.teams_summary_toggle == summary_toggle and
             st.session_state.bookmaker == selected_bookmaker):
 
@@ -2316,6 +2325,7 @@ if option == 'Teams':
                 #SET THE SESSION STATE FOR SUBSEQUENT RERUNS
                 st.session_state.teams_bet_results = teams_calculation_results
                 st.session_state.teams_error_logs = error_logs
+                st.session_state.teams_bankroll = bankroll
 
                 if auto_odds:
                         st.session_state.bookmaker = selected_bookmaker
@@ -3740,6 +3750,7 @@ elif option == 'Players':
             st.session_state.player_prop is not None and
             st.session_state.player_prop and
             st.session_state.players_summary_toggle == summary_toggle and
+            st.session_state.players_bankroll == bankroll and
             st.session_state.bookmaker == selected_bookmaker):
                 
                 player_prop_calculation_results = st.session_state.players_bet_results
@@ -4148,11 +4159,12 @@ elif option == 'Players':
 
                 st.session_state.players_bet_results = player_prop_calculation_results
                 st.session_state.players_error_logs = error_logs
+                st.session_state.players_bankroll = bankroll
                 
                 if auto_odds:
                         st.session_state.bookmaker = selected_bookmaker
                         st.session_state.players_summary_toggle = summary_toggle  
-                  
+
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
