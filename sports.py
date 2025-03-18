@@ -4142,7 +4142,10 @@ elif option == 'Players':
 
                 st.session_state.players_bet_results = player_prop_calculation_results
                 st.session_state.players_error_logs = error_logs
-        
+                
+                if auto_odds:
+                        st.session_state.bookmaker = selected_bookmaker
+                        
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
