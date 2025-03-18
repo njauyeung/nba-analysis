@@ -2037,9 +2037,17 @@ if option == 'Teams':
         #ITERATION OVER THE TEAMS_PROP_CALCULATION_ODDS_LIST TO EXTRACT ODDS & CALCULATE
         ###################################################################################################### 
 
-        #IF THE RESULTS FROM THE CURRENT SESSION STATE ARE NONE, THEN RERUN THE RESULTS
-        if st.session_state.teams_bet_results is None:
-  
+        #IF THE TEAMS RESULTS/AUTO ODDS/BOOKMAKER FROM THE CURRENT SESSION STATE ACTIVE, THEN RETURN RESULTS
+        if (auto_odds is True and
+            st.session_state.teams_bet_results is not None and
+            st.session_state.bookmaker != selected_bookmaker):
+
+                teams_calculation_results = st.session_state.teams_bet_results
+                error_logs = st.session_state.teams_error_logs
+
+        #ELSE RERUN THE CODE
+        else:
+                
                 with progress_col[0]:
                         teams_progress_bar = st.progress(0, text='Calculating EV')
                         teams_progress_placeholder = st.empty()      
@@ -2311,10 +2319,6 @@ if option == 'Teams':
 
                 st.session_state.teams_bet_results = teams_calculation_results
                 st.session_state.teams_error_logs = error_logs
-
-        else:
-                teams_calculation_results = st.session_state.teams_bet_results
-                error_logs = st.session_state.teams_error_logs
             
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
