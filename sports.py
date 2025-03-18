@@ -1878,7 +1878,7 @@ if option == 'Teams':
                         ##############################################################################################
 
                         #CHECK IF THERE ARE EVEN ODDS AVAILABLE
-                        if not teams_odds_df.empty():
+                        if not teams_odds_df.empty:
                                 #BOOKMAKER SELECTION
                                 bookmaker_list = teams_odds_df['bookmaker'].drop_duplicates().tolist()
                                 selected_bookmaker = st.selectbox('Select Bookmaker', options=bookmaker_list, on_change=reset_teams_page_number)
@@ -3570,7 +3570,7 @@ elif option == 'Players':
                             
                         with col1:
                                 #CHECK IF THERE ARE EVEN ODDS AVAILABLE
-                                if not extracted_odds_df.empty():
+                                if not extracted_odds_df.empty:
                                         #BOOKMAKER SELECTION
                                         bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
                                         selected_bookmaker = st.selectbox('Select Bookmaker', bookmaker_list, on_change=reset_players_page_number)
