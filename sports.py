@@ -85,21 +85,9 @@ if 'season' not in st.session_state:
 if 'bookmaker' not in st.session_state:
         st.session_state.bookmaker = None
 
-#INITIALIZE SESSION STATE FOR TEAMS RESULTS
-if 'teams_bet_results' not in st.session_state:
-        st.session_state.teams_bet_results = None
-
-#INITIALIZE SESSION STATE FOR TEAMS ERROR LOGS
-if 'teams_error_logs' not in st.session_state:
-        st.session_state.teams_error_logs = None
-
-#INITIALIZE SESSION STATE FOR PLAYERS RESULTS
-if 'players_bet_results' not in st.session_state:
-        st.session_state.players_bet_results = None
-
-#INITIALIZE SESSION STATE FOR PLAYERS ERROR LOGS
-if 'players_error_logs' not in st.session_state:
-        st.session_state.players_error_logs = None
+#INITIALIZE SESSION STATE FOR SUMMARY TOGGLE
+if 'summary_toggle' not in st.session_state:
+        st.session_state.summary_toggle = None
 
 ######################################################################################################################
 
@@ -151,6 +139,14 @@ if 'teams_button_press_states' not in st.session_state:
 #INITIALIZE SESSION STATE FOR TEAMS LEAGUE SELECTION
 if 'teams_league_selection' not in st.session_state:
         st.session_state.teams_league_selection = None
+
+#INITIALIZE SESSION STATE FOR TEAMS RESULTS
+if 'teams_bet_results' not in st.session_state:
+        st.session_state.teams_bet_results = None
+
+#INITIALIZE SESSION STATE FOR TEAMS ERROR LOGS
+if 'teams_error_logs' not in st.session_state:
+        st.session_state.teams_error_logs = None
 
 ######################################################################################################################
 
@@ -206,6 +202,14 @@ if 'player_prop' not in st.session_state:
 #INITIALIZE SESSION STATE FOR TEAMS LEAGUE SELECTION
 if 'players_league_selection' not in st.session_state:
         st.session_state.players_league_selection = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS RESULTS
+if 'players_bet_results' not in st.session_state:
+        st.session_state.players_bet_results = None
+
+#INITIALIZE SESSION STATE FOR PLAYERS ERROR LOGS
+if 'players_error_logs' not in st.session_state:
+        st.session_state.players_error_logs = None
 
 ######################################################################################################################
 
@@ -3476,6 +3480,7 @@ elif option == 'Players':
 
                                 if auto_odds:
                                         summary_toggle = st.toggle('Summary', value=True)
+                                        st.session_state.summary_toggle = summary_toggle
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -3726,7 +3731,8 @@ elif option == 'Players':
         
         #IF THE PLAYERS RESULTS/AUTO ODDS/PROP BET/BOOKMAKER FROM THE CURRENT SESSION STATE ARE NOT NONE, THEN RETURN RESULTS
         if (auto_odds and
-            summary_toggle and
+            st.session_state.summary_toggle is not None and
+            st.session_state.summary_toggle and
             st.session_state.players_bet_results is not None and
             st.session_state.players_bet_results and
             st.session_state.player_prop is not None and
