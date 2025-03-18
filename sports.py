@@ -2319,7 +2319,10 @@ if option == 'Teams':
 
                 st.session_state.teams_bet_results = teams_calculation_results
                 st.session_state.teams_error_logs = error_logs
-            
+
+        st.write(st.session_state.teams_bet_results)
+        st.write(st.session_state.teams_error_logs)
+  
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
