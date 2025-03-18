@@ -3562,6 +3562,7 @@ elif option == 'Players':
                         ##############################################################################################
                             
                         with col1:
+                                st.write(extracted_odds_df)
                                 #BOOKMAKER SELECTION
                                 bookmaker_list = extracted_odds_df['bookmaker'].drop_duplicates().tolist()
                                 selected_bookmaker = st.selectbox('Select Bookmaker', bookmaker_list, on_change=reset_players_page_number)
