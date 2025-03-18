@@ -232,7 +232,7 @@ with st.sidebar:
         option = option_menu(menu_title = None,
         options = ['Backtest', 'Dashboard', 'Teams', 'Players'],
         icons = ['terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
-        default_index=1)
+        default_index=0)
 
         st.session_state.league = st.selectbox('League Selection', options=list(league_selection_dict.keys()))
 
