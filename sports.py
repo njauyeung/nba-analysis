@@ -85,10 +85,6 @@ if 'season' not in st.session_state:
 if 'bookmaker' not in st.session_state:
         st.session_state.bookmaker = None
 
-#INITIALIZE SESSION STATE FOR SUMMARY TOGGLE
-if 'summary_toggle' not in st.session_state:
-        st.session_state.summary_toggle = None
-
 ######################################################################################################################
 
 #TEAMS SESSION STATES
@@ -147,6 +143,10 @@ if 'teams_bet_results' not in st.session_state:
 #INITIALIZE SESSION STATE FOR TEAMS ERROR LOGS
 if 'teams_error_logs' not in st.session_state:
         st.session_state.teams_error_logs = None
+
+#INITIALIZE SESSION STATE FOR TEAMS SUMMARY TOGGLE
+if 'teams_summary_toggle' not in st.session_state:
+        st.session_state.teams_summary_toggle = None
 
 ######################################################################################################################
 
@@ -210,6 +210,10 @@ if 'players_bet_results' not in st.session_state:
 #INITIALIZE SESSION STATE FOR PLAYERS ERROR LOGS
 if 'players_error_logs' not in st.session_state:
         st.session_state.players_error_logs = None
+
+#INITIALIZE SESSION STATE FOR TEAMS SUMMARY TOGGLE
+if 'players_summary_toggle' not in st.session_state:
+        st.session_state.players_summary_toggle = None
 
 ######################################################################################################################
 
@@ -1790,7 +1794,6 @@ if option == 'Teams':
                                 
                                 if auto_odds:
                                         summary_toggle = st.toggle('Summary', value=True)
-                                        st.session_state.summary_toggle = summary_toggle
                     
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -2032,7 +2035,7 @@ if option == 'Teams':
         if (auto_odds and
             st.session_state.teams_bet_results is not None and
             st.session_state.teams_bet_results and
-            st.session_state.summary_toggle == True and
+            st.session_state.teams_summary_toggle == summary_toggle and
             st.session_state.bookmaker == selected_bookmaker):
 
                 teams_calculation_results = st.session_state.teams_bet_results
@@ -2316,7 +2319,8 @@ if option == 'Teams':
 
                 if auto_odds:
                         st.session_state.bookmaker = selected_bookmaker
-  
+                        st.session_state.teams_summary_toggle = summary_toggle  
+                  
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
@@ -3735,7 +3739,7 @@ elif option == 'Players':
             st.session_state.players_bet_results and
             st.session_state.player_prop is not None and
             st.session_state.player_prop and
-            st.session_state.summary_toggle == summary_toggle and
+            st.session_state.players_summary_toggle == summary_toggle and
             st.session_state.bookmaker == selected_bookmaker):
                 
                 player_prop_calculation_results = st.session_state.players_bet_results
@@ -4147,7 +4151,7 @@ elif option == 'Players':
                 
                 if auto_odds:
                         st.session_state.bookmaker = selected_bookmaker
-                        st.session_state.summary_toggle = summary_toggle  
+                        st.session_state.players_summary_toggle = summary_toggle  
                   
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
