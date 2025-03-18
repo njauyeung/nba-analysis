@@ -2321,485 +2321,186 @@ if option == 'Teams':
                 st.session_state.teams_bet_results = teams_calculation_results
                 st.session_state.teams_error_logs = error_logs
   
-                ######################################################################################################  
-                #RESULTS - AUTOMATED ODDS
-                ######################################################################################################  
-        
-                if auto_odds:
-                        #DISPLAY THE ERROR LOGS
-                        if error_logs:
-                                with st.expander('Error Logs'):
-                                        for error in error_logs:
-                                                st.warning(error)
+        ######################################################################################################  
+        #RESULTS - AUTOMATED ODDS
+        ######################################################################################################  
+
+        if auto_odds:
+                #DISPLAY THE ERROR LOGS
+                if error_logs:
+                        with st.expander('Error Logs'):
+                                for error in error_logs:
+                                        st.warning(error)
+                
+                #RESULTS
+                with st.expander('Results'):
+                        st.markdown(f'**{selected_bookmaker} Odds**')
                         
-                        #RESULTS
-                        with st.expander('Results'):
-                                st.markdown(f'**{selected_bookmaker} Odds**')
-                                
-                                ######################################################################################
-                                #PAGINTATION ADJUSTMENTS
-                                ######################################################################################
+                        ######################################################################################
+                        #PAGINTATION ADJUSTMENTS
+                        ######################################################################################
+
+                        if summary_toggle:
+                                pass
+
+                        else:
+                                #DEFINE COLUMNS
+                                page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
         
-                                if summary_toggle:
-                                        pass
-        
+                                #PREVIOUS PAGE BUTTON
+                                if st.session_state.teams_page_number > 1:
+                                        page_col1.button('Previous', key='previous_button', 
+                                                         on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number - 1}))
                                 else:
-                                        #DEFINE COLUMNS
-                                        page_col1, page_col2, page_col3 = st.columns([1, 1, 3])
-                
-                                        #PREVIOUS PAGE BUTTON
-                                        if st.session_state.teams_page_number > 1:
-                                                page_col1.button('Previous', key='previous_button', 
-                                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number - 1}))
-                                        else:
-                                                page_col1.button('Previous', disabled=True, key='previous_button_disabled')
-                
-                                        #NEXT PAGE BUTTON
-                                        if end_index < len(bookmaker_odds_list):
-                                                page_col2.button('Next', key='next_button',
-                                                                 on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
-                                        else:
-                                                page_col2.button('Next', disabled=True, key='next_button_disabled')                                
-                
-                                        st.divider()                       
-                                
-                                for idx, teams_data in enumerate(teams_calculation_results):
-                                        with st.container():
-                                                
-                                                #DEFINE COLUMNS
-                                                calculated_data_col, calculated_button_col = st.columns([3, 1])
+                                        page_col1.button('Previous', disabled=True, key='previous_button_disabled')
         
-                                                ######################################################################
-                                                #EXTRACTING VARIABLES FROM RESULTS
-                                                ######################################################################
-                                                    
-                                                #SELECTED BASIC VARIABLES
-                                                home_team = teams_data['home_team']
-                                                away_team = teams_data['away_team']
-                                                fav_team = teams_data['fav_team']
-                                                ud_team = teams_data['ud_team']
-                                                game_date_unadj = teams_data['game_date']
-        
-                                                #GENERATING A UNIQUE KEY FOR SESSION TEAMS
-                                                button_key_home = f'home_button_{home_team}_{idx}'
-                                                button_key_away = f'away_button_{away_team}_{idx}'
-                                                button_key_fav = f'fav_button_{fav_team}_{idx}'
-                                                button_key_ud = f'ud_button_{ud_team}_{idx}'
-                                                
-                                                #EXPECTED VALUE RESULTS
-                                                spread_selection = teams_data['spread']
-                                                home_expected_value = teams_data['home_expected_value']
-                                                away_expected_value = teams_data['away_expected_value']
-                                                fav_cover_spread_expected_value = teams_data['fav_cover_spread_expected_value']
-                                                ud_cover_spread_expected_value = teams_data['ud_cover_spread_expected_value']
-        
-                                                #ODDS
-                                                home_ml_decimal_odds = teams_data['home_ml_decimal_odds']
-                                                away_ml_decimal_odds = teams_data['away_ml_decimal_odds']
-                                                fav_cover_spread_decimal_odds = teams_data['fav_cover_spread_decimal_odds']
-                                                ud_cover_spread_decimal_odds = teams_data['ud_cover_spread_decimal_odds']
-        
-                                                #AVERAGES - PTS & SPREADS
-                                                average_spread = teams_data['average_spread']
-                                                average_home_pts = teams_data['average_home_pts']
-                                                average_away_pts = teams_data['average_away_pts']                                       
-                                                
-                                                #KELLY CRITERION RESULTS
-                                                optimal_home_kelly = teams_data['optimal_home_kelly']
-                                                optimal_away_kelly = teams_data['optimal_away_kelly']
-                                                optimal_fav_cov_kelly = teams_data['optimal_fav_cov_kelly']
-                                                optimal_ud_cov_kelly = teams_data['optimal_ud_cov_kelly']
-        
-                                                #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
-                                                game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
-                                                game_date_utc_time = pytz.utc.localize(game_date_utc)
-                                                game_date_est = game_date_utc_time.astimezone(est)
-                                                game_date = game_date_est.strftime('%Y-%m-%d')
-                                                
-                                                #EV & KELLY CRITERION CONDITIONAL FORMATTING
-                                                home_colour = ("green" if home_expected_value is not None 
-                                                                       and home_expected_value > 0 
-                                                                       and optimal_home_kelly is not None
-                                                                       and optimal_home_kelly > 0
-                                                                else "red")
-                                                
-                                                away_colour = ("green" if away_expected_value is not None 
-                                                                       and away_expected_value > 0
-                                                                       and optimal_away_kelly is not None
-                                                                       and optimal_away_kelly > 0
-                                                                else "red")
-                                                
-                                                fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
-                                                                                   and fav_cover_spread_expected_value > 0 
-                                                                                   and optimal_fav_cov_kelly is not None
-                                                                                   and optimal_fav_cov_kelly > 0
-                                                                            else "red")
-                                                
-                                                ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
-                                                                                  and ud_cover_spread_expected_value > 0
-                                                                                  and optimal_ud_cov_kelly is not None
-                                                                                  and optimal_ud_cov_kelly > 0
-                                                                           else "red") 
-        
-                                                ######################################################################
-                                                #DATA COLUMN - DISPLAY PLAYER DATA
-                                                ######################################################################
-                                                
-                                                with calculated_data_col:
-                                                        st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
-        
-                                                        #MONEYLINES - TRY/EXCEPT MARKDOWNS
-                                                        try:
-                                                                st.markdown(f'**{home_team} ML EV (Odds - {home_ml_decimal_odds}):** **<span style="color:{home_colour};">{round(home_expected_value, 4)}</span>**', 
-                                                                                        unsafe_allow_html=True)
-                                                                st.markdown(f'**{away_team} ML EV (Odds - {away_ml_decimal_odds}):** **<span style="color:{away_colour};">{round(away_expected_value, 4)}</span>**', 
-                                                                                        unsafe_allow_html=True)   
-        
-                                                                st.markdown(f'**{home_team} ML Bet Size**: ${round(optimal_home_kelly, 2)}')
-                                                                st.markdown(f'**{away_team} ML Bet Size**: ${round(optimal_away_kelly, 2)}')  
-                                                        
-                                                        except (TypeError, ZeroDivisionError):
-                                                                st.markdown(f'**{home_team} ML EV:** {None}')     
-                                                                st.markdown(f'**{away_team} ML EV:** {None}')
-           
-        
-                                                        #SPREADS - TRY/EXCEPT MARKDOWNS
-                                                        try:
-                                                                st.markdown(f'**{fav_team} +{spread_selection} EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
-                                                                                        unsafe_allow_html=True)              
-                                                                st.markdown(f'**{ud_team} -{spread_selection} EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
-                                                                                        unsafe_allow_html=True)   
-        
-                                                                st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
-                                                                st.markdown(f'**{ud_team} Spread Bet Size**: ${round(optimal_ud_cov_kelly, 2)}') 
-                                                        
-                                                        except (TypeError, ZeroDivisionError):
-                                                                st.markdown(f'**{fav_team} Spread EV:** {None}')
-                                                                st.markdown(f'**{ud_team} Spread EV:** {None}')                                                         
-                                                
-                                                ######################################################################
-                                                #BUTTON COLUMN - APPEND DATA
-                                                ######################################################################
-                                                
-                                                with calculated_button_col:
-        
-                                                        ##############################################################################
-                                                        #HANDLE BUTTON PRESS - HOME TEAM
-                                                        ##############################################################################
-                                                        
-                                                        #INITIALIZE HOME BUTTON
-                                                        if st.button(f'{home_team} ML', key=button_key_home):
-                                                                st.session_state['teams_button_press_states'][button_key_home] = True
-                                                                
-                                                                if ((home_expected_value is not None and home_expected_value < 0) or
-                                                                    (optimal_home_kelly is not None and optimal_home_kelly < 0)):
-                                                                        st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
-        
-                                                                elif home_expected_value is None:
-                                                                        st.warning(f'{home_team} ML Unavailable - Bet Not Added')
-                        
-                                                                else:
-                                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                        bet_date = game_date
-                                                                        prop_category = 'Moneyline'
-                                                                        player_team = home_team
-                                                                        prop_type = 'Moneyline'
-                                                                        prop = 1
-                                                                        over_under = away_team
-                                                                        bet_wager = optimal_home_kelly
-                                                                        bet_return = None
-                                                                        result = None
-                                                                        odds_type = 'Decimal'
-                                                                        odds = home_ml_decimal_odds
-                                                                        calculated_edge = home_expected_value
-                                                        
-                                                                        bet_data = {'ID': [id],
-                                                                                    'Bet_Date': [bet_date],
-                                                                                    'Prop_Category': [prop_category],
-                                                                                    'Player_Team': [player_team],
-                                                                                    'Prop_Type': [prop_type],
-                                                                                    'Prop': [prop],
-                                                                                    'Over_Under': [over_under],
-                                                                                    'Bet_Wager': [bet_wager],
-                                                                                    'Bet_Return': [bet_return],
-                                                                                    'Result': [result],
-                                                                                    'Odds_Type': [odds_type],
-                                                                                    'Odds': [odds],
-                                                                                    'Calculated_Edge': [calculated_edge],
-                                                                                    'League': [nba_ncaab]                                                                                
-                                                                                    }
-                                                        
-                                                                        bet_df = pd.DataFrame(bet_data)   
-                                                                        
-                                                                        append_db_table_rows(new_df=bet_df,
-                                                                                             table_name='model_tracker',
-                                                                                             key_column_name='ID',
-                                                                                             engine=engine)
-                                
-                                                                        st.success(f'Added {home_team} ML Bet')
-                        
-                                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                                st.session_state['teams_button_press_states'][button_key_home] = False
-        
-                                                        ##############################################################################
-                                                        #HANDLE BUTTON PRESS - AWAY TEAM
-                                                        ##############################################################################
-                                                        
-                                                        #INITIALIZE AWAY BUTTON
-                                                        if st.button(f'{away_team} ML', key=button_key_away):
-                                                                st.session_state['teams_button_press_states'][button_key_away] = True
-                        
-                                                                if ((away_expected_value is not None and away_expected_value < 0) or
-                                                                    (optimal_away_kelly is not None and optimal_away_kelly < 0)):
-                                                                        st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
-                                                                        
-                                                                elif away_expected_value is None:
-                                                                        st.warning(f'{away_team} ML Unavailable - Bet Not Added')                
-                                                                else:
-                                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                        bet_date = game_date
-                                                                        prop_category = 'Moneyline'
-                                                                        player_team = away_team
-                                                                        prop_type = 'Moneyline'
-                                                                        prop = 1
-                                                                        over_under = home_team
-                                                                        bet_wager = optimal_away_kelly
-                                                                        bet_return = None
-                                                                        result = None
-                                                                        odds_type = 'Decimal'
-                                                                        odds = away_ml_decimal_odds
-                                                                        calculated_edge = away_expected_value
-                                                        
-                                                                        bet_data = {'ID': [id],
-                                                                                    'Bet_Date': [bet_date],
-                                                                                    'Prop_Category': [prop_category],
-                                                                                    'Player_Team': [player_team],
-                                                                                    'Prop_Type': [prop_type],
-                                                                                    'Prop': [prop],
-                                                                                    'Over_Under': [over_under],
-                                                                                    'Bet_Wager': [bet_wager],
-                                                                                    'Bet_Return': [bet_return],
-                                                                                    'Result': [result],
-                                                                                    'Odds_Type': [odds_type],
-                                                                                    'Odds': [odds],
-                                                                                    'Calculated_Edge': [calculated_edge],
-                                                                                    'League': [nba_ncaab]                                                                                
-                                                                                    }
-                                                        
-                                                                        bet_df = pd.DataFrame(bet_data)
-                                        
-                                                                        append_db_table_rows(new_df=bet_df,
-                                                                                             table_name='model_tracker',
-                                                                                             key_column_name='ID',
-                                                                                             engine=engine)
-                                
-                                                                        st.success(f'Added {away_team} ML Bet') 
-                        
-                                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                                st.session_state['teams_button_press_states'][button_key_away] = False
-        
-                                                        ##############################################################################
-                                                        #HANDLE BUTTON PRESS - FAVORITE COVER
-                                                        ##############################################################################
-                                                        
-                                                        #INITIALIZE AWAY BUTTON
-                                                        if st.button(f'{fav_team} Spread', key=button_key_fav):
-                                                                st.session_state['teams_button_press_states'][button_key_fav] = True
-                        
-                                                                if ((fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value < 0) or
-                                                                    (optimal_fav_cov_kelly is not None and optimal_fav_cov_kelly < 0)):
-                                                                        st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
-        
-                                                                elif fav_cover_spread_expected_value is None:
-                                                                        st.warning(f'{fav_team} Spread Unavailable - Bet Not Added')
-                    
-                                                                else:
-                                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                        bet_date = game_date
-                                                                        prop_category = 'Spread'
-                                                                        player_team = fav_team
-                                                                        prop_type = 'Spread'
-                                                                        prop = spread_selection
-                                                                        over_under = 'Favorite'
-                                                                        bet_wager = optimal_fav_cov_kelly
-                                                                        bet_return = None
-                                                                        result = None
-                                                                        odds_type = 'Decimal'
-                                                                        odds = fav_cover_spread_decimal_odds
-                                                                        calculated_edge = fav_cover_spread_expected_value
-                                                        
-                                                                        bet_data = {'ID': [id],
-                                                                                    'Bet_Date': [bet_date],
-                                                                                    'Prop_Category': [prop_category],
-                                                                                    'Player_Team': [player_team],
-                                                                                    'Prop_Type': [prop_type],
-                                                                                    'Prop': [prop],
-                                                                                    'Over_Under': [over_under],
-                                                                                    'Bet_Wager': [bet_wager],
-                                                                                    'Bet_Return': [bet_return],
-                                                                                    'Result': [result],
-                                                                                    'Odds_Type': [odds_type],
-                                                                                    'Odds': [odds],
-                                                                                    'Calculated_Edge': [calculated_edge],
-                                                                                    'League': [nba_ncaab]                                                                                
-                                                                                    }
-                                                        
-                                                                        bet_df = pd.DataFrame(bet_data)      
-                                                                        
-                                                                        append_db_table_rows(new_df=bet_df,
-                                                                                             table_name='model_tracker',
-                                                                                             key_column_name='ID',
-                                                                                             engine=engine)
-                                
-                                                                        st.success(f'Added {fav_team} Spread Bet') 
-                        
-                                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                                st.session_state['teams_button_press_states'][button_key_fav] = False
-        
-                                                        ##############################################################################
-                                                        #HANDLE BUTTON PRESS - UNDERDOG COVER
-                                                        ##############################################################################
-                                                        
-                                                        #INITIALIZE AWAY BUTTON
-                                                        if st.button(f'{ud_team} Spread', key=button_key_ud):
-                                                                st.session_state['teams_button_press_states'][button_key_ud] = True
-                        
-                                                                if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
-                                                                    (optimal_ud_cov_kelly is not None and optimal_ud_cov_kelly < 0)):
-                                                                        st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
-                                                                        
-                                                                elif ud_cover_spread_expected_value is None:
-                                                                        st.warning(f'{ud_team} Spread Unavailable - Bet Not Added')  
-                                                                        
-                                                                else:
-                                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                        bet_date = game_date
-                                                                        prop_category = 'Spread'
-                                                                        player_team = ud_team
-                                                                        prop_type = 'Spread'
-                                                                        prop = spread_selection
-                                                                        over_under = 'Underdog'
-                                                                        bet_wager = optimal_ud_cov_kelly
-                                                                        bet_return = None
-                                                                        result = None
-                                                                        odds_type = 'Decimal'
-                                                                        odds = ud_cover_spread_decimal_odds
-                                                                        calculated_edge = ud_cover_spread_expected_value
-                                                        
-                                                                        bet_data = {'ID': [id],
-                                                                                    'Bet_Date': [bet_date],
-                                                                                    'Prop_Category': [prop_category],
-                                                                                    'Player_Team': [player_team],
-                                                                                    'Prop_Type': [prop_type],
-                                                                                    'Prop': [prop],
-                                                                                    'Over_Under': [over_under],
-                                                                                    'Bet_Wager': [bet_wager],
-                                                                                    'Bet_Return': [bet_return],
-                                                                                    'Result': [result],
-                                                                                    'Odds_Type': [odds_type],
-                                                                                    'Odds': [odds],
-                                                                                    'Calculated_Edge': [calculated_edge],
-                                                                                    'League': [nba_ncaab]                                                                                
-                                                                                    }
-                                                        
-                                                                        bet_df = pd.DataFrame(bet_data)     
-                                        
-                                                                        append_db_table_rows(new_df=bet_df,
-                                                                                             table_name='model_tracker',
-                                                                                             key_column_name='ID',
-                                                                                             engine=engine)
-                                
-                                                                        st.success(f'Added {ud_team} Spread Bet') 
-                        
-                                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                                st.session_state['teams_button_press_states'][button_key_ud] = False
-        
-                                        st.divider() 
-        
-                                if summary_toggle:
-                                        pass
-        
+                                #NEXT PAGE BUTTON
+                                if end_index < len(bookmaker_odds_list):
+                                        page_col2.button('Next', key='next_button',
+                                                         on_click=lambda: st.session_state.update({'teams_page_number': st.session_state.teams_page_number + 1}))
                                 else:
-                                        #DISPLAY CURRENT PAGE STATUS
-                                        if len(bookmaker_odds_list) <= rows_per_page:
-                                                st.write(f'**Page {st.session_state.teams_page_number}**')                                    
-                                    
-                                        elif start_index == 0:
-                                                st.write(f'**Page 1**')
-                
-                                        elif end_index >= len(bookmaker_odds_list):
-                                                st.write(f'**Page {st.session_state.teams_page_number}**')  
-                
-                                        else:
-                                                st.write(f'**Page {st.session_state.teams_page_number}**')  
-            
-                ######################################################################################################  
-                #RESULTS - INDIVIDUAL TEAM MATCHUPS
-                ######################################################################################################  
+                                        page_col2.button('Next', disabled=True, key='next_button_disabled')                                
         
-                else:        
-                
-                        ######################################################################################################
-                        #RESULTS
-                        ######################################################################################################  
+                                st.divider()                       
                         
-                        with st.expander('Results'):
-                                st.markdown('**EV**')               
-                                
-                                #EV & KELLY CRITERION CONDITIONAL FORMATTING
-                                home_colour = ("green" if home_expected_value is not None 
-                                                       and home_expected_value > 0 
-                                                       and optimal_home_kelly is not None
-                                                       and optimal_home_kelly > 0
-                                                else "red")
-                                
-                                away_colour = ("green" if away_expected_value is not None 
-                                                       and away_expected_value > 0
-                                                       and optimal_away_kelly is not None
-                                                       and optimal_away_kelly > 0
-                                                else "red")
-                                
-                                fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
-                                                                   and fav_cover_spread_expected_value > 0 
-                                                                   and optimal_fav_cov_kelly is not None
-                                                                   and optimal_fav_cov_kelly > 0
-                                                            else "red")
-                                
-                                ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
-                                                                  and ud_cover_spread_expected_value > 0
-                                                                  and optimal_ud_cov_kelly is not None
-                                                                  and optimal_ud_cov_kelly > 0
-                                                           else "red")                      
-                
-                                #BET COLUMNS
-                                ml_spread_col1, ml_spread_col2, ml_spread_col3 = st.columns(3)
-                
-                                #MARKDOWN EV - MONEYLINE HOME
+                        for idx, teams_data in enumerate(teams_calculation_results):
                                 with st.container():
-                                        with ml_spread_col1:
-                                                st.markdown(f'{home_team} Moneyline EV: **<span style="color:{home_colour};">{round(home_expected_value, 4)}</span>**', unsafe_allow_html=True)
-                        
-                                        with ml_spread_col2:
+                                        
+                                        #DEFINE COLUMNS
+                                        calculated_data_col, calculated_button_col = st.columns([3, 1])
+
+                                        ######################################################################
+                                        #EXTRACTING VARIABLES FROM RESULTS
+                                        ######################################################################
+                                            
+                                        #SELECTED BASIC VARIABLES
+                                        home_team = teams_data['home_team']
+                                        away_team = teams_data['away_team']
+                                        fav_team = teams_data['fav_team']
+                                        ud_team = teams_data['ud_team']
+                                        game_date_unadj = teams_data['game_date']
+
+                                        #GENERATING A UNIQUE KEY FOR SESSION TEAMS
+                                        button_key_home = f'home_button_{home_team}_{idx}'
+                                        button_key_away = f'away_button_{away_team}_{idx}'
+                                        button_key_fav = f'fav_button_{fav_team}_{idx}'
+                                        button_key_ud = f'ud_button_{ud_team}_{idx}'
+                                        
+                                        #EXPECTED VALUE RESULTS
+                                        spread_selection = teams_data['spread']
+                                        home_expected_value = teams_data['home_expected_value']
+                                        away_expected_value = teams_data['away_expected_value']
+                                        fav_cover_spread_expected_value = teams_data['fav_cover_spread_expected_value']
+                                        ud_cover_spread_expected_value = teams_data['ud_cover_spread_expected_value']
+
+                                        #ODDS
+                                        home_ml_decimal_odds = teams_data['home_ml_decimal_odds']
+                                        away_ml_decimal_odds = teams_data['away_ml_decimal_odds']
+                                        fav_cover_spread_decimal_odds = teams_data['fav_cover_spread_decimal_odds']
+                                        ud_cover_spread_decimal_odds = teams_data['ud_cover_spread_decimal_odds']
+
+                                        #AVERAGES - PTS & SPREADS
+                                        average_spread = teams_data['average_spread']
+                                        average_home_pts = teams_data['average_home_pts']
+                                        average_away_pts = teams_data['average_away_pts']                                       
+                                        
+                                        #KELLY CRITERION RESULTS
+                                        optimal_home_kelly = teams_data['optimal_home_kelly']
+                                        optimal_away_kelly = teams_data['optimal_away_kelly']
+                                        optimal_fav_cov_kelly = teams_data['optimal_fav_cov_kelly']
+                                        optimal_ud_cov_kelly = teams_data['optimal_ud_cov_kelly']
+
+                                        #ADJUSTING GAME_DATE FORMAT TO FIT DATABASE FORMAT & IN EST
+                                        game_date_utc = datetime.strptime(game_date_unadj, '%Y-%m-%dT%H:%M:%SZ')
+                                        game_date_utc_time = pytz.utc.localize(game_date_utc)
+                                        game_date_est = game_date_utc_time.astimezone(est)
+                                        game_date = game_date_est.strftime('%Y-%m-%d')
+                                        
+                                        #EV & KELLY CRITERION CONDITIONAL FORMATTING
+                                        home_colour = ("green" if home_expected_value is not None 
+                                                               and home_expected_value > 0 
+                                                               and optimal_home_kelly is not None
+                                                               and optimal_home_kelly > 0
+                                                        else "red")
+                                        
+                                        away_colour = ("green" if away_expected_value is not None 
+                                                               and away_expected_value > 0
+                                                               and optimal_away_kelly is not None
+                                                               and optimal_away_kelly > 0
+                                                        else "red")
+                                        
+                                        fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
+                                                                           and fav_cover_spread_expected_value > 0 
+                                                                           and optimal_fav_cov_kelly is not None
+                                                                           and optimal_fav_cov_kelly > 0
+                                                                    else "red")
+                                        
+                                        ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
+                                                                          and ud_cover_spread_expected_value > 0
+                                                                          and optimal_ud_cov_kelly is not None
+                                                                          and optimal_ud_cov_kelly > 0
+                                                                   else "red") 
+
+                                        ######################################################################
+                                        #DATA COLUMN - DISPLAY PLAYER DATA
+                                        ######################################################################
+                                        
+                                        with calculated_data_col:
+                                                st.markdown(f'**{away_team} @ {home_team} | {game_date}**')
+
+                                                #MONEYLINES - TRY/EXCEPT MARKDOWNS
+                                                try:
+                                                        st.markdown(f'**{home_team} ML EV (Odds - {home_ml_decimal_odds}):** **<span style="color:{home_colour};">{round(home_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)
+                                                        st.markdown(f'**{away_team} ML EV (Odds - {away_ml_decimal_odds}):** **<span style="color:{away_colour};">{round(away_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)   
+
+                                                        st.markdown(f'**{home_team} ML Bet Size**: ${round(optimal_home_kelly, 2)}')
+                                                        st.markdown(f'**{away_team} ML Bet Size**: ${round(optimal_away_kelly, 2)}')  
                                                 
-                                                ######################################################################################
-                                                #BUTTON #7 - ADD HOME MONEYLINE BET TO DATABASE
-                                                ######################################################################################
+                                                except (TypeError, ZeroDivisionError):
+                                                        st.markdown(f'**{home_team} ML EV:** {None}')     
+                                                        st.markdown(f'**{away_team} ML EV:** {None}')
+   
+
+                                                #SPREADS - TRY/EXCEPT MARKDOWNS
+                                                try:
+                                                        st.markdown(f'**{fav_team} +{spread_selection} EV (Odds - {fav_cover_spread_decimal_odds}):** **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)              
+                                                        st.markdown(f'**{ud_team} -{spread_selection} EV (Odds - {ud_cover_spread_decimal_odds}):** **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', 
+                                                                                unsafe_allow_html=True)   
+
+                                                        st.markdown(f'**{fav_team} Spread Bet Size**: ${round(optimal_fav_cov_kelly, 2)}')
+                                                        st.markdown(f'**{ud_team} Spread Bet Size**: ${round(optimal_ud_cov_kelly, 2)}') 
                                                 
-                                                st.button(f'{home_team} ML', on_click=append_db_home_ml_bets_button)
+                                                except (TypeError, ZeroDivisionError):
+                                                        st.markdown(f'**{fav_team} Spread EV:** {None}')
+                                                        st.markdown(f'**{ud_team} Spread EV:** {None}')                                                         
+                                        
+                                        ######################################################################
+                                        #BUTTON COLUMN - APPEND DATA
+                                        ######################################################################
+                                        
+                                        with calculated_button_col:
+
+                                                ##############################################################################
+                                                #HANDLE BUTTON PRESS - HOME TEAM
+                                                ##############################################################################
                                                 
-                                                #SESSION STATE
-                                                if st.session_state.append_db_home_ml_bets_button_count > 0:
-                                                        st.session_state.append_db_away_ml_bets_button_count = 0
-                                                        st.session_state.append_db_fav_cov_bets_button_count = 0
-                                                        st.session_state.append_db_ud_cov_bets_button_count = 0
-                
+                                                #INITIALIZE HOME BUTTON
+                                                if st.button(f'{home_team} ML', key=button_key_home):
+                                                        st.session_state['teams_button_press_states'][button_key_home] = True
+                                                        
                                                         if ((home_expected_value is not None and home_expected_value < 0) or
                                                             (optimal_home_kelly is not None and optimal_home_kelly < 0)):
                                                                 st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
-                                                                
+
+                                                        elif home_expected_value is None:
+                                                                st.warning(f'{home_team} ML Unavailable - Bet Not Added')
+                
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Moneyline'
                                                                 player_team = home_team
                                                                 prop_type = 'Moneyline'
@@ -2825,7 +2526,7 @@ if option == 'Teams':
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
                                                                             'Calculated_Edge': [calculated_edge],
-                                                                            'League': [nba_ncaab]                                                                        
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)   
@@ -2835,38 +2536,28 @@ if option == 'Teams':
                                                                                      key_column_name='ID',
                                                                                      engine=engine)
                         
-                                                                with ml_spread_col3:
-                                                                        st.success(f'Added {home_team} ML Bet')
+                                                                st.success(f'Added {home_team} ML Bet')
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state.append_db_home_ml_bets_button_count = 0
-                                
-                                #MARKDOWN EV - MONEYLINE AWAY
-                                with st.container():
-                                        with ml_spread_col1:
-                                                st.markdown(f'{away_team} Moneyline EV: **<span style="color:{away_colour};">{round(away_expected_value, 4)}</span>**', unsafe_allow_html=True)                                                
-                        
-                                        with ml_spread_col2:
+                                                        st.session_state['teams_button_press_states'][button_key_home] = False
+
+                                                ##############################################################################
+                                                #HANDLE BUTTON PRESS - AWAY TEAM
+                                                ##############################################################################
                                                 
-                                                ######################################################################################
-                                                #BUTTON #6 - ADD AWAY MONEYLINE BET TO DATABASE
-                                                ######################################################################################
-                                                
-                                                st.button(f'{away_team} ML', on_click=append_db_away_ml_bets_button)
-                                                
-                                                #SESSION STATE
-                                                if st.session_state.append_db_away_ml_bets_button_count > 0:
-                                                        st.session_state.append_db_home_ml_bets_button_count = 0
-                                                        st.session_state.append_db_fav_cov_bets_button_count = 0
-                                                        st.session_state.append_db_ud_cov_bets_button_count = 0
+                                                #INITIALIZE AWAY BUTTON
+                                                if st.button(f'{away_team} ML', key=button_key_away):
+                                                        st.session_state['teams_button_press_states'][button_key_away] = True
                 
                                                         if ((away_expected_value is not None and away_expected_value < 0) or
                                                             (optimal_away_kelly is not None and optimal_away_kelly < 0)):
                                                                 st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
-                
+                                                                
+                                                        elif away_expected_value is None:
+                                                                st.warning(f'{away_team} ML Unavailable - Bet Not Added')                
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Moneyline'
                                                                 player_team = away_team
                                                                 prop_type = 'Moneyline'
@@ -2892,7 +2583,7 @@ if option == 'Teams':
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
                                                                             'Calculated_Edge': [calculated_edge],
-                                                                            'League': [nba_ncaab]                                                                        
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)
@@ -2902,39 +2593,29 @@ if option == 'Teams':
                                                                                      key_column_name='ID',
                                                                                      engine=engine)
                         
-                                                                with ml_spread_col3:
-                                                                        st.success(f'Added {away_team} ML Bet') 
+                                                                st.success(f'Added {away_team} ML Bet') 
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state.append_db_away_ml_bets_button_count = 0
+                                                        st.session_state['teams_button_press_states'][button_key_away] = False
+
+                                                ##############################################################################
+                                                #HANDLE BUTTON PRESS - FAVORITE COVER
+                                                ##############################################################################
                                                 
-                                #MARKDOWN EV - FAVORITE SPREAD
-                                with st.container():
-                                        with ml_spread_col1:
-                                                st.markdown(f'Favorite +{spread_selection} EV: **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
-                                                            unsafe_allow_html=True)  
-                        
-                                        with ml_spread_col2:
-                                                
-                                                ######################################################################################
-                                                #BUTTON #8 - ADD FAVORITE COVER SPREAD BET TO DATABASE
-                                                ######################################################################################
-                                                
-                                                st.button(f'{fav_team} Spread', on_click=append_db_fav_cov_bets_button)
-                                                
-                                                #SESSION STATE
-                                                if st.session_state.append_db_fav_cov_bets_button_count > 0:
-                                                        st.session_state.append_db_away_ml_bets_button_count = 0
-                                                        st.session_state.append_db_home_ml_bets_button_count = 0
-                                                        st.session_state.append_db_ud_cov_bets_button_count = 0
+                                                #INITIALIZE AWAY BUTTON
+                                                if st.button(f'{fav_team} Spread', key=button_key_fav):
+                                                        st.session_state['teams_button_press_states'][button_key_fav] = True
                 
                                                         if ((fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value < 0) or
                                                             (optimal_fav_cov_kelly is not None and optimal_fav_cov_kelly < 0)):
                                                                 st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
-                
+
+                                                        elif fav_cover_spread_expected_value is None:
+                                                                st.warning(f'{fav_team} Spread Unavailable - Bet Not Added')
+            
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Spread'
                                                                 player_team = fav_team
                                                                 prop_type = 'Spread'
@@ -2960,7 +2641,7 @@ if option == 'Teams':
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
                                                                             'Calculated_Edge': [calculated_edge],
-                                                                            'League': [nba_ncaab]                                                                    
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)      
@@ -2970,38 +2651,29 @@ if option == 'Teams':
                                                                                      key_column_name='ID',
                                                                                      engine=engine)
                         
-                                                                with ml_spread_col3:
-                                                                        st.success(f'Added {fav_team} Spread Bet') 
+                                                                st.success(f'Added {fav_team} Spread Bet') 
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state.append_db_fav_cov_bets_button_count = 0
-                
-                                #MARKDOWN EV - UNDERDOG SPREAD
-                                with st.container():
-                                        with ml_spread_col1:                   
-                                                st.markdown(f'Underdog -{spread_selection} EV: **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', unsafe_allow_html=True)                            
-                        
-                                        with ml_spread_col2:            
+                                                        st.session_state['teams_button_press_states'][button_key_fav] = False
+
+                                                ##############################################################################
+                                                #HANDLE BUTTON PRESS - UNDERDOG COVER
+                                                ##############################################################################
                                                 
-                                                ######################################################################################
-                                                #BUTTON #9 - ADD UNDERDOG COVER SPREAD TO DATABASE
-                                                ######################################################################################
-                                                
-                                                st.button(f'{ud_team} Spread', on_click=append_db_ud_cov_bets_button)
-                                                
-                                                #SESSION STATE
-                                                if st.session_state.append_db_ud_cov_bets_button_count > 0:
-                                                        st.session_state.append_db_away_ml_bets_button_count = 0
-                                                        st.session_state.append_db_home_ml_bets_button_count = 0
-                                                        st.session_state.append_db_fav_cov_bets_button_count = 0
+                                                #INITIALIZE AWAY BUTTON
+                                                if st.button(f'{ud_team} Spread', key=button_key_ud):
+                                                        st.session_state['teams_button_press_states'][button_key_ud] = True
                 
                                                         if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
                                                             (optimal_ud_cov_kelly is not None and optimal_ud_cov_kelly < 0)):
                                                                 st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
-                
+                                                                
+                                                        elif ud_cover_spread_expected_value is None:
+                                                                st.warning(f'{ud_team} Spread Unavailable - Bet Not Added')  
+                                                                
                                                         else:
                                                                 id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
-                                                                bet_date = today
+                                                                bet_date = game_date
                                                                 prop_category = 'Spread'
                                                                 player_team = ud_team
                                                                 prop_type = 'Spread'
@@ -3027,7 +2699,7 @@ if option == 'Teams':
                                                                             'Odds_Type': [odds_type],
                                                                             'Odds': [odds],
                                                                             'Calculated_Edge': [calculated_edge],
-                                                                            'League': [nba_ncaab]
+                                                                            'League': [nba_ncaab]                                                                                
                                                                             }
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)     
@@ -3037,69 +2709,397 @@ if option == 'Teams':
                                                                                      key_column_name='ID',
                                                                                      engine=engine)
                         
-                                                                with ml_spread_col3:
-                                                                        st.success(f'Added {ud_team} Spread Bet') 
+                                                                st.success(f'Added {ud_team} Spread Bet') 
                 
                                                         #RESET SESSION STATE FOR SUBSEQUENT RUNS
-                                                        st.session_state.append_db_ud_cov_bets_button_count = 0
-                                
-                                st.divider()  
-                                
-                                #HOME TEAM STATS
-                                st.markdown(f'**{home_team} Stats**')
-                                st.write(f'{home_team} Diametric Offensive Efficiency: {round(average_home_diametric_off_efficiency,4)}')
-                                st.write(f'{home_team} Wins Count: {home_wins_count}')
-                                st.write(f'{home_team} Win %: {round(home_win_per*100,4)}%')    
+                                                        st.session_state['teams_button_press_states'][button_key_ud] = False
+
                                 st.divider() 
+
+                        if summary_toggle:
+                                pass
+
+                        else:
+                                #DISPLAY CURRENT PAGE STATUS
+                                if len(bookmaker_odds_list) <= rows_per_page:
+                                        st.write(f'**Page {st.session_state.teams_page_number}**')                                    
+                            
+                                elif start_index == 0:
+                                        st.write(f'**Page 1**')
+        
+                                elif end_index >= len(bookmaker_odds_list):
+                                        st.write(f'**Page {st.session_state.teams_page_number}**')  
+        
+                                else:
+                                        st.write(f'**Page {st.session_state.teams_page_number}**')  
+    
+        ######################################################################################################  
+        #RESULTS - INDIVIDUAL TEAM MATCHUPS
+        ######################################################################################################  
+
+        else:        
+        
+                ######################################################################################################
+                #RESULTS
+                ######################################################################################################  
                 
-                                #AWAY TEAM STATS
-                                st.markdown(f'**{away_team} Stats**')    
-                                st.write(f'{away_team} Diametric Offensive Efficiency: {round(average_away_diametric_off_efficiency,4)}')                       
-                                st.write(f'{away_team} Wins Count: {away_wins_count}')  
-                                st.write(f'{away_team} Win %: {round(away_win_per*100,4)}%')                            
-                                st.divider()   
-                                
-                                #AVERAGE SPREAD
-                                st.markdown('**Average Stats**')
-                                st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
-                                st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
-                                st.write(f'Average Spread: {round(average_spread,2)}')
-                                st.divider()     
-                                
-                                #KELLY CRITERION
-                                st.markdown('**Optimal Bet Size (Kelly Criterion)**')
-                                st.write(f'{home_team} Bet Size: ${round(optimal_home_kelly, 2)}')
-                                st.write(f'{away_team} Bet Size: ${round(optimal_away_kelly, 2)}')
-                                st.write(f'Cover Spread Bet Size: ${round(optimal_fav_cov_kelly, 2)}')
-                                st.write(f'Not Cover Spread Bet Size: ${round(optimal_ud_cov_kelly, 2)}')
+                with st.expander('Results'):
+                        st.markdown('**EV**')               
                         
-                        with st.expander('Team Tables'):
-                                st.write('Home vs. Away Offensive Efficiency:')
-                                st.dataframe(offensive_efficiency)
-                                st.divider()
-                                
-                                st.write('Home vs. Away Defensive Efficiency:')
-                                st.dataframe(defensive_efficiency)
+                        #EV & KELLY CRITERION CONDITIONAL FORMATTING
+                        home_colour = ("green" if home_expected_value is not None 
+                                               and home_expected_value > 0 
+                                               and optimal_home_kelly is not None
+                                               and optimal_home_kelly > 0
+                                        else "red")
+                        
+                        away_colour = ("green" if away_expected_value is not None 
+                                               and away_expected_value > 0
+                                               and optimal_away_kelly is not None
+                                               and optimal_away_kelly > 0
+                                        else "red")
+                        
+                        fav_cover_spread_colour = ("green" if fav_cover_spread_expected_value is not None 
+                                                           and fav_cover_spread_expected_value > 0 
+                                                           and optimal_fav_cov_kelly is not None
+                                                           and optimal_fav_cov_kelly > 0
+                                                    else "red")
+                        
+                        ud_cover_spread_colour = ("green" if ud_cover_spread_expected_value is not None 
+                                                          and ud_cover_spread_expected_value > 0
+                                                          and optimal_ud_cov_kelly is not None
+                                                          and optimal_ud_cov_kelly > 0
+                                                   else "red")                      
+        
+                        #BET COLUMNS
+                        ml_spread_col1, ml_spread_col2, ml_spread_col3 = st.columns(3)
+        
+                        #MARKDOWN EV - MONEYLINE HOME
+                        with st.container():
+                                with ml_spread_col1:
+                                        st.markdown(f'{home_team} Moneyline EV: **<span style="color:{home_colour};">{round(home_expected_value, 4)}</span>**', unsafe_allow_html=True)
                 
-                        with st.expander('Gamelogs'):
-                                st.markdown(f'**{home_team} Off Gamelogs**')
-                                st.dataframe(home_team_off_gamelog_adj)
-                                st.divider()
+                                with ml_spread_col2:
+                                        
+                                        ######################################################################################
+                                        #BUTTON #7 - ADD HOME MONEYLINE BET TO DATABASE
+                                        ######################################################################################
+                                        
+                                        st.button(f'{home_team} ML', on_click=append_db_home_ml_bets_button)
+                                        
+                                        #SESSION STATE
+                                        if st.session_state.append_db_home_ml_bets_button_count > 0:
+                                                st.session_state.append_db_away_ml_bets_button_count = 0
+                                                st.session_state.append_db_fav_cov_bets_button_count = 0
+                                                st.session_state.append_db_ud_cov_bets_button_count = 0
+        
+                                                if ((home_expected_value is not None and home_expected_value < 0) or
+                                                    (optimal_home_kelly is not None and optimal_home_kelly < 0)):
+                                                        st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
+                                                        
+                                                else:
+                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        bet_date = today
+                                                        prop_category = 'Moneyline'
+                                                        player_team = home_team
+                                                        prop_type = 'Moneyline'
+                                                        prop = 1
+                                                        over_under = away_team
+                                                        bet_wager = optimal_home_kelly
+                                                        bet_return = None
+                                                        result = None
+                                                        odds_type = 'Decimal'
+                                                        odds = home_ml_decimal_odds
+                                                        calculated_edge = home_expected_value
+                                        
+                                                        bet_data = {'ID': [id],
+                                                                    'Bet_Date': [bet_date],
+                                                                    'Prop_Category': [prop_category],
+                                                                    'Player_Team': [player_team],
+                                                                    'Prop_Type': [prop_type],
+                                                                    'Prop': [prop],
+                                                                    'Over_Under': [over_under],
+                                                                    'Bet_Wager': [bet_wager],
+                                                                    'Bet_Return': [bet_return],
+                                                                    'Result': [result],
+                                                                    'Odds_Type': [odds_type],
+                                                                    'Odds': [odds],
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]                                                                        
+                                                                    }
+                                        
+                                                        bet_df = pd.DataFrame(bet_data)   
+                                                        
+                                                        append_db_table_rows(new_df=bet_df,
+                                                                             table_name='model_tracker',
+                                                                             key_column_name='ID',
+                                                                             engine=engine)
                 
-                                st.markdown(f'**{home_team} Def Gamelogs**')
-                                st.dataframe(home_team_def_gamelog_adj)
-                                st.divider()
-                                
-                                st.markdown(f'**{away_team} Off Gamelogs**')                        
-                                st.dataframe(away_team_off_gamelog_adj)
-                                st.divider()
+                                                        with ml_spread_col3:
+                                                                st.success(f'Added {home_team} ML Bet')
+        
+                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                                st.session_state.append_db_home_ml_bets_button_count = 0
+                        
+                        #MARKDOWN EV - MONEYLINE AWAY
+                        with st.container():
+                                with ml_spread_col1:
+                                        st.markdown(f'{away_team} Moneyline EV: **<span style="color:{away_colour};">{round(away_expected_value, 4)}</span>**', unsafe_allow_html=True)                                                
                 
-                                st.markdown(f'**{away_team} Def Gamelogs**')                        
-                                st.dataframe(away_team_def_gamelog_adj)
+                                with ml_spread_col2:
+                                        
+                                        ######################################################################################
+                                        #BUTTON #6 - ADD AWAY MONEYLINE BET TO DATABASE
+                                        ######################################################################################
+                                        
+                                        st.button(f'{away_team} ML', on_click=append_db_away_ml_bets_button)
+                                        
+                                        #SESSION STATE
+                                        if st.session_state.append_db_away_ml_bets_button_count > 0:
+                                                st.session_state.append_db_home_ml_bets_button_count = 0
+                                                st.session_state.append_db_fav_cov_bets_button_count = 0
+                                                st.session_state.append_db_ud_cov_bets_button_count = 0
+        
+                                                if ((away_expected_value is not None and away_expected_value < 0) or
+                                                    (optimal_away_kelly is not None and optimal_away_kelly < 0)):
+                                                        st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
+        
+                                                else:
+                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        bet_date = today
+                                                        prop_category = 'Moneyline'
+                                                        player_team = away_team
+                                                        prop_type = 'Moneyline'
+                                                        prop = 1
+                                                        over_under = home_team
+                                                        bet_wager = optimal_away_kelly
+                                                        bet_return = None
+                                                        result = None
+                                                        odds_type = 'Decimal'
+                                                        odds = away_ml_decimal_odds
+                                                        calculated_edge = away_expected_value
+                                        
+                                                        bet_data = {'ID': [id],
+                                                                    'Bet_Date': [bet_date],
+                                                                    'Prop_Category': [prop_category],
+                                                                    'Player_Team': [player_team],
+                                                                    'Prop_Type': [prop_type],
+                                                                    'Prop': [prop],
+                                                                    'Over_Under': [over_under],
+                                                                    'Bet_Wager': [bet_wager],
+                                                                    'Bet_Return': [bet_return],
+                                                                    'Result': [result],
+                                                                    'Odds_Type': [odds_type],
+                                                                    'Odds': [odds],
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]                                                                        
+                                                                    }
+                                        
+                                                        bet_df = pd.DataFrame(bet_data)
+                        
+                                                        append_db_table_rows(new_df=bet_df,
+                                                                             table_name='model_tracker',
+                                                                             key_column_name='ID',
+                                                                             engine=engine)
                 
-                        with st.expander('Simulation'):
-                                st.write('Spread Simulation')
-                                st.dataframe(simulation_df)             
+                                                        with ml_spread_col3:
+                                                                st.success(f'Added {away_team} ML Bet') 
+        
+                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                                st.session_state.append_db_away_ml_bets_button_count = 0
+                                        
+                        #MARKDOWN EV - FAVORITE SPREAD
+                        with st.container():
+                                with ml_spread_col1:
+                                        st.markdown(f'Favorite +{spread_selection} EV: **<span style="color:{fav_cover_spread_colour};">{round(fav_cover_spread_expected_value, 4)}</span>**', 
+                                                    unsafe_allow_html=True)  
+                
+                                with ml_spread_col2:
+                                        
+                                        ######################################################################################
+                                        #BUTTON #8 - ADD FAVORITE COVER SPREAD BET TO DATABASE
+                                        ######################################################################################
+                                        
+                                        st.button(f'{fav_team} Spread', on_click=append_db_fav_cov_bets_button)
+                                        
+                                        #SESSION STATE
+                                        if st.session_state.append_db_fav_cov_bets_button_count > 0:
+                                                st.session_state.append_db_away_ml_bets_button_count = 0
+                                                st.session_state.append_db_home_ml_bets_button_count = 0
+                                                st.session_state.append_db_ud_cov_bets_button_count = 0
+        
+                                                if ((fav_cover_spread_expected_value is not None and fav_cover_spread_expected_value < 0) or
+                                                    (optimal_fav_cov_kelly is not None and optimal_fav_cov_kelly < 0)):
+                                                        st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
+        
+                                                else:
+                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        bet_date = today
+                                                        prop_category = 'Spread'
+                                                        player_team = fav_team
+                                                        prop_type = 'Spread'
+                                                        prop = spread_selection
+                                                        over_under = 'Favorite'
+                                                        bet_wager = optimal_fav_cov_kelly
+                                                        bet_return = None
+                                                        result = None
+                                                        odds_type = 'Decimal'
+                                                        odds = fav_cover_spread_decimal_odds
+                                                        calculated_edge = fav_cover_spread_expected_value
+                                        
+                                                        bet_data = {'ID': [id],
+                                                                    'Bet_Date': [bet_date],
+                                                                    'Prop_Category': [prop_category],
+                                                                    'Player_Team': [player_team],
+                                                                    'Prop_Type': [prop_type],
+                                                                    'Prop': [prop],
+                                                                    'Over_Under': [over_under],
+                                                                    'Bet_Wager': [bet_wager],
+                                                                    'Bet_Return': [bet_return],
+                                                                    'Result': [result],
+                                                                    'Odds_Type': [odds_type],
+                                                                    'Odds': [odds],
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]                                                                    
+                                                                    }
+                                        
+                                                        bet_df = pd.DataFrame(bet_data)      
+                                                        
+                                                        append_db_table_rows(new_df=bet_df,
+                                                                             table_name='model_tracker',
+                                                                             key_column_name='ID',
+                                                                             engine=engine)
+                
+                                                        with ml_spread_col3:
+                                                                st.success(f'Added {fav_team} Spread Bet') 
+        
+                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                                st.session_state.append_db_fav_cov_bets_button_count = 0
+        
+                        #MARKDOWN EV - UNDERDOG SPREAD
+                        with st.container():
+                                with ml_spread_col1:                   
+                                        st.markdown(f'Underdog -{spread_selection} EV: **<span style="color:{ud_cover_spread_colour};">{round(ud_cover_spread_expected_value, 4)}</span>**', unsafe_allow_html=True)                            
+                
+                                with ml_spread_col2:            
+                                        
+                                        ######################################################################################
+                                        #BUTTON #9 - ADD UNDERDOG COVER SPREAD TO DATABASE
+                                        ######################################################################################
+                                        
+                                        st.button(f'{ud_team} Spread', on_click=append_db_ud_cov_bets_button)
+                                        
+                                        #SESSION STATE
+                                        if st.session_state.append_db_ud_cov_bets_button_count > 0:
+                                                st.session_state.append_db_away_ml_bets_button_count = 0
+                                                st.session_state.append_db_home_ml_bets_button_count = 0
+                                                st.session_state.append_db_fav_cov_bets_button_count = 0
+        
+                                                if ((ud_cover_spread_expected_value is not None and ud_cover_spread_expected_value < 0) or
+                                                    (optimal_ud_cov_kelly is not None and optimal_ud_cov_kelly < 0)):
+                                                        st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
+        
+                                                else:
+                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        bet_date = today
+                                                        prop_category = 'Spread'
+                                                        player_team = ud_team
+                                                        prop_type = 'Spread'
+                                                        prop = spread_selection
+                                                        over_under = 'Underdog'
+                                                        bet_wager = optimal_ud_cov_kelly
+                                                        bet_return = None
+                                                        result = None
+                                                        odds_type = 'Decimal'
+                                                        odds = ud_cover_spread_decimal_odds
+                                                        calculated_edge = ud_cover_spread_expected_value
+                                        
+                                                        bet_data = {'ID': [id],
+                                                                    'Bet_Date': [bet_date],
+                                                                    'Prop_Category': [prop_category],
+                                                                    'Player_Team': [player_team],
+                                                                    'Prop_Type': [prop_type],
+                                                                    'Prop': [prop],
+                                                                    'Over_Under': [over_under],
+                                                                    'Bet_Wager': [bet_wager],
+                                                                    'Bet_Return': [bet_return],
+                                                                    'Result': [result],
+                                                                    'Odds_Type': [odds_type],
+                                                                    'Odds': [odds],
+                                                                    'Calculated_Edge': [calculated_edge],
+                                                                    'League': [nba_ncaab]
+                                                                    }
+                                        
+                                                        bet_df = pd.DataFrame(bet_data)     
+                        
+                                                        append_db_table_rows(new_df=bet_df,
+                                                                             table_name='model_tracker',
+                                                                             key_column_name='ID',
+                                                                             engine=engine)
+                
+                                                        with ml_spread_col3:
+                                                                st.success(f'Added {ud_team} Spread Bet') 
+        
+                                                #RESET SESSION STATE FOR SUBSEQUENT RUNS
+                                                st.session_state.append_db_ud_cov_bets_button_count = 0
+                        
+                        st.divider()  
+                        
+                        #HOME TEAM STATS
+                        st.markdown(f'**{home_team} Stats**')
+                        st.write(f'{home_team} Diametric Offensive Efficiency: {round(average_home_diametric_off_efficiency,4)}')
+                        st.write(f'{home_team} Wins Count: {home_wins_count}')
+                        st.write(f'{home_team} Win %: {round(home_win_per*100,4)}%')    
+                        st.divider() 
+        
+                        #AWAY TEAM STATS
+                        st.markdown(f'**{away_team} Stats**')    
+                        st.write(f'{away_team} Diametric Offensive Efficiency: {round(average_away_diametric_off_efficiency,4)}')                       
+                        st.write(f'{away_team} Wins Count: {away_wins_count}')  
+                        st.write(f'{away_team} Win %: {round(away_win_per*100,4)}%')                            
+                        st.divider()   
+                        
+                        #AVERAGE SPREAD
+                        st.markdown('**Average Stats**')
+                        st.write(f'{home_team} Projected Points: {round(average_home_pts,2)}')                        
+                        st.write(f'{away_team} Projected Points: {round(average_away_pts,2)}')                         
+                        st.write(f'Average Spread: {round(average_spread,2)}')
+                        st.divider()     
+                        
+                        #KELLY CRITERION
+                        st.markdown('**Optimal Bet Size (Kelly Criterion)**')
+                        st.write(f'{home_team} Bet Size: ${round(optimal_home_kelly, 2)}')
+                        st.write(f'{away_team} Bet Size: ${round(optimal_away_kelly, 2)}')
+                        st.write(f'Cover Spread Bet Size: ${round(optimal_fav_cov_kelly, 2)}')
+                        st.write(f'Not Cover Spread Bet Size: ${round(optimal_ud_cov_kelly, 2)}')
+                
+                with st.expander('Team Tables'):
+                        st.write('Home vs. Away Offensive Efficiency:')
+                        st.dataframe(offensive_efficiency)
+                        st.divider()
+                        
+                        st.write('Home vs. Away Defensive Efficiency:')
+                        st.dataframe(defensive_efficiency)
+        
+                with st.expander('Gamelogs'):
+                        st.markdown(f'**{home_team} Off Gamelogs**')
+                        st.dataframe(home_team_off_gamelog_adj)
+                        st.divider()
+        
+                        st.markdown(f'**{home_team} Def Gamelogs**')
+                        st.dataframe(home_team_def_gamelog_adj)
+                        st.divider()
+                        
+                        st.markdown(f'**{away_team} Off Gamelogs**')                        
+                        st.dataframe(away_team_off_gamelog_adj)
+                        st.divider()
+        
+                        st.markdown(f'**{away_team} Def Gamelogs**')                        
+                        st.dataframe(away_team_def_gamelog_adj)
+        
+                with st.expander('Simulation'):
+                        st.write('Spread Simulation')
+                        st.dataframe(simulation_df)             
 
 ######################################################################################################################
 ######################################################################################################################
