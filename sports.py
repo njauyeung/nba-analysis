@@ -3481,7 +3481,6 @@ elif option == 'Players':
 
                                 if auto_odds:
                                         summary_toggle = st.toggle('Summary', value=True)
-                                        st.session_state.summary_toggle = summary_toggle
                 
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -3736,7 +3735,7 @@ elif option == 'Players':
             st.session_state.players_bet_results and
             st.session_state.player_prop is not None and
             st.session_state.player_prop and
-            st.session_state.summary_toggle == True and
+            st.session_state.summary_toggle == summary_toggle and
             st.session_state.bookmaker == selected_bookmaker):
                 
                 player_prop_calculation_results = st.session_state.players_bet_results
@@ -4148,7 +4147,8 @@ elif option == 'Players':
                 
                 if auto_odds:
                         st.session_state.bookmaker = selected_bookmaker
-                        
+                        st.session_state.summary_toggle = summary_toggle  
+                  
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
