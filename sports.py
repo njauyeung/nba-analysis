@@ -2319,8 +2319,10 @@ if option == 'Teams':
                 teams_progress_placeholder.empty()
 
                 st.session_state.teams_bet_results = teams_calculation_results
-                st.session_state.bookmaker = selected_bookmaker
                 st.session_state.teams_error_logs = error_logs
+
+                if auto_odds:
+                        st.session_state.bookmaker = selected_bookmaker
   
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
