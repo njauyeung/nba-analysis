@@ -1790,6 +1790,7 @@ if option == 'Teams':
                                 
                                 if auto_odds:
                                         summary_toggle = st.toggle('Summary', value=True)
+                                        st.session_state.summary_toggle = summary_toggle
                     
                 ######################################################################################################
                 #AUTOMATED REMAINING INPUTS - CALCULATIONS
@@ -2029,9 +2030,9 @@ if option == 'Teams':
 
         #IF THE TEAMS RESULTS/AUTO ODDS/BOOKMAKER FROM THE CURRENT SESSION STATE ACTIVE, THEN RETURN RESULTS
         if (auto_odds and
-            summary_toggle and
             st.session_state.teams_bet_results is not None and
             st.session_state.teams_bet_results and
+            st.session_state.summary_toggle == True and
             st.session_state.bookmaker == selected_bookmaker):
 
                 teams_calculation_results = st.session_state.teams_bet_results
@@ -3735,7 +3736,7 @@ elif option == 'Players':
             st.session_state.players_bet_results and
             st.session_state.player_prop is not None and
             st.session_state.player_prop and
-            st.session_state.summary_toggle == summary_toggle and
+            st.session_state.summary_toggle == True and
             st.session_state.bookmaker == selected_bookmaker):
                 
                 player_prop_calculation_results = st.session_state.players_bet_results
