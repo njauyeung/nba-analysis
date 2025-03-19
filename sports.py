@@ -4234,7 +4234,7 @@ elif option == 'Players':
                                         
                                 except (NameError, KeyError) as e:
                                         
-                                        if isintance(e, NameError):
+                                        if isinstance(e, NameError):
                                                 st.markdown(f'**Injuries Unavailable**')
 
                                         elif isinstance(e, KeyError):
