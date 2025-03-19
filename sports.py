@@ -4152,7 +4152,7 @@ elif option == 'Players':
                                                                'home_team': home_team,
                                                                'away_team': away_team,
                                                                'home_injury_report': home_injury_report,
-                                                               'away_injury_report': home_injury_report,
+                                                               'away_injury_report': away_injury_report,
                                                 
                                                                #EXPECTED VALUE RESULTS
                                                                'over_expected_value': over_expected_value,
@@ -4226,7 +4226,6 @@ elif option == 'Players':
                                 home_injury_report = player_prop_calculation_results[0]['home_injury_report']                                
                                 home_team = player_prop_calculation_results[0]['home_team']
                                 st.markdown(f'**{home_team} Injuries**') 
-                                st.dataframe(home_injury_report)
 
                                 #HOME INJURY REPORT EXTRACT INJURY TAG
                                 if not home_injury_report.empty:
@@ -4234,6 +4233,7 @@ elif option == 'Players':
                                                                                                        column_name = 'Description', 
                                                                                                        delimiter = ' -'
                                                                                                        )
+                                  
                                         home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
                                         st.dataframe(home_injury_splice)
                                         
@@ -4246,7 +4246,6 @@ elif option == 'Players':
                                 away_injury_report = player_prop_calculation_results[0]['away_injury_report']                                  
                                 away_team = player_prop_calculation_results[0]['away_team']
                                 st.markdown(f'**{away_team} Injuries**')
-                                st.dataframe(away_injury_report)
                                 
                                 #AWAY INJURY REPORT EXTRACT INJURY TAG
                                 if not away_injury_report.empty:
