@@ -3754,7 +3754,6 @@ elif option == 'Players':
             st.session_state.players_bet_results and
             st.session_state.player_prop is not None and
             st.session_state.player_prop and
-            st.session_state.selected_game == match_selected_game and
             st.session_state.players_summary_toggle == summary_toggle and
             st.session_state.players_bankroll == bankroll and
             st.session_state.bookmaker == selected_bookmaker):
