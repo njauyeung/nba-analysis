@@ -4186,8 +4186,8 @@ elif option == 'Players':
                         st.session_state.bookmaker = selected_bookmaker
                         st.session_state.players_summary_toggle = summary_toggle  
 
-                else:
-                        st.session_state.selected_game = match_selected_game
+                        if summary_toggle:
+                                st.session_state.selected_game = match_selected_game
 
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
