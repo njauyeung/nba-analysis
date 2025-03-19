@@ -4234,8 +4234,8 @@ elif option == 'Players':
                                         
                                 except (NameError, KeyError) as e:
                                         st.dataframe(injury_report)
-                                        st.dataframe(home_injury_report)
-                                        st.dataframe(away_injury_report)       
+                                        st.write(home_team)
+                                        st.write(away_team)
                                   
                                         if isinstance(e, NameError):
                                                 st.markdown(f'**Injuries Unavailable**')
