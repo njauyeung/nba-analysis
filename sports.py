@@ -4222,33 +4222,43 @@ elif option == 'Players':
                                 st.dataframe(injury_report_splice)
                         
                         else:
-                                #EXTRACT THE HOME AND AWAY INJURIES FROM RESULTS
+                                #EXTRACT THE HOME INJURIES FROM RESULTS
                                 home_injury_report = player_prop_calculation_results[0]['home_injury_report']                                
                                 home_team = player_prop_calculation_results[0]['home_team']
                                 st.markdown(f'**{home_team} Injuries**') 
-                                st.dataframe(home_injury_report)
+
+                                #HOME INJURY REPORT EXTRACT INJURY TAG
+                                if not home_injury_report.empty:
+                                        home_injury_report['Injury Tag'] = extract_delimiter_dataframe(df = home_injury_report, 
+                                                                                                       column_name = 'Description', 
+                                                                                                       delimiter = ' -'
+                                                                                                       )
+                                        home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
+                                        st.dataframe(home_injury_splice)
+                                        
+                                else:
+                                        st.markdown(f'**No Injuries**')      
                                 
                                 st.divider()
                                 
+                                #EXTRACT THE AWAY INJURIES FROM RESULTS                                
                                 away_injury_report = player_prop_calculation_results[0]['away_injury_report']                                  
                                 away_team = player_prop_calculation_results[0]['away_team']
                                 st.markdown(f'**{away_team} Injuries**')
-                                st.dataframe(away_injury_report)
                                 
-                                try:
+                                #AWAY INJURY REPORT EXTRACT INJURY TAG
+                                if not away_injury_report.empty:
+                                        away_injury_report['Injury Tag'] = extract_delimiter_dataframe(df = away_injury_report, 
+                                                                                                       column_name = 'Description', 
+                                                                                                       delimiter = ' -'
+                                                                                                       )                                
 
-                                        home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
-                                        
-  
-
-                                        st.dataframe(home_injury_splice)
-        
                                         #AWAY INJURY SPLICE
                                         away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
                                         st.dataframe(away_injury_splice)    
                                         
-                                except (NameError, KeyError) as e:
-                                        st.markdown(f'**Injuries Unavailable**')                                           
+                                else:
+                                        st.markdown(f'**No Injuries**')                                          
           
                 #RESULTS
                 with st.expander('Results'):
