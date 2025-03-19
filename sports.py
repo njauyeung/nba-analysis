@@ -3759,8 +3759,7 @@ elif option == 'Players':
             summary_toggle and
             st.session_state.players_bet_results is not None and
             st.session_state.players_bet_results and
-            st.session_state.player_prop is not None and
-            st.session_state.player_prop and
+            st.session_state.player_prop == player_prop and
             st.session_state.simulations == num_simulations and
             st.session_state.players_summary_toggle == summary_toggle and
             st.session_state.players_bankroll == bankroll and
@@ -3775,8 +3774,7 @@ elif option == 'Players':
               not summary_toggle and
               st.session_state.players_bet_results is not None and
               st.session_state.players_bet_results and
-              st.session_state.player_prop is not None and
-              st.session_state.player_prop and
+              st.session_state.player_prop == player_prop and
               st.session_state.simulations == num_simulations and
               st.session_state.selected_game == match_selected_game and
               st.session_state.players_bankroll == bankroll and
@@ -4189,6 +4187,7 @@ elif option == 'Players':
                 st.session_state.players_bet_results = player_prop_calculation_results
                 st.session_state.players_error_logs = error_logs
                 st.session_state.players_bankroll = bankroll
+                st.session_state.player_prop = player_prop
                 st.session_state.simulations = num_simulations
                 
                 if auto_odds:
