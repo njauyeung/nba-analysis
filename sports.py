@@ -2053,7 +2053,7 @@ if option == 'Teams':
             st.session_state.teams_bet_results and
             st.session_state.teams_bankroll == bankroll and
             st.session_state.teams_summary_toggle == summary_toggle and
-            st.session_state.simulations == num_simulations
+            st.session_state.simulations == num_simulations and
             st.session_state.bookmaker == selected_bookmaker):
 
                 teams_calculation_results = st.session_state.teams_bet_results
