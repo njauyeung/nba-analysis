@@ -4222,20 +4222,21 @@ elif option == 'Players':
                                 st.dataframe(injury_report_splice)
                         
                         else:
-                                #EXTRACT THE HOME AND AWAY INJURIES FROM RESULTS
-                                home_team = player_prop_calculation_results[0]['home_team']
-                                away_team = player_prop_calculation_results[0]['away_team']
-                                home_injury_report = player_prop_calculation_results[0]['home_injury_report']
-                                away_injury_report = player_prop_calculation_results[0]['away_injury_report']                  
                                 try:
+                                        #EXTRACT THE HOME AND AWAY INJURIES FROM RESULTS
+                                        home_team = player_prop_calculation_results[0]['home_team']
+                                        away_team = player_prop_calculation_results[0]['away_team']
+                                        home_injury_report = player_prop_calculation_results[0]['home_injury_report']
+                                        away_injury_report = player_prop_calculation_results[0]['away_injury_report']    
 
-                                        
+                                        #HOME INJURY SPLICE
                                         home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
                                         st.markdown(f'**{home_team} Injuries**')
                                         st.dataframe(home_injury_splice)
         
                                         st.divider()
-                                        
+
+                                        #AWAY INJURY SPLICE
                                         away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
                                         st.markdown(f'**{away_team} Injuries**')
                                         st.dataframe(away_injury_splice)    
