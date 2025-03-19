@@ -3760,21 +3760,7 @@ elif option == 'Players':
             st.session_state.bookmaker == selected_bookmaker):
                 
                 player_prop_calculation_results = st.session_state.players_bet_results
-                error_logs = st.session_state.players_error_logs
-
-        #SUMMARY TOGGLE NOT LIVE
-        #IF THE PLAYERS RESULTS/AUTO ODDS/PROP BET/BOOKMAKER FROM THE CURRENT SESSION STATE ARE NOT NONE, THEN RETURN RESULTS
-        elif (auto_odds and
-            st.session_state.players_bet_results is not None and
-            st.session_state.players_bet_results and
-            st.session_state.player_prop is not None and
-            st.session_state.player_prop and
-            st.session_state.selected_game == match_selected_game and
-            st.session_state.players_bankroll == bankroll and
-            st.session_state.bookmaker == selected_bookmaker):
-                
-                player_prop_calculation_results = st.session_state.players_bet_results
-                error_logs = st.session_state.players_error_logs        
+                error_logs = st.session_state.players_error_logs    
                 
         #ELSE RERUN THE CODE
         else:
