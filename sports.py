@@ -4233,10 +4233,27 @@ elif option == 'Players':
                                         st.dataframe(away_injury_splice)    
                                         
                                 except (NameError, KeyError) as e:
-                                        st.markdown(f'**Injuries Unavailable**')
+                                        
+                                        if isintance(e) as NameError:
+                                                st.markdown(f'**Injuries Unavailable**')
 
-                                        injury_report_splice = injury_report[['Player', 'Team', 'Injury Tag', 'Date']]
-                                        st.dataframe(injury_report_splice) 
+                                        elif isinstance(e) as KeyError:
+                                                st.dataframe(injury_report)
+                                                st.dataframe(home_injury_report)
+                                                st.dataframe(away_injury_report)
+                                                
+                                                home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
+                                                st.markdown(f'**{home_team} Injuries**')
+                                                st.dataframe(home_injury_splice)
+                
+                                                st.divider()
+                                                
+                                                away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
+                                                st.markdown(f'**{away_team} Injuries**')
+                                                st.dataframe(away_injury_splice)    
+
+                                        else:
+                                                st.markdown(f'**Injuries Unavailable**')                                                
           
                 #RESULTS
                 with st.expander('Results'):
