@@ -4233,14 +4233,15 @@ elif option == 'Players':
                                         st.dataframe(away_injury_splice)    
                                         
                                 except (NameError, KeyError) as e:
-                                        
+                                        st.dataframe(injury_report)
+                                        st.dataframe(home_injury_report)
+                                        st.dataframe(away_injury_report)       
+                                  
                                         if isinstance(e, NameError):
                                                 st.markdown(f'**Injuries Unavailable**')
 
                                         elif isinstance(e, KeyError):
-                                                st.dataframe(injury_report)
-                                                st.dataframe(home_injury_report)
-                                                st.dataframe(away_injury_report)
+
                                                 
                                                 home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
                                                 st.markdown(f'**{home_team} Injuries**')
