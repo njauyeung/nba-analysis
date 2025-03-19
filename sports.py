@@ -4051,7 +4051,7 @@ elif option == 'Players':
                                         player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
                                         
                                         continue
-                                                
+                                
                                 count_above_threshold = result['count_above_threshold']
                                 count_below_threshold = result['count_below_threshold']
                                 stat_mean = result['stat_mean']
@@ -4151,6 +4151,8 @@ elif option == 'Players':
                                                                #HOME & AWAY TEAM
                                                                'home_team': home_team,
                                                                'away_team': away_team,
+                                                               'home_injury_report': home_injury_report,
+                                                               'away_injury_report': home_injury_report,
                                                 
                                                                #EXPECTED VALUE RESULTS
                                                                'over_expected_value': over_expected_value,
@@ -4222,6 +4224,12 @@ elif option == 'Players':
                         else:
                   
                                 try:
+                                        #EXTRACT THE HOME AND AWAY INJURIES FROM RESULTS
+                                        home_team = player_prop_calculation_results[0]['home_team']
+                                        away_team = player_prop_calculation_results[0]['away_team']
+                                        home_injury_report = player_prop_calculation_results[0]['home_injury_report']
+                                        away_injury_report = player_prop_calculation_results[0]['away_injury_report']
+                                        
                                         home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
                                         st.markdown(f'**{home_team} Injuries**')
                                         st.dataframe(home_injury_splice)
@@ -4233,28 +4241,7 @@ elif option == 'Players':
                                         st.dataframe(away_injury_splice)    
                                         
                                 except (NameError, KeyError) as e:
-                                        st.dataframe(injury_report)
-                                        st.write(home_team)
-                                        st.write(away_team)
-                                  
-                                        if isinstance(e, NameError):
-                                                st.markdown(f'**Injuries Unavailable**')
-
-                                        elif isinstance(e, KeyError):
-
-                                                
-                                                home_injury_splice = home_injury_report[['Player', 'Injury Tag', 'Date']]
-                                                st.markdown(f'**{home_team} Injuries**')
-                                                st.dataframe(home_injury_splice)
-                
-                                                st.divider()
-                                                
-                                                away_injury_splice = away_injury_report[['Player', 'Injury Tag', 'Date']]
-                                                st.markdown(f'**{away_team} Injuries**')
-                                                st.dataframe(away_injury_splice)    
-
-                                        else:
-                                                st.markdown(f'**Injuries Unavailable**')                                                
+                                        st.markdown(f'**Injuries Unavailable**')                                           
           
                 #RESULTS
                 with st.expander('Results'):
