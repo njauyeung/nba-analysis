@@ -3750,6 +3750,7 @@ elif option == 'Players':
         #SUMMARY TOGGLE LIVE
         #IF THE PLAYERS RESULTS/AUTO ODDS/PROP BET/BOOKMAKER FROM THE CURRENT SESSION STATE ARE NOT NONE, THEN RETURN RESULTS
         if (auto_odds and
+            summary_toggle and
             st.session_state.players_bet_results is not None and
             st.session_state.players_bet_results and
             st.session_state.player_prop is not None and
