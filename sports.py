@@ -4234,6 +4234,9 @@ elif option == 'Players':
                                         
                                 except (NameError, KeyError) as e:
                                         st.markdown(f'**Injuries Unavailable**')
+
+                                        injury_report_splice = injury_report[['Player', 'Team', 'Injury Tag', 'Date']]
+                                        st.dataframe(injury_report_splice) 
           
                 #RESULTS
                 with st.expander('Results'):
