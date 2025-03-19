@@ -4234,10 +4234,10 @@ elif option == 'Players':
                                         
                                 except (NameError, KeyError) as e:
                                         
-                                        if isintance(e) as NameError:
+                                        if isintance(e, NameError):
                                                 st.markdown(f'**Injuries Unavailable**')
 
-                                        elif isinstance(e) as KeyError:
+                                        elif isinstance(e, KeyError):
                                                 st.dataframe(injury_report)
                                                 st.dataframe(home_injury_report)
                                                 st.dataframe(away_injury_report)
