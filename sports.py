@@ -85,6 +85,10 @@ if 'season' not in st.session_state:
 if 'bookmaker' not in st.session_state:
         st.session_state.bookmaker = None
 
+#INITIALIZE SESSION STATE FOR BOOKMAKER
+if 'simulations' not in st.session_state:
+        st.session_state.simulations = None
+
 #INITIALIZE SESSION STATE FOR SELECTED GAME
 if 'selected_game' not in st.session_state:
         st.session_state.selected_game = None
@@ -2049,6 +2053,7 @@ if option == 'Teams':
             st.session_state.teams_bet_results and
             st.session_state.teams_bankroll == bankroll and
             st.session_state.teams_summary_toggle == summary_toggle and
+            st.session_state.simulations == num_simulations
             st.session_state.bookmaker == selected_bookmaker):
 
                 teams_calculation_results = st.session_state.teams_bet_results
@@ -2330,6 +2335,7 @@ if option == 'Teams':
                 st.session_state.teams_bet_results = teams_calculation_results
                 st.session_state.teams_error_logs = error_logs
                 st.session_state.teams_bankroll = bankroll
+                st.session_state.simulations = num_simulations
 
                 if auto_odds:
                         st.session_state.bookmaker = selected_bookmaker
@@ -3755,6 +3761,7 @@ elif option == 'Players':
             st.session_state.players_bet_results and
             st.session_state.player_prop is not None and
             st.session_state.player_prop and
+            st.session_state.simulations == num_simulations and
             st.session_state.players_summary_toggle == summary_toggle and
             st.session_state.players_bankroll == bankroll and
             st.session_state.bookmaker == selected_bookmaker):
@@ -3770,6 +3777,7 @@ elif option == 'Players':
               st.session_state.players_bet_results and
               st.session_state.player_prop is not None and
               st.session_state.player_prop and
+              st.session_state.simulations == num_simulations and
               st.session_state.selected_game == match_selected_game and
               st.session_state.players_bankroll == bankroll and
               st.session_state.bookmaker == selected_bookmaker):
@@ -4181,6 +4189,7 @@ elif option == 'Players':
                 st.session_state.players_bet_results = player_prop_calculation_results
                 st.session_state.players_error_logs = error_logs
                 st.session_state.players_bankroll = bankroll
+                st.session_state.simulations = num_simulations
                 
                 if auto_odds:
                         st.session_state.bookmaker = selected_bookmaker
