@@ -719,7 +719,7 @@ if option == 'Backtest':
 
                                         #CHECK FOR GAME DATE AND SEASON
                                         game_date_season = get_ncaab_season_year(current_date=game_date, current_year=game_date_year)
-                                        if ncaab_season_year != game_date_sason:
+                                        if ncaab_season_year != game_date_season:
 
                                                 model_tracker.at[idx, 'New_Kelly_Criterion'] = None
                                                 model_tracker.at[idx, 'New_Expected_Value'] = None
