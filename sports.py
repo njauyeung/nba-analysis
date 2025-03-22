@@ -1521,6 +1521,60 @@ if option == 'Dashboard':
         with st.expander('Total Model Tracker'):
                 st.dataframe(model_tracker)
 
+        ######################################################################################################################
+        #PROFIT AND LOSS GRAPHING
+        ######################################################################################################################
+        
+        #SUBSET OF FINAL MODEL TRACKER
+        final_model_tracker = model_tracker[['Bet_Date', 
+                                             'Bet_Wager',
+                                             'Over_Under',
+                                             'Odds',
+                                             'Player_Team', 
+                                             'Prop_Type', 
+                                             'Prop', 
+                                             'Result', 
+                                             'Calculated_Edge'
+                                            ]]
+        
+        final_model_tracker = final_model_tracker.dropna(subset=['Result'])
+
+        #PROFIT & LOSS COLUMN
+        final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
+                                                                                #CASE 1 - ROW RESULT WAS WON (EXPECTED VALUE)
+                                                                                (row['Odds'] * row['Bet_Wager'] - row['Bet_Wager']) if row['Result'] == 'WON'
+
+                                                                                #CASE 2 - ROW RESULT WAS LOST (LOST WAGER)
+                                                                                else -row['Bet_Wager'] if row['Result'] == 'LOST'
+
+                                                                                #CASE 3 - OTHER CASES
+                                                                                else 0, axis=1)
+
+        ######################################################################################################################
+        #GRAPHING - PROFIT/LOSS LINE GRAPH
+        ######################################################################################################################
+
+        #TOTAL PROFIT & LOSS  GRAPH
+        cumulative_profit_loss_fig = calculate_cumulative_profit_loss(filtered_model_tracker=final_model_tracker)
+
+        with st.expander('Total Profit & Loss'):
+                st.write(cumulative_profit_loss_fig)  
+
+        st.divider()
+  
+        #DEFINE PROFIT & LOSS CATEGORIES
+        prop_types = final_model_tracker['Prop_Type'].unique()
+        prop_figs = {}
+
+        for prop in prop_types:
+                filtered_data = final_model_tracker[final_model_tracker['Prop_Type'] == prop]
+                prop_figs[prop] = calculate_cumulative_profit_loss(filtered_model_tracker=filtered_data)
+
+        #DISPLAY GRAPHS
+        for prop, fig in prop_figs.items():
+                if fig:
+                        with st.expander(f'{prop} - Profit & Loss'):
+                                st.write(fig)
 
 ######################################################################################################################
 ######################################################################################################################
