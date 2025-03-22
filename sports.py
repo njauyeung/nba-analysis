@@ -1520,10 +1520,14 @@ if option == 'Dashboard':
         #TOTAL STATISTICS TABLE
         with st.expander('Total Model Tracker'):
                 st.dataframe(model_tracker)
-
+        
+        st.divider()
+  
         ######################################################################################################################
         #PROFIT AND LOSS GRAPHING
         ######################################################################################################################
+
+        st.subheader('Profit & Loss Breakdown')
         
         #SUBSET OF FINAL MODEL TRACKER
         final_model_tracker = model_tracker[['Bet_Date', 
@@ -1562,8 +1566,6 @@ if option == 'Dashboard':
 
         with st.expander('Total Profit & Loss'):
                 st.write(cumulative_profit_loss_fig)  
-
-        st.divider()
   
         #DEFINE PROFIT & LOSS CATEGORIES
         prop_types = final_model_tracker['Prop_Type'].unique()
