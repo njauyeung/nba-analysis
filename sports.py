@@ -1553,7 +1553,8 @@ if option == 'Dashboard':
                                              'Prop_Type', 
                                              'Prop', 
                                              'Result', 
-                                             'Calculated_Edge'
+                                             'Calculated_Edge',
+                                             'Net_Return'
                                             ]]
         
         final_model_tracker = final_model_tracker.dropna(subset=['Result'])
