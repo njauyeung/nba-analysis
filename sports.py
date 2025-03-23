@@ -1577,7 +1577,8 @@ if option == 'Dashboard':
         ######################################################################################################################
 
         #TOTAL PROFIT & LOSS  GRAPH
-        cumulative_profit_loss_fig = calculate_cumulative_profit_loss(filtered_model_tracker=final_model_tracker)
+        cumulative_profit_loss_fig = calculate_cumulative_profit_loss(filtered_model_tracker=final_model_tracker,
+                                                                      new_cumulative_return=False)
 
         with st.expander('Total Profit & Loss'):
                 st.write(cumulative_profit_loss_fig)  
@@ -1588,7 +1589,8 @@ if option == 'Dashboard':
 
         for prop in prop_types:
                 filtered_data = final_model_tracker[final_model_tracker['Prop_Type'] == prop]
-                prop_figs[prop] = calculate_cumulative_profit_loss(filtered_model_tracker=filtered_data)
+                prop_figs[prop] = calculate_cumulative_profit_loss(filtered_model_tracker=filtered_data,
+                                                                   new_cumulative_return=False)
 
         #DISPLAY GRAPHS
         for prop, fig in prop_figs.items():
