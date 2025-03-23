@@ -1528,6 +1528,21 @@ if option == 'Dashboard':
         ######################################################################################################################
 
         st.subheader('Profit & Loss Breakdown')
+
+        #CONVERTING ODDS TO DECIMAL
+        for idx, row in model_tracker.iterrows():                
+                odds = row['Odds_Type']
+                bet_line = row['Odds']
+
+                #CONVERTING ODDS TO DECIMAL
+                if odds == "American":
+                        if bet_line > 0:
+                                bet_line = (bet_line/100)+1
+                        else:
+                                bet_line = (100/abs(bet_line))+1 
+        
+                        #SET THE ODDS TO DECIMAL IN THE MODEL TRACKER
+                        model_tracker.at[idx, 'Odds'] = bet_line
         
         #SUBSET OF FINAL MODEL TRACKER
         final_model_tracker = model_tracker[['Bet_Date', 
@@ -1542,7 +1557,7 @@ if option == 'Dashboard':
                                             ]]
         
         final_model_tracker = final_model_tracker.dropna(subset=['Result'])
-
+                
         #PROFIT & LOSS COLUMN
         final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
                                                                                 #CASE 1 - ROW RESULT WAS WON (EXPECTED VALUE)
