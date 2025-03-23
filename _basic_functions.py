@@ -834,7 +834,9 @@ def pie_chart_visualization(df: pd.DataFrame,
 ######################################################################################################
 
 #FUNCTION TO CALCULATE CUMULATIVE PROFIT & LOSS AND RETURN FIGURE
-def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame):
+def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame,
+                                     new_cumulative_return = True,
+                                     ):
 
         #RESET INDEX FOR CUMULATIVE SUM OF TOTAL RETURNS
         profit_loss_data = filtered_model_tracker.reset_index()
@@ -842,7 +844,12 @@ def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame):
         
         #CALCULATE CUMULATIVE RETURNS FOR ORIGINAL AND NEW PROFIT/LOSS
         profit_loss_data['Original_Cumulative_Return'] = profit_loss_data['Original_Profit_Loss'].cumsum()
-        profit_loss_data['New_Cumulative_Return'] = profit_loss_data['New_Profit_Loss'].cumsum()
+
+        if new_cumulative_return == False:
+                pass
+
+        else:        
+                profit_loss_data['New_Cumulative_Return'] = profit_loss_data['New_Profit_Loss'].cumsum()
 
         #DOWNSAMPLED DATA - DISPLAYING NTH DATAPOINT IN THE GRAPH AND FIRST AND LAST DATA POINTS
         downsampled_profit_loss_data = profit_loss_data.iloc[::5]
@@ -850,12 +857,20 @@ def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame):
                                                   downsampled_profit_loss_data,
                                                   profit_loss_data.tail(1)]).drop_duplicates()
 
-        #PROFIT LOSS CUMULATIVE RETURN GRAPHING
-        cumulative_profit_loss_data = downsampled_profit_loss_data.melt(id_vars=['Bet_Index'],
-                                                                        value_vars=['Original_Cumulative_Return', 'New_Cumulative_Return'],
-                                                                        var_name='Return_Type',
-                                                                        value_name='Cumulative_Return')
+        if new_cumulative_return == False:
+                #PROFIT LOSS CUMULATIVE RETURN GRAPHING
+                cumulative_profit_loss_data = downsampled_profit_loss_data.melt(id_vars=['Bet_Index'],
+                                                                                value_vars=['Original_Cumulative_Return'],
+                                                                                var_name='Return_Type',
+                                                                                value_name='Cumulative_Return')
 
+        else:
+                #PROFIT LOSS CUMULATIVE RETURN GRAPHING
+                cumulative_profit_loss_data = downsampled_profit_loss_data.melt(id_vars=['Bet_Index'],
+                                                                                value_vars=['Original_Cumulative_Return', 'New_Cumulative_Return'],
+                                                                                var_name='Return_Type',
+                                                                                value_name='Cumulative_Return')
+                                             
         #DEFINE THE FIGURE GRAPH
         cumulative_profit_loss_fig = px.line(cumulative_profit_loss_data,
                                              x='Bet_Index',
