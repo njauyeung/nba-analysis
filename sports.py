@@ -1530,18 +1530,7 @@ if option == 'Dashboard':
         st.subheader('Profit & Loss Breakdown')
         
         #SUBSET OF FINAL MODEL TRACKER
-        final_model_tracker = model_tracker[['Bet_Date', 
-                                             'Bet_Wager',
-                                             'Over_Under',
-                                             'Odds',
-                                             'Player_Team', 
-                                             'Prop_Type', 
-                                             'Prop', 
-                                             'Result', 
-                                             'Calculated_Edge',
-                                             'Net_Return'
-                                            ]]
-        
+        final_model_tracker = model_tracker[['Bet_Date', 'Prop_Type', 'Net_Return']]
         final_model_tracker = final_model_tracker.dropna(subset=['Result'])
         final_model_tracker['Original_Profit_Loss'] = final_model_tracker['Net_Return']
   
