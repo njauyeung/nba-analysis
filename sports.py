@@ -1571,8 +1571,6 @@ if option == 'Dashboard':
 
 
         final_model_tracker['New_Profit_Loss'] = final_model_tracker['Original_Profit_Loss']
-
-        st.dataframe(final_model_tracker)
   
         ######################################################################################################################
         #GRAPHING - PROFIT/LOSS LINE GRAPH
