@@ -1357,7 +1357,7 @@ if option == 'Dashboard':
 
                 total_wagers = model_tracker['Bet_Wager'].sum()
                 total_returns = model_tracker['Bet_Return'].sum()
-                net_returns = round((model_tracker['Net_Return'].sum()), 2)
+                net_returns = round((model_tracker['Net_Return'].dropna().sum()), 2)
                 net_returns_colour = 'green' if net_returns >= 0 else 'red'
 
                 #TOTAL RETURNS
