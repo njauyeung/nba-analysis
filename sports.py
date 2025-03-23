@@ -1557,20 +1557,7 @@ if option == 'Dashboard':
                                             ]]
         
         final_model_tracker = final_model_tracker.dropna(subset=['Result'])
-                
-        #PROFIT & LOSS COLUMN
-        final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
-                                                                                #CASE 1 - ROW RESULT WAS WON (EXPECTED VALUE)
-                                                                                (row['Odds'] * row['Bet_Wager'] - row['Bet_Wager']) if row['Result'] == 'WON'
-
-                                                                                #CASE 2 - ROW RESULT WAS LOST (LOST WAGER)
-                                                                                else -row['Bet_Wager'] if row['Result'] == 'LOST'
-
-                                                                                #CASE 3 - OTHER CASES
-                                                                                else 0, axis=1)
-
-
-        final_model_tracker['New_Profit_Loss'] = final_model_tracker['Original_Profit_Loss']
+        final_model_tracker['Original_Profit_Loss'] = final_model_tracker['Result']
   
         ######################################################################################################################
         #GRAPHING - PROFIT/LOSS LINE GRAPH
