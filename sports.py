@@ -1557,7 +1557,7 @@ if option == 'Dashboard':
                                             ]]
         
         final_model_tracker = final_model_tracker.dropna(subset=['Result'])
-        final_model_tracker['Original_Profit_Loss'] = final_model_tracker['Result']
+        final_model_tracker['Original_Profit_Loss'] = final_model_tracker['Net_Return']
   
         ######################################################################################################################
         #GRAPHING - PROFIT/LOSS LINE GRAPH
