@@ -1079,7 +1079,7 @@ if option == 'Backtest':
                                 try:
                                         ev_progress_bar.progress((idx + 1) / len(model_tracker))
 
-                                except StreamlitAPIException as e:
+                                except:
                                         pass
                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                             
