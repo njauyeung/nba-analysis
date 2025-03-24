@@ -479,7 +479,7 @@ if option == 'Stats':
                 st.subheader('NBA - Team Gamelogs')
                 
                 with st.expander('Team Gamelogs'):
-                        st.dataframe(nba_gamelogs)
+                        st.dataframe(nba_gamelog)
 
                 with st.expander('Home Defensive Gamelogs'):
                         st.dataframe(nba_df_home_def)
