@@ -654,7 +654,7 @@ if option == 'Backtest':
                 #RECORD START TIME
                 start_time = time.time()
           
-                for idx, row in enumerate(model_tracker):
+                for i, (idx, row) in enumerate(model_tracker.iterrows()):
         
                         ##############################################################################################################
                         #TRY/EXCEPT STATEMENT - HANDLE INDEX ERRORS WHERE GAME DATE NOT FOUND
@@ -1080,7 +1080,7 @@ if option == 'Backtest':
                                 #SUCCESS - SHOW PROGRESS BAR COMPLETED
                                 st.write(f'Index: {idx}')
                                 st.write(f'Length of Model tracker: {len(model_tracker)}')
-                                ev_progress_bar.progress((idx + 1) / len(model_tracker))
+                                ev_progress_bar.progress((i + 1) / len(model_tracker))
                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                             
                         except (KeyError, ValueError, IndexError) as e:
