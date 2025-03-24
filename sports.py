@@ -1076,7 +1076,11 @@ if option == 'Backtest':
                                 model_tracker.at[idx, 'New_Optimal_Bet_Size'] = optimal_bet_size
                                 
                                 #SUCCESS - SHOW PROGRESS BAR COMPLETED
-                                ev_progress_bar.progress((idx + 1) / len(model_tracker))
+                                try:
+                                        ev_progress_bar.progress((idx + 1) / len(model_tracker))
+
+                                except StreamlitAPIException as e:
+                                        pass
                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                             
                         except (KeyError, ValueError, IndexError) as e:
