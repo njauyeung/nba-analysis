@@ -608,7 +608,7 @@ if option == 'Backtest':
                         mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
                         
                         #BACKTESTING MODEL TRACKER
-                        master_model_tracker = st.session_state.backtest_model_tracker
+                        model_tracker = st.session_state.backtest_model_tracker
                 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
@@ -654,7 +654,7 @@ if option == 'Backtest':
                 #RECORD START TIME
                 start_time = time.time()
           
-                for idx, row in model_tracker.iterrows():
+                for idx, row in enumerate(model_tracker):
         
                         ##############################################################################################################
                         #TRY/EXCEPT STATEMENT - HANDLE INDEX ERRORS WHERE GAME DATE NOT FOUND
