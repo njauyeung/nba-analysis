@@ -641,9 +641,8 @@ if option == 'Backtest':
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker = model_tracker.dropna(subset=['Result'])
                 model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
+                model_tracker = model_tracker.tail(20)
                 st.dataframe(model_tracker)
-                model_tracker_tail = model_tracker.tail(20)
-                st.dataframe(model_tracker_tail)
           
                 error_logs = []
                 
