@@ -278,14 +278,12 @@ with st.sidebar:
 ######################################################################################################################
 
 if option == 'Stats':
-        st.subheader(option)
-        
+  
         #PULL DATA
         st.button('Pull Data', on_click=players_db_pull_button)        
 
         #PROGRESS COLUMN INITIALIZATION
         progress_col = st.columns(1)  
-        st.divider()
         
         ######################################################################################################################
         #DATABASE BUTTON PULL
@@ -1392,7 +1390,7 @@ if option == 'Backtest':
                                 
                                 #SUCCESS - SHOW PROGRESS BAR COMPLETED
                                 ev_progress_bar.progress((i + 1) / len(model_tracker))
-                                progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
+                                progress_placeholder.write(f'{i + 1} of {len(model_tracker)}')
                             
                         except (KeyError, ValueError, IndexError) as e:
         
@@ -1423,8 +1421,8 @@ if option == 'Backtest':
                                                 error_logs.append(f'Error (Key Prop Bet Mismatch) - {players_error_string} {e}') 
 
                                 #ERROR - SHOW PROGRESS BAR COMPLETED
-                                ev_progress_bar.progress((idx + 1) / len(model_tracker))
-                                progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
+                                ev_progress_bar.progress((i + 1) / len(model_tracker))
+                                progress_placeholder.write(f'{i + 1} of {len(model_tracker)}')
                                 
                 #RESET THE PROGRESS BAR WHEN COMPLETED
                 ev_progress_bar.empty()
