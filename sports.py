@@ -431,8 +431,9 @@ if option == 'Stats':
                         nba_away_gamelogs = st.session_state.players_database_data[f'nba_away_gamelogs_{nba_season_year}']
 
                 except KeyError as e:
-                        st.warning('Pull Data')
-                        st.stop()      
+                        with progress_col:
+                                st.warning('Pull Data')
+                                st.stop()      
         
                 #ACCESS SESSION STATE - PLAYERS DATA
                 nba_players_stats = st.session_state.players_database_data[f'nba_players_stats_{nba_season_year}']
@@ -460,8 +461,9 @@ if option == 'Stats':
                         mbb_away_gamelogs = st.session_state.players_database_data[f'mbb_away_gamelogs_{ncaab_season_year}']
 
                 except KeyError as e:
-                        st.warning('Pull Data')
-                        st.stop()                                        
+                        with progress_col:
+                                st.warning('Pull Data')
+                                st.stop()                                        
         
                 #ACCESS SESSION STATE - PLAYERS DATA
                 mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{ncaab_season_year}']
@@ -578,8 +580,9 @@ if option == 'Stats':
         
         #WARNING - PULL TEAMS & PLAYERS DATA
         else:
-                st.warning('Pull Data')
-                st.stop()
+                with progress_col:
+                        st.warning('Pull Data')
+                        st.stop()
 
 ######################################################################################################################
 ######################################################################################################################
