@@ -608,7 +608,7 @@ if option == 'Backtest':
                         mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
                         
                         #BACKTESTING MODEL TRACKER
-                        model_tracker = st.session_state.backtest_model_tracker
+                        master_model_tracker = st.session_state.backtest_model_tracker
                 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
@@ -639,7 +639,7 @@ if option == 'Backtest':
                 ######################################################################################################################
                 
                 #LOGS & PRE-DEFINED VARIABLES
-                model_tracker = model_tracker.dropna(subset=['Result'])
+                model_tracker = master_model_tracker.dropna(subset=['Result'])
                 model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
                 model_tracker = model_tracker.tail(20)
                 st.dataframe(model_tracker)
