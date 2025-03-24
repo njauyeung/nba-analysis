@@ -641,8 +641,6 @@ if option == 'Backtest':
                 #LOGS & PRE-DEFINED VARIABLES
                 model_tracker = model_tracker.dropna(subset=['Result'])
                 model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
-                model_tracker = model_tracker.tail(20)
-                st.dataframe(model_tracker)
           
                 error_logs = []
                 
@@ -1078,8 +1076,6 @@ if option == 'Backtest':
                                 model_tracker.at[idx, 'New_Optimal_Bet_Size'] = optimal_bet_size
                                 
                                 #SUCCESS - SHOW PROGRESS BAR COMPLETED
-                                st.write(f'Index: {idx}')
-                                st.write(f'Length of Model tracker: {len(model_tracker)}')
                                 ev_progress_bar.progress((i + 1) / len(model_tracker))
                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                             
