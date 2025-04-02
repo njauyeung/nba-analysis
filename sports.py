@@ -672,7 +672,6 @@ if option == 'Backtest':
                         game_density_factor_threshold = st.number_input('Game Density Threshold', value=game_density_factor_threshold)                  
                         fe_MP = st.number_input('Fatigue MP', value=fatigue_effects['MP'])
                         fe_AST = st.number_input('Fatigue AST', value=fatigue_effects['AST'])
-
                         
                 with fatigue_col2:
                         fe_PTS = st.number_input('Fatigue PTS', value=fatigue_effects['PTS'])                        
@@ -701,6 +700,7 @@ if option == 'Backtest':
                                 g_AST = st.number_input('Injury (G) AST', value=stat_pos_weights['G']['AST'])
                                 g_3PM = st.number_input('Injury (G) 3PM', value=stat_pos_weights['G']['3P'])
                                 g_STL = st.number_input('Injury (G) STL', value=stat_pos_weights['G']['STL'])
+                                g_TOV = st.number_input('Injury (G) TOV', value=stat_pos_weights['G']['TOV'])                                
                                 
                         with injury_col2:
                                 f_PTS = st.number_input('Injury (F) PTS', value=stat_pos_weights['F']['PTS'])
@@ -708,11 +708,13 @@ if option == 'Backtest':
                                 f_AST = st.number_input('Injury (F) AST', value=stat_pos_weights['F']['AST'])
                                 f_FG = st.number_input('Injury (F) FG', value=stat_pos_weights['F']['FG'])
                                 f_STL = st.number_input('Injury (F) STL', value=stat_pos_weights['F']['STL'])
+                                f_TOV = st.number_input('Injury (F) TOV', value=stat_pos_weights['F']['TOV']) 
                                 
                         with injury_col3:                
                                 c_PTS = st.number_input('Injury (C) PTS', value=stat_pos_weights['C']['PTS'])
                                 c_TRB = st.number_input('Injury (C) TRB', value=stat_pos_weights['C']['TRB'])
                                 c_BLK = st.number_input('Injury (C) BLK', value=stat_pos_weights['C']['BLK'])
+                                c_TOV = st.number_input('Injury (C) TOV', value=stat_pos_weights['C']['TOV']) 
         
                         #REZIP THE INJURY & FATIGUE LEVERS
                         fatigue_effects = {'MP': fe_MP,
@@ -724,9 +726,9 @@ if option == 'Backtest':
                                            'STL': fe_STL,
                                            'TOV': fe_TOV}
         
-                        stat_pos_weights = {'G': {'PTS': g_PTS, 'AST': g_AST, '3P': g_3PM, 'STL': g_STL},
-                                            'F': {'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, 'FG': f_FG, 'STL': f_STL},
-                                            'C': {'PTS': c_PTS, 'TRB': c_TRB, 'BLK': c_BLK}}
+                        stat_pos_weights = {'G': {'PTS': g_PTS, 'AST': g_AST, '3P': g_3PM, 'STL': g_STL, 'TOV': g_TOV},
+                                            'F': {'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, 'FG': f_FG, 'STL': f_STL, 'TOV': f_TOV},
+                                            'C': {'PTS': c_PTS, 'TRB': c_TRB, 'BLK': c_BLK, 'TOV': c_TOV}}
           
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
