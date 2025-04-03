@@ -635,11 +635,20 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         #TEAM-RANKED & POSITION-RANKED STATISTICS
                         injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
                         injury_df[f'{stat}_Position_Rank'] = injury_df.groupby('General_Pos')[stat].rank(ascending=False)
+                        
+                        #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
+                        injury_df[f'{stat}_Weight'] = (injury_df[f'{stat}_Position_Rank'] * 
+                                                       injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
                   
+                        injury_df[f'{stat}_Weight'] /= injury_df[f'{stat}_Position_Rank'].sum()
+                  
+                        #REDISTRIBuTE THE STATS
+                        injury_df.loc[injury_df.index, stat] += injury_df[f'{stat}_Weight'] * stat_to_redistribute
+
+                        st.dataframe(injury_df)
+
                         #"MP" OR MINUTEES PLAYED REDISTRIBUTED BASED ON POSITION, REMAINDER BASED ON STAT RANKING
                         if stat == 'MP':
-                                filtered_injury_df = injury_df[(injury_df['General_Pos'] == injured_position) &
-                                                                (~injury_df[player_column].isin(injured_players))]
                                 #NORMALIZE THE MINUTES
                                 max_min = 48 * len(injury_df)
                                 total_min = injury_df['MP'].sum()
@@ -661,24 +670,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                                         reduction = min(reducible_minutes, excess_minutes) #CUT AS MUCH AS NEDED
                                                         injury_df.at[index, 'MP'] -= reduction
                                                         excess_minutes -=reduction
-
-                                st.dataframe(filtered_injury_df)
-                        
-                        else:
-                                filtered_injury_df = injury_df[(~injury_df[player_column].isin(injured_players)) & 
-                                                               (~injury_df[stat].isna())]
-                
-                                #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
-                                filtered_injury_df[f'{stat}_Weight'] = (filtered_injury_df[f'{stat}_Position_Rank'] * 
-                                                                        filtered_injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
-                          
-                                filtered_injury_df[f'{stat}_Weight'] /= filtered_injury_df[f'{stat}_Position_Rank'].sum()
-        
-                                st.dataframe(filtered_injury_df)
-                          
-                                #REDISTRIBuTE THE STATS
-                                injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute
-                         
+                               
         return injury_df
 
 ######################################################################################################
