@@ -601,46 +601,40 @@ def redistribute_stats(injury_df: pd.DataFrame,
                        stat_weights: dict,
                        injured_players: list):
 
-        #GENERALIZED POSITIONS FOR STAT WEIGHTS
+        #PRE-PROCESSING: GENERALIZED POSITIONS FOR STAT WEIGHTS & FILLING STATS WITH 0 TO PREVENT ERRORS
         injury_df['General_Pos'] = injury_df[general_pos_column].apply(general_position)
+        injury_df[relevant_stats] = injury_df[relevant_stats].fillna(0)
 
-        #GET STATS TO REDISTRIBUTE FOR ALL INJURED PLAYERS FIRST BEFORE REDISTRIBUTING THE STATS TO EACH OF THE REMAINING PLAYERS
+        #LOOP THROUGH EACH INJURED PLAYER IN THE LIST, GET THE STATS, AND REDISTRIBUTE THE STATS
         for injured_player in injured_players:
 
-                #RANKING STATISTICS
+                #GET THE INJURED PLAYER'S POSITION AND STATS TO REDISTRIBUTE
+                injured_position = injury_df.loc[injury_df[player_column] == injured_player, 'General_Pos'].values[0]
+                player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
+
+                #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
+                if player_stats.empty or player_stats.isna().all():
+                        injury_df = injury_df[~(injury_df[player_column] == injured_player)]
+                        continue
+                
                 for stat in relevant_stats:
-                        #ADDING FILL NA WITH 0
-                        injury_df[stat] = injury_df[stat].fillna(0)
+                        #GET THE SPECIFIC STAT TO REDISTRIBUTE IN THE LOOP - SKIP IF THE STAT IS ZERO OR IF DATAFRAME IS NONE       
+                        stat_to_redistribute = player_stats[stat].values[0]
+                        if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
+                                continue                        
                         
                         #TEAM-RANKED & POSITION-RANKED STATISTICS
                         injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
                         injury_df[f'{stat}_Position_Rank'] = injury_df.groupby('General_Pos')[stat].rank(ascending=False)
                         
-                        #GET THE INJURED PLAYER'S POSITION
-                        injured_position = injury_df.loc[injury_df[player_column] == injured_player, 'General_Pos'].values[0]
-                        
-                        #GET INJURED PLAYER'S STATS TO REDISTRIBUTE
-                        player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
-                        stat_to_redistribute = player_stats[stat].values[0]
-
-                        #SKIP REDISTRIBUTION IF THE STAT IS ZERO
-                        if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
-                                continue
-
-                        #SEPARATE THE LOGIC FOR "MP" OR MINUTES PLAYED STAT TO REDISTRIBUTE WITHIN THE SAME POSITION
+                        #"MP" OR MINUTEES PLAYED REDISTRIBUTED BASED ON POSITION, REMAINDER BASED ON STAT RANKING
                         if stat == 'MP':
-                                filtered_injury_df = injury_df[
-                                                        (injury_df['General_Pos'] == injured_position) &
-                                                        (~injury_df[player_column].isin(injured_players))]
+                                filtered_injury_df = injury_df[(injury_df['General_Pos'] == injured_position) &
+                                                                (~injury_df[player_column].isin(injured_players))]
 
                         else:
-                                #STANDARD FILTERING FOR ALL OTHER STATS
-                                #FILTER OUT THE INJURED PLAYER(S) FROM DATAFRAME FOR REDISTRIBUTION
-                                filtered_injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
-
-                                #EXCLUDE PLAYERS WHO HAVE 0 OR NAAN FOR THEIR SPECIFIC STAT
-                                filtered_injury_df = filtered_injury_df[filtered_injury_df[stat] != 0]
-                                filtered_injury_df = filtered_injury_df[~filtered_injury_df[stat].isna()]
+                                filtered_injury_df = injury_df[(~injury_df[player_column].isin(injured_players) &
+                                                                (~injury_df[stat].isn())]
                 
                         #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
                         filtered_injury_df[f'{stat}_Weight'] = (filtered_injury_df[f'{stat}_Position_Rank'] * 
@@ -648,18 +642,34 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         
                         filtered_injury_df[f'{stat}_Weight'] /= filtered_injury_df[f'{stat}_Position_Rank'].sum()
                 
-                        #REDISTRIBuTE THE MINUTES
+                        #REDISTRIBuTE THE STATS
                         injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute  
                         
                         #NORMALIZE THE MINUTES
                         if stat == 'MP':
-                                total_min = injury_df['MP'].sum()
                                 max_min = 48 * len(injury_df)
-                                if total_min > max_min:
-                                        injury_df['MP'] *= max_min / total_min
+                                total_min = injury_df['MP'].sum()
 
-                        #REMOVING THE INJURED PLAYER FROM THE INJUIRY_DF SO THAT FUTURE STATS ARE NOT REDISTRIBUTED BACK TO THIS PLAYER ON FUTURE LOOPS
-                        injury_df = injury_df[~injury_df[player_column].isin(injured_players)
+                                if total_min > max_min:
+                                        excess_minutes = total_min - max_min
+
+                                        #SORT PLAYERS BY MP IN DESCENDING ORDER (HIGHEST MP GETS PRIORITY)
+                                        injury_df = injury_df.sort_values(by='MP', ascending=False)
+
+                                        for index, row in injury_df.iterrows():
+                                                if excess_minutes <= 0:
+                                                        break #STOP IF THERE IS NO MORE EXCESS TO REMOVE
+
+                                                max_allowed = min(row['MP'], 48) #MAX A PLAYER CAN HAVE IS 48
+                                                reducible_minutes = row['MP'] - max_allowed #MINUTES THAT CAN BE CUT
+
+                                                if reducible_minutes > 0:
+                                                        reduction = min(reducible_minutes, excess_minutes) #CUT AS MUCH AS NEDED
+                                                        injury_df.at[index, 'MP'] -= reduction
+                                                        excess_minutes -=reduction
+
+                #REMOVING THE INJURED PLAYER FROM THE INJURY_DF SO THAT FUTURE STATS ARE NOT REDISTRIBUTED BACK TO THIS PLAYER ON FUTURE LOOPS
+                injury_df = injury_df[~injury_df[player_column].isin(injured_players)
                                
         return injury_df
 
