@@ -606,8 +606,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
         injury_df[relevant_stats] = injury_df[relevant_stats].fillna(0)
         injury_df = injury_df[injury_df['MP'] != 0]
 
-        #MAKING UNTOUCHED DATAFRAMES FOR OBTAINING INJURED PLAYER STATS THEN REMOVING THE INJURED PLAYERS FROM THE REDISTRIBUTED DF
-        team_df = injury_df
+        #MAKING UNTOUCHED DATAFRAME FOR OBTAINING INJURED PLAYER STATS THEN REMOVING THE INJURED PLAYERS FROM THE REDISTRIBUTED DF
         injury_df_raw = injury_df[injury_df[player_column].isin(injured_players)]
         injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
 
@@ -639,35 +638,21 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         
                         #APPLY WEIGHT ADJUSTMENT FROM LEVERS ON TEAM WEIGHT 
                         if stat == 'MP':
+                                #MP BASED ON POSITION WEIGHTING VS TEAM WEIGHTING
+                                injury_df[f'{stat}_Weight'] = (injury_df[f'{stat}_Position_Weight'] * 
+                                                               injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
+
+                                #POSITION-SPECIFIC DATAFRAME FOR MP REDISTRIBUTION
                                 injury_df_mp = injury_df[injury_df['General_Pos'] == injured_position]
 
                                 #REDISTRIBuTE THE STATS IN THE POSITION-SPECIFIC INJURY DATAFRAME
-                                injury_df_mp[stat] += injury_df_mp[f'{stat}_Position_Weight'] * stat_to_redistribute
+                                injury_df_mp[stat] += injury_df_mp[f'{stat}_Weight'] * stat_to_redistribute
                                 
                                 #NORMALIZE THE MINUTES
-                                #MAXIMUM NUMBER OF MINUTES PLAYED FOR THE WHOLE TEAM
-                                max_min = team_df['MP'].sum()
-                                total_min = injury_df['MP'].sum()
-
-                                #CHECK IF TOTAL MINUTES > EXCESS MINUTES
-                                if total_min > max_min:
-                                        excess_minutes = total_min - max_min
-
-                                        #SORT PLAYERS BY MP IN DESCENDING ORDER (HIGHEST MP GETS PRIORITY)
-                                        injury_df = injury_df.sort_values(by='MP', ascending=False)
-
-                                        for index, row in injury_df.iterrows():
-                                                if excess_minutes <= 0:
-                                                        break #STOP IF THERE IS NO MORE EXCESS TO REMOVE
-
-                                                max_allowed = min(row['MP'], 48) #MAX A PLAYER CAN HAVE IS 48
-                                                reducible_minutes = row['MP'] - max_allowed #MINUTES THAT CAN BE CUT
-
-                                                if reducible_minutes > 0:
-                                                        reduction = min(reducible_minutes, excess_minutes) #CUT AS MUCH AS NEDED
-                                                        injury_df.at[index, 'MP'] -= reduction
-                                                        excess_minutes -=reduction 
-                                                        
+                                #MAXIMUM NUMBER OF MINUTES PER PLAYER IS 48
+                                for index, row in injury_df_mp.iterrows():
+                                        row['MP'] = min(row['MP'], 48)
+                                                 
                                 #FIND AND REPLACE THE "MP" IN THE INJURY DATAFRAME WITH THE POSITION-SPECIFIC MINUTES
                                 injury_df.loc[injury_df_mp.index, 'MP'] = injury_df_mp['MP']                  
                         
