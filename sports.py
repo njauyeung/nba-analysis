@@ -696,6 +696,7 @@ if option == 'Backtest':
                         injury_col1, injury_col2, injury_col3 = st.columns(3)
                         
                         with injury_col1:
+                                g_MP = st.number_input('Injury (G) MP', value=stat_pos_weights['G']['MP'])                                
                                 g_PTS = st.number_input('Injury (G) PTS', value=stat_pos_weights['G']['PTS'])
                                 g_TRB = st.number_input('Injury (G) TRB', value=stat_pos_weights['G']['TRB'])
                                 g_AST = st.number_input('Injury (G) AST', value=stat_pos_weights['G']['AST'])
@@ -705,6 +706,7 @@ if option == 'Backtest':
                                 g_TOV = st.number_input('Injury (G) TOV', value=stat_pos_weights['G']['TOV'])                                
                                 
                         with injury_col2:
+                                f_MP = st.number_input('Injury (F) MP', value=stat_pos_weights['F']['MP'])   
                                 f_PTS = st.number_input('Injury (F) PTS', value=stat_pos_weights['F']['PTS'])
                                 f_TRB = st.number_input('Injury (F) TRB', value=stat_pos_weights['F']['TRB'])
                                 f_AST = st.number_input('Injury (F) AST', value=stat_pos_weights['F']['AST'])
@@ -713,7 +715,8 @@ if option == 'Backtest':
                                 f_BLK = st.number_input('Injury (F) BLK', value=stat_pos_weights['F']['BLK'])
                                 f_TOV = st.number_input('Injury (F) TOV', value=stat_pos_weights['F']['TOV']) 
                                 
-                        with injury_col3:                
+                        with injury_col3:  
+                                c_MP = st.number_input('Injury (C) MP', value=stat_pos_weights['C']['MP'])   
                                 c_PTS = st.number_input('Injury (C) PTS', value=stat_pos_weights['C']['PTS'])
                                 c_TRB = st.number_input('Injury (C) TRB', value=stat_pos_weights['C']['TRB'])
                                 c_AST = st.number_input('Injury (C) AST', value=stat_pos_weights['C']['AST'])
@@ -732,9 +735,9 @@ if option == 'Backtest':
                                            'STL': fe_STL,
                                            'TOV': fe_TOV}
         
-                        stat_pos_weights = {'G': {'PTS': g_PTS, 'TRB': g_TRB, 'AST': g_AST, '3PM': g_3PM, 'BLK': g_BLK, 'STL': g_STL, 'TOV': g_TOV},
-                                            'F': {'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, '3PM': f_3PM, 'BLK': f_BLK, 'STL': f_STL, 'TOV': f_TOV},
-                                            'C': {'PTS': c_PTS, 'TRB': c_TRB, 'AST': c_AST, '3PM': c_3PM, 'BLK': c_BLK, 'STL': c_STL, 'TOV': c_TOV}}
+                        stat_pos_weights = {'G': {'MP', g_MP, 'PTS': g_PTS, 'TRB': g_TRB, 'AST': g_AST, '3PM': g_3PM, 'BLK': g_BLK, 'STL': g_STL, 'TOV': g_TOV},
+                                            'F': {'MP', f_MP, 'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, '3PM': f_3PM, 'BLK': f_BLK, 'STL': f_STL, 'TOV': f_TOV},
+                                            'C': {'MP', c_MP, 'PTS': c_PTS, 'TRB': c_TRB, 'AST': c_AST, '3PM': c_3PM, 'BLK': c_BLK, 'STL': c_STL, 'TOV': c_TOV}}
           
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
