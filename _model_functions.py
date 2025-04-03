@@ -612,6 +612,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                 injured_position = injury_df.loc[injury_df[player_column] == injured_player, 'General_Pos'].values[0]
                 player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
 
+                st.write(injured_player)
                 st.write(injured_position)
                 st.dataframe(player_stats)
                 st.divider()
