@@ -637,8 +637,8 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                                                 (~injury_df[player_column].isin(injured_players))]
 
                         else:
-                                filtered_injury_df = injury_df[(~injury_df[player_column].isin(injured_players) &
-                                                                (~injury_df[stat].isna())]
+                                filtered_injury_df = injury_df[(~injury_df[player_column].isin(injured_players)) & 
+                                                               (~injury_df[stat].isna())]
                 
                         #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
                         filtered_injury_df[f'{stat}_Weight'] = (filtered_injury_df[f'{stat}_Position_Rank'] * 
