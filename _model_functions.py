@@ -673,7 +673,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                                         excess_minutes -=reduction
 
                 #REMOVING THE INJURED PLAYER FROM THE INJURY_DF SO THAT FUTURE STATS ARE NOT REDISTRIBUTED BACK TO THIS PLAYER ON FUTURE LOOPS
-                injury_df = injury_df[~injury_df[player_column].isin(injured_players)
+                injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
                                
         return injury_df
 
