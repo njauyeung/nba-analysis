@@ -609,11 +609,6 @@ def redistribute_stats(injury_df: pd.DataFrame,
         #MAKING UNTOUCHED DATAFRAME FOR OBTAINING INJURED PLAYER STATS THEN REMOVING THE INJURED PLAYERS FROM THE REDISTRIBUTED DF
         injury_df_raw = injury_df[injury_df[player_column].isin(injured_players)]
         injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
-
-        if not injury_df_raw.empty:
-                st.dataframe(injury_df_raw)
-                st.dataframe(injury_df)
-                st.divider()
                                
         #LOOP THROUGH EACH INJURED PLAYER IN THE LIST, GET THE STATS, AND REDISTRIBUTE THE STATS
         for injured_player in injured_players:
@@ -662,8 +657,6 @@ def redistribute_stats(injury_df: pd.DataFrame,
                   
                                 #REDISTRIBuTE THE STATS
                                 injury_df[stat] += injury_df[f'{stat}_Weight'] * stat_to_redistribute
-                                
-                st.dataframe(injury_df)
                                
         return injury_df
 
