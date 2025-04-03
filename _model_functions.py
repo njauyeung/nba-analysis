@@ -615,7 +615,6 @@ def redistribute_stats(injury_df: pd.DataFrame,
                 st.write(injured_player)
                 st.write(injured_position)
                 st.dataframe(player_stats)
-                st.divider()
           
                 #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
                 if player_stats.empty:
@@ -627,7 +626,9 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         stat_to_redistribute = player_stats[stat].values[0]
                         if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
                                 continue                        
-                        
+
+                        st.write(stat_to_redistribute)
+                  
                         #TEAM-RANKED & POSITION-RANKED STATISTICS
                         injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
                         injury_df[f'{stat}_Position_Rank'] = injury_df.groupby('General_Pos')[stat].rank(ascending=False)
@@ -675,7 +676,9 @@ def redistribute_stats(injury_df: pd.DataFrame,
 
                 #REMOVING THE INJURED PLAYER FROM THE INJURY_DF SO THAT FUTURE STATS ARE NOT REDISTRIBUTED BACK TO THIS PLAYER ON FUTURE LOOPS
                 injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
-                               
+
+                st.divider()
+                         
         return injury_df
 
 ######################################################################################################
