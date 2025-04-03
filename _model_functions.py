@@ -606,7 +606,8 @@ def redistribute_stats(injury_df: pd.DataFrame,
         injury_df[relevant_stats] = injury_df[relevant_stats].fillna(0)
         injury_df = injury_df[injury_df['MP'] != 0]
 
-        #MAKING AN UNTOUCHED DATAFRAME FOR OBTAINING INJURED PLAYER STATS THEN REMOVING THE INJURED PLAYERS FROM THE REDISTRIBUTED DF
+        #MAKING UNTOUCHED DATAFRAMES FOR OBTAINING INJURED PLAYER STATS THEN REMOVING THE INJURED PLAYERS FROM THE REDISTRIBUTED DF
+        team_df = injury_df
         injury_df_raw = injury_df[injury_df[player_column].isin(injured_players)]
         injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
 
@@ -644,9 +645,11 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                 injury_df_mp[stat] += injury_df_mp[f'{stat}_Position_Weight'] * stat_to_redistribute
                                 
                                 #NORMALIZE THE MINUTES
-                                max_min = 48 * len(injury_df)
+                                #MAXIMUM NUMBER OF MINUTES PLAYED FOR THE WHOLE TEAM
+                                max_min = team_df['MP'].sum()
                                 total_min = injury_df['MP'].sum()
 
+                                #CHECK IF TOTAL MINUTES > EXCESS MINUTES
                                 if total_min > max_min:
                                         excess_minutes = total_min - max_min
 
