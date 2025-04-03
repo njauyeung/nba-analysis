@@ -598,57 +598,69 @@ def redistribute_stats(injury_df: pd.DataFrame,
                        relevant_stats: list,
                        player_column: str, 
                        general_pos_column: str,
-                       stat_weights: float,
+                       stat_weights: dict,
                        injured_players: list):
 
         #GENERALIZED POSITIONS FOR STAT WEIGHTS
         injury_df['General_Pos'] = injury_df[general_pos_column].apply(general_position)
-                               
-        #RANKING STATISTICS
-        for stat in relevant_stats:
-                #ADDING FILL NA WITH 0
-                injury_df[stat] = injury_df[stat].fillna(0)
-                
-                #TEAM-RANKED STATISTICS
-                injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
 
-                #POSITION-RANKED STATISTICS
-                injury_df[f'{stat}_Position_Rank'] = injury_df[stat].rank(ascending=False)
+        #GET STATS TO REDISTRIBUTE FOR ALL INJURED PLAYERS FIRST BEFORE REDISTRIBUTING THE STATS TO EACH OF THE REMAINING PLAYERS
+        for injured_player in injured_players:
 
-                #GET STATS TO REDISTRIBUTE FOR ALL INJURED PLAYERS
-                for injured_player in injured_players:
-                
-                        #GET INJURED PLAYER'S STATS
+                #RANKING STATISTICS
+                for stat in relevant_stats:
+                        #ADDING FILL NA WITH 0
+                        injury_df[stat] = injury_df[stat].fillna(0)
+                        
+                        #TEAM-RANKED & POSITION-RANKED STATISTICS
+                        injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
+                        injury_df[f'{stat}_Position_Rank'] = injury_df.groupby('General_Pos')[stat].rank(ascending=False)
+                        
+                        #GET THE INJURED PLAYER'S POSITION
+                        injured_position = injury_df.loc[injury_df[player_column] == injured_player, 'General_Pos'].values[0]
+                        
+                        #GET INJURED PLAYER'S STATS TO REDISTRIBUTE
                         player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
-
-                        #GET THE STAT TO REDISTRIBUTE
                         stat_to_redistribute = player_stats[stat].values[0]
 
                         #SKIP REDISTRIBUTION IF THE STAT IS ZERO
                         if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
                                 continue
 
-                        #FILTER OUT THE INJURED PLAYER(S) FROM DATAFRAME FOR REDISTRIBUTION
-                        filtered_injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
+                        #SEPARATE THE LOGIC FOR "MP" OR MINUTES PLAYED STAT TO REDISTRIBUTE WITHIN THE SAME POSITION
+                        if stat == 'MP':
+                                filtered_injury_df = injury_df[
+                                                        (injury_df['General_Pos'] == injured_position) &
+                                                        (~injury_df[player_column].isin(injured_players))]
 
-                        #EXCLUDE PLAYERS WHO HAVE 0 OR NAAN FOR THEIR SPECIFIC STAT
-                        filtered_injury_df = filtered_injury_df[filtered_injury_df[stat] != 0]
-                        filtered_injury_df = filtered_injury_df[~filtered_injury_df[stat].isna()]
+                        else:
+                                #STANDARD FILTERING FOR ALL OTHER STATS
+                                #FILTER OUT THE INJURED PLAYER(S) FROM DATAFRAME FOR REDISTRIBUTION
+                                filtered_injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
+
+                                #EXCLUDE PLAYERS WHO HAVE 0 OR NAAN FOR THEIR SPECIFIC STAT
+                                filtered_injury_df = filtered_injury_df[filtered_injury_df[stat] != 0]
+                                filtered_injury_df = filtered_injury_df[~filtered_injury_df[stat].isna()]
                 
-                        #NORMALIZE THE WEIGHTS
-                        filtered_injury_df[f'{stat}_Weight'] = filtered_injury_df[f'{stat}_Position_Rank'] / filtered_injury_df[f'{stat}_Position_Rank'].sum()
+                        #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
+                        filtered_injury_df[f'{stat}_Weight'] = (filtered_injury_df[f'{stat}_Position_Rank'] * 
+                                                                filtered_injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
+                        
+                        filtered_injury_df[f'{stat}_Weight'] /= filtered_injury_df[f'{stat}_Position_Rank'].sum()
                 
                         #REDISTRIBuTE THE MINUTES
-                        injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute    
-                
-                #MINUTES BY POSITION
-                if stat == 'MP':
+                        injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute  
+                        
                         #NORMALIZE THE MINUTES
-                        total_min = injury_df['MP'].sum()
-                        max_min = 48 * len(injury_df)
-                        if total_min > max_min:
-                                injury_df['MP'] *= max_min / total_min
-          
+                        if stat == 'MP':
+                                total_min = injury_df['MP'].sum()
+                                max_min = 48 * len(injury_df)
+                                if total_min > max_min:
+                                        injury_df['MP'] *= max_min / total_min
+
+                        #REMOVING THE INJURED PLAYER FROM THE INJUIRY_DF SO THAT FUTURE STATS ARE NOT REDISTRIBUTED BACK TO THIS PLAYER ON FUTURE LOOPS
+                        injury_df = injury_df[~injury_df[player_column].isin(injured_players)
+                               
         return injury_df
 
 ######################################################################################################
