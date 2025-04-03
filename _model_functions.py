@@ -637,9 +637,12 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         injury_df[f'{stat}_Position_Weight'] = injury_df[stat] / injury_df.groupby('General_Pos')[stat].transform('sum')
                         
                         #APPLY WEIGHT ADJUSTMENT FROM LEVERS ON TEAM WEIGHT 
-                        if stat == 'MP': ################## NEED TO ONLY DISTRIBUTE OUT MINUTES TO SPECIFIC PLAYERS
-                                injury_df[f'{stat}_Weight'] = injury_df[f'{stat}_Position_Weight']
+                        if stat == 'MP':
+                                injury_df_mp = injury_df[injury_df['General_Pos'] == injured_position]
 
+                                #REDISTRIBuTE THE STATS IN THE POSITION-SPECIFIC INJURY DATAFRAME
+                                injury_df_mp[stat] += injury_df_mp[f'{stat}_Position_Weight'] * stat_to_redistribute
+                                
                                 #NORMALIZE THE MINUTES
                                 max_min = 48 * len(injury_df)
                                 total_min = injury_df['MP'].sum()
@@ -660,10 +663,10 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                                 if reducible_minutes > 0:
                                                         reduction = min(reducible_minutes, excess_minutes) #CUT AS MUCH AS NEDED
                                                         injury_df.at[index, 'MP'] -= reduction
-                                                        excess_minutes -=reduction                                
-                                
-                                #REDISTRIBuTE THE STATS
-                                injury_df[stat] += injury_df[f'{stat}_Weight'] * stat_to_redistribute
+                                                        excess_minutes -=reduction 
+                                                        
+                                #FIND AND REPLACE THE "MP" IN THE INJURY DATAFRAME WITH THE POSITION-SPECIFIC MINUTES
+                                injury_df.loc[injury_df_mp.index, 'MP'] = injury_df_mp['MP']                  
                         
                         else:
                                 injury_df[f'{stat}_Weight'] = (injury_df[f'{stat}_Team_Weight'] * 
