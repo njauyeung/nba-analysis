@@ -606,15 +606,19 @@ def redistribute_stats(injury_df: pd.DataFrame,
         injury_df[relevant_stats] = injury_df[relevant_stats].fillna(0)
         injury_df = injury_df[injury_df['MP'] != 0]
 
+        #MAKING AN UNTOUCHED DATAFRAME FOR OBTAINING INJURED PLAYER STATS
+        injury_df_raw = injury_df[injury_df[player_column].isin(injured_players)]
+
+        st.dataframe(injury_df_raw)
         st.dataframe(injury_df)
-        st.write(injured_players)
+        st.divider()
                                
         #LOOP THROUGH EACH INJURED PLAYER IN THE LIST, GET THE STATS, AND REDISTRIBUTE THE STATS
         for injured_player in injured_players:
 
                 #GET THE INJURED PLAYER'S POSITION AND STATS TO REDISTRIBUTE
-                injured_position = injury_df.loc[injury_df[player_column] == injured_player, 'General_Pos'].values[0]
-                player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
+                injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos'].values[0]
+                player_stats = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, relevant_stats]
           
                 #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
                 if player_stats.empty:
@@ -624,7 +628,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                 for stat in relevant_stats:
                         #GET THE SPECIFIC STAT TO REDISTRIBUTE IN THE LOOP - SKIP IF THE STAT IS ZERO OR IF DATAFRAME IS NONE       
                         stat_to_redistribute = player_stats[stat].values[0]
-                        if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
+                        if stat_to_redistribute == 0:
                                 continue                        
                   
                         #TEAM-RANKED & POSITION-RANKED STATISTICS
