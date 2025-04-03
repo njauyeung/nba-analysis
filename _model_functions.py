@@ -612,6 +612,10 @@ def redistribute_stats(injury_df: pd.DataFrame,
                 injured_position = injury_df.loc[injury_df[player_column] == injured_player, 'General_Pos'].values[0]
                 player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
 
+                st.write(injured_position)
+                st.dataframe(player_stats)
+                st.divider()
+          
                 #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
                 if player_stats.empty or player_stats.isna().all():
                         injury_df = injury_df[~(injury_df[player_column] == injured_player)]
@@ -634,7 +638,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
 
                         else:
                                 filtered_injury_df = injury_df[(~injury_df[player_column].isin(injured_players) &
-                                                                (~injury_df[stat].isn())]
+                                                                (~injury_df[stat].isin())]
                 
                         #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
                         filtered_injury_df[f'{stat}_Weight'] = (filtered_injury_df[f'{stat}_Position_Rank'] * 
