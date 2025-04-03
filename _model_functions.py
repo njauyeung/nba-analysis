@@ -601,9 +601,10 @@ def redistribute_stats(injury_df: pd.DataFrame,
                        stat_weights: dict,
                        injured_players: list):
 
-        #PRE-PROCESSING: GENERALIZED POSITIONS FOR STAT WEIGHTS & FILLING STATS WITH 0 TO PREVENT ERRORS
+        #PRE-PROCESSING: GENERALIZED POSITIONS FOR STAT WEIGHTS, FILLING STATS WITH 0 TO PREVENT ERRORS AND FILTERING OUT 0 MP PLAYERS
         injury_df['General_Pos'] = injury_df[general_pos_column].apply(general_position)
         injury_df[relevant_stats] = injury_df[relevant_stats].fillna(0)
+        injury_df = injury_df[injury_df['MP'] != 0]
 
         st.dataframe(injury_df)
                                
