@@ -612,8 +612,6 @@ def redistribute_stats(injury_df: pd.DataFrame,
                 injured_position = injury_df.loc[injury_df[player_column] == injured_player, 'General_Pos'].values[0]
                 player_stats = injury_df.loc[injury_df[player_column] == injured_player, relevant_stats]
 
-                st.write(injured_player)
-                st.write(injured_position)
                 st.dataframe(player_stats)
           
                 #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
@@ -626,13 +624,13 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         stat_to_redistribute = player_stats[stat].values[0]
                         if stat_to_redistribute == 0 or pd.isna(stat_to_redistribute):
                                 continue                        
-
-                        st.write(stat_to_redistribute)
                   
                         #TEAM-RANKED & POSITION-RANKED STATISTICS
                         injury_df[f'{stat}_Team_Rank'] = injury_df[stat].rank(ascending=False)
                         injury_df[f'{stat}_Position_Rank'] = injury_df.groupby('General_Pos')[stat].rank(ascending=False)
-                        
+
+                        st.dataframe(injury_df)
+                  
                         #"MP" OR MINUTEES PLAYED REDISTRIBUTED BASED ON POSITION, REMAINDER BASED ON STAT RANKING
                         if stat == 'MP':
                                 filtered_injury_df = injury_df[(injury_df['General_Pos'] == injured_position) &
@@ -645,9 +643,13 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
                         filtered_injury_df[f'{stat}_Weight'] = (filtered_injury_df[f'{stat}_Position_Rank'] * 
                                                                 filtered_injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
-                        
+
+                        st.dataframe(filtered_injury_df)
+                  
                         filtered_injury_df[f'{stat}_Weight'] /= filtered_injury_df[f'{stat}_Position_Rank'].sum()
-                
+
+                        st.dataframe(filtered_injury_df)
+                  
                         #REDISTRIBuTE THE STATS
                         injury_df.loc[filtered_injury_df.index, stat] += filtered_injury_df[f'{stat}_Weight'] * stat_to_redistribute  
                         
