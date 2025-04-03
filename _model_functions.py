@@ -617,7 +617,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                 st.divider()
           
                 #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
-                if player_stats.empty or player_stats.isna().all():
+                if player_stats.empty:
                         injury_df = injury_df[~(injury_df[player_column] == injured_player)]
                         continue
                 
