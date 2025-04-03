@@ -219,7 +219,7 @@ player_names_replacement_dict = {
                                 }
 
 ######################################################################################################
-# RELEVANT STATS FOR CALCULATION
+# RELEVANT STATS FOR CALCULATION & REDISTRIBUTION
 ######################################################################################################
 
 relevant_columns = ['Player', 'MP', '3PM', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
