@@ -634,17 +634,19 @@ def redistribute_stats(injury_df: pd.DataFrame,
                   
                         #TEAM-RANKED & POSITION-RANKED STATISTICS
                         injury_df[f'{stat}_Team_Weight'] = injury_df[stat] / injury_df[stat].sum()
-                        injury_df[f'{stat}_Position_Weight'] = injury_df[stat] / injury_df.groupby('General_Pos')[stat].transform('sum') ######## ADD FOR MINUTES SECTION
+                        injury_df[f'{stat}_Position_Weight'] = injury_df[stat] / injury_df.groupby('General_Pos')[stat].transform('sum')
                         
-                        #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
-                        injury_df[f'{stat}_Weight'] = (injury_df[f'{stat}_Team_Weight'] * 
-                                                       injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
-                  
-                        injury_df[f'{stat}_Weight'] /= injury_df[f'{stat}_Team_Weight'].sum()
+                        #APPLY WEIGHT ADJUSTMENT FROM LEVERS ON TEAM WEIGHT 
+                        if stat == 'MP': ################## NEED TO ONLY DISTRIBUTE OUT MINUTES TO SPECIFIC PLAYERS
+                                injury_df[f'{stat}_Weight'] = (injury_df[f'{stat}_Posiion_Weight'] * 
+                                                               injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
+                        
+                        else:
+                                injury_df[f'{stat}_Weight'] = (injury_df[f'{stat}_Team_Weight'] * 
+                                                               injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
                   
                         #REDISTRIBuTE THE STATS
-                        injury_df.loc[injury_df.index, stat] += injury_df[f'{stat}_Weight'] * stat_to_redistribute
-
+                        injury_df[stat] += injury_df[f'{stat}_Weight'] * stat_to_redistribute
                         st.dataframe(injury_df)
 
                         #"MP" OR MINUTEES PLAYED REDISTRIBUTED BASED ON POSITION, REMAINDER BASED ON STAT RANKING
