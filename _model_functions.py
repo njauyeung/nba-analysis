@@ -607,6 +607,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
         injury_df = injury_df[injury_df['MP'] != 0]
 
         st.dataframe(injury_df)
+        st.write(injured_players)
                                
         #LOOP THROUGH EACH INJURED PLAYER IN THE LIST, GET THE STATS, AND REDISTRIBUTE THE STATS
         for injured_player in injured_players:
