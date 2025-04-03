@@ -634,7 +634,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                   
                         #TEAM-RANKED & POSITION-RANKED STATISTICS
                         injury_df[f'{stat}_Team_Weight'] = injury_df[stat] / injury_df[stat].sum()
-                        injury_df[f'{stat}_Position_Weight'] = injury_df.groupby('General_Pos')[stat] / injury_df.groupby('General_Pos')[stat].sum() ######## ADD FOR MINUTES SECTION
+                        injury_df[f'{stat}_Position_Weight'] = injury_df[stat] / injury_df.groupby('General_Pos')[stat].transform('sum') ######## ADD FOR MINUTES SECTION
                         
                         #NORMALIZE THE WEIGHTS BASED ON POSITION & STAT WEIGHTS - WILL RETRIEVE THE POSITION RANK AND THEN THE SUBSEQUENT 
                         injury_df[f'{stat}_Weight'] = (injury_df[f'{stat}_Team_Weight'] * 
