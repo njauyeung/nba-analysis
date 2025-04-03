@@ -638,7 +638,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                         
                         #APPLY WEIGHT ADJUSTMENT FROM LEVERS ON TEAM WEIGHT 
                         if stat == 'MP': ################## NEED TO ONLY DISTRIBUTE OUT MINUTES TO SPECIFIC PLAYERS
-                                injury_df[f'{stat}_Weight'] = injury_df[f'{stat}_Posiion_Weight']
+                                injury_df[f'{stat}_Weight'] = injury_df[f'{stat}_Position_Weight']
 
                                 #NORMALIZE THE MINUTES
                                 max_min = 48 * len(injury_df)
