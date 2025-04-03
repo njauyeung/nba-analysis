@@ -735,9 +735,9 @@ if option == 'Backtest':
                                            'STL': fe_STL,
                                            'TOV': fe_TOV}
         
-                        stat_pos_weights = {'G': {'MP', g_MP, 'PTS': g_PTS, 'TRB': g_TRB, 'AST': g_AST, '3PM': g_3PM, 'BLK': g_BLK, 'STL': g_STL, 'TOV': g_TOV},
-                                            'F': {'MP', f_MP, 'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, '3PM': f_3PM, 'BLK': f_BLK, 'STL': f_STL, 'TOV': f_TOV},
-                                            'C': {'MP', c_MP, 'PTS': c_PTS, 'TRB': c_TRB, 'AST': c_AST, '3PM': c_3PM, 'BLK': c_BLK, 'STL': c_STL, 'TOV': c_TOV}}
+                        stat_pos_weights = {'G': {'MP': g_MP, 'PTS': g_PTS, 'TRB': g_TRB, 'AST': g_AST, '3PM': g_3PM, 'BLK': g_BLK, 'STL': g_STL, 'TOV': g_TOV},
+                                            'F': {'MP': f_MP, 'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, '3PM': f_3PM, 'BLK': f_BLK, 'STL': f_STL, 'TOV': f_TOV},
+                                            'C': {'MP': c_MP, 'PTS': c_PTS, 'TRB': c_TRB, 'AST': c_AST, '3PM': c_3PM, 'BLK': c_BLK, 'STL': c_STL, 'TOV': c_TOV}}
           
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
