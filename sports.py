@@ -1285,6 +1285,8 @@ if option == 'Backtest':
                                                 #LIST OF INJURED PLAYERS
                                                 home_injured_list = home_roster_injuries['Player'].tolist()
                                                 away_injured_list = away_roster_injuries['Player'].tolist()
+
+                                                st.dataframe(home_injured_list)
                                                 
                                                 #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
                                                 home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
