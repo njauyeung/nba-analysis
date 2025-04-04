@@ -4537,42 +4537,62 @@ elif option == 'Players':
         
                                                                #WARNING TAGS
                                                                'warning_tag': warning_tag                                                        
-                                                                }
+                                                                }    
 
-                                        else:
-                                                player_results_dict = {                                   
-                                                                        #SELECTED PLAYER & PROPS
-                                                                       'selected_player': selected_player,
-                                                                       'player_prop': player_prop,
-                                                                       'selected_props': selected_props,
-                                                                       'over_line': over_line,
-                                                                       'under_line': under_line,
-                
-                                                                       #HOME & AWAY TEAM
-                                                                       'home_team': home_team,
-                                                                       'away_team': away_team,
-                                                                       'home_injury_report': home_injury_report,
-                                                                       'away_injury_report': away_injury_report,
-                                                        
-                                                                       #EXPECTED VALUE RESULTS
-                                                                       'over_expected_value': over_expected_value,
-                                                                       'under_expected_value': under_expected_value,
-                                
-                                                                       #KELLY CRITERION RESULTS
-                                                                       'optimal_over_kelly': optimal_over_kelly,
-                                                                       'optimal_under_kelly': optimal_under_kelly,
-                                
-                                                                       #MEDIAN STATS
-                                                                       'stat_mean': stat_mean,
-                                                                       'min_mean': min_mean, 
-                
-                                                                       #WARNING TAGS
-                                                                       'warning_tag': warning_tag                                                        
-                                                                        }       
-                                                
-                                        #APPEND THE DICTIONARY TO THE LIST            
-                                        player_prop_calculation_results.append(player_results_dict)               
+                                else:
+                                        player_results_dict = {                                   
+                                                                #SELECTED PLAYER & PROPS
+                                                               'selected_player': selected_player,
+                                                               'player_prop': player_prop,
+                                                               'selected_props': selected_props,
+                                                               'game_date': game_date,
+                                                               'over_line': over_line,
+                                                               'under_line': under_line,
         
+                                                               #HOME & AWAY TEAM
+                                                               'home_team': home_team,
+                                                               'away_team': away_team,
+                                                               'home_injury_report': home_injury_report,
+                                                               'away_injury_report': away_injury_report,
+                                                
+                                                               #EXPECTED VALUE RESULTS
+                                                               'over_expected_value': over_expected_value,
+                                                               'under_expected_value': under_expected_value,
+                        
+                                                               #KELLY CRITERION RESULTS
+                                                               'optimal_over_kelly': optimal_over_kelly,
+                                                               'optimal_under_kelly': optimal_under_kelly,
+                        
+                                                               #MEDIAN STATS
+                                                               'stat_mean': stat_mean,
+                                                               'min_mean': min_mean, 
+
+                                                                #REMAINING STATS 
+                                                                'odds': odds,
+                                                                'under_per': under_per,
+                                                                'over_per': over_per,
+                                                                'team_pace': team_pace,
+                                                                'avg_home_off_pace': avg_home_off_pace,
+                                                                'avg_home_def_pace': avg_home_def_pace,
+                                                                'avg_away_off_pace': avg_away_off_pace,
+                                                                'avg_away_def_pace': avg_away_def_pace,
+                                                                'unadj_per': unadj_per,
+                                                                'league_avg_per': league_avg_per,
+                                                                'league_adj_per': league_adj_per,
+                                                                'calculated_alpha': calculated_alpha,
+                                                                'average_away_pts': average_away_pts,
+                                                                'average_home_pts': average_home_pts,
+                                                                'average_spread': average_spread,
+                                                                'home_injured': home_injured,
+                                                                'away_injured': away_injured,
+                                                                'player_stats': player_stats,
+                                                                'final_game_simulation_array': final_game_simulation_array,                                                      
+                                                                }                                     
+                                
+                                #APPEND THE DICTIONARY TO THE LIST            
+                                player_prop_calculation_results.append(player_results_dict)               
+                                        
+                        
                         except (TypeError, IndexError) as e:
                                 if isinstance(e, IndexError):
                                         error_logs.append(f'Name Error for {selected_player} - {away_team} @ {home_team} - Check')
@@ -4917,6 +4937,45 @@ elif option == 'Players':
         ######################################################################################################  
 
         else:        
+                #DEFINE THE VARIABLES FROM THE DICTIONARY
+                for idx, player_data in enumerate(player_prop_calculation_results):
+
+                        selected_player = player_data['selected_player']
+                        player_prop = player_data['player_prop']
+                        selected_props = player_data['selected_props']
+                        game_date = player_data['game_date']
+                        home_team = player_data['home_team']
+                        away_team = player_data['away_team']
+                        over_line = player_data['over_line']
+                        under_line = player_data['under_line']
+                        
+                        over_expected_value = player_data['over_expected_value']
+                        under_expected_value = player_data['under_expected_value']
+                        optimal_over_kelly = player_data['optimal_over_kelly']
+                        optimal_under_kelly = player_data['optimal_under_kelly']
+                        stat_mean = player_data['stat_mean']
+                        min_mean = player_data['min_mean']
+                        
+                        odds = player_data['odds']
+                        under_per = player_data['under_per']
+                        over_per = player_data['over_per']
+                        team_pace = player_data['team_pace']
+                        avg_home_off_pace = player_data['avg_home_off_pace']
+                        avg_home_def_pace = player_data['avg_home_def_pace']
+                        avg_away_off_pace = player_data['avg_away_off_pace']
+                        avg_away_def_pace = player_data['avg_away_def_pace']
+                        unadj_per = player_data['unadj_per']
+                        league_avg_per = player_data['league_avg_per']
+                        league_adj_per = player_data['league_adj_per']
+                        calculated_alpha = player_data['calculated_alpha']
+                        average_away_pts = player_data['average_away_pts']
+                        average_home_pts = player_data['average_home_pts']
+                        average_spread = player_data['average_spread']
+                        home_injured = player_data['home_injured']
+                        away_injured = player_data['away_injured']
+                        player_stats = player_data['player_stats']
+                        final_game_simulation_array = player_data['final_game_simulation_array']
+                             
                 with st.expander('Results'):
                         st.markdown('**EV**')
                         
