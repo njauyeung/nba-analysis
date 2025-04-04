@@ -1268,7 +1268,7 @@ if option == 'Backtest':
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 st.dataframe(players_stats)
                                                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
-                                                stats_to_avg = players_stats[relevant_columns]
+                                                stats_to_avg = players_stats[relevant_columns] 
                                                 avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
                                                 
                                                 st.dataframe(avg_stats_by_player)
