@@ -4157,7 +4157,7 @@ elif option == 'Players':
         
         #ELSE RERUN THE CODE
         else:
-                st.write('Running Code')
+          
                 with progress_col[0]:
                         player_prop_progress_bar = st.progress(0, 'Calculating EV')
                         player_prop_progress_placeholder = st.empty()
@@ -4226,7 +4226,7 @@ elif option == 'Players':
                                         num_simulations = player_prop_dict['num_simulations']   
                                         home_or_away = player_prop_dict['home_or_away']
                                         game_date = today  
-        
+                                st.write(selected_player_stats_df)
                                 ######################################################################################################
                                 #BOX SCORES CALCULATION
                                 ######################################################################################################       
