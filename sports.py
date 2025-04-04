@@ -1289,9 +1289,6 @@ if option == 'Backtest':
 
                                                 #MERGE THE PLAYER POSITION BACK IN - AWAY PLAYERS
                                                 away_avg_stats_by_player = away_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
-
-                                                st.dataframe(home_avg_stats_by_player)
-                                                st.dataframe(away_avg_stats_by_player)
                                                 
                                                 #LIST OF INJURED PLAYERS
                                                 home_injured_list = home_injury_report['Player'].tolist()
@@ -4311,35 +4308,38 @@ elif option == 'Players':
                                 ###################################################################################################### 
                         
                                 if not injury_report.empty:
-                                        #HOME TEAM - ROSTERS AND INJURY REPORT
-                                        home_roster = players_roster[players_roster['Team_Name'] == home_team]
-                                        home_injury_report = injury_report[injury_report['Team'] == home_team]
+                                        #OBTAIN THE POSITIONS FOR ALL PLAYERS
+                                        player_positions = players_stats[['Player', 'Position']].drop_duplicates()
+                                  
+                                        #INJURY REPORT - HOME & AWAY TEAMS
+                                        home_injury_report = injury_report[injury_report['Team'] == home_team] 
                                         home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-                                        home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date', 'Description']], on='Player', how='left')
-                                
-                                        #HOME TEAM - ROSTERS AND INJURY REPORT
-                                        away_roster = players_roster[players_roster['Team_Name'] == away_team]
+                                  
                                         away_injury_report = injury_report[injury_report['Team'] == away_team]
                                         away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-                                        away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date', 'Description']], on='Player', how='left') 
-                                
-                                        #CALCULATE AVERAGE STATS FOR EACH PLAYER
-                                        stats_to_avg = players_stats[relevant_columns]
-                                        avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()
-                                
-                                        #MERGE AVG STATS TO ROSTERS
-                                        home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-                                        away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-                                
+                                  
+                                        #CALCULATE AVERAGE STATS FOR HOME PLAYERS
+                                        home_players_gamelog = players_stats[players_stats['Team_Name'] == home_team]
+                                        home_stats_to_avg = home_players_gamelog[relevant_columns] 
+                                        home_avg_stats_by_player_without_position = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
+                                        
+                                        #MERGE THE PLAYER POSITION BACK IN - HOME PLAYERS
+                                        home_avg_stats_by_player = home_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
+                                        
+                                        #CALCULATE AVERAGE STATS FOR AWAY PLAYERS
+                                        away_players_gamelog = players_stats[players_stats['Team_Name'] == away_team)]
+                                        away_stats_to_avg = away_players_gamelog[relevant_columns] 
+                                        away_avg_stats_by_player_without_position = away_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()                                                 
+
+                                        #MERGE THE PLAYER POSITION BACK IN - AWAY PLAYERS
+                                        away_avg_stats_by_player = away_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
+                                        
                                         #LIST OF INJURED PLAYERS
-                                        home_injured = home_roster_injuries[home_roster_injuries['Description'].notna()]
-                                        away_injured = away_roster_injuries[away_roster_injuries['Description'].notna()]
-                                
-                                        home_injured_list = home_injured['Player'].tolist()
-                                        away_injured_list = away_injured['Player'].tolist()
+                                        home_injured_list = home_injury_report['Player'].tolist()
+                                        away_injured_list = away_injury_report['Player'].tolist()
                                         
                                         #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
-                                        home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
+                                        home_roster_injuries = redistribute_stats(injury_df=home_avg_stats_by_player,
                                                                                   relevant_stats=relevant_stats,
                                                                                   player_column='Player',
                                                                                   general_pos_column='Position',
@@ -4347,7 +4347,7 @@ elif option == 'Players':
                                                                                   injured_players=home_injured_list
                                                                                  )
                                 
-                                        away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
+                                        away_roster_injuries = redistribute_stats(injury_df=away_avg_stats_by_player,
                                                                                   relevant_stats=relevant_stats,
                                                                                   player_column='Player',
                                                                                   general_pos_column='Position',
