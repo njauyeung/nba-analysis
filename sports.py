@@ -1263,6 +1263,8 @@ if option == 'Backtest':
                                                 #HOME TEAM - ROSTERS AND INJURY REPORT
                                                 home_roster = players_roster[players_roster['Team_Name'] == home_team]
                                                 home_injury_report = injury_report[injury_report['Team'] == home_team]
+  
+                                                st.dataframe(home_injury_report)                                              
                                                 home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date']], on='Player', how='left')
                                           
