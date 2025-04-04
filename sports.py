@@ -4626,15 +4626,15 @@ elif option == 'Players':
         ######################################################################################################  
         #RESULTS - AUTOMATED ODDS
         ######################################################################################################  
-
+  
         if auto_odds:
                 
                 #DISPLAY THE ERROR LOGS
                 if error_logs:
                         with st.expander('Error Logs'):
                                 for error in error_logs:
-                                        st.warning(error)
-          
+                                        st.warning(error)          
+                                        
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
                         if summary_toggle:
@@ -4936,7 +4936,15 @@ elif option == 'Players':
         #RESULTS - INDIVIDUAL PLAYER
         ######################################################################################################  
 
-        else:        
+        else:   
+                #DISPLAY THE ERROR LOGS
+                if error_logs:
+                        with st.expander('Error Logs'):
+                                for error in error_logs:
+                                        st.warning(error)  
+                                        
+                        st.stop()
+                
                 #DEFINE THE VARIABLES FROM THE DICTIONARY
                 for idx, player_data in enumerate(player_prop_calculation_results):
 
