@@ -1267,23 +1267,17 @@ if option == 'Backtest':
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
 
+                                                #CALCULATE AVERAGE STATS FOR EACH PLAYER
+                                                stats_to_avg = players_stats[relevant_columns]
+                                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
+                                                
                                                 st.dataframe(avg_stats_by_player)
                                           
                                                 #MERGE
                                                 home_roster_injuries = home_roster.merge(home_injury_report[['Player', 'Date']], on='Player', how='left')
                                           
-                                                #HOME TEAM - ROSTERS AND INJURY REPORT
-                                                away_roster = players_roster[players_roster['Team_Name'] == away_team]
 
                                                 away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date']], on='Player', how='left') 
-                                                
-                                                #CALCULATE AVERAGE STATS FOR EACH PLAYER
-                                                stats_to_avg = players_stats[relevant_columns]
-                                                avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
-                                          
-                                                #MERGE AVG STATS TO ROSTERS
-                                                home_roster_injuries = home_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
-                                                away_roster_injuries = away_roster_injuries.merge(avg_stats_by_player, on='Player', how='left')
                                         
                                                 #LIST OF INJURED PLAYERS
                                                 home_injured_list = home_injury_report['Player'].tolist()
