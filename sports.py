@@ -1260,6 +1260,11 @@ if option == 'Backtest':
                                         ###################################################################################################### 
                                 
                                         if injury_toggle:
+                                                st.datafrane(players_stats)
+                                          
+                                                #OBTAIN THE POSITIONS FOR ALL PLAYERS
+                                                player_positions = players_stats[['Player', 'Position']].drop_duplicates()
+                                          
                                                 #INJURY REPORT - HOME & AWAY TEAMS
                                                 home_injury_report = injury_report[injury_report['Team'] == home_team] 
                                                 home_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
@@ -1274,6 +1279,7 @@ if option == 'Backtest':
                                                 home_stats_to_avg = home_players_gamelog[relevant_columns] 
                                                 home_avg_stats_by_player = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
 
+                                                #MERGE THE PLAYER POSITION BACK IN
 
                                                 #CALCULATE AVERAGE STATS FOR AWAY PLAYERS
                                                 away_players_gamelog = players_stats[(players_stats['Team_Name'] == away_team) &
