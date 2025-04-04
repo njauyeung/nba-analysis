@@ -4538,7 +4538,38 @@ elif option == 'Players':
                                                                #WARNING TAGS
                                                                'warning_tag': warning_tag                                                        
                                                                 }
-                                        
+
+                                        else:
+                                                player_results_dict = {                                   
+                                                                        #SELECTED PLAYER & PROPS
+                                                                       'selected_player': selected_player,
+                                                                       'player_prop': player_prop,
+                                                                       'selected_props': selected_props,
+                                                                       'over_line': over_line,
+                                                                       'under_line': under_line,
+                
+                                                                       #HOME & AWAY TEAM
+                                                                       'home_team': home_team,
+                                                                       'away_team': away_team,
+                                                                       'home_injury_report': home_injury_report,
+                                                                       'away_injury_report': away_injury_report,
+                                                        
+                                                                       #EXPECTED VALUE RESULTS
+                                                                       'over_expected_value': over_expected_value,
+                                                                       'under_expected_value': under_expected_value,
+                                
+                                                                       #KELLY CRITERION RESULTS
+                                                                       'optimal_over_kelly': optimal_over_kelly,
+                                                                       'optimal_under_kelly': optimal_under_kelly,
+                                
+                                                                       #MEDIAN STATS
+                                                                       'stat_mean': stat_mean,
+                                                                       'min_mean': min_mean, 
+                
+                                                                       #WARNING TAGS
+                                                                       'warning_tag': warning_tag                                                        
+                                                                        }       
+                                                
                                         #APPEND THE DICTIONARY TO THE LIST            
                                         player_prop_calculation_results.append(player_results_dict)               
         
