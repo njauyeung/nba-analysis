@@ -1260,7 +1260,7 @@ if option == 'Backtest':
                                         ###################################################################################################### 
                                 
                                         if injury_toggle:
-                                                st.datafrane(players_stats)
+                                                st.dataframe(players_stats)
                                           
                                                 #OBTAIN THE POSITIONS FOR ALL PLAYERS
                                                 player_positions = players_stats[['Player', 'Position']].drop_duplicates()
