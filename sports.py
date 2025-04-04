@@ -4975,7 +4975,8 @@ elif option == 'Players':
                         away_injured = player_data['away_injured']
                         player_stats = player_data['player_stats']
                         final_game_simulation_array = player_data['final_game_simulation_array']
-                             
+                st.write(over_expected_value)
+          
                 with st.expander('Results'):
                         st.markdown('**EV**')
                         
