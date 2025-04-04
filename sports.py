@@ -4157,7 +4157,7 @@ elif option == 'Players':
         
         #ELSE RERUN THE CODE
         else:
-          
+                st.write('Running Code')
                 with progress_col[0]:
                         player_prop_progress_bar = st.progress(0, 'Calculating EV')
                         player_prop_progress_placeholder = st.empty()
@@ -4587,8 +4587,7 @@ elif option == 'Players':
                                                                 'away_injured': away_injured,
                                                                 'player_stats': player_stats,
                                                                 'final_game_simulation_array': final_game_simulation_array,                                                      
-                                                                }         
-                                        st.write(player_results_dict)                                          
+                                                                }                                                 
                                 
                                 #APPEND THE DICTIONARY TO THE LIST            
                                 player_prop_calculation_results.append(player_results_dict)               
