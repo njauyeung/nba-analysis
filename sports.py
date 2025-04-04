@@ -1266,7 +1266,9 @@ if option == 'Backtest':
                                           
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-                                                
+
+                                                st.dataframe(home_gamelogs)
+                                          
                                                 #CALCULATE AVERAGE STATS FOR HOME AND AWAY PLAYERS
                                                 home_players_gamelog = player_stats[player_stats['Team_Name'] == home_team]
                                                 home_stats_to_avg = players_stats[relevant_columns] 
