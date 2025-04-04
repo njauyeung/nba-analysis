@@ -954,8 +954,6 @@ if option == 'Backtest':
                 #RENAME COLUMNS
                 nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
                 mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
-
-                st.dataframe(nba_injury_report) 
           
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
@@ -1057,6 +1055,7 @@ if option == 'Backtest':
                                 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
+                                st.dataframe(injury_report)
                 
                                 ##############################################################################################################
                                 #PLAYER PROP BET VARIABLES
