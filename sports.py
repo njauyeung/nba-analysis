@@ -4327,7 +4327,7 @@ elif option == 'Players':
                                         home_avg_stats_by_player = home_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
                                         
                                         #CALCULATE AVERAGE STATS FOR AWAY PLAYERS
-                                        away_players_gamelog = players_stats[players_stats['Team_Name'] == away_team)]
+                                        away_players_gamelog = players_stats[players_stats['Team_Name'] == away_team]
                                         away_stats_to_avg = away_players_gamelog[relevant_columns] 
                                         away_avg_stats_by_player_without_position = away_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()                                                 
 
