@@ -1267,31 +1267,27 @@ if option == 'Backtest':
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                           
-                                                #CALCULATE AVERAGE STATS FOR HOME AND AWAY PLAYERS
+                                                #CALCULATE AVERAGE STATS FOR HOME PLAYERS
                                                 home_players_gamelog = players_stats[(players_stats['Team_Name'] == home_team) &
                                                                                      (players_stats['Game_Date'] < game_date)]
                                   
                                                 home_stats_to_avg = home_players_gamelog[relevant_columns] 
                                                 home_avg_stats_by_player = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
-                                                
+
+
+                                                #CALCULATE AVERAGE STATS FOR AWAY PLAYERS
                                                 away_players_gamelog = players_stats[(players_stats['Team_Name'] == away_team) &
                                                                                      (players_stats['Game_Date'] < game_date)]
                                           
                                                 away_stats_to_avg = away_players_gamelog[relevant_columns] 
                                                 away_avg_stats_by_player = away_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()                                                 
-                                                
-                                                st.dataframe(home_avg_stats_by_player)
-                                                st.dataframe(away_avg_stats_by_player)
                                         
                                                 #LIST OF INJURED PLAYERS
                                                 home_injured_list = home_injury_report['Player'].tolist()
                                                 away_injured_list = away_injury_report['Player'].tolist()
-                                          
-                                                st.dataframe(home_injury_report)
-                                                st.dataframe(home_injured_list)
                                                 
                                                 #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
-                                                home_roster_injuries = redistribute_stats(injury_df=home_roster_injuries,
+                                                home_roster_injuries = redistribute_stats(injury_df=home_avg_stats_by_player,
                                                                                           relevant_stats=relevant_stats,
                                                                                           player_column='Player',
                                                                                           general_pos_column='Position',
@@ -1299,7 +1295,7 @@ if option == 'Backtest':
                                                                                           injured_players=home_injured_list
                                                                                          )
                                         
-                                                away_roster_injuries = redistribute_stats(injury_df=away_roster_injuries,
+                                                away_roster_injuries = redistribute_stats(injury_df=away_avg_stats_by_player,
                                                                                           relevant_stats=relevant_stats,
                                                                                           player_column='Player',
                                                                                           general_pos_column='Position',
