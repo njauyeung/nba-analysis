@@ -4364,7 +4364,6 @@ elif option == 'Players':
                         
                                 else:
                                         player_injury_df = injury_report
-                                        st.dataframe(injury_report)
                           
                                 ######################################################################################################
                                 #PLAYER PROP - CALCULATION
@@ -4472,7 +4471,7 @@ elif option == 'Players':
                                         kelly_criterion_over = None
                                         over_expected_value = 0
                                         optimal_over_kelly = 0
-                                
+                                st.write(over_expected_value)
                                 #EXPECTED VALUE OF BETS - CONVERTING UNDER ODDS
                                 if odds == "American":
                                         if under_line > 0:
