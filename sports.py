@@ -4226,7 +4226,7 @@ elif option == 'Players':
                                         num_simulations = player_prop_dict['num_simulations']   
                                         home_or_away = player_prop_dict['home_or_away']
                                         game_date = today  
-                                st.write(selected_player_stats_df)
+                                
                                 ######################################################################################################
                                 #BOX SCORES CALCULATION
                                 ######################################################################################################       
@@ -4364,6 +4364,7 @@ elif option == 'Players':
                         
                                 else:
                                         player_injury_df = injury_report
+                                        st.dataframe(injury_report)
                           
                                 ######################################################################################################
                                 #PLAYER PROP - CALCULATION
