@@ -1260,8 +1260,6 @@ if option == 'Backtest':
                                         ###################################################################################################### 
                                 
                                         if injury_toggle:
-                                                st.dataframe(players_stats)
-                                          
                                                 #OBTAIN THE POSITIONS FOR ALL PLAYERS
                                                 player_positions = players_stats[['Player', 'Position']].drop_duplicates()
                                           
@@ -1277,17 +1275,24 @@ if option == 'Backtest':
                                                                                      (players_stats['Game_Date'] < game_date)]
                                   
                                                 home_stats_to_avg = home_players_gamelog[relevant_columns] 
-                                                home_avg_stats_by_player = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
-
-                                                #MERGE THE PLAYER POSITION BACK IN
-
+                                                home_avg_stats_by_player_without_position = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
+                                                
+                                                #MERGE THE PLAYER POSITION BACK IN - HOME PLAYERS
+                                                home_avg_stats_by_player = home_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
+                                                
                                                 #CALCULATE AVERAGE STATS FOR AWAY PLAYERS
                                                 away_players_gamelog = players_stats[(players_stats['Team_Name'] == away_team) &
                                                                                      (players_stats['Game_Date'] < game_date)]
                                           
                                                 away_stats_to_avg = away_players_gamelog[relevant_columns] 
-                                                away_avg_stats_by_player = away_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()                                                 
-                                        
+                                                away_avg_stats_by_player_without_position = away_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()                                                 
+
+                                                #MERGE THE PLAYER POSITION BACK IN - AWAY PLAYERS
+                                                away_avg_stats_by_player = away_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
+
+                                                st.dataframe(home_avg_stats_by_player)
+                                                st.dataframe(away_avg_stats_by_player)
+                                                
                                                 #LIST OF INJURED PLAYERS
                                                 home_injured_list = home_injury_report['Player'].tolist()
                                                 away_injured_list = away_injury_report['Player'].tolist()
