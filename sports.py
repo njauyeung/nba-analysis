@@ -1269,14 +1269,13 @@ if option == 'Backtest':
                                           
                                                 #CALCULATE AVERAGE STATS FOR HOME AND AWAY PLAYERS
                                                 home_players_gamelog = players_stats[players_stats['Team_Name'] == home_team]
-                                                home_stats_to_avg = players_stats[relevant_columns] 
+                                                home_stats_to_avg = home_players_gamelog[relevant_columns] 
                                                 home_avg_stats_by_player = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
                                                 
                                                 away_players_gamelog = players_stats[players_stats['Team_Name'] == away_team]
-                                                away_stats_to_avg = players_stats[relevant_columns] 
+                                                away_stats_to_avg = away_players_gamelog[relevant_columns] 
                                                 away_avg_stats_by_player = away_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean()                                                 
                                                 
-                                                st.dataframe(players_stats)
                                                 st.dataframe(home_avg_stats_by_player)
                                                 st.dataframe(away_avg_stats_by_player)
                                         
