@@ -1271,9 +1271,6 @@ if option == 'Backtest':
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date']], on='Player', how='left') 
-
-                                                st.dataframe(home_roster_injuries)
-                                                st.dataframe(away_roster_injuries)
                                                 
                                                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
                                                 stats_to_avg = players_stats[relevant_columns]
