@@ -1055,7 +1055,6 @@ if option == 'Backtest':
                                 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
-                                st.dataframe(injury_report)
                 
                                 ##############################################################################################################
                                 #PLAYER PROP BET VARIABLES
@@ -1272,7 +1271,10 @@ if option == 'Backtest':
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 away_roster_injuries = away_roster.merge(away_injury_report[['Player', 'Date']], on='Player', how='left') 
-                                          
+
+                                                st.dataframe(home_injury_report)
+                                                st.dataframe(away_injury_report)
+                                                
                                                 #CALCULATE AVERAGE STATS FOR EACH PLAYER
                                                 stats_to_avg = players_stats[relevant_columns]
                                                 avg_stats_by_player = stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
