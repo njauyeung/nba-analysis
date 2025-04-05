@@ -2269,8 +2269,9 @@ if option == 'Teams':
                         home_teams_odds_names_list = list(set([name['home_team'] for name in teams_odds_list]))
                         away_teams_odds_names_list = list(set([name['away_team'] for name in teams_odds_list]))
 
-                        st.write(home_teams_odds_names_list)
-                        st.write(away_teams_odds_names_list)                  
+                        home_teams_odds_names_df = pd.DataFrame(home_teams_odds_names_list, columns=["Odds_Home_Team_Names"])
+                        away_teams_odds_names_df = pd.DataFrame(away_teams_odds_names_list, columns=["Odds_Away_Team_Names"])
+                 
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
@@ -2746,6 +2747,17 @@ if option == 'Teams':
                 #DISPLAY THE ERROR LOGS
                 if error_logs:
                         with st.expander('Error Logs'):
+                                #LISTING OUT THE ODDS TEAM NAMES FOR EASY FIX AND CORRECTION
+                                st.markdown(f'**Home Team Names from Odds**')
+                                st.dataframe(home_teams_odds_names_df)
+
+                                st.divider()
+                                
+                                st.markdown(f'**Away Team Names from Odds**')
+                                st.dataframe(away_teams_odds_names_df)
+
+                                st.divider()
+                          
                                 for error in error_logs:
                                         st.warning(error)
                 
@@ -3969,7 +3981,12 @@ elif option == 'Players':
                         extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='away_team', 
                                                                       replace_dict=teams_names_replacement_dict) 
-            
+
+                        #OBTAIN THE ODDS NAMES FOR QUICK ADDITION TO THE DICTIONARY IN CASE OF NAME ERRORS
+                        st.write(extracted_odds_list)
+                        players_odds_names_list = list(set([name['selected_player'] for name in extracted_odds_list]))   
+                        st.write(players_odds_names_list)
+                        
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
