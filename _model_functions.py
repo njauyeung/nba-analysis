@@ -8,7 +8,7 @@ import streamlit as st
 #PLAYER PROP CALCULATIONS FUNCTION
 ######################################################################################################
 
-def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
+def player_prop_calculation(#PLAYER & INJURY DATAFRAMES 
                             selected_player_stats_df: pd.DataFrame,
                             injury_df: pd.DataFrame,
                             avg_home_off_adj: pd.DataFrame,
