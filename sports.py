@@ -4103,7 +4103,12 @@ elif option == 'Players':
                                 with col1:
                                         over_line = float(st.number_input("Over Odds", value=1.1))
                                         under_line = float(st.number_input("Under Odds", value=2.1))
-                                        
+
+                        #INJURY REPORT - IF PLAYER SELECTED HAS AN INJURY, STOP RUNNING 
+                        if not injury_report.empty:
+                                if injury_tag is not None:
+                                        st.stop()
+                        
                         #ZIP THE FUNCTIONS INTO A DICTIONARY
                         player_prop_calculation_odds_dict = {'odds_selection': odds,
                                                              'player_prop': player_prop,
@@ -4118,7 +4123,7 @@ elif option == 'Players':
                                                              'over_line': over_line,
                                                              'under_line': under_line
                                                             }
-
+                  
                         #APPEND THE DICTIONARY TO THE LIST 
                         player_prop_calculation_odds_list.append(player_prop_calculation_odds_dict)
 
