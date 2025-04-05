@@ -609,6 +609,9 @@ def redistribute_stats(injury_df: pd.DataFrame,
         #MAKING UNTOUCHED DATAFRAME FOR OBTAINING INJURED PLAYER STATS THEN REMOVING THE INJURED PLAYERS FROM THE REDISTRIBUTED DF
         injury_df_raw = injury_df[injury_df[player_column].isin(injured_players)]
         injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
+
+        st.write(injury_df_raw)
+        st.write(injured_player)
                                
         #LOOP THROUGH EACH INJURED PLAYER IN THE LIST, GET THE STATS, AND REDISTRIBUTE THE STATS
         for injured_player in injured_players:
