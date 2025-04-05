@@ -2264,13 +2264,6 @@ if option == 'Teams':
                         teams_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
                                                                   selected_player_key='away_team', 
                                                                   replace_dict=teams_names_replacement_dict) 
-
-                        #OBTAIN THE ODDS NAMES FOR QUICK ADDITION TO THE DICTIONARY IN CASE OF NAME ERRORS
-                        home_teams_odds_names_list = list(set([name['home_team'] for name in teams_odds_list]))
-                        away_teams_odds_names_list = list(set([name['away_team'] for name in teams_odds_list]))
-
-                        home_teams_odds_names_df = pd.DataFrame(home_teams_odds_names_list, columns=["Odds_Home_Team_Names"])
-                        away_teams_odds_names_df = pd.DataFrame(away_teams_odds_names_list, columns=["Odds_Away_Team_Names"])
                  
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
@@ -2714,7 +2707,7 @@ if option == 'Teams':
                                 
                         except (TypeError, IndexError) as e:
                                 if isinstance(e, IndexError):
-                                        error_logs.append(f'Name Error for {away_team} @ {home_team} per DB - Check API')
+                                        error_logs.append(f'Name Error for {away_team} @ {home_team} per Odds API - Update')
                                         continue
                                 
                                 elif isinstance(e, TypeError):
@@ -2748,13 +2741,8 @@ if option == 'Teams':
                 if error_logs:
                         with st.expander('Error Logs'):
                                 #LISTING OUT THE ODDS TEAM NAMES FOR EASY FIX AND CORRECTION
-                                st.markdown(f'**Home Team Names from Odds**')
-                                st.dataframe(home_teams_odds_names_df)
-
-                                st.divider()
-                                
-                                st.markdown(f'**Away Team Names from Odds**')
-                                st.dataframe(away_teams_odds_names_df)
+                                st.markdown(f'**Home Team Names from Database**')
+                                st.dataframe(teams_df)
 
                                 st.divider()
                           
@@ -3981,10 +3969,6 @@ elif option == 'Players':
                         extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='away_team', 
                                                                       replace_dict=teams_names_replacement_dict) 
-
-                        #OBTAIN THE ODDS NAMES FOR QUICK ADDITION TO THE DICTIONARY IN CASE OF NAME ERRORS
-                        players_odds_names_list = list(set([name['selected_player'] for name in extracted_odds_list]))   
-                        players_odds_names_df = pd.DataFrame(players_odds_names_list, columns=["Odds_Player_Names"])
                         
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
@@ -4612,7 +4596,7 @@ elif option == 'Players':
                         except (TypeError, IndexError) as e:
                           
                                 if isinstance(e, IndexError):
-                                        error_logs.append(f'Name Error or Injured Error for {selected_player} - {away_team} @ {home_team} - Check')
+                                        error_logs.append(f'Name Error for {selected_player} - {away_team} @ {home_team} per Odds API - Update')
                                         continue
                      
                                 elif isinstance(e, TypeError):
@@ -4650,7 +4634,7 @@ elif option == 'Players':
                 if error_logs:
                         with st.expander('Error Logs'):
                                 #LISTING OUT THE ODDS PLAYERS NAMES FOR EASY FIX AND CORRECTION
-                                st.markdown(f'**Player Names from Odds**')
+                                st.markdown(f'**Player Names**')
                                 st.dataframe(players_odds_names_df)
 
                                 st.divider()
@@ -4962,6 +4946,13 @@ elif option == 'Players':
         else:   
                 #DISPLAY THE ERROR LOGS
                 if error_logs:
+                        #OBTAINING PLAYER NAMES FROM DATABASE TO QUICKLY FIX AND UPDATE
+                        st.markdown(f'**Players from Database**')
+                        unique_players_db = players_stats['Player'].unique()
+                        st.dataframe(unique_players_db)
+
+                        st.divider()
+                  
                         with st.expander('Error Logs'):
                                 for error in error_logs:
                                         st.warning(error)  
