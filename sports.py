@@ -4435,7 +4435,7 @@ elif option == 'Players':
                                                                          )
         
                                 except (NameError, ValueError) as e:
-                                  
+                                        st.write(e)
                                         #TRADED PLAYER ERROR
                                         error_logs.append(f'{selected_player} Recently Traded Error - {away_team} @ {home_team}')
                                                 
@@ -4567,7 +4567,6 @@ elif option == 'Players':
                                         
                         
                         except (TypeError, IndexError) as e:
-                                st.write(e)
                           
                                 if isinstance(e, IndexError):
                                         error_logs.append(f'Name Error or Injured Error for {selected_player} - {away_team} @ {home_team} - Check')
