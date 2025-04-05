@@ -4320,10 +4320,11 @@ elif option == 'Players':
                                   
                                         #CALCULATE AVERAGE STATS FOR HOME PLAYERS
                                         home_players_gamelog = players_stats[players_stats['Team_Name'] == home_team]
-                                        st.write(home_players_gamelog)
                                         home_stats_to_avg = home_players_gamelog[relevant_columns] 
                                         home_avg_stats_by_player_without_position = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
-                                        
+
+                                        st.write(home_avg_stats_by_player_without_position)
+                                  
                                         #MERGE THE PLAYER POSITION BACK IN - HOME PLAYERS
                                         home_avg_stats_by_player = home_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
                                         
