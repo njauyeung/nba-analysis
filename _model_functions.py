@@ -615,9 +615,9 @@ def redistribute_stats(injury_df: pd.DataFrame,
 
                 #GET THE INJURED PLAYER'S POSITION AND STATS TO REDISTRIBUTE
                 try:
-                        injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos'].iloc[0]\
+                        injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos'].iloc[0]
                 except:
-                        st.write(injured_player)
+                        st.write(injured_position)
                         st.write(injury_df_raw)
                         
                 player_stats = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, relevant_stats]
