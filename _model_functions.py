@@ -614,7 +614,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
         for injured_player in injured_players:
 
                 #GET THE INJURED PLAYER'S POSITION AND STATS TO REDISTRIBUTE
-                injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos'].values
+                injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos']
                 st.write(injured_position)
                 player_stats = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, relevant_stats]
           
