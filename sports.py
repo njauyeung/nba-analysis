@@ -4318,8 +4318,15 @@ elif option == 'Players':
                                         away_injury_report = injury_report[injury_report['Team'] == away_team]
                                         away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                   
-                                        #CALCULATE AVERAGE STATS FOR HOME PLAYERS
-                                        home_players_gamelog = players_stats[players_stats['Team_Name'] == home_team]
+                                        #OBTAIN LATEST ROSTER & GAMELOGS FOR PLAYERS FROM HOME TEAM
+                                        home_players_gamelog_full_season = players_stats[players_stats['Team_Name'] == home_team]
+                                        home_latest_game_date = home_players_gamelog_full_season['Game_Date'].max()
+                                        home_latest_roster_df = home_players_gamelog_full_season[home_players_gamelog_full_season['Game_Date'] == home_latest_game_date]
+                                        home_latest_roster = home_latest_roster_df['Player'].unique().tolist()
+                                        home_players_gamelog = players_stats[players_stats['Player'].isin(home_latest_roster)]
+                                        st.write(home_players_gamelog)
+
+                                        #CALCULATE THE AVERAGE STATS FOR PLAYERS
                                         home_stats_to_avg = home_players_gamelog[relevant_columns] 
                                         home_avg_stats_by_player_without_position = home_stats_to_avg.groupby('Player', as_index=False)[relevant_stats].mean() 
                                   
