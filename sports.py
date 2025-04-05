@@ -4338,7 +4338,7 @@ elif option == 'Players':
                                         home_injured_list = home_injury_report['Player'].tolist()
                                         away_injured_list = away_injury_report['Player'].tolist()
 
-                                        st.write(home_injured_list)
+                                        st.write(home_injured_list) 
                                         st.write(home_injury_report)
                                         
                                         #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
