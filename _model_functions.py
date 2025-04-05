@@ -658,8 +658,6 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                 #REDISTRIBuTE THE STATS
                                 injury_df[stat] += injury_df[f'{stat}_Weight'] * stat_to_redistribute
 
-        st.dataframe(injury_df_raw)
-        st.dataframe(injury_df)
         return injury_df
 
 ######################################################################################################
