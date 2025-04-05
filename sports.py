@@ -2267,7 +2267,10 @@ if option == 'Teams':
 
                         #OBTAIN THE ODDS NAMES FOR QUICK ADDITION TO THE DICTIONARY IN CASE OF NAME ERRORS
                         st.write(teams_odds_list)
-                        temas_odds_names_list = [name['team'] for name in teams_odds_list]
+                        home_teams_odds_names_list = [name['home_team'] for name in teams_odds_list]
+                        home_teams_odds_names_list = [name['away_team'] for name in teams_odds_list]
+
+                        st.write(home_teams_odds_names_list)
                   
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
