@@ -4595,8 +4595,7 @@ elif option == 'Players':
                         
                         except (TypeError, IndexError) as e:
                                 if isinstance(e, IndexError):
-                                        error_logs.append(f'Name Error for {selected_player} - {away_team} @ {home_team} - Check')
-                                        st.write(e)
+                                        error_logs.append(f'Name Error or Injured Error for {selected_player} - {away_team} @ {home_team} - Check')
                                         continue
                      
                                 elif isinstance(e, TypeError):
