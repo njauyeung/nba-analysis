@@ -614,9 +614,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
         for injured_player in injured_players:
 
                 #GET THE INJURED PLAYER'S POSITION AND STATS TO REDISTRIBUTE
-                st.dataframe(injury_df_raw)
                 injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos'].values
-                st.write(injured_position)
                 player_stats = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, relevant_stats]
           
                 #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
@@ -640,6 +638,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                                                injury_df['General_Pos'].map(lambda pos: stat_weights.get(pos, {}).get(stat, 0))) 
 
                                 #POSITION-SPECIFIC DATAFRAME FOR MP REDISTRIBUTION
+                                st.dataframe(injury_df)
                                 injury_df_mp = injury_df[injury_df['General_Pos'] == injured_position]
 
                                 #REDISTRIBuTE THE STATS IN THE POSITION-SPECIFIC INJURY DATAFRAME
