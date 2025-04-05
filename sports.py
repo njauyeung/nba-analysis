@@ -4324,6 +4324,7 @@ elif option == 'Players':
                                         home_latest_roster_df = home_players_gamelog_full_season[home_players_gamelog_full_season['Game_Date'] == home_latest_game_date]
                                         home_latest_roster = home_latest_roster_df['Player'].unique().tolist()
                                         home_players_gamelog = players_stats[players_stats['Player'].isin(home_latest_roster)]
+                                        st.write('Home players gamelog')
                                         st.write(home_players_gamelog)
 
                                         #CALCULATE THE AVERAGE STATS FOR PLAYERS
@@ -4332,6 +4333,7 @@ elif option == 'Players':
                                   
                                         #MERGE THE PLAYER POSITION BACK IN - HOME PLAYERS
                                         home_avg_stats_by_player = home_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
+                                        st.write('home average stats by player')
                                         st.write(home_avg_stats_by_player)
                                         
                                         #CALCULATE AVERAGE STATS FOR AWAY PLAYERS
