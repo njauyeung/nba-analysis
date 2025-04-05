@@ -4362,9 +4362,6 @@ elif option == 'Players':
                                         #LIST OF INJURED PLAYERS
                                         home_injured_list = home_injury_report['Player'].tolist()
                                         away_injured_list = away_injury_report['Player'].tolist()
-
-                                        st.write(home_injured_list) 
-                                        st.write(home_injury_report)
                                         
                                         #REDISTRIBUTE INJURY STATISTICS FOR PLAYERS - HOME & AWAY
                                         home_roster_injuries = redistribute_stats(injury_df=home_avg_stats_by_player,
@@ -5117,11 +5114,11 @@ elif option == 'Players':
                 if not injury_report.empty:
                         with st.expander('Injury Report'):
                                 st.markdown(f'**{home_team}**')
-                                st.dataframe(home_injured)
+                                st.dataframe(home_injury_report)
                                 st.divider()
                 
                                 st.markdown(f'**{away_team}**')
-                                st.dataframe(away_injured)
+                                st.dataframe(away_injury_report)
                 
                 with st.expander('Player Table'):
                         st.dataframe(player_stats)
