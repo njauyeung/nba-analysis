@@ -4567,8 +4567,8 @@ elif option == 'Players':
                                                                'warning_tag': warning_tag                                                        
                                                                 }                                                
                                 
-                                #APPEND THE DICTIONARY TO THE LIST            
-                                player_prop_calculation_results.append(player_results_dict)               
+                                        #APPEND THE DICTIONARY TO THE LIST            
+                                        player_prop_calculation_results.append(player_results_dict)               
                                         
                         
                         except (TypeError, IndexError) as e:
