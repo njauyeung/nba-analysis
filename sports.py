@@ -4325,6 +4325,7 @@ elif option == 'Players':
 
                                         st.write(home_avg_stats_by_player_without_position)
                                         st.write(player_positions)
+                                  
                                         #MERGE THE PLAYER POSITION BACK IN - HOME PLAYERS
                                         home_avg_stats_by_player = home_avg_stats_by_player_without_position.merge(player_positions, on='Player', how='left')
                                         
