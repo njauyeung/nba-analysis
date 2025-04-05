@@ -1428,8 +1428,7 @@ if option == 'Backtest':
                                                 error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} {e}')                                
         
                                 if isinstance(e, KeyError):
-                                        st.write(e)
-                                  
+
                                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
                                                 error_logs.append(f'Error (Key Prop Bet Mismatch) - {teams_error_string} {e}')
                                                 
@@ -4437,7 +4436,7 @@ elif option == 'Players':
                                                                          )
         
                                 except (NameError, ValueError) as e:
-                                        st.write(e)
+                                  
                                         #TRADED PLAYER ERROR
                                         error_logs.append(f'{selected_player} Recently Traded Error - {away_team} @ {home_team}')
                                                 
