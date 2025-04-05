@@ -3983,9 +3983,8 @@ elif option == 'Players':
                                                                       replace_dict=teams_names_replacement_dict) 
 
                         #OBTAIN THE ODDS NAMES FOR QUICK ADDITION TO THE DICTIONARY IN CASE OF NAME ERRORS
-                        st.write(extracted_odds_list)
                         players_odds_names_list = list(set([name['selected_player'] for name in extracted_odds_list]))   
-                        st.write(players_odds_names_list)
+                        players_odds_names_df = pd.DataFrame(players_odds_names_list, columns=["Odds_Player_Names"])
                         
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
@@ -4650,6 +4649,12 @@ elif option == 'Players':
                 #DISPLAY THE ERROR LOGS
                 if error_logs:
                         with st.expander('Error Logs'):
+                                #LISTING OUT THE ODDS PLAYERS NAMES FOR EASY FIX AND CORRECTION
+                                st.markdown(f'**Player Names from Odds**')
+                                st.dataframe(players_odds_names_df)
+
+                                st.divider()
+                          
                                 for error in error_logs:
                                         st.warning(error)          
                                         
