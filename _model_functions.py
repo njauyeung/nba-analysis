@@ -614,7 +614,13 @@ def redistribute_stats(injury_df: pd.DataFrame,
         for injured_player in injured_players:
 
                 #GET THE INJURED PLAYER'S POSITION AND STATS TO REDISTRIBUTE
-                injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos'].iloc[0]
+                #IF PLAYER SELECTED HAS NOT PLAYED YET - THEN SKIP - THEY WOULD NOT APPEAR IN THE LATEST GAME PLAYED BY THE DATAFRAME
+                try:
+                        injured_position = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, 'General_Pos'].iloc[0]
+
+                except IndexError as e:
+                        continue
+                        
                 player_stats = injury_df_raw.loc[injury_df_raw[player_column] == injured_player, relevant_stats]
           
                 #SKIP TO THE NEXT PLAYER IF THE STATS TO REDISTRIBUTE ARE EMPTY
