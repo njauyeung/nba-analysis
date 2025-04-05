@@ -639,7 +639,6 @@ def redistribute_stats(injury_df: pd.DataFrame,
 
                                 #POSITION-SPECIFIC DATAFRAME FOR MP REDISTRIBUTION
                                 injury_df_mp = injury_df[injury_df['General_Pos'] == injured_position]
-                                st.dataframe(injury_df_mp)
 
                                 #REDISTRIBuTE THE STATS IN THE POSITION-SPECIFIC INJURY DATAFRAME
                                 injury_df_mp[stat] += injury_df_mp[f'{stat}_Weight'] * stat_to_redistribute
@@ -658,7 +657,9 @@ def redistribute_stats(injury_df: pd.DataFrame,
                   
                                 #REDISTRIBuTE THE STATS
                                 injury_df[stat] += injury_df[f'{stat}_Weight'] * stat_to_redistribute
-                               
+
+        st.dataframe(injury_df_raw)
+        st.dataframe(injury_df)
         return injury_df
 
 ######################################################################################################
