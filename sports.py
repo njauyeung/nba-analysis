@@ -2264,7 +2264,11 @@ if option == 'Teams':
                         teams_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
                                                                   selected_player_key='away_team', 
                                                                   replace_dict=teams_names_replacement_dict) 
-                        
+
+                        #OBTAIN THE ODDS NAMES FOR QUICK ADDITION TO THE DICTIONARY IN CASE OF NAME ERRORS
+                        st.write(teams_odds_list)
+                        temas_odds_names_list = [name['team'] for name in teams_odds_list]
+                  
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
@@ -2707,7 +2711,7 @@ if option == 'Teams':
                                 
                         except (TypeError, IndexError) as e:
                                 if isinstance(e, IndexError):
-                                        error_logs.append(f'Name Error for {away_team} @ {home_team} - Check')
+                                        error_logs.append(f'Name Error for {away_team} @ {home_team} per DB - Check API')
                                         continue
                                 
                                 elif isinstance(e, TypeError):
