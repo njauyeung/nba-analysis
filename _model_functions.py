@@ -610,6 +610,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
         injury_df_raw = injury_df[injury_df[player_column].isin(injured_players)]
         injury_df = injury_df[~injury_df[player_column].isin(injured_players)]
 
+        st.write(injury_df)
         st.write(injury_df_raw)
         st.write(injured_players)
                                
