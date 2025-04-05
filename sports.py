@@ -4088,7 +4088,6 @@ elif option == 'Players':
                                                                       )
                                         if injury_tag is not None:
                                                 st.warning(f'Injury: {injury_tag}')
-                                                st.stop()
                 
                                         else:
                                                 st.info(f'Injury: {injury_tag}')
