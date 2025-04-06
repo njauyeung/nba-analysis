@@ -472,8 +472,17 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
           
                 #SIMULATION
                 injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_mean_min, scale=injury_std_min, size=num_simulations))
-                injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_mean_stat_min, scale=injury_std_stat_min, size=num_simulations))
+                try:
+                        injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_mean_stat_min, scale=injury_std_stat_min, size=num_simulations))
 
+                except ValueError as e:
+                        st.write(e)
+                        st.write(f'Player: {selected_player}')
+                        st.write(f'Injury Mean Stat/Min: {injury_mean_stat_min}')
+                        st.write(f'Injury STD Stat/Min: {injury_std_stat_min}')
+                        st.write(f'Number of Simulations: {num_simulations}')
+                        st.divider()
+                        
                 #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
                 injury_stat_min_simulations = apply_decay(is_positive_stat=is_positive_stat,
                                                           stat_min_simulations=injury_stat_min_simulations,
