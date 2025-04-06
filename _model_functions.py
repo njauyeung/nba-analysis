@@ -484,7 +484,6 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                                   alpha=alpha)
                   
                 except ValueError as e:
-                        st.write(e)
                         st.write(f'{selected_player} {stat}')
                         st.dataframe(selected_player_stats_df)
                         st.dataframe(injury_df)
