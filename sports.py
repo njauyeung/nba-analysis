@@ -4344,7 +4344,7 @@ elif option == 'Players':
                                         st.dataframe(injury_report)
                                         #REMOVE THE PLAYERS IN THE INJURY DATAFRAME IF ODDS ARE PROVIDED FOR THOSE PLAYERS
                                         if auto_odds:
-                                                injury_report = injury_report[injury_report['Player'] != players_odds_names_list
+                                                injury_report = injury_report[~injury_report['Player'].isin(players_odds_names_list)]
                                         
                                         #OBTAIN THE POSITIONS FOR ALL PLAYERS
                                         player_positions = players_stats[['Player', 'Position']].drop_duplicates()
