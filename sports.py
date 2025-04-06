@@ -1278,7 +1278,7 @@ if option == 'Backtest':
 
                                                 #GET THE LATEST TEAM THAT THE PLAYER HAS PLAYED FOR
                                                 player_latest_team_date = player_unique_teams['Game_Date'].max()
-                                                player_latest_team = player_unique_teams[player_unique_teams['Game_Date'] == latest_date]['Team_Name'].iloc[0]
+                                                player_latest_team = player_unique_teams[player_unique_teams['Game_Date'] == player_latest_team_date]['Team_Name'].iloc[0]
                                                 
                                                 ######################################################################################################
                                                 #HOME AVERAGE STATS BY PLAYER
