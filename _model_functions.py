@@ -469,7 +469,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 injury_mean_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
                 injury_mean_stat_min = injury_mean_stat / injury_mean_min
                 injury_std_stat_min = std_stat_min
-                st.write(injury_mean_stat_min)
+
                 #SIMULATION
                 injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_mean_min, scale=injury_std_min, size=num_simulations))
                 try:
@@ -477,7 +477,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
 
                 except ValueError as e:
                         st.write(e)
-                        st.write(f'Player: {selected_player}')
+                        st.write(f'{selected_player} {stat}')
                         st.write(f'Injury Mean Stat/Min: {injury_mean_stat_min}')
                         st.write(f'Injury STD Stat/Min: {injury_std_stat_min}')
                         st.write(f'Number of Simulations: {num_simulations}')
