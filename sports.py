@@ -1446,7 +1446,8 @@ if option == 'Backtest':
                                                 error_logs.append(f'Error (Value Empty Dataframe) - {teams_error_string} {e}')
                 
                                         else:
-                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} {e}')                                
+                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} {e}')     
+                                                st.write(e)
         
                                 if isinstance(e, KeyError):
 
