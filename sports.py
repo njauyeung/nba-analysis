@@ -1270,7 +1270,16 @@ if option == 'Backtest':
                                           
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
-        
+                                                
+                                                #FILTER FOR THE TEAMS THE PLAYER HAS PLAYED FOR IN THE SEASON
+                                                player_games = players_stats[players_stats['Player'] == selected_player]
+                                                player_latest_games_per_team = (player_games.sort_values('Game_Date').groupby('Team_Name', as_index=False).last())
+                                                player_unique_teams = player_latest_games_per_team[['Game_Date', 'Player', 'Team_Name']]  
+
+                                                #GET THE LATEST TEAM THAT THE PLAYER HAS PLAYED FOR
+                                                player_latest_team_date = player_unique_teams['Game_Date'].max()
+                                                player_latest_team = player_unique_teams[player_unique_teams['Game_Date'] == latest_date]['Team_Name'].iloc[0]
+                                                
                                                 ######################################################################################################
                                                 #HOME AVERAGE STATS BY PLAYER
                                                 ######################################################################################################
@@ -1282,6 +1291,14 @@ if option == 'Backtest':
                                                 home_latest_game_date = home_players_gamelog_full_season['Game_Date'].max()
                                                 home_latest_roster_df = home_players_gamelog_full_season[home_players_gamelog_full_season['Game_Date'] == home_latest_game_date]
                                                 home_latest_roster = home_latest_roster_df['Player'].unique().tolist()
+                                                home_past_roster = home_players_gamelog_full_season['Player'].unique().tolist()
+
+                                                #APPEND CURRENT PLAYER TO THE HOME ROSTER IF THEY ARE ON THE ROSTER
+                                                if (selected_player not in home_latest_roster and 
+                                                    selected_player in home_past_roster and 
+                                                    player_latest_team == home_team):
+                                                        home_latest_roster.append(selected_player)
+                                          
                                                 home_players_gamelog = players_stats[players_stats['Player'].isin(home_latest_roster)]
         
                                                 #CALCULATE THE AVERAGE STATS FOR PLAYERS
@@ -1302,6 +1319,14 @@ if option == 'Backtest':
                                                 away_latest_game_date = away_players_gamelog_full_season['Game_Date'].max()
                                                 away_latest_roster_df = away_players_gamelog_full_season[away_players_gamelog_full_season['Game_Date'] == away_latest_game_date]
                                                 away_latest_roster = away_latest_roster_df['Player'].unique().tolist()
+                                                away_past_roster = away_players_gamelog_full_season['Player'].unique().tolist()
+
+                                                #APPEND CURRENT PLAYER TO THE AWAY ROSTER IF THEY ARE ON THE ROSTER
+                                                if (selected_player not in away_latest_roster and 
+                                                    selected_player in away_past_roster and
+                                                    player_latest_team == away_team):
+                                                        away_latest_roster.append(selected_player)
+                                                
                                                 away_players_gamelog = players_stats[players_stats['Player'].isin(away_latest_roster)]
         
                                                 #CALCULATE THE AVERAGE STATS FOR PLAYERS
