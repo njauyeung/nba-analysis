@@ -4635,7 +4635,8 @@ elif option == 'Players':
                         with st.expander('Error Logs'):
                                 #LISTING OUT THE ODDS PLAYERS NAMES FOR EASY FIX AND CORRECTION
                                 st.markdown(f'**Player Names**')
-                                st.dataframe(players_odds_names_df)
+                                players_names_df = players_stats['Player'].unique()
+                                st.dataframe(players_names_df)
 
                                 st.divider()
                           
