@@ -1271,8 +1271,10 @@ if option == 'Backtest':
                                                 away_injury_report = injury_report[injury_report['Team'] == away_team]
                                                 away_injury_report.rename(columns={'Name': 'Player'}, inplace=True)
                                                 
-                                                #FILTER FOR THE TEAMS THE PLAYER HAS PLAYED FOR IN THE SEASON
-                                                player_games = players_stats[players_stats['Player'] == selected_player]
+                                                #FILTER FOR THE TEAMS THE PLAYER HAS PLAYED FOR IN THE SEASON (SNIPPET OF THE SEASON
+                                                player_games = players_stats[(players_stats['Player'] == selected_player) &
+                                                                             (players_stats['Game_Date'] < game_date)]
+                                          
                                                 player_latest_games_per_team = (player_games.sort_values('Game_Date').groupby('Team_Name', as_index=False).last())
                                                 player_unique_teams = player_latest_games_per_team[['Game_Date', 'Player', 'Team_Name']]  
 
