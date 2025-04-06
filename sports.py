@@ -4342,7 +4342,7 @@ elif option == 'Players':
                                 ###################################################################################################### 
                         
                                 if not injury_report.empty:
-                                        st.dataframe(injury_report)
+
                                         #REMOVE THE PLAYERS IN THE INJURY DATAFRAME IF ODDS ARE PROVIDED FOR THOSE PLAYERS
                                         if auto_odds:
                                                 injury_report = injury_report[~injury_report['Player'].isin(players_odds_names_list)]
