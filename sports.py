@@ -278,6 +278,7 @@ with st.sidebar:
 ######################################################################################################################
 
 if option == 'Stats':
+        st.subheader(option)
   
         #PULL DATA
         st.button('Pull Data', on_click=players_db_pull_button)        
