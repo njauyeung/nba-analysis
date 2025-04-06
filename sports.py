@@ -4464,7 +4464,7 @@ elif option == 'Players':
                                 except (NameError, ValueError) as e:
                                   
                                         #TRADED PLAYER ERROR
-                                        error_logs.append(f'{selected_player} Recently Traded Error - {away_team} @ {home_team}')
+                                        error_logs.append(f'{selected_player} Recently Traded or Injured/DTD - {away_team} @ {home_team}')
                                                 
                                         #SHOW PROGRESS COMPLETED
                                         player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
