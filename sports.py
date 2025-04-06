@@ -1345,7 +1345,7 @@ if option == 'Backtest':
                                         ######################################################################################################
                                         #PLAYER PROP - CALCULATION
                                         ###################################################################################################### 
-                                        st.write(game_date)
+                                        
                                         #PLAYER PROP PASSED AS A VARIABLE
                                         result = player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                                          selected_player_stats_df=selected_player_stats_df,
@@ -1446,7 +1446,8 @@ if option == 'Backtest':
                                                 error_logs.append(f'Error (Value Empty Dataframe) - {teams_error_string} {e}')
                 
                                         else:
-                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} {e}')     
+                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} {e}')  
+                                                st.write(players_error_string)
         
                                 if isinstance(e, KeyError):
 
