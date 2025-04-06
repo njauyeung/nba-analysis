@@ -1345,7 +1345,7 @@ if option == 'Backtest':
                                         ######################################################################################################
                                         #PLAYER PROP - CALCULATION
                                         ###################################################################################################### 
-                                        
+                                        st.write(game_date)
                                         #PLAYER PROP PASSED AS A VARIABLE
                                         result = player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                                                                          selected_player_stats_df=selected_player_stats_df,
