@@ -2743,7 +2743,8 @@ if option == 'Teams':
                         with st.expander('Error Logs'):
                                 #LISTING OUT THE ODDS TEAM NAMES FOR EASY FIX AND CORRECTION
                                 st.markdown(f'**Home Team Names from Database**')
-                                st.dataframe(teams_df)
+                                teams_names_df = pd.DataFrame(teams_df['Team_Name'].unique(), columns=["Team_Name"])
+                                st.dataframe(teams_names_df)
 
                                 st.divider()
                           
@@ -4643,8 +4644,8 @@ elif option == 'Players':
                 if error_logs:
                         with st.expander('Error Logs'):
                                 #LISTING OUT THE ODDS PLAYERS NAMES FOR EASY FIX AND CORRECTION
-                                st.markdown(f'**Player Names**')
-                                players_names_df = players_stats['Player'].unique()
+                                st.markdown(f'**Player Names from Database**')
+                                players_names_df = pd.Dataframe(players_stats['Player'].unique(), columns['Player'])
                                 st.dataframe(players_names_df)
 
                                 st.divider()
