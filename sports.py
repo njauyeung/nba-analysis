@@ -4645,7 +4645,7 @@ elif option == 'Players':
                         with st.expander('Error Logs'):
                                 #LISTING OUT THE ODDS PLAYERS NAMES FOR EASY FIX AND CORRECTION
                                 st.markdown(f'**Player Names from Database**')
-                                players_names_df = pd.DataFrame(players_stats['Player'].unique(), columns['Player'])
+                                players_names_df = pd.DataFrame(players_stats['Player'].unique(), columns=['Player'])
                                 st.dataframe(players_names_df)
 
                                 st.divider()
