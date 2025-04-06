@@ -490,7 +490,6 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         st.write(f'Injury Mean Stat/Min: {injury_mean_stat_min}')
                         st.write(f'Injury STD Stat/Min: {injury_std_stat_min}')
                         st.write(f'Number of Simulations: {num_simulations}')
-                        st.write(f'Game Date: {}')
                         st.divider()
                         injury_stat_min_simulations = 0
                                      
