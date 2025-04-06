@@ -3969,7 +3969,10 @@ elif option == 'Players':
                         extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='away_team', 
                                                                       replace_dict=teams_names_replacement_dict) 
-                        
+
+                        #OBTAIN THE LIST OF PLAYERS FROM THE EXTRACTED ODDS
+                        players_odds_names_list = list(set([name['selected_player'] for name in extracted_odds_list]))
+                  
                         ##############################################################################################
                         #AUTOMATED INPUTS #2
                         ##############################################################################################
@@ -4338,6 +4341,11 @@ elif option == 'Players':
                                 ###################################################################################################### 
                         
                                 if not injury_report.empty:
+                                        st.dataframe(injury_report)
+                                        #REMOVE THE PLAYERS IN THE INJURY DATAFRAME IF ODDS ARE PROVIDED FOR THOSE PLAYERS
+                                        if auto_odds:
+                                                injury_report = injury_report[injury_report['Player'] != players_odds_names_list
+                                        
                                         #OBTAIN THE POSITIONS FOR ALL PLAYERS
                                         player_positions = players_stats[['Player', 'Position']].drop_duplicates()
                                   
