@@ -177,7 +177,7 @@ player_names_replacement_dict = {
                                   # REMAINING PLAYERS
                                   #################################################
                                   'Alex Sarr': 'Alexandre Sarr',
-                                  'Bub Carrington': 'Carlton Carrington',
+                                  'Carlton Carrington': 'Bub Carrington',
                                   'Cameron Christie': 'Cam Christie',
                                   'Cui Yongxi': 'Yongxi Cui',
                                   'Dariq-Miller Whitehead': 'Dariq Whitehead',
