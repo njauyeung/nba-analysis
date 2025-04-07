@@ -743,7 +743,89 @@ if option == 'Backtest':
                         stat_pos_weights = {'G': {'MP': g_MP, 'PTS': g_PTS, 'TRB': g_TRB, 'AST': g_AST, '3PM': g_3PM, 'BLK': g_BLK, 'STL': g_STL, 'TOV': g_TOV},
                                             'F': {'MP': f_MP, 'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, '3PM': f_3PM, 'BLK': f_BLK, 'STL': f_STL, 'TOV': f_TOV},
                                             'C': {'MP': c_MP, 'PTS': c_PTS, 'TRB': c_TRB, 'AST': c_AST, '3PM': c_3PM, 'BLK': c_BLK, 'STL': c_STL, 'TOV': c_TOV}}
-          
+
+                ######################################################################################################################
+                #EXPORTING THE LEVERS TO A CSV FILE
+                ######################################################################################################################
+                
+                #ZIPPING UP THE LEVERS INTO A DICTIONARY, CONVERTING TO A PANDAS DATAFRAME, AND EXPORTING AS A CSV
+                levers_dict = {#INPUTS
+                               'num_simulations': num_simulations,
+                               'blowout_pts_threshold_for_minutes_reduction': min_threshold_30,
+                               'bankroll': bankroll,
+                               'partial_kelly_factor': partial_kelly_factor,
+
+                               #GENERAL LEVERS
+                               'league_average_player_efficiency_rating': league_avg_per,
+                               'out_of_bounds_tips_pct': adj_ob_tips,
+                               'ft_possession_pct_factor': adj_ft_poss,
+                               'weighting_of_last_three_games': last_three_weighting,
+                               'number_of_rolling_games': rolling_games,
+                               'injury_weighting': injury_weighting,
+
+                               #ALPHA AND DECAY LEVERS 
+                               'base_alpha': base_alpha,
+                               'minimum_decay_alpha': min_alpha,
+                               'maximum_decay_alpha': max_alpha,
+                               'decay_factor': decay_factor,
+
+                               #TEAM STAT FACTORS
+                               'teams_stat_factor': teams_stat_factor,
+                               'minimum_team_factor': min_team_factor,                        
+                               'maximum_team_factor': max_team_factor,                                
+                        
+                               #FATIGUE LEVERS
+                               'game_density_factor_threshold': game_density_factor_threshold,
+                               'fatigue_MP_adjustment': fe_MP,
+                               'fatigue_AST_adjustment': fe_AST,
+                               'fatigue_PTS_adjustment': fe_PTS,
+                               'fatigue_3PM_adjustment': fe_3PM,
+                               'fatigue_STL_adjustment': fe_STL,
+                               'fatigue_TRB_adjustment': fe_TRB,
+                               'fatigue_BLK_adjustment': fe_BLK,
+                               'fatigue_TOV_adjustment': fe_TOV,
+
+                               #GUARD INJURY LEVERS
+                               'guard_injury_MP_adjustment': g_MP,
+                               'guard_injury_PTS_adjustment': g_PTS,
+                               'guard_injury_TRB_adjustment': g_TRB,
+                               'guard_injury_AST_adjustment': g_AST,
+                               'guard_injury_3PM_adjustment': g_3PM,
+                               'guard_injury_STL_adjustment': g_STL,                               
+                               'guard_injury_BLK_adjustment': g_BLK,
+                               'guard_injury_TOV_adjustment': g_TOV,
+                               
+                               #FORWARD INJURY LEVERS
+                               'forward_injury_MP_adjustment': f_MP,
+                               'forward_injury_PTS_adjustment': f_PTS,
+                               'forward_injury_TRB_adjustment': f_TRB,
+                               'forward_injury_AST_adjustment': f_AST,
+                               'forward_injury_3PM_adjustment': f_3PM,
+                               'forward_injury_STL_adjustment': f_STL,                               
+                               'forward_injury_BLK_adjustment': f_BLK,
+                               'forward_injury_TOV_adjustment': f_TOV,
+
+                               #CENTER INJURY LEVERS
+                               'center_injury_MP_adjustment': c_MP,
+                               'center_injury_PTS_adjustment': c_PTS,
+                               'center_injury_TRB_adjustment': c_TRB,
+                               'center_injury_AST_adjustment': c_AST,
+                               'center_injury_3PM_adjustment': c_3PM,
+                               'center_injury_STL_adjustment': c_STL,                               
+                               'center_injury_BLK_adjustment': c_BLK,
+                               'center_injury_TOV_adjustment': c_TOV,
+                              }
+
+                levers_df = pd.DataFrame([levers_dict])
+                levers_csv = levers_df.to_csv(index=False).encode('utf-8')
+                
+                #DOWNLOAD BUTTON FOR THE LEVERS
+                st.download_button(label = 'Export Levers to CSV',
+                                   data = levers_csv,
+                                   file_name = 'levers_export.csv',
+                                   mime='text/csv'
+                                  )
+                               
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
                 ######################################################################################################################            
