@@ -4118,7 +4118,9 @@ elif option == 'Players':
                         #RENAME THE PLAYER NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA
                         extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
                                                                       selected_player_key='selected_player', 
-                                                                      replace_dict=player_names_replacement_dict)                        
+                                                                      replace_dict=player_names_replacement_dict)    
+
+                        st.write(extracted_odds_list)
 
                         #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (HOME TEAM)
                         extracted_odds_list = replace_list_dict_names(data_list=extracted_odds_list, 
