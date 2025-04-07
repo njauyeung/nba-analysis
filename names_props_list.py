@@ -160,6 +160,7 @@ player_names_replacement_dict = {
                                   #################################################
                                   'Dereck Lively': 'Dereck Lively II',
                                   'Gary Payton': 'Gary Payton II',
+                                  'Jimmy Butler III': 'Jimmy Butler',
                                   'Lindy Waters': 'Lindy Waters III',
                                   'Marvin Bagley': 'Marvin Bagley III',
                                   'Ricky Council': 'Ricky Council IV',
