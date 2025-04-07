@@ -1700,7 +1700,7 @@ if option == 'Dashboard':
 
                 else:
                         st.info('Bets Fully Updated')  
-
+  
         ######################################################################################################
         #DELETE BETS FROM MODEL DATABASE - CAUTIONED USAGE
         ######################################################################################################  
@@ -1739,6 +1739,10 @@ if option == 'Dashboard':
                         '''
                 else:
                         st.info('No Bets Available')
+
+        st.divider()
+  
+        st.subheader('Basic Statistics')
   
         #AVERAGE STATISTICS
         with st.expander('Basic Statistics'):
