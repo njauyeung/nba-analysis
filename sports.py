@@ -4730,9 +4730,17 @@ elif option == 'Players':
                                         
                 #INJURY REPORT FOR REFERENCE
                 with st.expander('Injuries'):
-                        if summary_toggle:
-                                injury_report_splice = injury_report[['Player', 'Team', 'Injury Tag', 'Date']]
-                                st.dataframe(injury_report_splice)
+                        if summary_toggle:                                
+                                injury_report_splice = injury_report[['Player', 'Team', 'Description', 'Date']]
+                                
+                                injury_report_splice['Injury Tag'] = extract_delimiter_dataframe(df = injury_report_splice, 
+                                                                                                 column_name = 'Description', 
+                                                                                                 delimiter = ' -'
+                                                                                                 )    
+
+                                injury_report_splice_final = injury_report_splice[['Player', 'Team', 'Injury Tag', 'Date']]
+                                
+                                st.dataframe(injury_report_splice_final)
                         
                         else:
                                 #EXTRACT THE HOME INJURIES FROM RESULTS
