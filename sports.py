@@ -238,9 +238,13 @@ if 'players_bankroll' not in st.session_state:
 ######################################################################################################################
 
 #MODEL TRACKER SESSION STATES
-#INITIALIZE DELETE BET BUTTON
-if 'delete_null_bet' not in st.session_state:
+#INITIALIZE DELETE INVALID BET BUTTON
+if 'delete_null_bet_button_count' not in st.session_state:
         st.session_state.delete_null_bet_button_count = False
+
+#INITIALIZE DELETE BET BUTTON
+if 'delete_bet_button_count' not in st.session_state:
+        st.session_state.delete_bet_button_count = False
 
 ######################################################################################################################
 
@@ -1664,7 +1668,8 @@ if option == 'Dashboard':
 
         with st.expander('Pending Bet Results'):
                 if not model_null_results.empty:
-
+                        st.markdown(f'**On Bet Deletion Refresh Page**')
+                        
                         #INITIALIZE OPTIONS
                         null_bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop_Type']}"
                                             if row['Prop_Type'] == 'Moneyline' else
@@ -1674,12 +1679,12 @@ if option == 'Dashboard':
                                             for _, row in model_null_results.iterrows()
                                            ]
 
-                        selected_null_bet_option = st.selectbox('Select Bet', null_bet_options)
+                        selected_null_bet_option = st.selectbox('Select Invalid Bet', null_bet_options)
 
                         #EXTRACT THE ID FROM THE SELECTED OPTION
                         selected_null_bet_id = int(selected_null_bet_option.split(' - ')[0])
 
-                        if st.button('Delete Bet'):
+                        if st.button('Delete Invalid Bet'):
                                 st.session_state.delete_null_bet_button_count = True
 
                                 #DELETE THE SELECTED BET
@@ -1695,6 +1700,45 @@ if option == 'Dashboard':
 
                 else:
                         st.info('Bets Fully Updated')  
+
+        ######################################################################################################
+        #DELETE BETS FROM MODEL DATABASE - CAUTIONED USAGE
+        ######################################################################################################  
+
+        with st.expander('Delete Bets'):
+                if not model_tracker.empty:
+                        st.markdown(f'**On Bet Deletion Refresh Page**')
+
+                        #INITIALIZE BET OPTIONS
+                        bet_options = [f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop_Type']}"
+                                       if row['Prop_Type'] == 'Moneyline' else
+                                       f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Prop']} {row['Prop_Type']}"
+                                       if row['Prop_Type'] == 'Spread' else
+                                       f"{row['ID']} - {row['Bet_Date']} - {row['Player_Team']} {row['Over_Under']} {row['Prop']} {row['Prop_Type']}" 
+                                       for _, row in model_tracker.iterrows()
+                                       ]
+                
+                        selected_bet_option = st.selectbox('Select Bet', bet_options)
+
+                        #EXTRACT THE ID FROM THE SELECTED OPTION
+                        selected_bet_id = int(selected_bet_option.split(' - ')[0])
+                        '''
+                        if st.button('Delete Bet'):
+                                st.session_state.delete_bet_button_count = True
+
+                                #DELETE THE SELECTED BET
+                                delete_db_rows(engine=engine,
+                                               table_name='model_tracker',
+                                               row_id=selected_bet_id)
+        
+                                #SHOW SUCCESS
+                                st.success(f'Row {selected_bet_option} Deleted')
+        
+                                #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
+                                st.session_state.delete_bet_button_count = False
+                        '''
+                else:
+                        st.info('No Bets Available')
   
         #AVERAGE STATISTICS
         with st.expander('Basic Statistics'):
