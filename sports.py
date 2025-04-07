@@ -4111,8 +4111,11 @@ elif option == 'Players':
                                                              odds_dict=odds_dict,
                                                              selected_odds_type=player_prop)
 
-                        #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES
+                        #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES AND REPLACE THE NAMES OF THE HOME TEAM, AWAY TEAM AND PLAYERS
                         extracted_odds_df = extracted_odds['odds_df_updated']
+                        extracted_odds_df['selected_player'] = extracted_odds_df['selected_player'].replace(player_names_replacement_dict)
+                        extracted_odds_df['home_team'] = extracted_odds_df['home_team'].replace(teams_names_replacement_dict)
+                        extracted_odds_df['away_team'] = extracted_odds_df['away_team'].replace(teams_names_replacement_dict)
 
                         st.dataframe(extracted_odds_df)
                         extracted_odds_list = extracted_odds['odds_data_list']   
