@@ -2413,7 +2413,11 @@ if option == 'Teams':
                         #PULLING THE DATA IN CACHE
                         teams_odds_df = st.session_state.teams_odds_results['odds_df']
                         teams_odds_list = st.session_state.teams_odds_results['odds_results_list']
-                            
+
+                        #REPLACING THE NAMES IN THE TEAMS ODDS DATAFRAME
+                        teams_odds_df['home_team'] = teams_odds_df['home_team'].replace(teams_names_replacement_dict)
+                        teams_odds_df['away_team'] = teams_odds_df['away_team'].replace(teams_names_replacement_dict)
+                  
                         #RENAME THE TEAM NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA (HOME TEAM)
                         teams_odds_list = replace_list_dict_names(data_list=teams_odds_list, 
                                                                   selected_player_key='home_team', 
@@ -4117,7 +4121,6 @@ elif option == 'Players':
                         extracted_odds_df['home_team'] = extracted_odds_df['home_team'].replace(teams_names_replacement_dict)
                         extracted_odds_df['away_team'] = extracted_odds_df['away_team'].replace(teams_names_replacement_dict)
 
-                        st.dataframe(extracted_odds_df)
                         extracted_odds_list = extracted_odds['odds_data_list']   
                   
                         #RENAME THE PLAYER NAMES IN THE DICTIONARY TO MATCH THE SPORTSDATAVERSE DATA
