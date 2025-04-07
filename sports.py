@@ -1722,7 +1722,7 @@ if option == 'Dashboard':
 
                         #EXTRACT THE ID FROM THE SELECTED OPTION
                         selected_bet_id = int(selected_bet_option.split(' - ')[0])
-                        '''
+                        
                         if st.button('Delete Bet'):
                                 st.session_state.delete_bet_button_count = True
 
@@ -1736,7 +1736,7 @@ if option == 'Dashboard':
         
                                 #RESET THE SESSION STATE FOR SUBSEQUENT RERUNS
                                 st.session_state.delete_bet_button_count = False
-                        '''
+                        
                 else:
                         st.info('No Bets Available')
 
