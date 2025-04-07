@@ -817,6 +817,7 @@ if option == 'Backtest':
                               }
 
                 levers_df = pd.DataFrame([levers_dict])
+                st.dataframe(levers_df)
                 levers_csv = levers_df.to_csv(index=False).encode('utf-8')
                 
                 #DOWNLOAD BUTTON FOR THE LEVERS
