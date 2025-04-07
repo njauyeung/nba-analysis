@@ -48,8 +48,8 @@ ncaab_season_year = get_ncaab_season_year(current_date=current_date, current_yea
 disclaimer = '''
              1. Higher +ve EV & +ve Kelly Criterion bets placed
              2. Day-to-Day Injury Tag causes model inaccuracies
-             3. Same day bets placed
-             4. Model inaccruacy for live odds
+             3. Bets Should be Placed on Same Day & Live Odds inaccuracies
+             4. Teams Simulations Does not Account for Injuries
              5. Traded Players require multiple games on new team
              6. Clear Cache & Rerun When Switching NBA and NCAAB
              '''
