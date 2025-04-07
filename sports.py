@@ -1470,10 +1470,10 @@ if option == 'Backtest':
         
                                 if isinstance(e, ValueError):
                                         if row['Prop_Category'] in ('Moneyline', 'Spread'):
-                                                error_logs.append(f'Error (Value Empty Dataframe) - {teams_error_string} {e}')
+                                                error_logs.append(f'Error (Value Empty Dataframe) - {teams_error_string} - Check if Team Played')
                 
                                         else:
-                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} {e}')  
+                                                error_logs.append(f'Error (Value Empty Dataframe) - {players_error_string} - Check if Player Played')  
         
                                 if isinstance(e, KeyError):
 
