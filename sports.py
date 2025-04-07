@@ -603,7 +603,7 @@ if option == 'Backtest':
         ######################################################################################################
   
         with st.expander('Inputs'):
-                backtest_button_col1, backtest_button_col2, backtest_button_col3 = st.columns(3)
+                backtest_button_col1, backtest_button_col2, backtest_button_col3, backtest_button_col4 = st.columns(4)
 
                 with backtest_button_col1:
                         st.button('Pull Data', on_click=players_db_pull_button)
@@ -817,15 +817,15 @@ if option == 'Backtest':
                               }
 
                 levers_df = pd.DataFrame([levers_dict])
-                st.dataframe(levers_df)
                 levers_csv = levers_df.to_csv(index=False).encode('utf-8')
                 
                 #DOWNLOAD BUTTON FOR THE LEVERS
-                st.download_button(label = 'Export Levers to CSV',
-                                   data = levers_csv,
-                                   file_name = 'levers_export.csv',
-                                   mime='text/csv'
-                                  )
+                with backtest_button_col3:
+                        st.download_button(label = 'Export Levers',
+                                           data = levers_csv,
+                                           file_name = 'levers_export.csv',
+                                           mime='text/csv'
+                                          )
                                
                 ######################################################################################################################
                 #DATABASE BUTTON PULL
@@ -977,7 +977,7 @@ if option == 'Backtest':
                                 nba_away_gamelogs = st.session_state.players_database_data[f'nba_away_gamelogs_{nba_season_year}']
 
                         except KeyError as e:
-                                with backtest_button_col3:
+                                with backtest_button_col4:
                                         st.warning('Pull Data')
                                         st.stop()      
                 
@@ -1007,7 +1007,7 @@ if option == 'Backtest':
                                 mbb_away_gamelogs = st.session_state.players_database_data[f'mbb_away_gamelogs_{ncaab_season_year}']
 
                         except KeyError as e:
-                                with backtest_button_col3:
+                                with backtest_button_col4:
                                         st.warning('Pull Data')
                                         st.stop()                                        
                 
@@ -1021,7 +1021,7 @@ if option == 'Backtest':
                 
                 #WARNING - PULL TEAMS & PLAYERS DATA
                 else:
-                        with backtest_button_col3:
+                        with backtest_button_col4:
                                 st.warning('Pull Data')
                                 st.stop()
   
@@ -1584,7 +1584,7 @@ if option == 'Backtest':
                 minutes, seconds = divmod(total_time_seconds, 60)
 
                 #DISPLAY END TIME AND START TIME
-                with backtest_button_col3:
+                with backtest_button_col4:
                         st.success(f'Run Time: {int(minutes)}M:{seconds:.2f}S')
           
                 ######################################################################################################################
@@ -1703,7 +1703,7 @@ if option == 'Backtest':
 
         #INFO - CLICK CALCULATE EV
         else:
-                with backtest_button_col3:
+                with backtest_button_col4:
                         st.info('Calculate EV')
                         st.stop()
 
