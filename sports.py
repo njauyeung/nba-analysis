@@ -297,9 +297,6 @@ if option == 'Stats':
         if st.session_state.players_db_pull_button_count > 0:                
                 with progress_col[0]:
                         db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
-
-                #MODEL TRACKER QUERY
-                model_tracker = select_table(table_name='model_tracker', engine=engine)
                 
                 #UPDATE PROGRESS BAR
                 db_pull_progress_bar.progress(1 / 2)
@@ -1049,10 +1046,16 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
-                
-                #LOGS & PRE-DEFINED VARIABLES
-                model_tracker = model_tracker.dropna(subset=['Result'])
-                model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
+
+                try:
+                        #LOGS & PRE-DEFINED VARIABLES
+                        model_tracker = model_tracker.dropna(subset=['Result'])
+                        model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
+
+                except AttributeError as e:
+                        with backtest_button_col4:
+                                st.warning('Pull Data')
+                                st.stop()
           
                 error_logs = []
                 
