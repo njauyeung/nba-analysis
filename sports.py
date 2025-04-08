@@ -297,6 +297,9 @@ if option == 'Stats':
         if st.session_state.players_db_pull_button_count > 0:                
                 with progress_col[0]:
                         db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
+
+                #MODEL TRACKER QUERY
+                model_tracker = select_table(table_name='model_tracker', engine=engine)
                 
                 #UPDATE PROGRESS BAR
                 db_pull_progress_bar.progress(1 / 2)
