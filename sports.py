@@ -473,113 +473,131 @@ if option == 'Stats':
                 mbb_players_stats['Game_Date'] = pd.to_datetime(mbb_players_stats['Game_Date'])
                 mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
 
-                ###########################################################################################
-                #TEAM DATA - NBA TEAM GAMELOGS
-                ###########################################################################################
+                stat_options = option_menu(menu_title=None,
+                                           options=['Stats', 'Players', 'Teams', 'Fantasy'],
+                                           icons=['clipboard-fill', 'person-fill', 'house-fill', 'star-fill'],
+                                           default_index=0,
+                                           orientation='horizontal')
 
-                st.subheader('NBA - Team Gamelogs')
-                
-                with st.expander('Team Gamelogs'):
-                        st.dataframe(nba_gamelog)
-
-                with st.expander('Home Defensive Gamelogs'):
-                        st.dataframe(nba_df_home_def)
+                #DISPLAY STATISTICS
+                if stat_options == 'Stats':
+                                           
+                        ###########################################################################################
+                        #TEAM DATA - NBA TEAM GAMELOGS
+                        ###########################################################################################
                         
-                with st.expander('Away Defensive Gamelogs'):                        
-                        st.dataframe(nba_df_away_def)
-
-                with st.expander('Home Offensive Gamelogs'):
-                        st.dataframe(nba_df_home_off)
+                        st.subheader('NBA - Team Gamelogs')
                         
-                with st.expander('Away Offensive Gamelogs'):
-                        st.dataframe(nba_df_away_off)
-
-                st.divider()
-                
-                ###########################################################################################
-                #TEAM DATA - NBA TEAM STATISTICS
-                ###########################################################################################
-
-                st.subheader('NBA - Team Statistics')
-                
-                with st.expander('Average Away Defensive Efficiency'):
-                        st.dataframe(nba_avg_away_def)
+                        with st.expander('Team Gamelogs'):
+                                st.dataframe(nba_gamelog)
+        
+                        with st.expander('Home Defensive Gamelogs'):
+                                st.dataframe(nba_df_home_def)
+                                
+                        with st.expander('Away Defensive Gamelogs'):                        
+                                st.dataframe(nba_df_away_def)
+        
+                        with st.expander('Home Offensive Gamelogs'):
+                                st.dataframe(nba_df_home_off)
+                                
+                        with st.expander('Away Offensive Gamelogs'):
+                                st.dataframe(nba_df_away_off)
+        
+                        st.divider()
                         
-                with st.expander('Average Home Defensive Efficiency'):
-                        st.dataframe(nba_avg_home_def)
+                        ###########################################################################################
+                        #TEAM DATA - NBA TEAM STATISTICS
+                        ###########################################################################################
+        
+                        st.subheader('NBA - Team Statistics')
+                        
+                        with st.expander('Average Away Defensive Efficiency'):
+                                st.dataframe(nba_avg_away_def)
+                                
+                        with st.expander('Average Home Defensive Efficiency'):
+                                st.dataframe(nba_avg_home_def)
+        
+                        with st.expander('Average Away Offensive Efficiency'):
+                                st.dataframe(nba_avg_away_off)
+        
+                        with st.expander('Average Home Offensive Efficiency'):
+                                st.dataframe(nba_avg_home_off)
+        
+                        st.divider()
+                        
+                        ###########################################################################################
+                        #TEAM DATA - NCAAB TEAM GAMELOGS
+                        ###########################################################################################
+                        
+                        #DISPLAY DATA - NCAAB
+                        st.subheader('NCAAB - Team Gamelogs')
+                        
+                        with st.expander('Team Gamelogs'):              
+                                st.dataframe(mbb_gamelog)
+        
+                        with st.expander('Home Defensive Gamelogs'):
+                                st.dataframe(mbb_df_home_def)
+        
+                        with st.expander('Away Defensive Gamelogs'):
+                                st.dataframe(mbb_df_away_def)
+        
+                        with st.expander('Home Offensive Gamelogs'):
+                                st.dataframe(mbb_df_home_off)
+        
+                        with st.expander('Away Offensive Gamelogs'):
+                                st.dataframe(mbb_df_away_off)
+        
+                        st.divider()
+        
+                        ###########################################################################################
+                        #TEAM DATA - NCAAB TEAM GAMELOGS
+                        ###########################################################################################
+                        
+                        #DISPLAY DATA - NCAAB
+                        st.subheader('NCAAB - Team Statistics')
+                        
+                        with st.expander('Average Away Defensive Efficiency'):   
+                                st.dataframe(mbb_avg_away_def)
+        
+                        with st.expander('Average Home Defensive Efficiency'):
+                                st.dataframe(mbb_avg_home_def)
+        
+                        with st.expander('Average Away Offensive Efficiency'):
+                                st.dataframe(mbb_avg_away_off)
+        
+                        with st.expander('Average Home Offensive Efficiency'): 
+                                st.dataframe(mbb_avg_home_off)
+        
+                        st.divider()
+        
+                        ###########################################################################################
+                        #PLAYER DATA - NBA PLAYER STATISTICS
+                        ###########################################################################################
+                        
+                        st.subheader('NBA - Player Statistics')
+                        
+                        with st.expander('Player Gamelogs'):
+                                st.dataframe(nba_players_stats)
+        
+                        st.divider()
+        
+                        ###########################################################################################
+                        #PLAYER DATA - NCAAB PLAYER STATISTICS
+                        ###########################################################################################
+        
+                        st.subheader('NCAAB - Player Statistics')
+                        
+                        with st.expander('Player Gamelogs'):
+                                st.dataframe(mbb_players_stats)
 
-                with st.expander('Average Away Offensive Efficiency'):
-                        st.dataframe(nba_avg_away_off)
+                elif stat_options == 'Players':
+                        st.subheader(stat_options)
 
-                with st.expander('Average Home Offensive Efficiency'):
-                        st.dataframe(nba_avg_home_off)
-
-                st.divider()
-                
-                ###########################################################################################
-                #TEAM DATA - NCAAB TEAM GAMELOGS
-                ###########################################################################################
-                
-                #DISPLAY DATA - NCAAB
-                st.subheader('NCAAB - Team Gamelogs')
-                
-                with st.expander('Team Gamelogs'):              
-                        st.dataframe(mbb_gamelog)
-
-                with st.expander('Home Defensive Gamelogs'):
-                        st.dataframe(mbb_df_home_def)
-
-                with st.expander('Away Defensive Gamelogs'):
-                        st.dataframe(mbb_df_away_def)
-
-                with st.expander('Home Offensive Gamelogs'):
-                        st.dataframe(mbb_df_home_off)
-
-                with st.expander('Away Offensive Gamelogs'):
-                        st.dataframe(mbb_df_away_off)
-
-                st.divider()
-
-                ###########################################################################################
-                #TEAM DATA - NCAAB TEAM GAMELOGS
-                ###########################################################################################
-                
-                #DISPLAY DATA - NCAAB
-                st.subheader('NCAAB - Team Statistics')
-                
-                with st.expander('Average Away Defensive Efficiency'):   
-                        st.dataframe(mbb_avg_away_def)
-
-                with st.expander('Average Home Defensive Efficiency'):
-                        st.dataframe(mbb_avg_home_def)
-
-                with st.expander('Average Away Offensive Efficiency'):
-                        st.dataframe(mbb_avg_away_off)
-
-                with st.expander('Average Home Offensive Efficiency'): 
-                        st.dataframe(mbb_avg_home_off)
-
-                st.divider()
-
-                ###########################################################################################
-                #PLAYER DATA - NBA PLAYER STATISTICS
-                ###########################################################################################
-                
-                st.subheader('NBA - Player Statistics')
-                
-                with st.expander('Player Gamelogs'):
-                        st.dataframe(nba_players_stats)
-
-                st.divider()
-
-                ###########################################################################################
-                #PLAYER DATA - NCAAB PLAYER STATISTICS
-                ###########################################################################################
-
-                st.subheader('NCAAB - Player Statistics')
-                
-                with st.expander('Player Gamelogs'):
-                        st.dataframe(mbb_players_stats)
+                elif stat_options == 'Teams':
+                        st.subheader(stat_options)
+                        
+                elif stat_options == 'Fantasy':
+                        st.subheader(stat_options)
         
         #WARNING - PULL TEAMS & PLAYERS DATA
         else:
