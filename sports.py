@@ -602,7 +602,7 @@ if option == 'Stats':
                                 selected_player_gamelogs_raw = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
 
                         #COLUMNS FOR DATA
-                        player_col1, player_col2, player_col3 = st.columns(3)
+                        player_col1, player_col2, player_col3, player_col4 = st.columns(4)
                         
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
@@ -654,21 +654,28 @@ if option == 'Stats':
                                 pass
 
                         with player_col2:
-                                st.metric(label='**MP**', value=round(mp_mean, 2))
-                                st.markdown(f'**MP**: {round(mp_mean, 2)}')
-                                st.markdown(f'**PTS**: {round(pts_mean, 2)}')
-                                st.markdown(f'**3PM**: {round(threept_mean, 2)}')
-                                st.markdown(f'**AST**: {round(ast_mean, 2)}')
-                                st.markdown(f'**TRB**: {round(trb_mean, 2)}')
-                                st.markdown(f'**STL**: {round(stl_mean, 2)}')
-                                st.markdown(f'**BLK**: {round(blk_mean, 2)}')
-                                st.markdown(f'**TOV**: {round(tov_mean, 2)}')
-                        
+                                st.metric(label='**PTS**', value=round(pts_mean, 2))
+
                         with player_col3:
-                                st.markdown(f'**FG%**: {round(fg_per_mean*100, 2)}%')
-                                st.markdown(f'**FT%**: {round(ft_per_mean*100, 2)}%')          
-                                st.markdown(f'**3PM%**: {round(threept_per_mean*100, 2)}%') 
+                                st.metric(label='**AST**', value=round(ast_mean, 2))
+
+                        with player_col4:
+                                st.metric(label='**TRB**', value=round(trb_mean, 2))
+
                         
+                                
+                        st.markdown(f'**3PM**: {round(threept_mean, 2)}')
+
+                        st.markdown(f'**TRB**: {round(trb_mean, 2)}')
+                        st.markdown(f'**STL**: {round(stl_mean, 2)}')
+                        st.markdown(f'**BLK**: {round(blk_mean, 2)}')
+                        st.markdown(f'**TOV**: {round(tov_mean, 2)}')                                
+                        st.markdown(f'**FG%**: {round(fg_per_mean*100, 2)}%')
+                        st.markdown(f'**FT%**: {round(ft_per_mean*100, 2)}%')          
+                        st.markdown(f'**3PM%**: {round(threept_per_mean*100, 2)}%') 
+                          
+                        st.metric(label='**MP**', value=round(mp_mean, 2))
+                  
                         st.divider()
                         
                         st.subheader('Gamelogs')
