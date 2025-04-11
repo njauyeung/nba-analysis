@@ -693,7 +693,7 @@ if option == 'Stats':
                         selected_team_image = selected_team_gamelogs_raw['Logo'].unique().tolist()[0]
 
                         #GAMELOGS OF TEAM                        
-                        selected_team_gamelogs = selected_player_gamelogs_raw
+                        selected_team_gamelogs = selected_team_gamelogs_raw
 
                         if selected_team_image:
                                 with team_col1:
