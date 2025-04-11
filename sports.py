@@ -695,6 +695,19 @@ if option == 'Stats':
                         else:
                                 pass   
 
+
+                        
+
+
+
+
+
+
+
+
+
+
+                  
                         st.divider()
                   
                         st.subheader('Gamelogs')
