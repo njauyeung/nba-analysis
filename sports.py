@@ -602,7 +602,7 @@ if option == 'Stats':
                                 selected_player_gamelogs_raw = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
 
                         #COLUMNS FOR DATA
-                        player_col1, player_col2 = st.columns(2)
+                        player_col1, player_col2, player_col3 = st.columns(3)
                         
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
@@ -615,25 +615,58 @@ if option == 'Stats':
                                                     ]
                         
                         selected_player_gamelogs = selected_player_gamelogs_raw[selected_players_columns]
+
+                        #AVERAGE STATISTICS
+                        mp_mean = selected_player_gamelogs['MP'].mean()
+                        pts_mean = selected_player_gamelogs['PTS'].mean()
+                        ast_mean = selected_player_gamelogs['AST'].mean()
+                        trb_mean = selected_player_gamelogs['TRB'].mean()
+                        fg_mean = selected_player_gamelogs['FG'].mean()
+                        fga_mean = selected_player_gamelogs['FGA'].mean()
+                        ft_mean = selected_player_gamelogs['FT'].mean()
+                        fta_mean = selected_player_gamelogs['FTA'].mean()
+                        threept_mean = selected_player_gamelogs['3PM'].mean()
+                        threepta_mean = selected_player_gamelogs['3PA'].mean()
+                        stl_mean = selected_player_gamelogs['STL'].mean()
+                        blk_mean = selected_player_gamelogs['BLK'].mean()                                
+                        tov_mean = selected_player_gamelogs['TOV'].mean()  
+
+                        #CALCULATION OF SHOOTING SPLITS
+                        try:
+                                fg_per_mean = fg_mean / fga_mean
+                        except ZeroDivisionError:
+                                fg_per_mean = 0
+
+                        try:
+                                threept_per_mean = threept_mean / threepta_mean
+                        except ZeroDivsionError:
+                                threept_per_mean = 0
+                        
+                        try:
+                                ft_per_mean = ft_mean / fta_mean
+                        except ZeroDivisionError:
+                                ft_per_mean = 0
                         
                         if selected_player_image:
                                 with player_col1:
                                         st.image(selected_player_image, width=200)
-                                        
                         else:
                                 pass
 
                         with player_col2:
-                                mp_mean = selected_player_gamelogs['MP'].mean()
-                                pts_mean = selected_player_gamelogs['PTS'].mean()
-                                ast_mean = selected_player_gamelogs['AST'].mean()
-                                trb_mean = selected_player_gamelogs['TRB'].mean()
-                                threept_mean = selected_player_gamelogs['3PM'].mean()
-                                threepta_mean = selected_player_gamelogs['3PA'].mean()
-                                stl_mean = selected_player_gamelogs['STL'].mean()
-                                blk_mean = selected_player_gamelogs['BLK'].mean()                                
-                                tov_mean = selected_player_gamelogs['TOV'].mean()    
-                                plus_minus_mean = selected_player_gamelogs['Plus_Minus'].mean()    
+                                st.markdown(f'**MP**: {mp_mean}')
+                                st.markdown(f'**PTS**: {pts_mean}')
+                                st.markdown(f'**3PM**: {threept_mean}')
+                                st.markdown(f'**AST**: {ast_mean}')
+                                st.markdown(f'**TRB**: {trb_mean}')
+                                st.markdown(f'**STL**: {stl_mean}')
+                                st.markdown(f'**BLK**: {blk_mean}')
+                                st.markdown(f'**TOV**: {tov_mean}')
+                        
+                        with player_col3:
+                                st.markdown(f'**FG%**: {fg_per_mean}')
+                                st.markdown(f'**FT%**: {ft_per_mean}')          
+                                st.markdown(f'**3PM%**: {threept_per_mean}') 
                         
                         st.divider()
                   
