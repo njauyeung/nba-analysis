@@ -780,6 +780,8 @@ if option == 'Stats':
                         else:
                                 pass
 
+                        st.divider()
+                        
                         opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
 
                         #COMBINING THE OPPONENT DATAFRAMES
