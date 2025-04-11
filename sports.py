@@ -733,17 +733,25 @@ if option == 'Stats':
                         opp_pf_mean = selected_team_gamelogs['Opp_PF'].mean()
                         opp_technical_fouls_mean = selected_team_gamelogs['Opp_Technical_Fouls'].mean()
                         opp_flagrant_fouls_mean = selected_team_gamelogs['Opp_Flagrant_Fouls'].mean()
-                                                
+
+                        #W/L RATIO
+                        selected_team_gamelogs['W/L'] = selected_team_gamelogs.apply(lambda row: 'W' if row['PTS'] > row['Opp_PTS'] else 'L', axis=1)
+                        team_wins = (selected_team_gamlogs['W/L'] == 'W').sum()
+                        team_losses = (selected_team_gamelogs['W/L'] == 'L').sum()
+
+                        win_loss_value = f'{team_wins}W - {team_losses}L'
+                        
+                  
                         with team_col2:
-                                st.metric(label='**PTS**', value=round(pts_mean, 2))
+                                st.metric(label='**W/L**', value=round(win_loss_value, 2))
                                 st.metric(label='**FG%**', value=round(fg_per_mean, 2))
                                 
                         with team_col3:
-                                st.metric(label='**TRB**', value=round(trb_mean, 2))
+                                st.metric(label='**PTS**', value=round(pts_mean, 2))
                                 st.metric(label='**3P%**', value=round(three_per_mean, 2))
 
                         with team_col4:
-                                st.metric(label='**Fouls**', value=round(pf_mean, 2))
+                                st.metric(label='**TRB**', value=round(trb_mean, 2))
                                 st.metric(label='**FT%**', value=round(ft_per_mean, 2))
                   
                         st.divider()
