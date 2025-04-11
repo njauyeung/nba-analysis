@@ -785,7 +785,7 @@ if option == 'Stats':
                         opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
 
                         #COMBINING THE OPPONENT DATAFRAMES
-                        opp_selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
+                        opp_selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(opp_selected_players)]
                         opp_selected_players_df = opp_selected_players_df_raw[fantasy_relevant_stats]
 
                         if not opp_selected_players_df.empty:
