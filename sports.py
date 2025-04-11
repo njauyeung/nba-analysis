@@ -676,8 +676,36 @@ if option == 'Stats':
                         st.dataframe(selected_player_gamelogs)
 
                 elif stat_options == 'Teams':
-                        st.subheader(stat_options)
+                        if st.session_state.league == 'NBA': 
+                                nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
+                                selected_team = st.selectbox('Team', nba_team_list)
+                                selected_team_gamelogs_raw = nba_gamelog[nba_gamelog['Team_Name'] == selected_team]
+
+                        elif st.session_state.league == 'NCAAB':
+                                ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
+                                selected_team = st.selectbox('Team', ncaab_team_list)
+                                selected_team_gamelogs_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]        
+                          
+                        #COLUMNS FOR DATA
+                        team_col1, team_col2, team_col3, team_col4 = st.columns(4)
                         
+                        #IMAGE OF THE TEAM
+                        selected_team_image = selected_team_gamelogs_raw['Logo'].unique().tolist()[0]
+
+                        #GAMELOGS OF TEAM                        
+                        selected_team_gamelogs = selected_player_gamelogs_raw
+
+                        if selected_team_image:
+                                with team_col1:
+                                        st.image(selected_team_image, width=200)
+                        else:
+                                pass   
+
+                        st.divider()
+                  
+                        st.subheader('Gamelogs')
+                        st.dataframe(selected_team_gamelogs)
+          
                 elif stat_options == 'Fantasy':
                         st.subheader(stat_options)
         
