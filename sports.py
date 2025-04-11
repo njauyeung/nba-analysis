@@ -599,7 +599,7 @@ if option == 'Stats':
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_player_list = mbb_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', ncaab_player_list)
-                                selected_player_gamelogs_raw = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
+                                selected_player_gamelogs_raw = mbb_players_stats[mbb_players_stats['Player'] == selected_player]
 
                         #COLUMNS FOR DATA
                         player_col1, player_col2, player_col3, player_col4 = st.columns(4)
