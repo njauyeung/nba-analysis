@@ -631,21 +631,7 @@ if option == 'Stats':
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
 
-                        #CALCULATION OF SHOOTING SPLITS
-                        try:
-                                fg_per_mean = fg_mean / fga_mean
-                        except ZeroDivisionError:
-                                fg_per_mean = 0
 
-                        try:
-                                threept_per_mean = threept_mean / threepta_mean
-                        except ZeroDivsionError:
-                                threept_per_mean = 0
-                        
-                        try:
-                                ft_per_mean = ft_mean / fta_mean
-                        except ZeroDivisionError:
-                                ft_per_mean = 0
                         
                         if selected_player_image:
                                 with player_col1:
