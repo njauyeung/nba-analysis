@@ -656,23 +656,23 @@ if option == 'Stats':
                         with player_col2:
                                 st.metric(label='**PTS**', value=round(pts_mean, 2))
                                 st.metric(label='**STL**', value=round(stl_mean, 2))
-
+                                st.metric(label='**MP**', value=round(mp_mean, 2))
+                                
                         with player_col3:
                                 st.metric(label='**AST**', value=round(ast_mean, 2))
                                 st.metric(label='**BLK**', value=round(blk_mean, 2))
-
+                                st.metric(label='**3PM**', value=round(threept_mean, 2))
+                                
                         with player_col4:
                                 st.metric(label='**TRB**', value=round(trb_mean, 2))
                                 st.metric(label='**TOV**', value=round(tov_mean, 2))
                         
-                                
-                        st.markdown(f'**3PM**: {round(threept_mean, 2)}')
                                
                         st.markdown(f'**FG%**: {round(fg_per_mean*100, 2)}%')
                         st.markdown(f'**FT%**: {round(ft_per_mean*100, 2)}%')          
                         st.markdown(f'**3PM%**: {round(threept_per_mean*100, 2)}%') 
                           
-                        st.metric(label='**MP**', value=round(mp_mean, 2))
+
                   
                         st.divider()
                         
