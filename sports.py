@@ -695,18 +695,65 @@ if option == 'Stats':
                         else:
                                 pass   
 
-
+                        pts_mean = selected_team_gamelogs['PTS'].mean()
+                        fg_mean = selected_team_gamelogs['FG'].mean()
+                        fga_mean = selected_team_gamelogs['FGA'].mean()
+                        fg_per_mean = selected_team_gamelogs['FG%'].mean()
+                        ast_mean = selected_team_gamelogs['AST'].mean()
+                        trb_mean = selected_team_gamelogs['TRB'].mean()
+                        orb_mean = selected_team_gamelogs['ORB'].mean()
+                        drb_mean = selected_team_gamelogs['DRB'].mean()
+                        three_pm_mean = selected_team_gamelogs['3PM'].mean()
+                        three_pa_mean = selected_team_gamelogs['3PA'].mean()
+                        three_per_mean = selected_team_gamelogs['3P%'].mean()
+                        ft_mean = selected_team_gamelogs['FT'].mean()
+                        fta_mean = selected_team_gamelogs['FTA'].mean()
+                        ft_per_mean = selected_team_gamelogs['FT%'].mean()
+                        stl_mean = selected_team_gamelogs['STL'].mean()
+                        blk_mean = selected_team_gamelogs['BLK'].mean()
+                        tov_mean = selected_team_gamelogs['TOV'].mean()
+                        pts_in_paint_mean = selected_team_gamelogs['PTS_In_Paint'].mean()
+                        fast_break_pts_mean = selected_team_gamelogs['Fast_Break_PTS'].mean()
+                        tov_pts_mean = selected_team_gamelogs['TOV_PTS'].mean()
+                        largest_lead_mean = selected_team_gamelogs['Largest_Lead'].mean()
+                        pf_mean = selected_team_gamelogs['PF'].mean()
                         
+                        opp_pts_mean = selected_team_gamelogs['Opp_PTS'].mean()
+                        opp_fg_mean = selected_team_gamelogs['Opp_FG'].mean()
+                        opp_fga_mean = selected_team_gamelogs['Opp_FGA'].mean()
+                        opp_fg_per_mean = selected_team_gamelogs['Opp_FG%'].mean()
+                        opp_ast_mean = selected_team_gamelogs['Opp_AST'].mean()
+                        opp_trb_mean = selected_team_gamelogs['Opp_TRB'].mean()
+                        opp_orb_mean = selected_team_gamelogs['Opp_ORB'].mean()
+                        opp_drb_mean = selected_team_gamelogs['Opp_DRB'].mean()
+                        opp_three_pm_mean = selected_team_gamelogs['Opp_3PM'].mean()
+                        opp_three_pa_mean = selected_team_gamelogs['Opp_3PA'].mean()
+                        opp_three_per_mean = selected_team_gamelogs['Opp_3P%'].mean()
+                        opp_ft_mean = selected_team_gamelogs['Opp_FT'].mean()
+                        opp_fta_mean = selected_team_gamelogs['Opp_FTA'].mean()
+                        opp_ft_per_mean = selected_team_gamelogs['Opp_FT%'].mean()
+                        opp_stl_mean = selected_team_gamelogs['Opp_STL'].mean()
+                        opp_blk_mean = selected_team_gamelogs['Opp_BLK'].mean()
+                        opp_tov_mean = selected_team_gamelogs['Opp_TOV'].mean()
+                        opp_pts_in_paint_mean = selected_team_gamelogs['Opp_PTS_In_Paint'].mean()
+                        opp_fast_break_pts_mean = selected_team_gamelogs['Opp_Fast_Break_PTS'].mean()
+                        opp_tov_pts_mean = selected_team_gamelogs['Opp_TOV_PTS'].mean()
+                        opp_largest_lead_mean = selected_team_gamelogs['Opp_Largest_Lead'].mean()
+                        opp_pf_mean = selected_team_gamelogs['Opp_PF'].mean()
+                        opp_technical_fouls_mean = selected_team_gamelogs['Opp_Technical_Fouls'].mean()
+                        opp_flagrant_fouls_mean = selected_team_gamelogs['Opp_Flagrant_Fouls'].mean()
+                                                
+                        with team_col2:
+                                st.metric(label='**PTS**', value=round(pts_mean, 2))
+                                st.metric(label='**PTS in Paint**', value=round(pts_in_paint_mean, 2))
+                                
+                        with team_col3:
+                                st.metric(label='**FG%**', value=round(fg_per_mean, 2))
+                                st.metric(label='**Fast Break PTS**', value=round(fast_break_pts_mean, 2))
 
-
-
-
-
-
-
-
-
-
+                        with team_col4:
+                                st.metric(label='**3P%**', value=round(three_per_mean, 2))
+                                st.metric(label='**FT%**', value=round(ft_per_mean, 2))
                   
                         st.divider()
                   
