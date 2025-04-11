@@ -712,8 +712,6 @@ if option == 'Stats':
                         stl_mean = selected_team_gamelogs['STL'].mean()
                         blk_mean = selected_team_gamelogs['BLK'].mean()
                         tov_mean = selected_team_gamelogs['TOV'].mean()
-                        tov_pts_mean = selected_team_gamelogs['TOV_PTS'].mean()
-                        largest_lead_mean = selected_team_gamelogs['Largest_Lead'].mean()
                         pf_mean = selected_team_gamelogs['PF'].mean()
                         
                         opp_pts_mean = selected_team_gamelogs['Opp_PTS'].mean()
@@ -733,22 +731,20 @@ if option == 'Stats':
                         opp_stl_mean = selected_team_gamelogs['Opp_STL'].mean()
                         opp_blk_mean = selected_team_gamelogs['Opp_BLK'].mean()
                         opp_tov_mean = selected_team_gamelogs['Opp_TOV'].mean()
-                        opp_tov_pts_mean = selected_team_gamelogs['Opp_TOV_PTS'].mean()
-                        opp_largest_lead_mean = selected_team_gamelogs['Opp_Largest_Lead'].mean()
                         opp_pf_mean = selected_team_gamelogs['Opp_PF'].mean()
                         opp_technical_fouls_mean = selected_team_gamelogs['Opp_Technical_Fouls'].mean()
                         opp_flagrant_fouls_mean = selected_team_gamelogs['Opp_Flagrant_Fouls'].mean()
                                                 
                         with team_col2:
                                 st.metric(label='**PTS**', value=round(pts_mean, 2))
-                                st.metric(label='**PTS in Paint**', value=round(pts_in_paint_mean, 2))
+                                st.metric(label='**FG%**', value=round(fg_per_mean, 2))
                                 
                         with team_col3:
-                                st.metric(label='**FG%**', value=round(fg_per_mean, 2))
-                                st.metric(label='**Fast Break PTS**', value=round(fast_break_pts_mean, 2))
+                                st.metric(label='**TRB**', value=round(trb_mean, 2))
+                                st.metric(label='**3P%**', value=round(three_per_mean, 2))
 
                         with team_col4:
-                                st.metric(label='**3P%**', value=round(three_per_mean, 2))
+                                st.metric(label='**Fouls**', value=round(pf_mean, 2))
                                 st.metric(label='**FT%**', value=round(ft_per_mean, 2))
                   
                         st.divider()
