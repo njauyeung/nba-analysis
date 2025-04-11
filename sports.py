@@ -593,7 +593,7 @@ if option == 'Stats':
                 elif stat_options == 'Players':
                         st.subheader(stat_options)
 
-                        if st.session_state.league == 'NBA':
+                        if st.session_state.league == 'NBA': 
                                 nba_player_list = nba_player_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', nba_player_list)
                                 selected_player_gamelogs = nba_player_stats[nba_player_stats['Player'] == selected_player]
