@@ -228,6 +228,26 @@ relevant_columns = ['Player', 'Team_Name', 'MP', '3PM', 'TRB', 'AST', 'STL', 'BL
 relevant_stats = ['MP', '3PM', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
 
 ######################################################################################################
+# STATS - PLAYERS AND STATS COLUMNS
+######################################################################################################
+
+selected_players_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'MP', 'PTS', 'FG', 'FGA',
+                            '3PM', '3PA', 'FT','FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 
+                            'TOV', 'PF', 'Plus_Minus', 'Starter', 'Ejected', 'Did_Not_Play', 
+                            'Position',  'Team_PTS', 'Opp_Team_Name', 'Opp_Team_PTS'
+                            ]
+
+selected_team_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'PTS', 'FG', 'FGA', 'FG%', 'AST', 'TRB', 
+                         'ORB', 'DRB', '3PM', '3PA', '3P%', 'FT','FTA', 'FT%', 'STL', 'BLK', 'TOV', 'PTS_In_Paint', 
+                         'Fast_Break_PTS', 'TOV_PTS', 'Largest_Lead', 'PF', 'Technical_Fouls', 'Flagrant_Fouls',
+
+                         'Opp_Team_Name', 'Opp_Home_Away', 'Opp_PTS', 'Opp_FG', 'Opp_FGA', 'Opp_FG%', 'Opp_AST', 'Opp_TRB', 
+                         'Opp_ORB', 'Opp_DRB', 'Opp_3PM', 'Opp_3PA', 'Opp_3P%', 'Opp_FT','Opp_FTA', 'Opp_FT%', 'Opp_STL', 
+                         'Opp_BLK', 'Opp_TOV', 'Opp_PTS_In_Paint', 'Opp_Fast_Break_PTS', 'Opp_TOV_PTS', 'Opp_Largest_Lead', 
+                         'Opp_PF', 'Opp_Technical_Fouls', 'Opp_Flagrant_Fouls'
+                            ]    
+
+######################################################################################################
 # LEAGUE SELECTION
 ######################################################################################################
 
