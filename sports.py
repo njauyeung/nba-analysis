@@ -755,7 +755,8 @@ if option == 'Stats':
                         selected_players = st.multiselect('Players', nba_players_stats['Player'].unique())
 
                         #COMBINING THE DATAFRAMES
-                        selected_players_df = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
+                        selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
+                        selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
 
                         if not selected_players_df.empty:
                                 totals = selected_players_df.drop(columns='Player').sum()
