@@ -752,7 +752,18 @@ if option == 'Stats':
                         st.dataframe(selected_team_gamelogs)
           
                 elif stat_options == 'Fantasy':
-                        st.subheader(stat_options)
+                        selected_players = st.multiselect('Players', nba_players_stats['Player'].unique())
+
+                        #COMBINING THE DATAFRAMES
+                        selected_players_df = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
+
+                        if not selected_players_df.empty:
+                                totals = selected_players_df.drop(columns='Player').sum()
+                                st.subheader('Fantasy Team Totals')
+                                st.dataframe(totals.to_frame(name='Total Stats'))
+
+                        else:
+                                pass
         
         #WARNING - PULL TEAMS & PLAYERS DATA
         else:
