@@ -692,7 +692,18 @@ if option == 'Stats':
                         #IMAGE OF THE TEAM
                         selected_team_image = selected_team_gamelogs_raw['Logo'].unique().tolist()[0]
 
-                        #GAMELOGS OF TEAM                        
+                        #GAMELOGS OF TEAM             
+                        selected_team_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'PTS', 'FG', 'FGA', 'FG%', 'AST', 'TRB', 
+                                                 'ORB', 'DRB', '3PM', '3PA', '3P%', 'FT','FTA', 'FT%', 'STL', 'BLK', 'TOV', 'PTS_In_Paint', 
+                                                 'Fast_Break_PTS', 'TOV_PTS', 'Largest_Lead', 'PF', 'Technical_Fouls', 'Flagrant_Fouls',
+
+                                                 'Opp_Team_Name', 'Opp_Home_Away', 'Opp_PTS', 'Opp_FG', 'Opp_FGA', 'Opp_FG%', 'Opp_AST', 'Opp_TRB', 
+                                                 'Opp_ORB', 'Opp_DRB', 'Opp_3PM', 'Opp_3PA', 'Opp_3P%', 'Opp_FT','Opp_FTA', 'Opp_FT%', 'Opp_STL', 
+                                                 'Opp_BLK', 'Opp_TOV', 'Opp_PTS_In_Paint', 'Opp_Fast_Break_PTS', 'Opp_TOV_PTS', 'Opp_Largest_Lead', 
+                                                 'Opp_PF', 'Opp_Technical_Fouls', 'Opp_Flagrant_Fouls'
+                                                    ]
+
+                  
                         selected_team_gamelogs = selected_team_gamelogs_raw
 
                         if selected_team_image:
