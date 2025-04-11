@@ -760,7 +760,7 @@ if option == 'Stats':
                         st.dataframe(selected_team_gamelogs)
           
                 elif stat_options == 'Fantasy':
-                        selected_players = st.multiselect('Players', nba_players_stats['Player'].unique())
+                        selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
 
                         #COMBINING THE DATAFRAMES
                         selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
@@ -775,10 +775,30 @@ if option == 'Stats':
                                 totals = totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
                                                      
                                 st.subheader('Fantasy Team Totals')
-                                st.dataframe(totals.to_frame(name='Total Stats'))
+                                st.dataframe(totals.to_frame(name='Team Total Stats'))
 
                         else:
                                 pass
+
+                        opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
+
+                        #COMBINING THE OPPONENT DATAFRAMES
+                        opp_selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
+                        opp_selected_players_df = opp_selected_players_df_raw[fantasy_relevant_stats]
+
+                        if not opp_selected_players_df.empty:
+                                opp_totals = opp_selected_players_df.sum()
+                                opp_totals['FT%'] = (opp_totals['FT'] / opp_totals['FTA'] if opp_totals['FTA'] != 0 else 0) * 100
+                                opp_totals['FG%'] = (opp_totals['FG'] / opp_totals['FGA'] if opp_totals['FGA'] != 0 else 0) * 100
+
+                                #DROP THE NON-REQUIRED COLUMNS
+                                opp_totals = opp_totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
+                                                     
+                                st.subheader('Opponent Fantasy Team Totals')
+                                st.dataframe(opp_totals.to_frame(name='Opponent Total Stats'))
+
+                        else:
+                                pass                        
         
         #WARNING - PULL TEAMS & PLAYERS DATA
         else:
