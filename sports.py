@@ -594,9 +594,9 @@ if option == 'Stats':
                         st.subheader(stat_options)
 
                         if st.session_state.league == 'NBA': 
-                                nba_player_list = nba_player_stats['Player'].unique().tolist()
+                                nba_player_list = nba_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', nba_player_list)
-                                selected_player_gamelogs = nba_player_stats[nba_player_stats['Player'] == selected_player]
+                                selected_player_gamelogs = nba_players_stats[nba_player_stats['Player'] == selected_player]
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_player_list = mbb_players_stats['Player'].unique().tolist()
