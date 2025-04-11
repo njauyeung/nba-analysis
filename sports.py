@@ -663,7 +663,7 @@ if option == 'Stats':
                                 st.markdown(f'**MP**: {round(mp_mean, 2)}')
                                 st.markdown(f'**PTS**: {round(pts_mean, 2)}')
                                 st.markdown(f'**3PM**: {round(threept_mean, 2)}')
-                                st.markdown(f'**AST**: {rund(ast_mean, 2)}')
+                                st.markdown(f'**AST**: {round(ast_mean, 2)}')
                                 st.markdown(f'**TRB**: {round(trb_mean, 2)}')
                                 st.markdown(f'**STL**: {round(stl_mean, 2)}')
                                 st.markdown(f'**BLK**: {round(blk_mean, 2)}')
