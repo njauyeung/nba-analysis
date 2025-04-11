@@ -596,12 +596,12 @@ if option == 'Stats':
                         if st.session_state.league == 'NBA': 
                                 nba_player_list = nba_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', nba_player_list)
-                                selected_player_gamelogs = nba_players_stats[nba_player_stats['Player'] == selected_player]
+                                selected_player_gamelogs = nba_players_stats[nba_players_stats['Player'] == selected_player]
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_player_list = mbb_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', ncaab_player_list)
-                                selected_player_gamelogs = mbb_player_stats[mbb_player_stats['Player'] == selected_player]
+                                selected_player_gamelogs = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
 
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs['Headshot'].unique().tolist()
