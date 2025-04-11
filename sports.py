@@ -739,7 +739,7 @@ if option == 'Stats':
                         team_wins = (selected_team_gamelogs['W/L'] == 'W').sum()
                         team_losses = (selected_team_gamelogs['W/L'] == 'L').sum()
 
-                        win_loss_value = f'{team_wins}W - {team_losses}L'
+                        win_loss_value = f'{team_wins} - {team_losses}'
                         
                   
                         with team_col2:
