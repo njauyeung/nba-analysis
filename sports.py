@@ -631,7 +631,27 @@ if option == 'Stats':
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
 
+                        st.write(fg_mean)
+                        st.write(fga_mean)
+                        st.write(threept_mean)
+                        st.write(threepta_mean)
+                        st.write(ft_mean)
+                        st.write(fta_mean)
+                        #CALCULATION OF SHOOTING SPLITS
+                        try:
+                                fg_per_mean = fg_mean / fga_mean
+                        except ZeroDivisionError:
+                                fg_per_mean = 0
 
+                        try:
+                                threept_per_mean = threept_mean / threepta_mean
+                        except ZeroDivsionError:
+                                threept_per_mean = 0
+                        
+                        try:
+                                ft_per_mean = ft_mean / fta_mean
+                        except ZeroDivisionError:
+                                ft_per_mean = 0
                         
                         if selected_player_image:
                                 with player_col1:
@@ -640,23 +660,21 @@ if option == 'Stats':
                                 pass
 
                         with player_col2:
-                                st.markdown(f'**MP**: {mp_mean}')
-                                st.markdown(f'**PTS**: {pts_mean}')
-                                st.markdown(f'**3PM**: {threept_mean}')
-                                st.markdown(f'**AST**: {ast_mean}')
-                                st.markdown(f'**TRB**: {trb_mean}')
-                                st.markdown(f'**STL**: {stl_mean}')
-                                st.markdown(f'**BLK**: {blk_mean}')
-                                st.markdown(f'**TOV**: {tov_mean}')
+                                st.markdown(f'**MP**: {round(mp_mean, 2)}')
+                                st.markdown(f'**PTS**: {round(pts_mean, 2)}')
+                                st.markdown(f'**3PM**: {round(threept_mean, 2)}')
+                                st.markdown(f'**AST**: {rund(ast_mean, 2)}')
+                                st.markdown(f'**TRB**: {round(trb_mean, 2)}')
+                                st.markdown(f'**STL**: {round(stl_mean, 2)}')
+                                st.markdown(f'**BLK**: {round(blk_mean, 2)}')
+                                st.markdown(f'**TOV**: {round(tov_mean, 2)}')
                         
                         with player_col3:
-                                st.markdown(f'**FG%**: {fg_per_mean}')
-                                st.markdown(f'**FT%**: {ft_per_mean}')          
-                                st.markdown(f'**3PM%**: {threept_per_mean}') 
+                                st.markdown(f'**FG%**: {round(fg_per_mean, 2)}')
+                                st.markdown(f'**FT%**: {round(ft_per_mean, 2)}')          
+                                st.markdown(f'**3PM%**: {round(threept_per_mean, 2)}') 
                         
                         st.divider()
-                  
-
                         
                         st.subheader('Gamelogs')
                         st.dataframe(selected_player_gamelogs)
