@@ -654,6 +654,7 @@ if option == 'Stats':
                                 pass
 
                         with player_col2:
+                                st.metric(label='**MP**', value=round(mp_mean, 2))
                                 st.markdown(f'**MP**: {round(mp_mean, 2)}')
                                 st.markdown(f'**PTS**: {round(pts_mean, 2)}')
                                 st.markdown(f'**3PM**: {round(threept_mean, 2)}')
