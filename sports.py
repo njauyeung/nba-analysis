@@ -591,28 +591,34 @@ if option == 'Stats':
                                 st.dataframe(mbb_players_stats)
 
                 elif stat_options == 'Players':
-                        st.subheader(stat_options)
-
                         if st.session_state.league == 'NBA': 
                                 nba_player_list = nba_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', nba_player_list)
-                                selected_player_gamelogs = nba_players_stats[nba_players_stats['Player'] == selected_player]
+                                selected_player_gamelogs_raw = nba_players_stats[nba_players_stats['Player'] == selected_player]
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_player_list = mbb_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', ncaab_player_list)
-                                selected_player_gamelogs = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
+                                selected_player_gamelogs_raw = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
 
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs['Headshot'].unique().tolist()[0]
                         
                         if selected_player_image:
-                                st.image(selected_player_image, width=300)
+                                st.image(selected_player_image, width=200)
 
                         else:
                                 pass
                                 
                         #GAMELOGS OF PLAYER
+                        selected_players_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'MP', 'FG', 'FGA',
+                                                    '3PM', '3PA', 'FT','FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 
+                                                    'TOV', 'PF', 'Plus_Minus', 'PTS', 'Starter', 'Ejected', 'Did_Not_Play', 
+                                                    'Position',  'Team_PTS', 'Opp_Team_Name', 'Opp_Team_PTS'
+                                                    ]
+                        
+                        selected_player_gamelogs = selected_player_gamelogs_raw[selected_players_columns]
+                  
                         st.dataframe(selected_player_gamelogs)
 
                 elif stat_options == 'Teams':
