@@ -631,12 +631,6 @@ if option == 'Stats':
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
 
-                        st.write(fg_mean)
-                        st.write(fga_mean)
-                        st.write(threept_mean)
-                        st.write(threepta_mean)
-                        st.write(ft_mean)
-                        st.write(fta_mean)
                         #CALCULATION OF SHOOTING SPLITS
                         try:
                                 fg_per_mean = fg_mean / fga_mean
@@ -670,9 +664,9 @@ if option == 'Stats':
                                 st.markdown(f'**TOV**: {round(tov_mean, 2)}')
                         
                         with player_col3:
-                                st.markdown(f'**FG%**: {round(fg_per_mean, 2)}')
-                                st.markdown(f'**FT%**: {round(ft_per_mean, 2)}')          
-                                st.markdown(f'**3PM%**: {round(threept_per_mean, 2)}') 
+                                st.markdown(f'**FG%**: {round(fg_per_mean, 2)*100}%')
+                                st.markdown(f'**FT%**: {round(ft_per_mean, 2)*100}%')          
+                                st.markdown(f'**3PM%**: {round(threept_per_mean, 2)*100}%') 
                         
                         st.divider()
                         
