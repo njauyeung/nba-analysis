@@ -608,10 +608,7 @@ if option == 'Stats':
                         
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
-
-                        #GAMELOGS OF PLAYER                    
-                        
-
+                  
                         #AVERAGE STATISTICS
                         mp_mean = selected_player_gamelogs['MP'].mean()
                         pts_mean = selected_player_gamelogs['PTS'].mean()
