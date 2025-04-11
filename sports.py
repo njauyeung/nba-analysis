@@ -702,9 +702,8 @@ if option == 'Stats':
                                                  'Opp_BLK', 'Opp_TOV', 'Opp_PTS_In_Paint', 'Opp_Fast_Break_PTS', 'Opp_TOV_PTS', 'Opp_Largest_Lead', 
                                                  'Opp_PF', 'Opp_Technical_Fouls', 'Opp_Flagrant_Fouls'
                                                     ]
-
                   
-                        selected_team_gamelogs = selected_team_gamelogs_raw
+                        selected_team_gamelogs = selected_team_gamelogs_raw[selected_team_columns]
 
                         if selected_team_image:
                                 with team_col1:
