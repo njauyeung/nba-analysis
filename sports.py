@@ -759,7 +759,7 @@ if option == 'Stats':
                         selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
 
                         if not selected_players_df.empty:
-                                totals = selected_players_df.drop(columns='Player').sum()
+                                totals = selected_players_df.sum()
                                 st.subheader('Fantasy Team Totals')
                                 st.dataframe(totals.to_frame(name='Total Stats'))
 
