@@ -595,11 +595,13 @@ if option == 'Stats':
                                 nba_player_list = nba_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', nba_player_list)
                                 selected_player_gamelogs_raw = nba_players_stats[nba_players_stats['Player'] == selected_player]
+                                selected_player_gamelogs = selected_player_gamelogs_raw[nba_selected_players_columns]
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_player_list = mbb_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', ncaab_player_list)
                                 selected_player_gamelogs_raw = mbb_players_stats[mbb_players_stats['Player'] == selected_player]
+                                selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns]
 
                         #COLUMNS FOR DATA
                         player_col1, player_col2, player_col3, player_col4 = st.columns(4)
@@ -608,7 +610,7 @@ if option == 'Stats':
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
 
                         #GAMELOGS OF PLAYER                    
-                        selected_player_gamelogs = selected_player_gamelogs_raw[selected_players_columns]
+                        
 
                         #AVERAGE STATISTICS
                         mp_mean = selected_player_gamelogs['MP'].mean()
