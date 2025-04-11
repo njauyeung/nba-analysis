@@ -736,14 +736,14 @@ if option == 'Stats':
 
                         #W/L RATIO
                         selected_team_gamelogs['W/L'] = selected_team_gamelogs.apply(lambda row: 'W' if row['PTS'] > row['Opp_PTS'] else 'L', axis=1)
-                        team_wins = (selected_team_gamlogs['W/L'] == 'W').sum()
+                        team_wins = (selected_team_gamelogs['W/L'] == 'W').sum()
                         team_losses = (selected_team_gamelogs['W/L'] == 'L').sum()
 
                         win_loss_value = f'{team_wins}W - {team_losses}L'
                         
                   
                         with team_col2:
-                                st.metric(label='**W/L**', value=round(win_loss_value, 2))
+                                st.metric(label='**W/L**', value=win_loss_value)
                                 st.metric(label='**FG%**', value=round(fg_per_mean, 2))
                                 
                         with team_col3:
