@@ -664,9 +664,9 @@ if option == 'Stats':
                                 st.markdown(f'**TOV**: {round(tov_mean, 2)}')
                         
                         with player_col3:
-                                st.markdown(f'**FG%**: {round(fg_per_mean, 2)*100}%')
-                                st.markdown(f'**FT%**: {round(ft_per_mean, 2)*100}%')          
-                                st.markdown(f'**3PM%**: {round(threept_per_mean, 2)*100}%') 
+                                st.markdown(f'**FG%**: {round(fg_per_mean*100, 2)}%')
+                                st.markdown(f'**FT%**: {round(ft_per_mean*100, 2)}%')          
+                                st.markdown(f'**3PM%**: {round(threept_per_mean*100, 2)}%') 
                         
                         st.divider()
                         
