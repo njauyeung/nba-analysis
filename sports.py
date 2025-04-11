@@ -604,9 +604,14 @@ if option == 'Stats':
                                 selected_player_gamelogs = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
 
                         #IMAGE OF THE PLAYER
-                        selected_player_image = selected_player_gamelogs['Headshot'].unique().tolist()
-                        st.write(selected_player_image)
+                        selected_player_image = selected_player_gamelogs['Headshot'].unique().tolist()[0]
                         
+                        if selected_player_image:
+                                st.write(selected_player_image)
+
+                        else:
+                                pass
+                                
                         #GAMELOGS OF PLAYER
                         st.dataframe(selected_player_gamelogs)
 
