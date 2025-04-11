@@ -602,7 +602,7 @@ if option == 'Stats':
                                 selected_player_gamelogs_raw = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
 
                         #IMAGE OF THE PLAYER
-                        selected_player_image = selected_player_gamelogs['Headshot'].unique().tolist()[0]
+                        selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
                         
                         if selected_player_image:
                                 st.image(selected_player_image, width=200)
