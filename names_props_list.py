@@ -231,9 +231,15 @@ relevant_stats = ['MP', '3PM', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS']
 # STATS - PLAYERS AND STATS COLUMNS
 ######################################################################################################
 
-selected_players_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'MP', 'PTS', 'FG', 'FGA',
+nba_selected_players_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'MP', 'PTS', 'FG', 'FGA',
                             '3PM', '3PA', 'FT','FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 
                             'TOV', 'PF', 'Plus_Minus', 'Starter', 'Ejected', 'Did_Not_Play', 
+                            'Position',  'Team_PTS', 'Opp_Team_Name', 'Opp_Team_PTS'
+                            ]
+
+ncaab_selected_players_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'MP', 'PTS', 'FG', 'FGA',
+                            '3PM', '3PA', 'FT','FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 
+                            'TOV', 'PF', 'Starter', 'Ejected', 'Did_Not_Play', 
                             'Position',  'Team_PTS', 'Opp_Team_Name', 'Opp_Team_PTS'
                             ]
 
