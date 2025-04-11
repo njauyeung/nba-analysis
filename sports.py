@@ -760,6 +760,12 @@ if option == 'Stats':
 
                         if not selected_players_df.empty:
                                 totals = selected_players_df.sum()
+                                totals['FT%'] = totals['FT'] / totals['FTA'] if totals['FTA'] != 0 else 0
+                                totals['FG%'] = totals['FG'] / totals['FGA'] if totals['FGA'] != 0 else 0
+
+                                #DROP THE NON-REQUIRED COLUMNS
+                                totals = totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
+                                                     
                                 st.subheader('Fantasy Team Totals')
                                 st.dataframe(totals.to_frame(name='Total Stats'))
 
