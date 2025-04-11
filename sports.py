@@ -607,7 +607,7 @@ if option == 'Stats':
                         selected_player_image = selected_player_gamelogs['Headshot'].unique().tolist()[0]
                         
                         if selected_player_image:
-                                st.write(selected_player_image)
+                                st.image(selected_player_image)
 
                         else:
                                 pass
