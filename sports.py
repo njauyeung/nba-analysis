@@ -601,24 +601,28 @@ if option == 'Stats':
                                 selected_player = st.selectbox('Player', ncaab_player_list)
                                 selected_player_gamelogs_raw = mbb_player_stats[mbb_players_stats['Player'] == selected_player]
 
+                        #COLUMNS FOR DATA
+                        player_col1, player_col2, player_col3 = st.columns(3)
+                        
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
                         
                         if selected_player_image:
-                                st.image(selected_player_image, width=200)
-
+                                with player_col1:
+                                        st.image(selected_player_image, width=200)
+                                        st.divider()
                         else:
                                 pass
-                                
+
                         #GAMELOGS OF PLAYER
-                        selected_players_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'MP', 'FG', 'FGA',
+                        selected_players_columns = ['Game_Date', 'Team_Name', 'Home_Away', 'MP', 'PTS', 'FG', 'FGA',
                                                     '3PM', '3PA', 'FT','FTA', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 
-                                                    'TOV', 'PF', 'Plus_Minus', 'PTS', 'Starter', 'Ejected', 'Did_Not_Play', 
+                                                    'TOV', 'PF', 'Plus_Minus', 'Starter', 'Ejected', 'Did_Not_Play', 
                                                     'Position',  'Team_PTS', 'Opp_Team_Name', 'Opp_Team_PTS'
                                                     ]
                         
                         selected_player_gamelogs = selected_player_gamelogs_raw[selected_players_columns]
-                  
+
                         st.dataframe(selected_player_gamelogs)
 
                 elif stat_options == 'Teams':
