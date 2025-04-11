@@ -667,9 +667,9 @@ if option == 'Stats':
                                 
                         with player_col4:
                                 st.metric(label='**TRB**', value=round(trb_mean, 2))
-                                st.metric(label='**FT%**', value=f'{round(ft_per_mean*100, 2)}%')
                                 st.metric(label='**TOV**', value=round(tov_mean, 2))
-                  
+                                st.metric(label='**FT%**', value=f'{round(ft_per_mean*100, 2)}%')   
+                          
                         st.divider()
                         
                         st.subheader('Gamelogs')
