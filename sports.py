@@ -763,10 +763,12 @@ if option == 'Stats':
                         fantasy_col1, fantasy_col2 = st.columns(2)
 
                         with st.container():
-                                with fantasy_col1:                  
+                                selection_col1, selection_col2 = st.columns(2)
+                          
+                                with selection_col1:                  
                                         selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
         
-                                with fantasy_col2:
+                                with selection_col2:
                                         opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
                          
                         with fantasy_col1: 
