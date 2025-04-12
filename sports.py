@@ -760,8 +760,6 @@ if option == 'Stats':
                         st.dataframe(selected_team_gamelogs)
           
                 elif stat_options == 'Fantasy':
-                        fantasy_col1, fantasy_col2 = st.columns(2)
-
                         with st.container():
                                 selection_col1, selection_col2 = st.columns(2)
                           
@@ -770,7 +768,9 @@ if option == 'Stats':
         
                                 with selection_col2:
                                         opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
-                         
+                                  
+                        fantasy_col1, fantasy_col2 = st.columns(2)
+                  
                         with fantasy_col1: 
                                 #COMBINING THE DATAFRAMES
                                 selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
