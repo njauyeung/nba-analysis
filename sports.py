@@ -762,9 +762,14 @@ if option == 'Stats':
                 elif stat_options == 'Fantasy':
                         fantasy_col1, fantasy_col2 = st.columns(2)
 
-                        with fantasy_col1:                  
-                                selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
+                        with st.container():
+                                with fantasy_col1:                  
+                                        selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
         
+                                with fantasy_col2:
+                                        opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
+                         
+                        with fantasy_col1: 
                                 #COMBINING THE DATAFRAMES
                                 selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
                                 selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
@@ -783,9 +788,7 @@ if option == 'Stats':
                                 else:
                                         pass
 
-                        with fantasy_col2:
-                                opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
-        
+                        with fantasy_col2:         
                                 #COMBINING THE OPPONENT DATAFRAMES
                                 opp_selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(opp_selected_players)]
                                 opp_selected_players_df = opp_selected_players_df_raw[fantasy_relevant_stats]
