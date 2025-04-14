@@ -493,7 +493,10 @@ if option == 'Stats':
                                 selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns]
 
                         #COLUMNS FOR DATA
-                        player_col1, player_col2, player_col3, player_col4 = st.columns(4)
+                        player_col1, player_col2 = st.columns(2)
+                        stat1, stat2, stat3, stat4, stat5, stat6, stat7, stat8, stat9, stat10, stat11 = st.tabs(['PTS', 'AST', 'TRB', 'STL',
+                                                                                                                 'BLK', 'TOV', 'FG%', '3P%',
+                                                                                                                 'FT%', 'MP', '3PM'])
                         
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
@@ -536,18 +539,15 @@ if option == 'Stats':
                                 pass
 
                         with player_col2:
-                                st.metric(label='**PTS**', value=round(pts_mean, 2))
+                                with stat1:
+                                        st.metric(label='**PTS**', value=round(pts_mean, 2))
                                 st.metric(label='**STL**', value=round(stl_mean, 2))
                                 st.metric(label='**FG%**', value=f'{round(fg_per_mean*100, 2)}%')
                                 st.metric(label='**MP**', value=round(mp_mean, 2))
-                                
-                        with player_col3:
                                 st.metric(label='**AST**', value=round(ast_mean, 2))
                                 st.metric(label='**BLK**', value=round(blk_mean, 2))
                                 st.metric(label='**3P%**', value=f'{round(threept_per_mean*100, 2)}%')
                                 st.metric(label='**3PM**', value=round(threept_mean, 2))
-                                
-                        with player_col4:
                                 st.metric(label='**TRB**', value=round(trb_mean, 2))
                                 st.metric(label='**TOV**', value=round(tov_mean, 2))
                                 st.metric(label='**FT%**', value=f'{round(ft_per_mean*100, 2)}%')   
