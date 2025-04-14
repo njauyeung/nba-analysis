@@ -591,7 +591,7 @@ if option == 'Stats':
                         #COLUMNS FOR DATA
                         team_col1, team_col2 = st.columns(4)
                         stat_wl, stat_fg_per, stat_pts, stat_three_pt_per, stat_trb, stat_ft_per = st.tabs(['W/L', 'FG%', 'PTS', '3P%',
-                                                                                                            'TRB', 'FT%')]
+                                                                                                            'TRB', 'FT%'])
                         
                         #IMAGE OF THE TEAM
                         selected_team_image = selected_team_gamelogs_raw['Logo'].unique().tolist()[0]
