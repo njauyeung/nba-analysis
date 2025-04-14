@@ -494,9 +494,9 @@ if option == 'Stats':
 
                         #COLUMNS FOR DATA
                         player_col1, player_col2 = st.columns(2)
-                        stat1, stat2, stat3, stat4, stat5, stat6, stat7, stat8, stat9, stat10, stat11 = st.tabs(['PTS', 'AST', 'TRB', 'STL',
-                                                                                                                 'BLK', 'TOV', 'FG%', '3P%',
-                                                                                                                 'FT%', 'MP', '3PM'])
+                        stat_pts, stat_ast, stat_trb, stat_stl, stat_blk, stat_tov, stat_fg_per, stat_three_pt_per, stat_ft_per, stat_mp, stat_three_pm = st.tabs(['PTS', 'AST', 'TRB', 'STL',
+                                                                                                                                                                   'BLK', 'TOV', 'FG%', '3P%',
+                                                                                                                                                                   'FT%', 'MP', '3PM'])
                         
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
@@ -539,18 +539,39 @@ if option == 'Stats':
                                 pass
 
                         with player_col2:
-                                with stat1:
+                                stat_three_pt_per, stat_ft_per, stat_mp, stat_three_pm
+                                with stat_pts:
                                         st.metric(label='**PTS**', value=round(pts_mean, 2))
-                                st.metric(label='**STL**', value=round(stl_mean, 2))
-                                st.metric(label='**FG%**', value=f'{round(fg_per_mean*100, 2)}%')
-                                st.metric(label='**MP**', value=round(mp_mean, 2))
-                                st.metric(label='**AST**', value=round(ast_mean, 2))
-                                st.metric(label='**BLK**', value=round(blk_mean, 2))
-                                st.metric(label='**3P%**', value=f'{round(threept_per_mean*100, 2)}%')
-                                st.metric(label='**3PM**', value=round(threept_mean, 2))
-                                st.metric(label='**TRB**', value=round(trb_mean, 2))
-                                st.metric(label='**TOV**', value=round(tov_mean, 2))
-                                st.metric(label='**FT%**', value=f'{round(ft_per_mean*100, 2)}%')   
+
+                                with stat_ast:
+                                        st.metric(label='**AST**', value=round(ast_mean, 2))
+
+                                with stat_trb:
+                                        st.metric(label='**TRB**', value=round(trb_mean, 2))      
+
+                                with stat_stl:
+                                        st.metric(label='**STL**', value=round(stl_mean, 2))
+
+                                with stat_blk:
+                                        st.metric(label='**BLK**', value=round(blk_mean, 2))
+
+                                with stat_tov:
+                                        st.metric(label='**TOV**', value=round(tov_mean, 2))
+
+                                with stat_fg_per:
+                                        st.metric(label='**FG%**', value=f'{round(fg_per_mean*100, 2)}%')
+
+                                with stat_three_pt_per:
+                                        st.metric(label='**3P%**', value=f'{round(threept_per_mean*100, 2)}%')    
+
+                                with stat_ft_per:
+                                        st.metric(label='**FT%**', value=f'{round(ft_per_mean*100, 2)}%') 
+
+                                with stat_mp:
+                                        st.metric(label='**MP**', value=round(mp_mean, 2))
+
+                                with stat_three_pm:
+                                        st.metric(label='**3PM**', value=round(threept_mean, 2))
                           
                         st.divider()
                         
