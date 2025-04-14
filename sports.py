@@ -474,12 +474,12 @@ if option == 'Stats':
                 mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
 
                 stat_options = option_menu(menu_title=None,
-                                           options=['Players', 'Teams', 'Fantasy', 'Stats'],
-                                           icons=['clipboard-fill', 'person-fill', 'house-fill', 'star-fill'],
+                                           options=['Player', 'Team', 'Fantasy', 'Stats'],
+                                           icons=['person-fill', 'house-fill', 'star-fill', 'clipboard-fill'],
                                            default_index=0,
                                            orientation='horizontal')
 
-                if stat_options == 'Players':
+                if stat_options == 'Player':
                         if st.session_state.league == 'NBA': 
                                 nba_player_list = nba_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', nba_player_list)
@@ -497,7 +497,7 @@ if option == 'Stats':
                         stat_pts, stat_ast, stat_trb, stat_stl, stat_blk, stat_tov, stat_fg_per, stat_three_pt_per, stat_ft_per, stat_mp, stat_three_pm = st.tabs(['PTS', 'AST', 'TRB', 'STL',
                                                                                                                                                                    'BLK', 'TOV', 'FG%', '3P%',
                                                                                                                                                                    'FT%', 'MP', '3PM'])
-                        
+                      
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
                   
@@ -577,7 +577,7 @@ if option == 'Stats':
                         st.subheader('Gamelogs')
                         st.dataframe(selected_player_gamelogs)
 
-                elif stat_options == 'Teams':
+                elif stat_options == 'Team':
                         if st.session_state.league == 'NBA': 
                                 nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
                                 selected_team = st.selectbox('Team', nba_team_list)
