@@ -589,7 +589,7 @@ if option == 'Stats':
                                 selected_team_gamelogs_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]        
                           
                         #COLUMNS FOR DATA
-                        team_col1, team_col2 = st.columns(4)
+                        team_col1, team_col2 = st.columns(2)
                         stat_wl, stat_fg_per, stat_pts, stat_three_pt_per, stat_trb, stat_ft_per = st.tabs(['W/L', 'FG%', 'PTS', '3P%',
                                                                                                             'TRB', 'FT%'])
                         
