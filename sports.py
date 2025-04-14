@@ -539,7 +539,6 @@ if option == 'Stats':
                                 pass
 
                         with player_col2:
-                                stat_three_pt_per, stat_ft_per, stat_mp, stat_three_pm
                                 with stat_pts:
                                         st.metric(label='**PTS**', value=round(pts_mean, 2))
 
