@@ -589,7 +589,9 @@ if option == 'Stats':
                                 selected_team_gamelogs_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]        
                           
                         #COLUMNS FOR DATA
-                        team_col1, team_col2, team_col3, team_col4 = st.columns(4)
+                        team_col1, team_col2 = st.columns(4)
+                        stat_wl, stat_fg_per, stat_pts, stat_three_pt_per, stat_trb, stat_ft_per = st.tabs(['W/L', 'FG%', 'PTS', '3P%',
+                                                                                                            'TRB', 'FT%')]
                         
                         #IMAGE OF THE TEAM
                         selected_team_image = selected_team_gamelogs_raw['Logo'].unique().tolist()[0]
@@ -649,19 +651,25 @@ if option == 'Stats':
                         team_losses = (selected_team_gamelogs['W/L'] == 'L').sum()
 
                         win_loss_value = f'{team_wins} - {team_losses}'
-                        
                   
                         with team_col2:
-                                st.metric(label='**W/L**', value=win_loss_value)
-                                st.metric(label='**FG%**', value=round(fg_per_mean, 2))
-                                
-                        with team_col3:
-                                st.metric(label='**PTS**', value=round(pts_mean, 2))
-                                st.metric(label='**3P%**', value=round(three_per_mean, 2))
+                                with stat_wl:
+                                        st.metric(label='**W/L**', value=win_loss_value)
 
-                        with team_col4:
-                                st.metric(label='**TRB**', value=round(trb_mean, 2))
-                                st.metric(label='**FT%**', value=round(ft_per_mean, 2))
+                                with stat_fg_per:
+                                        st.metric(label='**FG%**', value=round(fg_per_mean, 2))
+
+                                with stat_pts:
+                                        st.metric(label='**PTS**', value=round(pts_mean, 2))
+
+                                with stat_three_pt_per:
+                                        st.metric(label='**3P%**', value=round(three_per_mean, 2))
+
+                                with stat_trb:
+                                        st.metric(label='**TRB**', value=round(trb_mean, 2))
+
+                                with stat_ft_per:
+                                        st.metric(label='**FT%**', value=round(ft_per_mean, 2))
                   
                         st.divider()
                   
