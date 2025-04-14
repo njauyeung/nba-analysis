@@ -704,7 +704,7 @@ if option == 'Stats':
                                         #DROP THE NON-REQUIRED COLUMNS
                                         totals = totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
                                                              
-                                        st.subheader('Fantasy Team Totals')
+                                        st.subheader('Team #1 Totals')
                                         st.dataframe(totals.to_frame(name='Team Total Stats'))
         
                                 else:
@@ -723,7 +723,7 @@ if option == 'Stats':
                                         #DROP THE NON-REQUIRED COLUMNS
                                         opp_totals = opp_totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
                                                              
-                                        st.subheader('Opponent Fantasy Team Totals')
+                                        st.subheader('Team #2 Totals')
                                         st.dataframe(opp_totals.to_frame(name='Opponent Total Stats'))
         
                                 else:
