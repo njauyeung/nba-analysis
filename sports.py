@@ -718,9 +718,9 @@ if option == 'Stats':
                                         st.dataframe(totals.to_frame(name='Team Total Stats'))
 
                                         #LIST OUT THE PLAYERS
-                                        for idx, row in selected_players_df.iterrows():
+                                        for player in selected_players:
                                                 #DISPLAY SELECTED PLAYER IMAGE
-                                                selected_player_image = row['Headshot']
+                                                selected_player_image = selected_players_df[selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
                                                 st.image(selected_player_image, width=100)
 
                                                 st.divider()
