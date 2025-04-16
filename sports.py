@@ -648,15 +648,9 @@ if option == 'Stats':
                                                             'Opp_TOV': 'TOV',
                                                             'Opp_TOV_PTS': 'TOV_PTS'                                                                
                                                             }
-                                st.dataframe(selected_team_gamelogs_home_raw)
                                 swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
                                 swap_dict_final = {f'temp_{v}': v for v in team_gamelogs_rename_dict.values()}
                                 selected_team_gamelogs_home_raw = selected_team_gamelogs_home_raw.rename(columns=swap_dict_temp).rename(columns=swap_dict_final)
-                                st.dataframe(selected_team_gamelogs_home_raw)
-                          
-
-
-                                selected_team_gamelogs_home_raw = (selected_team_gamelogs_home_raw.rename(columns=swap_dict_temp).rename(columns=swap_dict_final))
                                 st.dataframe(selected_team_gamelogs_home_raw)
                                 
                                 #COMBINE THE DATAFRAMES
