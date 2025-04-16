@@ -720,7 +720,7 @@ if option == 'Stats':
                                         #LIST OUT THE PLAYERS
                                         for idx, row in selected_players_df.iterrows():
                                                 #DISPLAY SELECTED PLAYER IMAGE
-                                                selected_player_image = row['Headshot'].tolist()[0]
+                                                selected_player_image = row['Headshot']
                                                 st.image(selected_player_image, width=100)
 
                                                 st.divider()
@@ -734,7 +734,7 @@ if option == 'Stats':
                                 opp_selected_players_df = opp_selected_players_df_raw[fantasy_relevant_stats]
         
                                 if not opp_selected_players_df.empty:
-                                        opp_totals = opp_selected_players_df.sum()
+                                        opp_totals = opp_selected_players_df.select_dtypes(include='number').sum()
                                         opp_totals['FT%'] = (opp_totals['FT'] / opp_totals['FTA'] if opp_totals['FTA'] != 0 else 0) * 100
                                         opp_totals['FG%'] = (opp_totals['FG'] / opp_totals['FGA'] if opp_totals['FGA'] != 0 else 0) * 100
         
