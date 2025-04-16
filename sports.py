@@ -743,7 +743,15 @@ if option == 'Stats':
                                                              
                                         st.subheader('Team #2 Totals')
                                         st.dataframe(opp_totals.to_frame(name='Opponent Total Stats'))
-        
+
+                                        #LIST OUT THE PLAYERS
+                                        for player in opp_selected_players:
+                                                #DISPLAY SELECTED PLAYER IMAGE
+                                                opp_selected_player_image = opp_selected_players_df[opp_selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
+                                                st.image(opp_selected_player_image, width=100)
+
+                                                st.divider()
+          
                                 else:
                                         pass                        
 
