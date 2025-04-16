@@ -724,14 +724,22 @@ if option == 'Stats':
                                           
                                                 #DISPLAY SELECTED PLAYER IMAGE
                                                 selected_player_image = selected_players_df[selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
-                                                pts = selected_players_df[selected_players_df['Player'] == player]['PTS'].sum()
+                                                fantasy_pts = selected_players_df[selected_players_df['Player'] == player]['PTS'].sum()
+                                                fantasy_ast = selected_players_df[selected_players_df['Player'] == player]['AST'].sum()
+                                                fantasy_trb = selected_players_df[selected_players_df['Player'] == player]['TRB'].sum()
+                                                fantasy_stl = selected_players_df[selected_players_df['Player'] == player]['STL'].sum()
+                                                fantasy_blk = selected_players_df[selected_players_df['Player'] == player]['BLK'].sum()
 
                                                 with fantasy_player_col1:
                                                         st.image(selected_player_image, width=100)
                                                         st.markdown(f'**{player}**')
 
                                                 with fantasy_player_col2:
-                                                        st.markdown(f'**PTS: {pts}**')
+                                                        st.markdown(f'**PTS: {fantasy_pts}**')
+                                                        st.markdown(f'**AST: {fantasy_ast}**')
+                                                        st.markdown(f'**TRB: {fantasy_trb}**')
+                                                        st.markdown(f'**STL: {fantasy_stl}**')
+                                                        st.markdown(f'**BLK: {fantasy_blk}**')
 
                                                 st.divider()
         
