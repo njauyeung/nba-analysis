@@ -727,8 +727,10 @@ if option == 'Stats':
                                                 fantasy_pts = selected_players_df[selected_players_df['Player'] == player]['PTS'].sum()
                                                 fantasy_ast = selected_players_df[selected_players_df['Player'] == player]['AST'].sum()
                                                 fantasy_trb = selected_players_df[selected_players_df['Player'] == player]['TRB'].sum()
+                                                fantasy_3pm = selected_players_df[selected_players_df['Player'] == player]['3PM'].sum()
                                                 fantasy_stl = selected_players_df[selected_players_df['Player'] == player]['STL'].sum()
                                                 fantasy_blk = selected_players_df[selected_players_df['Player'] == player]['BLK'].sum()
+                                                fantasy_tov = selected_players_df[selected_players_df['Player'] == player]['TOV'].sum()
 
                                                 with fantasy_player_col1:
                                                         st.image(selected_player_image, width=100)
@@ -738,8 +740,10 @@ if option == 'Stats':
                                                         st.markdown(f'**PTS: {fantasy_pts}**')
                                                         st.markdown(f'**AST: {fantasy_ast}**')
                                                         st.markdown(f'**TRB: {fantasy_trb}**')
+                                                        st.markdown(f'**3PM: {fantasy_3pm}**')
                                                         st.markdown(f'**STL: {fantasy_stl}**')
                                                         st.markdown(f'**BLK: {fantasy_blk}**')
+                                                        st.markdown(f'**TOV: {fantasy_tov}**')
 
                                                 st.divider()
         
