@@ -578,6 +578,7 @@ if option == 'Stats':
                         st.dataframe(selected_player_gamelogs)
 
                 elif stat_options == 'Team':
+                        st.dataframe(nba_gamelog)
                         if st.session_state.league == 'NBA': 
                                 nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
                                 selected_team = st.selectbox('Team', nba_team_list)
