@@ -722,6 +722,7 @@ if option == 'Stats':
                                                 #DISPLAY SELECTED PLAYER IMAGE
                                                 selected_player_image = selected_players_df[selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
                                                 st.image(selected_player_image, width=100)
+                                                st.markdown(f'**{player}**')
 
                                                 st.divider()
         
@@ -749,7 +750,8 @@ if option == 'Stats':
                                                 #DISPLAY SELECTED PLAYER IMAGE
                                                 opp_selected_player_image = opp_selected_players_df[opp_selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
                                                 st.image(opp_selected_player_image, width=100)
-
+                                                st.markdown(f'**{player}**')
+                                          
                                                 st.divider()
           
                                 else:
