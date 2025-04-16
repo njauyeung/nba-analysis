@@ -648,13 +648,7 @@ if option == 'Stats':
                                                             'Opp_TOV': 'TOV',
                                                             'Opp_TOV_PTS': 'TOV_PTS'                                                                
                                                             }
-                                swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
-                                swap_dict_final = {f'temp_{v}': v for v in team_gamelogs_rename_dict.values()}
-                                selected_team_gamelogs_home_raw = selected_team_gamelogs_home_raw.rename(columns=swap_dict_temp).rename(columns=swap_dict_final)
-                                st.dataframe(selected_team_gamelogs_home_raw)
-                                
-                                #COMBINE THE DATAFRAMES
-                                selected_team_gamelogs_raw = pd.concat([selected_team_gamelogs_away_raw, selected_team_gamelogs_home_raw], ignore_index=True)
+        
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
@@ -662,10 +656,12 @@ if option == 'Stats':
                                 selected_team_gamelogs_away_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]   
                                 selected_team_gamelogs_home_raw = mbb_gamelog[mbb_gamelog['Opp_Team_Name'] == selected_team]
                                 
-                                #COMBINE THE DATAFRAMES
-                                selected_team_gamelogs_raw = pd.concat([selected_team_gamelogs_away_raw, selected_team_gamelogs_home_raw], ignore_index=True)
-
-                        st.dataframe(selected_team_gamelogs_raw)
+                        swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
+                        swap_dict_final = {f'temp_{v}': v for v in team_gamelogs_rename_dict.values()}
+                        selected_team_gamelogs_home_raw = selected_team_gamelogs_home_raw.rename(columns=swap_dict_temp).rename(columns=swap_dict_final)
+                        
+                        #COMBINE THE DATAFRAMES
+                        selected_team_gamelogs_raw = pd.concat([selected_team_gamelogs_away_raw, selected_team_gamelogs_home_raw], ignore_index=True)
                           
                         #COLUMNS FOR DATA
                         team_col1, team_col2 = st.columns(2)
