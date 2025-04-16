@@ -737,14 +737,15 @@ if option == 'Stats':
                                                         st.markdown(f'**{player}**')
 
                                                 with fantasy_player_col2:
-                                                        with st.expander('Stats'):
-                                                                st.markdown(f'**PTS: {fantasy_pts}**')
-                                                                st.markdown(f'**AST: {fantasy_ast}**')
-                                                                st.markdown(f'**TRB: {fantasy_trb}**')
-                                                                st.markdown(f'**3PM: {fantasy_3pm}**')
-                                                                st.markdown(f'**STL: {fantasy_stl}**')
-                                                                st.markdown(f'**BLK: {fantasy_blk}**')
-                                                                st.markdown(f'**TOV: {fantasy_tov}**')
+                                                        st.markdown(f'**PTS: {fantasy_pts}**')
+                                                        st.markdown(f'**AST: {fantasy_ast}**')
+                                                        st.markdown(f'**TRB: {fantasy_trb}**')
+                                                        
+                                                with st.expander('Other Stats'):
+                                                        st.markdown(f'**3PM: {fantasy_3pm}**')
+                                                        st.markdown(f'**STL: {fantasy_stl}**')
+                                                        st.markdown(f'**BLK: {fantasy_blk}**')
+                                                        st.markdown(f'**TOV: {fantasy_tov}**')
 
                                                 st.divider()
         
@@ -787,14 +788,15 @@ if option == 'Stats':
                                                         st.markdown(f'**{player}**')
 
                                                 with opp_fantasy_player_col2:
-                                                        with st.expander('Stats'):
-                                                                st.markdown(f'**PTS: {opp_fantasy_pts}**')
-                                                                st.markdown(f'**AST: {opp_fantasy_ast}**')
-                                                                st.markdown(f'**TRB: {opp_fantasy_trb}**')
-                                                                st.markdown(f'**3PM: {opp_fantasy_3pm}**')
-                                                                st.markdown(f'**STL: {opp_fantasy_stl}**')
-                                                                st.markdown(f'**BLK: {opp_fantasy_blk}**')
-                                                                st.markdown(f'**TOV: {opp_fantasy_tov}**')
+                                                        st.markdown(f'**PTS: {opp_fantasy_pts}**')
+                                                        st.markdown(f'**AST: {opp_fantasy_ast}**')
+                                                        st.markdown(f'**TRB: {opp_fantasy_trb}**')
+                                                        
+                                                with st.expander('Other Stats'):
+                                                        st.markdown(f'**3PM: {opp_fantasy_3pm}**')
+                                                        st.markdown(f'**STL: {opp_fantasy_stl}**')
+                                                        st.markdown(f'**BLK: {opp_fantasy_blk}**')
+                                                        st.markdown(f'**TOV: {opp_fantasy_tov}**')
 
                                                 st.divider()
           
