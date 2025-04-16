@@ -718,8 +718,10 @@ if option == 'Stats':
                                         st.dataframe(totals.to_frame(name='Team Total Stats'))
 
                                         #LIST OUT THE PLAYERS
-                                        fantasy_player_col1, fantasy_player_col2 = st.columns(2)
                                         for player in selected_players:
+                                                #SUB-COLUMNS
+                                                fantasy_player_col1, fantasy_player_col2 = st.columns(2)
+                                          
                                                 #DISPLAY SELECTED PLAYER IMAGE
                                                 selected_player_image = selected_players_df[selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
                                                 pts = selected_players_df[selected_players_df['Player'] == player]['PTS'].sum()
