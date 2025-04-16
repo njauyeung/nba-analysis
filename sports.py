@@ -773,13 +773,13 @@ if option == 'Stats':
                                           
                                                 #DISPLAY SELECTED PLAYER IMAGE
                                                 opp_selected_player_image = opp_selected_players_df[opp_selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
-                                                opp_fantasy_pts = selected_players_df[selected_players_df['Player'] == player]['PTS'].sum()
-                                                opp_fantasy_ast = selected_players_df[selected_players_df['Player'] == player]['AST'].sum()
-                                                opp_fantasy_trb = selected_players_df[selected_players_df['Player'] == player]['TRB'].sum()
-                                                opp_fantasy_3pm = selected_players_df[selected_players_df['Player'] == player]['3PM'].sum()
-                                                opp_fantasy_stl = selected_players_df[selected_players_df['Player'] == player]['STL'].sum()
-                                                opp_fantasy_blk = selected_players_df[selected_players_df['Player'] == player]['BLK'].sum()
-                                                opp_fantasy_tov = selected_players_df[selected_players_df['Player'] == player]['TOV'].sum()
+                                                opp_fantasy_pts = opp_selected_players_df[opp_selected_players_df['Player'] == player]['PTS'].sum()
+                                                opp_fantasy_ast = opp_selected_players_df[opp_selected_players_df['Player'] == player]['AST'].sum()
+                                                opp_fantasy_trb = opp_selected_players_df[opp_selected_players_df['Player'] == player]['TRB'].sum()
+                                                opp_fantasy_3pm = opp_selected_players_df[opp_selected_players_df['Player'] == player]['3PM'].sum()
+                                                opp_fantasy_stl = opp_selected_players_df[opp_selected_players_df['Player'] == player]['STL'].sum()
+                                                opp_fantasy_blk = opp_selected_players_df[opp_selected_players_df['Player'] == player]['BLK'].sum()
+                                                opp_fantasy_tov = opp_selected_players_df[opp_selected_players_df['Player'] == player]['TOV'].sum()
 
                                                 with opp_fantasy_player_col1:
                                                         st.image(opp_selected_player_image, width=100)
