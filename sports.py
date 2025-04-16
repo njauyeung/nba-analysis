@@ -707,7 +707,7 @@ if option == 'Stats':
                                 selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
         
                                 if not selected_players_df.empty:
-                                        totals = selected_players_df.sum()
+                                        totals = selected_players_df.select_dtypes(include='number').sum()
                                         totals['FT%'] = (totals['FT'] / totals['FTA'] if totals['FTA'] != 0 else 0) * 100
                                         totals['FG%'] = (totals['FG'] / totals['FGA'] if totals['FGA'] != 0 else 0) * 100
         
