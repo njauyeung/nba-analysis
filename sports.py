@@ -582,73 +582,7 @@ if option == 'Stats':
                                 nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
                                 selected_team = st.selectbox('Team', nba_team_list)
                                 selected_team_gamelogs_away_raw = nba_gamelog[nba_gamelog['Team_Name'] == selected_team]
-                                selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]
-
-                                team_gamelogs_rename_dict = {#REVERSE OPPONENT COLUMNS DICTIONARY
-                                                             'Game_Date': 'Opp_Game_Date',
-                                                             'Team_ID': 'Opp_Team_ID',
-                                                             'Abbreviation': 'Opp_Abbreviation',
-                                                             'Team_Name': 'Opp_Team_Name',
-                                                             'Logo': 'Opp_Logo',
-                                                             'Home_Away': 'Opp_Home_Away',
-                                                             'PTS': 'Opp_PTS',
-                                                             'AST': 'Opp_AST',
-                                                             'BLK': 'Opp_BLK',
-                                                             'DRB': 'Opp_DRB',
-                                                             'Fast_Break_PTS': 'Opp_Fast_Break_PTS',
-                                                             'FG%': 'Opp_FG%',
-                                                             'FG': 'Opp_FG',
-                                                             'FGA': 'Opp_FGA',
-                                                             'Flagrant_Fouls': 'Opp_Flagrant_Fouls',
-                                                             'PF': 'Opp_PF',
-                                                             'FT%': 'Opp_FT%',
-                                                             'FT': 'Opp_FT',
-                                                             'FTA': 'Opp_FTA',
-                                                             'Largest_Lead': 'Opp_Largest_Lead',
-                                                             'ORB': 'Opp_ORB',
-                                                             'PTS_In_Paint': 'Opp_PTS_In_Paint',
-                                                             'STL': 'Opp_STL',
-                                                             '3P%': 'Opp_3P%',
-                                                             '3PM': 'Opp_3PM',
-                                                             '3PA': 'Opp_3PA',
-                                                             'TRB': 'Opp_TRB',
-                                                             'Technical_Fouls': 'Opp_Technical_Fouls',
-                                                             'TOV': 'Opp_TOV',
-                                                             'TOV_PTS': 'Opp_TOV_PTS',
-                                  
-                                                             #REVERSE MAPPING (OPPONENT TO TEAM)
-                                                            'Opp_Game_Date': 'Game_Date',
-                                                            'Opp_Team_ID': 'Team_ID',
-                                                            'Opp_Abbreviation': 'Abbreviation',
-                                                            'Opp_Team_Name': 'Team_Name',
-                                                            'Opp_Logo': 'Logo',
-                                                            'Opp_Home_Away': 'Home_Away',
-                                                            'Opp_PTS': 'PTS',
-                                                            'Opp_AST': 'AST',
-                                                            'Opp_BLK': 'BLK',
-                                                            'Opp_DRB': 'DRB',
-                                                            'Opp_Fast_Break_PTS': 'Fast_Break_PTS',
-                                                            'Opp_FG%': 'FG%',
-                                                            'Opp_FG': 'FG',
-                                                            'Opp_FGA': 'FGA',
-                                                            'Opp_Flagrant_Fouls': 'Flagrant_Fouls',
-                                                            'Opp_PF': 'PF',
-                                                            'Opp_FT%': 'FT%',
-                                                            'Opp_FT': 'FT',
-                                                            'Opp_FTA': 'FTA',
-                                                            'Opp_Largest_Lead': 'Largest_Lead',
-                                                            'Opp_ORB': 'ORB',
-                                                            'Opp_PTS_In_Paint': 'PTS_In_Paint',
-                                                            'Opp_STL': 'STL',
-                                                            'Opp_3P%': '3P%',
-                                                            'Opp_3PM': '3PM',
-                                                            'Opp_3PA': '3PA',
-                                                            'Opp_TRB': 'TRB',
-                                                            'Opp_Technical_Fouls': 'Technical_Fouls',
-                                                            'Opp_TOV': 'TOV',
-                                                            'Opp_TOV_PTS': 'TOV_PTS'                                                                
-                                                            }
-        
+                                selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]        
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
