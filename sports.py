@@ -592,6 +592,8 @@ if option == 'Stats':
                                 selected_team_gamelogs_home_raw = mbb_gamelog[mbb_gamelog['Opp_Team_Name'] == selected_team]
                                 selected_team_gamelogs_raw = pd.concat([selected_team_gamelogs_away_raw, selected_team_gamelogs_home_raw], ignore_index=True)
 
+                        st.dataframe(selected_team_gamelogs_away_raw)
+                        st.dataframe(selected_team_gamelogs_home_raw)
                         st.dataframe(selected_team_gamelogs_raw)
                           
                         #COLUMNS FOR DATA
