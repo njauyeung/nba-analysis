@@ -648,7 +648,7 @@ if option == 'Stats':
                                                             'Opp_TOV': 'TOV',
                                                             'Opp_TOV_PTS': 'TOV_PTS'                                                                
                                                             }
-
+                                st.dataframe(selected_team_gamelogs_home_raw)
                                 swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
                                 st.dataframe(selected_team_gamelogs_home_raw.rename(columns=swap_dict_temp))
                           
@@ -669,8 +669,6 @@ if option == 'Stats':
                                 #COMBINE THE DATAFRAMES
                                 selected_team_gamelogs_raw = pd.concat([selected_team_gamelogs_away_raw, selected_team_gamelogs_home_raw], ignore_index=True)
 
-                        st.dataframe(selected_team_gamelogs_away_raw)
-                        st.dataframe(selected_team_gamelogs_home_raw)
                         st.dataframe(selected_team_gamelogs_raw)
                           
                         #COLUMNS FOR DATA
