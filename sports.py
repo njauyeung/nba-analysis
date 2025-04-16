@@ -578,16 +578,21 @@ if option == 'Stats':
                         st.dataframe(selected_player_gamelogs)
 
                 elif stat_options == 'Team':
-                        st.dataframe(nba_gamelog)
                         if st.session_state.league == 'NBA': 
                                 nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
                                 selected_team = st.selectbox('Team', nba_team_list)
-                                selected_team_gamelogs_raw = nba_gamelog[nba_gamelog['Team_Name'] == selected_team]
+                                selected_team_gamelogs_away_raw = nba_gamelog[nba_gamelog['Team_Name'] == selected_team]
+                                selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]
+                                selected_team_gamelogs_raw = pd.concat([selected_team_gamelogs_away_raw, selected_team_gamelogs_home_raw], ignore_index=True)
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
                                 selected_team = st.selectbox('Team', ncaab_team_list)
-                                selected_team_gamelogs_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]        
+                                selected_team_gamelogs_away_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]   
+                                selected_team_gamelogs_home_raw = mbb_gamelog[mbb_gamelog['Opp_Team_Name'] == selected_team]
+                                selected_team_gamelogs_raw = pd.concat([selected_team_gamelogs_away_raw, selected_team_gamelogs_home_raw], ignore_index=True)
+
+                        st.dataframe(selected_team_gamelogs_raw)
                           
                         #COLUMNS FOR DATA
                         team_col1, team_col2 = st.columns(2)
