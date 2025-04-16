@@ -720,7 +720,7 @@ if option == 'Stats':
                                         #LIST OUT THE PLAYERS
                                         for idx, row in selected_players_df.iterrows():
                                                 #DISPLAY SELECTED PLAYER IMAGE
-                                                selected_player_image = selected_players_df['Headshot'].unique().tolist()[0]
+                                                selected_player_image = row['Headshot'].unique().tolist()[0]
                                                 st.image(selected_player_image, width=200)
 
                                                 st.divider()
