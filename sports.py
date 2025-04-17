@@ -600,8 +600,8 @@ if option == 'Stats':
                           
                         #COLUMNS FOR DATA
                         team_col1, team_col2 = st.columns(2)
-                        stat_wl, stat_pts, stat_opp_pts, stat_fg_per, stat_three_pt_per, stat_ft_per, stat_trb = st.tabs(['W/L', 'PTS', 'Opp PTS', 'FG%', 
-                                                                                                                          '3P%', 'FT%', 'TRB'])
+                        stat_wl, stat_pts, stat_opp_pts, stat_fg_per, stat_three_pt_per, stat_ft_per, stat_trb, stat_tov = st.tabs(['W/L', 'PTS', 'Opp PTS', 'FG%', 
+                                                                                                                                    '3P%', 'FT%', 'TRB', 'TOV'])
                         
                         #IMAGE OF THE TEAM
                         selected_team_image = selected_team_gamelogs_raw['Logo'].unique().tolist()[0]
@@ -683,6 +683,9 @@ if option == 'Stats':
                           
                                 with stat_trb:
                                         st.metric(label='**TRB**', value=round(trb_mean, 2))
+
+                                with stat_tov:
+                                        st.metric(label='**TOV**', value=round(tov_mean, 2))
                   
                         st.divider()
                   
