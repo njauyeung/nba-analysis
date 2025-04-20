@@ -35,18 +35,18 @@ adj_ft_poss = 0.44
 ######################################################################################################
 
 #BASE ALPHA AND DECAY FACTORS
-base_alpha = 0.02
+base_alpha = 0.04
 decay_factor = 0.07
 
 #UPPER AND LOWER BOUNDS FOR EXTREME ALPHA CASE HANDLING
-min_alpha = 0.01
-max_alpha = 0.03
+min_alpha = 0.03
+max_alpha = 0.05
 
 ######################################################################################################
 #LEAGUE AVERAGE PLAYER EFFICIENCY RATING (PER)
 ######################################################################################################
 
-league_avg_per = 18
+league_avg_per = 15
 
 ######################################################################################################
 #PARTIAL KELLY FACTOR FOR BET ADJUSTMENTS
@@ -68,9 +68,9 @@ partial_kelly_factor = 0.05
 #                       INJURY WEIGHTING x INJURY STAT/MIN SIMULATION +
 ######################################################################################################
 
-rolling_games = 3
-last_three_weighting = 0.42
-injury_weighting = 0.37
+rolling_games = 5
+last_three_weighting = 0.39
+injury_weighting = 0.50
 
 ######################################################################################################
 #LEVER #4B - TEAM-SPECIFIC CALCULATION OF StATISTICS
@@ -78,8 +78,8 @@ injury_weighting = 0.37
 teams_stat_factor = 1.00
 
 #UPPER AND LOWER BOUNDS FOR EXTREME TEAM-STAT FACTOR HANDLING
-min_team_factor = 0.85
-max_team_factor = 1.15
+min_team_factor = 0.90
+max_team_factor = 1.10
 
 ######################################################################################################
 #LEVER #5 - FATIGUE AND GAME DENSITY OF PLAYER IN PAST WEEK
