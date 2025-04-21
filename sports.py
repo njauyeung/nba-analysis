@@ -584,11 +584,9 @@ if option == 'Stats':
                                 selected_team_gamelogs_away_raw = nba_gamelog[nba_gamelog['Team_Name'] == selected_team]
                                 selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]  
 
-                                #SELECTED TEAM PLAYERS GAMELOGS AND ROSTER
+                                #SELECTED TEAM PLAYERS GAMELOGS
                                 selected_team_players_gamelogs = nba_players_stats[(nba_players_stats['Team_Name'] == selected_team) &
                                                                                    (nba_players_stats['Game_Date'] == nba_players_stats['Game_Date'].max())]
-
-                                selected_team_roster = selected_team_players_gamelogs['Player'].unique()
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
@@ -596,11 +594,12 @@ if option == 'Stats':
                                 selected_team_gamelogs_away_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]   
                                 selected_team_gamelogs_home_raw = mbb_gamelog[mbb_gamelog['Opp_Team_Name'] == selected_team]
 
-                                #SELECTED TEAM PLAYERS GAMELOGS AND ROSTER
+                                #SELECTED TEAM PLAYERS GAMELOGS
                                 selected_team_players_gamelogs = mbb_players_stats[(mbb_players_stats['Team_Name'] == selected_team) &
                                                                                    (mbb_players_stats['Game_Date'] == mbb_players_stats['Game_Date'].max())]
 
-                                selected_team_roster = selected_team_players_gamelogs['Player'].unique()
+                        #SELECTED TEAM ROSTER
+                        selected_team_roster = pd.DataFrame(selected_team_players_gamelogs['Player'].unique(), columns=['Player'])
                         
                         #RENAME DICTIONARY AND GAMELOGS
                         swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
