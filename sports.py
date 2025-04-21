@@ -540,7 +540,7 @@ if option == 'Stats':
 
                         with player_col2:
                                 with stat_pts:
-                                        st.metric(value=round(pts_mean, 2))
+                                        st.metric(label='**PTS**', value=round(pts_mean, 2))
 
                                 with stat_ast:
                                         st.metric(label='**AST**', value=round(ast_mean, 2))
