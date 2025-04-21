@@ -597,7 +597,7 @@ if option == 'Stats':
                                 selected_team_players_gamelogs_raw = mbb_players_stats[mbb_players_stats['Team_Name'] == selected_team]
 
                         #SELECTED TEAM ROSTER
-                        selected_team_roster = pd.DataFrame(selected_team_players_gamelogs_raw['Player'].unique(), columns=['Player'])
+                        selected_team_roster_dict = dict(selected_team_players_gamelogs_raw[['Player', 'Headshot']].drop_duplicates().values)
                         
                         #RENAME DICTIONARY AND GAMELOGS
                         swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
@@ -699,7 +699,10 @@ if option == 'Stats':
                         st.divider()
 
                         with st.expander('Full Year Roster'):
-                                st.dataframe(selected_team_roster)
+                                for key, value in selected_team_roster_dict:
+                                        st.image(value)
+                                        st.write(f'**{key}**')
+                                        st.divider()
 
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
