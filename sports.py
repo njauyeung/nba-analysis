@@ -702,8 +702,11 @@ if option == 'Stats':
 
                         with st.expander('Roster'):
                                 st.dataframe(selected_team_roster)
-                        
-                        with st.expander('Gamelogs'):
+
+                        with st.expander('Player Gamelogs'):
+                                st.dataframe(selected_team_players_gamelogs)
+                  
+                        with st.expander('Team Gamelogs'):
                                 st.dataframe(selected_team_gamelogs)
           
                 elif stat_options == 'Fantasy':
