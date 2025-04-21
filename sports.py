@@ -597,7 +597,9 @@ if option == 'Stats':
                                 selected_team_players_gamelogs_raw = mbb_players_stats[mbb_players_stats['Team_Name'] == selected_team]
 
                         #SELECTED TEAM ROSTER
-                        selected_team_roster_dict = dict(selected_team_players_gamelogs_raw[['Player', 'Headshot']].drop_duplicates().values)
+                        selected_team_roster_dict = {row['Player']: {'Headshot': row['Headshot'], 'Position': row['Position']}
+                                                     for _, row in selected_team_players_gamelogs_raw[['Player', 'Headshot', 'Position']].drop_duplicates().iterrows()
+                                                    }
                         
                         #RENAME DICTIONARY AND GAMELOGS
                         swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
@@ -702,11 +704,11 @@ if option == 'Stats':
                                 player_image_col1, player_image_col2 = st.columns(2)
                                 roster_items = list(selected_team_roster_dict.items())
                           
-                                for i, (player, headshot) in enumerate(roster_items):
+                                for i, (player, details) in enumerate(roster_items):
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
                                         with col:
-                                                st.image(headshot, width = 150)
-                                                st.write(f'**{player}**')
+                                                st.image(details['Headshot'], width = 150)
+                                                st.write(f'**{player} ({details['Position']})**')
                                                 st.divider()
 
                         with st.expander('Player Gamelogs'):
