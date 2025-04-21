@@ -707,7 +707,7 @@ if option == 'Stats':
                                         with player_image_col1:
                                                 st.image(headshot, width = 100)
                                                 st.write(f'**{player}**')
-                                                st.divider()
+                                        st.divider()
 
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
