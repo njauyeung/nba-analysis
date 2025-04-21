@@ -597,9 +597,7 @@ if option == 'Stats':
                                 selected_team_players_gamelogs_raw = mbb_players_stats[mbb_players_stats['Team_Name'] == selected_team]
 
                         #SELECTED TEAM ROSTER
-                        selected_team_players_gamelogs = selected_team_players_gamelogs_raw[
-                                                    selected_team_players_gamelogs_raw['Game_Date'] == selected_team_players_gamelogs_raw['Game_Date'].max()]
-                        selected_team_roster = pd.DataFrame(selected_team_players_gamelogs['Player'].unique(), columns=['Player'])
+                        selected_team_roster = pd.DataFrame(selected_team_players_gamelogs_raw['Player'].unique(), columns=['Player'])
                         
                         #RENAME DICTIONARY AND GAMELOGS
                         swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
