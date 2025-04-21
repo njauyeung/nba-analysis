@@ -585,8 +585,7 @@ if option == 'Stats':
                                 selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]  
 
                                 #SELECTED TEAM PLAYERS GAMELOGS
-                                selected_team_players_gamelogs = nba_players_stats[(nba_players_stats['Team_Name'] == selected_team) &
-                                                                                   (nba_players_stats['Game_Date'] == nba_players_stats['Game_Date'].max())]
+                                selected_team_players_gamelogs_raw = nba_players_stats[nba_players_stats['Team_Name'] == selected_team]
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
@@ -595,10 +594,10 @@ if option == 'Stats':
                                 selected_team_gamelogs_home_raw = mbb_gamelog[mbb_gamelog['Opp_Team_Name'] == selected_team]
 
                                 #SELECTED TEAM PLAYERS GAMELOGS
-                                selected_team_players_gamelogs = mbb_players_stats[(mbb_players_stats['Team_Name'] == selected_team) &
-                                                                                   (mbb_players_stats['Game_Date'] == mbb_players_stats['Game_Date'].max())]
+                                selected_team_players_gamelogs_raw = mbb_players_stats[mbb_players_stats['Team_Name'] == selected_team]
 
                         #SELECTED TEAM ROSTER
+                        selected_team_players_gamelogs = selected_team_players_gamelogs_raw[selected_team_players_gamelogs_raw['Game_Date'] == selected_team_players_gamelogs_raw['Game_Date'].max())]
                         selected_team_roster = pd.DataFrame(selected_team_players_gamelogs['Player'].unique(), columns=['Player'])
                         
                         #RENAME DICTIONARY AND GAMELOGS
@@ -704,7 +703,7 @@ if option == 'Stats':
                                 st.dataframe(selected_team_roster)
 
                         with st.expander('Player Gamelogs'):
-                                st.dataframe(selected_team_players_gamelogs)
+                                st.dataframe(selected_team_players_gamelogs_raw)
                   
                         with st.expander('Team Gamelogs'):
                                 st.dataframe(selected_team_gamelogs)
