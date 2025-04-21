@@ -698,7 +698,7 @@ if option == 'Stats':
                   
                         st.divider()
 
-                        with st.expander('Roster'):
+                        with st.expander('Full Year Roster'):
                                 st.dataframe(selected_team_roster)
 
                         with st.expander('Player Gamelogs'):
