@@ -705,7 +705,7 @@ if option == 'Stats':
                                 for i, (player, headshot) in enumerate(roster_items):
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
                                         with col:
-                                                st.image(headshot, width = 100)
+                                                st.image(headshot, width = 200)
                                                 st.write(f'**{player}**')
                                                 st.divider()
 
