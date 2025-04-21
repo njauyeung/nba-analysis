@@ -573,16 +573,22 @@ if option == 'Stats':
                                         st.metric(label='**MP**', value=round(mp_mean, 2))
                           
                         st.divider()
-                        
-                        st.subheader('Gamelogs')
-                        st.dataframe(selected_player_gamelogs)
+
+                        with st.expander('Gamelogs'):
+                                st.dataframe(selected_player_gamelogs)
 
                 elif stat_options == 'Team':
                         if st.session_state.league == 'NBA': 
                                 nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
                                 selected_team = st.selectbox('Team', nba_team_list)
                                 selected_team_gamelogs_away_raw = nba_gamelog[nba_gamelog['Team_Name'] == selected_team]
-                                selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]        
+                                selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]  
+
+                                #SELECTED TEAM PLAYERS GAMELOGS AND ROSTER
+                                selected_team_players_gamelogs_raw = nba_players_stats[(nba_players_stats['Team_Name'] == selected_team) &
+                                                                                       (nba_players_stats['Game_Date'] == nba_players_stats['Game_Date'].max())]
+
+                                selected_team_roster = selected_team_players_gamelogs['Player'].unique()
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
@@ -590,6 +596,12 @@ if option == 'Stats':
                                 selected_team_gamelogs_away_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]   
                                 selected_team_gamelogs_home_raw = mbb_gamelog[mbb_gamelog['Opp_Team_Name'] == selected_team]
 
+                                #SELECTED TEAM PLAYERS GAMELOGS AND ROSTER
+                                selected_team_players_gamelogs_raw = mbb_players_stats[(mbb_players_stats['Team_Name'] == selected_team) &
+                                                                                       (mbb_players_stats['Game_Date'] == mbb_players_stats['Game_Date'].max())]
+
+                                selected_team_roster = selected_team_players_gamelogs['Player'].unique()
+                        
                         #RENAME DICTIONARY AND GAMELOGS
                         swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
                         swap_dict_final = {f'temp_{v}': v for v in team_gamelogs_rename_dict.values()}
@@ -688,9 +700,12 @@ if option == 'Stats':
                                         st.metric(label='**TOV**', value=round(tov_mean, 2))
                   
                         st.divider()
-                  
-                        st.subheader('Gamelogs')
-                        st.dataframe(selected_team_gamelogs)
+
+                        with st.expnder('Roster'):
+                                st.dataframe(selected_team_roster)
+                        
+                        with st.expander('Gamelogs'):
+                                st.dataframe(selected_team_gamelogs)
           
                 elif stat_options == 'Fantasy':
                         with st.container():
