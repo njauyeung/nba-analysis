@@ -704,10 +704,10 @@ if option == 'Stats':
                           
                                 for i, (player, headshot) in enumerate(roster_items):
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
-                                        with player_image_col1:
+                                        with col:
                                                 st.image(headshot, width = 100)
                                                 st.write(f'**{player}**')
-                                        st.divider()
+                                                st.divider()
 
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
