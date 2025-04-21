@@ -15,7 +15,7 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 import time
 import traceback
-
+ 
 #FUNCTIONS & DICTIONARIES
 from _basic_functions import *
 from _model_functions import *
