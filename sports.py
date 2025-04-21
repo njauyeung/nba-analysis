@@ -699,8 +699,7 @@ if option == 'Stats':
                         st.divider()
 
                         with st.expander('Full Year Roster'):
-                                st.write(selected_team_roster_dict)
-                                for key, value in selected_team_roster_dict:
+                                for key, value in selected_team_roster_dict.items():
                                         st.image(value)
                                         st.write(f'**{key}**')
                                         st.divider()
