@@ -540,7 +540,7 @@ if option == 'Stats':
 
                         with player_col2:
                                 with stat_pts:
-                                        st.metric(label='**PTS**', value=round(pts_mean, 2))
+                                        st.metric(value=round(pts_mean, 2))
 
                                 with stat_ast:
                                         st.metric(label='**AST**', value=round(ast_mean, 2))
@@ -573,7 +573,11 @@ if option == 'Stats':
                                         st.metric(label='**MP**', value=round(mp_mean, 2))
                           
                         st.divider()
-
+                        
+                        with st.expander('Info'):
+                                st.write(f'**Current Team: {selected_player_gamelogs['Team_Name'][
+                                                            selected_player_gamelogs['Game_Date'] == selected_player_gamelogs['Game_Date'].max()].iloc[0]}**')
+                  
                         with st.expander('Gamelogs'):
                                 st.dataframe(selected_player_gamelogs)
 
