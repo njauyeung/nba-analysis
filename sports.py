@@ -705,8 +705,8 @@ if option == 'Stats':
                                 for i, (player, headshot) in enumerate(roster_items):
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
                                         with player_image_col1:
-                                                st.image(value, width = 100)
-                                                st.write(f'**{key}**')
+                                                st.image(headshot, width = 100)
+                                                st.write(f'**{player}**')
                                                 st.divider()
 
                         with st.expander('Player Gamelogs'):
