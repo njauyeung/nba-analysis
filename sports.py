@@ -699,10 +699,15 @@ if option == 'Stats':
                         st.divider()
 
                         with st.expander('Full Year Roster'):
-                                for key, value in selected_team_roster_dict.items():
-                                        st.image(value)
-                                        st.write(f'**{key}**')
-                                        st.divider()
+                                player_image_col1, player_image_col2 = st.columns(2)
+                                roster_items = list(selected_team_roster_dict.items())
+                          
+                                for i, (player, headshot) in enumerate(roster_items):
+                                        col = player_image_col1 if i % 2 == 0 else player_image_col2
+                                        with player_image_col1:
+                                                st.image(value, width = 100)
+                                                st.write(f'**{key}**')
+                                                st.divider()
 
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
