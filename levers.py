@@ -78,8 +78,8 @@ injury_weighting = 0.50
 teams_stat_factor = 1.00
 
 #UPPER AND LOWER BOUNDS FOR EXTREME TEAM-STAT FACTOR HANDLING
-min_team_factor = 0.95
-max_team_factor = 1.05
+min_team_factor = 0.97
+max_team_factor = 1.03
 
 ######################################################################################################
 #LEVER #5 - FATIGUE AND GAME DENSITY OF PLAYER IN PAST WEEK
