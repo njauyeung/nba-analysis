@@ -68,7 +68,7 @@ partial_kelly_factor = 0.05
 #                       INJURY WEIGHTING x INJURY STAT/MIN SIMULATION +
 ######################################################################################################
 
-rolling_games = 5
+rolling_games = 10
 last_three_weighting = 0.39
 injury_weighting = 0.50
 
@@ -78,8 +78,8 @@ injury_weighting = 0.50
 teams_stat_factor = 1.00
 
 #UPPER AND LOWER BOUNDS FOR EXTREME TEAM-STAT FACTOR HANDLING
-min_team_factor = 0.90
-max_team_factor = 1.10
+min_team_factor = 0.95
+max_team_factor = 1.05
 
 ######################################################################################################
 #LEVER #5 - FATIGUE AND GAME DENSITY OF PLAYER IN PAST WEEK
