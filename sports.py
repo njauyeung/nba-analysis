@@ -515,8 +515,6 @@ if option == 'Stats':
                         stl_mean = selected_player_gamelogs['STL'].mean()
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
-
-
                         
                         #CALCULATION OF SHOOTING SPLITS
                         try:
@@ -542,7 +540,10 @@ if option == 'Stats':
                                         st.image(selected_player_image, width=200)
                         else:
                                 pass
-                         
+
+                        #ORDER GAMELOGS IN ORDER OF EARLIEST DATE TO LATEST DATE
+                        selected_player_gamelogs = selected_player_gamelogs.sort_values(by="Game_Date", ascending=True)
+                 
                         #TIME SERIES OF PLAYER - STATS
                         pts_fig = line_chart_visualization(
                                 df = selected_player_gamelogs,
