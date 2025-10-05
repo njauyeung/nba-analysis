@@ -270,10 +270,10 @@ with st.sidebar:
 
         #INPUT - SEASON SELECTION
         if st.session_state.league == 'NBA':
-                season_selected = st.number_input('Season', value=nba_season_year, step=1, key='season')
+                st.session_state.season = st.number_input('Season', value=nba_season_year, step=1, key='season')
 
         elif st.session_state.league == 'NCAAB':
-                season_selected = st.number_input('Season', value=ncaab_season_year, step=1, key='season')
+                st.session_state.season = st.number_input('Season', value=ncaab_season_year, step=1, key='season')
 
 ######################################################################################################################
 ######################################################################################################################
@@ -2488,7 +2488,7 @@ if option == 'Teams':
                         
                 #INPUT - SEASON SELECTION
                 with col2:
-                        season = season_selected
+                        season = st.session_state.season
                         st.markdown(f'**Season**: \n\n{season}')
           
                 ######################################################################################################
@@ -4105,7 +4105,7 @@ elif option == 'Players':
                         player_prop = st.selectbox('Player Prop', options=props, on_change=reset_players_page_number)                    
                         
                 with col2:
-                        season = season_selected
+                        season = st.session_state.season
                         st.markdown(f'**Season**: \n\n{season}')    
                         
                         #INPUT - NUMBER OF SIMULATIONS
