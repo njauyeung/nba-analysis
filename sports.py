@@ -78,8 +78,8 @@ if 'league' not in st.session_state:
         st.session_state.league = None
 
 #INITIALIZE SESSION STATE FOR SEASON
-if 'season' not in st.session_state:
-        st.session_state.season = None
+#if 'season' not in st.session_state:
+#        st.session_state.season = None
 
 #INITIALIZE SESSION STATE FOR BOOKMAKER
 if 'bookmaker' not in st.session_state:
@@ -270,10 +270,10 @@ with st.sidebar:
 
         #INPUT - SEASON SELECTION
         if st.session_state.league == 'NBA':
-                st.session_state.season = st.number_input('Season', value=nba_season_year, step=1)
+                st.number_input('Season', value=nba_season_year, step=1, key='season')
 
         elif st.session_state.league == 'NCAAB':
-                st.session_state.season = st.number_input('Season', value=ncaab_season_year, step=1)
+                st.number_input('Season', value=ncaab_season_year, step=1, key='season')
 
 ######################################################################################################################
 ######################################################################################################################
