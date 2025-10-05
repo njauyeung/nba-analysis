@@ -784,6 +784,30 @@ def update_bets_results(engine: Engine,
 ######################################################################################################
 ######################################################################################################
 
+@st.cache_data
+def line_chart_visualization(df: pd.DataFrame,
+                             date_column: str,
+                             value_column: str,
+                             chart_title: str,
+                             x_column_name: str,
+                             y_column_name: str):
+
+        #CONVERT DATE COLUMN FORMAT TO DATETIME
+        df[date_column] = pd.to_datetime(df[date_column])
+
+        #CREATE LINE CHART
+        fig = px.line(
+                df,
+                x=date_column,
+                y=value_column,
+                title=chart_title,
+                labels={date_column: x_column_name,
+                        value_column: y_column_name})
+
+        return fig
+
+######################################################################################################
+
 #BAR CHART VISUALIZATION
 @st.cache_data
 def bar_chart_visualization(df: pd.DataFrame,
