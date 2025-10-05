@@ -77,10 +77,6 @@ if 'teams_data' not in st.session_state:
 if 'league' not in st.session_state:
         st.session_state.league = None
 
-#INITIALIZE SESSION STATE FOR SEASON
-if 'season' not in st.session_state:
-        st.session_state.season = None
-
 #INITIALIZE SESSION STATE FOR BOOKMAKER
 if 'bookmaker' not in st.session_state:
         st.session_state.bookmaker = None
