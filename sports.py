@@ -78,8 +78,8 @@ if 'league' not in st.session_state:
         st.session_state.league = None
 
 #INITIALIZE SESSION STATE FOR SEASON
-#if 'season' not in st.session_state:
-#        st.session_state.season = None
+if 'season' not in st.session_state:
+        st.session_state.season = None
 
 #INITIALIZE SESSION STATE FOR BOOKMAKER
 if 'bookmaker' not in st.session_state:
@@ -270,10 +270,10 @@ with st.sidebar:
 
         #INPUT - SEASON SELECTION
         if st.session_state.league == 'NBA':
-                st.number_input('Season', value=nba_season_year, step=1, key='season')
+                st.session_state.season = st.number_input('Season', value=nba_season_year, step=1)
 
         elif st.session_state.league == 'NCAAB':
-                st.number_input('Season', value=ncaab_season_year, step=1, key='season')
+                st.session_state.season = st.number_input('Season', value=ncaab_season_year, step=1)
 
 ######################################################################################################################
 ######################################################################################################################
@@ -303,44 +303,44 @@ if option == 'Stats':
                 
                 #TABLE PULL FUNCTION
                 table_names = [#NBA - TEAMS TABLE NAMES
-                               f'nba_teams_table_{nba_season_year}',
-                               f'nba_gamelog_{nba_season_year}',
-                               f'nba_boxscore_{nba_season_year}',
-                               f'nba_avg_away_def_{nba_season_year}',
-                               f'nba_avg_home_def_{nba_season_year}',
-                               f'nba_avg_away_off_{nba_season_year}',
-                               f'nba_avg_home_off_{nba_season_year}',
-                               f'nba_df_home_def_{nba_season_year}',
-                               f'nba_df_away_def_{nba_season_year}',
-                               f'nba_df_home_off_{nba_season_year}',
-                               f'nba_df_away_off_{nba_season_year}',
-                               f'nba_home_gamelogs_{nba_season_year}',
-                               f'nba_away_gamelogs_{nba_season_year}',
+                               f'nba_teams_table_{st.session_state.season}',
+                               f'nba_gamelog_{st.session_state.season}',
+                               f'nba_boxscore_{st.session_state.season}',
+                               f'nba_avg_away_def_{st.session_state.season}',
+                               f'nba_avg_home_def_{st.session_state.season}',
+                               f'nba_avg_away_off_{st.session_state.season}',
+                               f'nba_avg_home_off_{st.session_state.season}',
+                               f'nba_df_home_def_{st.session_state.season}',
+                               f'nba_df_away_def_{st.session_state.season}',
+                               f'nba_df_home_off_{st.session_state.season}',
+                               f'nba_df_away_off_{st.session_state.season}',
+                               f'nba_home_gamelogs_{st.session_state.season}',
+                               f'nba_away_gamelogs_{st.session_state.season}',
                                
                                #NBA - PLAYERS TABLE NAMES
-                               f'nba_players_stats_{nba_season_year}',
-                               f'nba_players_roster_{nba_season_year}',
-                               f'nba_injuries_{nba_season_year}',
+                               f'nba_players_stats_{st.session_state.season}',
+                               f'nba_players_roster_{st.session_state.season}',
+                               f'nba_injuries_{st.session_state.season}',
 
                                #NCAAB - TEAMS TABLE NAMES
-                               f'mbb_teams_table_{ncaab_season_year}',
-                               f'mbb_gamelog_{ncaab_season_year}',
-                               f'mbb_boxscore_{ncaab_season_year}',
-                               f'mbb_avg_away_def_{ncaab_season_year}',
-                               f'mbb_avg_home_def_{ncaab_season_year}',
-                               f'mbb_avg_away_off_{ncaab_season_year}',
-                               f'mbb_avg_home_off_{ncaab_season_year}',
-                               f'mbb_df_home_def_{ncaab_season_year}',
-                               f'mbb_df_away_def_{ncaab_season_year}',
-                               f'mbb_df_home_off_{ncaab_season_year}',
-                               f'mbb_df_away_off_{ncaab_season_year}',
-                               f'mbb_home_gamelogs_{ncaab_season_year}',
-                               f'mbb_away_gamelogs_{ncaab_season_year}',
+                               f'mbb_teams_table_{st.session_state.season}',
+                               f'mbb_gamelog_{st.session_state.season}',
+                               f'mbb_boxscore_{st.session_state.season}',
+                               f'mbb_avg_away_def_{st.session_state.season}',
+                               f'mbb_avg_home_def_{st.session_state.season}',
+                               f'mbb_avg_away_off_{st.session_state.season}',
+                               f'mbb_avg_home_off_{st.session_state.season}',
+                               f'mbb_df_home_def_{st.session_state.season}',
+                               f'mbb_df_away_def_{st.session_state.season}',
+                               f'mbb_df_home_off_{st.session_state.season}',
+                               f'mbb_df_away_off_{st.session_state.season}',
+                               f'mbb_home_gamelogs_{st.session_state.season}',
+                               f'mbb_away_gamelogs_{st.session_state.season}',
         
                                #NCAAB - PLAYERS TABLE NAMES
-                               f'mbb_players_stats_{ncaab_season_year}',
-                               f'mbb_players_roster_{ncaab_season_year}',
-                               f'mbb_injuries_{ncaab_season_year}',
+                               f'mbb_players_stats_{st.session_state.season}',
+                               f'mbb_players_roster_{st.session_state.season}',
+                               f'mbb_injuries_{st.session_state.season}',
                                 ]
           
                 #DATABASE - DATA PULL
@@ -355,25 +355,25 @@ if option == 'Stats':
                 ###########################################################################################
                 
                 #TEAMS DATA
-                nba_teams_df = bb_results[f'nba_teams_table_{nba_season_year}']
+                nba_teams_df = bb_results[f'nba_teams_table_{st.session_state.season}']
                 nba_teams_list = nba_teams_df['Team_Name'].tolist()
                 
-                nba_gamelog = bb_results[f'nba_gamelog_{nba_season_year}']
-                nba_box_scores = bb_results[f'nba_boxscore_{nba_season_year}']
-                nba_avg_away_def = bb_results[f'nba_avg_away_def_{nba_season_year}']
-                nba_avg_home_def = bb_results[f'nba_avg_home_def_{nba_season_year}']
-                nba_avg_away_off = bb_results[f'nba_avg_away_off_{nba_season_year}']
-                nba_avg_home_off = bb_results[f'nba_avg_home_off_{nba_season_year}']
-                nba_df_home_def = bb_results[f'nba_df_home_def_{nba_season_year}']
-                nba_df_away_def = bb_results[f'nba_df_away_def_{nba_season_year}']
-                nba_df_home_off = bb_results[f'nba_df_home_off_{nba_season_year}']
-                nba_df_away_off = bb_results[f'nba_df_away_off_{nba_season_year}']
-                nba_home_gamelogs = bb_results[f'nba_home_gamelogs_{nba_season_year}']
-                nba_away_gamelogs = bb_results[f'nba_away_gamelogs_{nba_season_year}']
+                nba_gamelog = bb_results[f'nba_gamelog_{st.session_state.season}']
+                nba_box_scores = bb_results[f'nba_boxscore_{st.session_state.season}']
+                nba_avg_away_def = bb_results[f'nba_avg_away_def_{st.session_state.season}']
+                nba_avg_home_def = bb_results[f'nba_avg_home_def_{st.session_state.season}']
+                nba_avg_away_off = bb_results[f'nba_avg_away_off_{st.session_state.season}']
+                nba_avg_home_off = bb_results[f'nba_avg_home_off_{st.session_state.season}']
+                nba_df_home_def = bb_results[f'nba_df_home_def_{st.session_state.season}']
+                nba_df_away_def = bb_results[f'nba_df_away_def_{st.session_state.season}']
+                nba_df_home_off = bb_results[f'nba_df_home_off_{st.session_state.season}']
+                nba_df_away_off = bb_results[f'nba_df_away_off_{st.session_state.season}']
+                nba_home_gamelogs = bb_results[f'nba_home_gamelogs_{st.session_state.season}']
+                nba_away_gamelogs = bb_results[f'nba_away_gamelogs_{st.session_state.season}']
         
                 #PLAYERS DATA
-                nba_players_stats = bb_results[f'nba_players_stats_{nba_season_year}']
-                nba_players_roster = bb_results[f'nba_players_roster_{nba_season_year}']  
+                nba_players_stats = bb_results[f'nba_players_stats_{st.session_state.season}']
+                nba_players_roster = bb_results[f'nba_players_roster_{st.session_state.season}']  
                 nba_players_list = nba_players_roster['Player'].tolist()
 
                 ###########################################################################################
@@ -384,22 +384,22 @@ if option == 'Stats':
                 mbb_teams_df = bb_results[f'mbb_teams_table_{ncaab_season_year}']
                 mbb_teams_list = mbb_teams_df['Team_Name'].tolist()
                 
-                mbb_gamelog = bb_results[f'mbb_gamelog_{ncaab_season_year}']
-                mbb_box_scores = bb_results[f'mbb_boxscore_{ncaab_season_year}']
-                mbb_avg_away_def = bb_results[f'mbb_avg_away_def_{ncaab_season_year}']
-                mbb_avg_home_def = bb_results[f'mbb_avg_home_def_{ncaab_season_year}']
-                mbb_avg_away_off = bb_results[f'mbb_avg_away_off_{ncaab_season_year}']
-                mbb_avg_home_off = bb_results[f'mbb_avg_home_off_{ncaab_season_year}']
-                mbb_df_home_def = bb_results[f'mbb_df_home_def_{ncaab_season_year}']
-                mbb_df_away_def = bb_results[f'mbb_df_away_def_{ncaab_season_year}']
-                mbb_df_home_off = bb_results[f'mbb_df_home_off_{ncaab_season_year}']
-                mbb_df_away_off = bb_results[f'mbb_df_away_off_{ncaab_season_year}']
-                mbb_home_gamelogs = bb_results[f'mbb_home_gamelogs_{ncaab_season_year}']
-                mbb_away_gamelogs = bb_results[f'mbb_away_gamelogs_{ncaab_season_year}']
+                mbb_gamelog = bb_results[f'mbb_gamelog_{st.session_state.season}']
+                mbb_box_scores = bb_results[f'mbb_boxscore_{st.session_state.season}']
+                mbb_avg_away_def = bb_results[f'mbb_avg_away_def_{st.session_state.season}']
+                mbb_avg_home_def = bb_results[f'mbb_avg_home_def_{st.session_state.season}']
+                mbb_avg_away_off = bb_results[f'mbb_avg_away_off_{st.session_state.season}']
+                mbb_avg_home_off = bb_results[f'mbb_avg_home_off_{st.session_state.season}']
+                mbb_df_home_def = bb_results[f'mbb_df_home_def_{st.session_state.season}']
+                mbb_df_away_def = bb_results[f'mbb_df_away_def_{st.session_state.season}']
+                mbb_df_home_off = bb_results[f'mbb_df_home_off_{st.session_state.season}']
+                mbb_df_away_off = bb_results[f'mbb_df_away_off_{st.session_state.season}']
+                mbb_home_gamelogs = bb_results[f'mbb_home_gamelogs_{st.session_state.season}']
+                mbb_away_gamelogs = bb_results[f'mbb_away_gamelogs_{st.session_state.season}']
         
                 #PLAYERS DATA
-                mbb_players_stats = bb_results[f'mbb_players_stats_{ncaab_season_year}']
-                mbb_players_roster = bb_results[f'mbb_players_roster_{ncaab_season_year}']  
+                mbb_players_stats = bb_results[f'mbb_players_stats_{st.session_state.season}']
+                mbb_players_roster = bb_results[f'mbb_players_roster_{st.session_state.season}']  
                 mbb_players_list = mbb_players_roster['Player'].tolist()
         
                 #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
@@ -419,28 +419,28 @@ if option == 'Stats':
                 #NBA DATA - ACCESS SESSION STATE
                 ###########################################################################################
                 
-                nba_teams_df = st.session_state.players_database_data[f'nba_teams_table_{nba_season_year}']
-                nba_gamelog = st.session_state.players_database_data[f'nba_gamelog_{nba_season_year}']
-                nba_avg_away_def = st.session_state.players_database_data[f'nba_avg_away_def_{nba_season_year}']
-                nba_avg_home_def = st.session_state.players_database_data[f'nba_avg_home_def_{nba_season_year}']
-                nba_avg_away_off = st.session_state.players_database_data[f'nba_avg_away_off_{nba_season_year}']
-                nba_avg_home_off = st.session_state.players_database_data[f'nba_avg_home_off_{nba_season_year}']
-                nba_df_home_def = st.session_state.players_database_data[f'nba_df_home_def_{nba_season_year}']
-                nba_df_away_def = st.session_state.players_database_data[f'nba_df_away_def_{nba_season_year}']
-                nba_df_home_off = st.session_state.players_database_data[f'nba_df_home_off_{nba_season_year}']
-                nba_df_away_off = st.session_state.players_database_data[f'nba_df_away_off_{nba_season_year}']
+                nba_teams_df = st.session_state.players_database_data[f'nba_teams_table_{st.session_state.season}']
+                nba_gamelog = st.session_state.players_database_data[f'nba_gamelog_{st.session_state.season}']
+                nba_avg_away_def = st.session_state.players_database_data[f'nba_avg_away_def_{st.session_state.season}']
+                nba_avg_home_def = st.session_state.players_database_data[f'nba_avg_home_def_{st.session_state.season}']
+                nba_avg_away_off = st.session_state.players_database_data[f'nba_avg_away_off_{st.session_state.season}']
+                nba_avg_home_off = st.session_state.players_database_data[f'nba_avg_home_off_{st.session_state.season}']
+                nba_df_home_def = st.session_state.players_database_data[f'nba_df_home_def_{st.session_state.season}']
+                nba_df_away_def = st.session_state.players_database_data[f'nba_df_away_def_{st.session_state.season}']
+                nba_df_home_off = st.session_state.players_database_data[f'nba_df_home_off_{st.session_state.season}']
+                nba_df_away_off = st.session_state.players_database_data[f'nba_df_away_off_{st.session_state.season}']
 
                 #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
                 try:
-                        nba_home_gamelogs = st.session_state.players_database_data[f'nba_home_gamelogs_{nba_season_year}']
-                        nba_away_gamelogs = st.session_state.players_database_data[f'nba_away_gamelogs_{nba_season_year}']
+                        nba_home_gamelogs = st.session_state.players_database_data[f'nba_home_gamelogs_{st.session_state.season}']
+                        nba_away_gamelogs = st.session_state.players_database_data[f'nba_away_gamelogs_{st.session_state.season}']
 
                 except KeyError as e:
                         st.warning('Pull Data')
                         st.stop()      
         
                 #ACCESS SESSION STATE - PLAYERS DATA
-                nba_players_stats = st.session_state.players_database_data[f'nba_players_stats_{nba_season_year}']
+                nba_players_stats = st.session_state.players_database_data[f'nba_players_stats_{st.session_state.season}']
                 nba_players_stats['Game_Date'] = pd.to_datetime(nba_players_stats['Game_Date'])
                 nba_players_stats['Game_Date'] = nba_players_stats['Game_Date'].dt.date
 
@@ -448,28 +448,28 @@ if option == 'Stats':
                 #NCAAB DATA - ACCESS SESSION STATE
                 ###########################################################################################
                 
-                mbb_teams_df = st.session_state.players_database_data[f'mbb_teams_table_{ncaab_season_year}']
-                mbb_gamelog = st.session_state.players_database_data[f'mbb_gamelog_{ncaab_season_year}']
-                mbb_avg_away_def = st.session_state.players_database_data[f'mbb_avg_away_def_{ncaab_season_year}']
-                mbb_avg_home_def = st.session_state.players_database_data[f'mbb_avg_home_def_{ncaab_season_year}']
-                mbb_avg_away_off = st.session_state.players_database_data[f'mbb_avg_away_off_{ncaab_season_year}']
-                mbb_avg_home_off = st.session_state.players_database_data[f'mbb_avg_home_off_{ncaab_season_year}']
-                mbb_df_home_def = st.session_state.players_database_data[f'mbb_df_home_def_{ncaab_season_year}']
-                mbb_df_away_def = st.session_state.players_database_data[f'mbb_df_away_def_{ncaab_season_year}']
-                mbb_df_home_off = st.session_state.players_database_data[f'mbb_df_home_off_{ncaab_season_year}']
-                mbb_df_away_off = st.session_state.players_database_data[f'mbb_df_away_off_{ncaab_season_year}']
+                mbb_teams_df = st.session_state.players_database_data[f'mbb_teams_table_{st.session_state.season}']
+                mbb_gamelog = st.session_state.players_database_data[f'mbb_gamelog_{st.session_state.season}']
+                mbb_avg_away_def = st.session_state.players_database_data[f'mbb_avg_away_def_{st.session_state.season}']
+                mbb_avg_home_def = st.session_state.players_database_data[f'mbb_avg_home_def_{st.session_state.season}']
+                mbb_avg_away_off = st.session_state.players_database_data[f'mbb_avg_away_off_{st.session_state.season}']
+                mbb_avg_home_off = st.session_state.players_database_data[f'mbb_avg_home_off_{st.session_state.season}']
+                mbb_df_home_def = st.session_state.players_database_data[f'mbb_df_home_def_{st.session_state.season}']
+                mbb_df_away_def = st.session_state.players_database_data[f'mbb_df_away_def_{st.session_state.season}']
+                mbb_df_home_off = st.session_state.players_database_data[f'mbb_df_home_off_{st.session_state.season}']
+                mbb_df_away_off = st.session_state.players_database_data[f'mbb_df_away_off_{st.session_state.season}']
                 
                 #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
                 try:
-                        mbb_home_gamelogs = st.session_state.players_database_data[f'mbb_home_gamelogs_{ncaab_season_year}']
-                        mbb_away_gamelogs = st.session_state.players_database_data[f'mbb_away_gamelogs_{ncaab_season_year}']
+                        mbb_home_gamelogs = st.session_state.players_database_data[f'mbb_home_gamelogs_{st.session_state.season}']
+                        mbb_away_gamelogs = st.session_state.players_database_data[f'mbb_away_gamelogs_{st.session_state.season}']
 
                 except KeyError as e:
                         st.warning('Pull Data')
                         st.stop()                                        
         
                 #ACCESS SESSION STATE - PLAYERS DATA
-                mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{ncaab_season_year}']
+                mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{st.session_state.season}']
                 mbb_players_stats['Game_Date'] = pd.to_datetime(mbb_players_stats['Game_Date'])
                 mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
 
