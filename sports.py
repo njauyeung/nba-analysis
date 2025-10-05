@@ -516,9 +516,95 @@ if option == 'Stats':
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
 
-                        #TIME SERIES OF PLAYER
-                        
+                        #TIME SERIES OF PLAYER - STATS
+                        pts_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "PTS",
+                                chart_title = f"{selected_player} PTS",
+                                x_column_name = "Date",
+                                y_column_name = "PTS")
 
+                        ast_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "AST",
+                                chart_title = f"{selected_player} AST",
+                                x_column_name = "Date",
+                                y_column_name = "AST")
+                        
+                        trb_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "TRB",
+                                chart_title = f"{selected_player} TRB",
+                                x_column_name = "Date",
+                                y_column_name = "TRB")                        
+
+                        stl_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "STL",
+                                chart_title = f"{selected_player} STL",
+                                x_column_name = "Date",
+                                y_column_name = "STL") 
+                        
+                        blk_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "BLK",
+                                chart_title = f"{selected_player} BLK",
+                                x_column_name = "Date",
+                                y_column_name = "BLK") 
+                        
+                        tov_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "TOV",
+                                chart_title = f"{selected_player} TOV",
+                                x_column_name = "Date",
+                                y_column_name = "TOV")   
+                        
+                        threept_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "3PM",
+                                chart_title = f"{selected_player} 3PM",
+                                x_column_name = "Date",
+                                y_column_name = "3PM")  
+
+                        fgper_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "FG%",
+                                chart_title = f"{selected_player} FG%",
+                                x_column_name = "Date",
+                                y_column_name = "FG%")   
+
+                        threeptper_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "3P%",
+                                chart_title = f"{selected_player} 3P%",
+                                x_column_name = "Date",
+                                y_column_name = "3P%") 
+
+                        ftper_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "FT%",
+                                chart_title = f"{selected_player} FT%",
+                                x_column_name = "Date",
+                                y_column_name = "FT%") 
+                        
+                        mp_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "MP",
+                                chart_title = f"{selected_player} MP",
+                                x_column_name = "Date",
+                                y_column_name = "MP")   
+                        
                         #CALCULATION OF SHOOTING SPLITS
                         try:
                                 fg_per_mean = fg_mean / fga_mean
@@ -591,7 +677,8 @@ if option == 'Stats':
                                 st.dataframe(selected_player_gamelogs)
 
                         with st.expander('Stat Time Series'):
-                                st.write("Hello")
+                                st.write(pts_fig)
+                                st.divider()
                                 
                                 
 
