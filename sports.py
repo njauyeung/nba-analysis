@@ -516,6 +516,33 @@ if option == 'Stats':
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
 
+
+                        
+                        #CALCULATION OF SHOOTING SPLITS
+                        try:
+                                fg_per_mean = fg_mean / fga_mean
+                                selected_player_gamelogs['FG%'] = selected_player_gamelogs['FG'] / selected_player_gamelogs['FGA']
+                        except ZeroDivisionError:
+                                fg_per_mean = 0
+
+                        try:
+                                threept_per_mean = threept_mean / threepta_mean
+                                selected_player_gamelogs['3P%'] = selected_player_gamelogs['3PM'] / selected_player_gamelogs['3PA']
+                        except ZeroDivsionError:
+                                threept_per_mean = 0
+                        
+                        try:
+                                ft_per_mean = ft_mean / fta_mean
+                                selected_player_gamelogs['FT%'] = selected_player_gamelogs['FT'] / selected_player_gamelogs['FTA']
+                        except ZeroDivisionError:
+                                ft_per_mean = 0
+                        
+                        if selected_player_image:
+                                with player_col1:
+                                        st.image(selected_player_image, width=200)
+                        else:
+                                pass
+                         
                         #TIME SERIES OF PLAYER - STATS
                         pts_fig = line_chart_visualization(
                                 df = selected_player_gamelogs,
@@ -532,6 +559,22 @@ if option == 'Stats':
                                 chart_title = f"{selected_player} AST",
                                 x_column_name = "Date",
                                 y_column_name = "AST")
+                        
+                        orb_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "ORB",
+                                chart_title = f"{selected_player} ORB",
+                                x_column_name = "Date",
+                                y_column_name = "ORB") 
+
+                        drb_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "DRB",
+                                chart_title = f"{selected_player} DRB",
+                                x_column_name = "Date",
+                                y_column_name = "DRB") 
                         
                         trb_fig = line_chart_visualization(
                                 df = selected_player_gamelogs,
@@ -603,30 +646,16 @@ if option == 'Stats':
                                 value_column = "MP",
                                 chart_title = f"{selected_player} MP",
                                 x_column_name = "Date",
-                                y_column_name = "MP")   
-                        
-                        #CALCULATION OF SHOOTING SPLITS
-                        try:
-                                fg_per_mean = fg_mean / fga_mean
-                        except ZeroDivisionError:
-                                fg_per_mean = 0
+                                y_column_name = "MP")
 
-                        try:
-                                threept_per_mean = threept_mean / threepta_mean
-                        except ZeroDivsionError:
-                                threept_per_mean = 0
-                        
-                        try:
-                                ft_per_mean = ft_mean / fta_mean
-                        except ZeroDivisionError:
-                                ft_per_mean = 0
-                        
-                        if selected_player_image:
-                                with player_col1:
-                                        st.image(selected_player_image, width=200)
-                        else:
-                                pass
-
+                        fouls_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "PF",
+                                chart_title = f"{selected_player} Fouls",
+                                x_column_name = "Date",
+                                y_column_name = "Fouls")                        
+                 
                         with player_col2:
                                 with stat_pts:
                                         st.metric(label='**PTS**', value=round(pts_mean, 2))
@@ -680,8 +709,44 @@ if option == 'Stats':
                                 st.write(pts_fig)
                                 st.divider()
                                 
+                                st.write(ast_fig)
+                                st.divider()
                                 
+                                st.write(orb_fig)
+                                st.divider()
+                                
+                                st.write(drb_fig)
+                                st.divider()      
+                                
+                                st.write(trb_fig)
+                                st.divider()
 
+                                st.write(stl_fig)
+                                st.divider()
+
+                                st.write(blk_fig)
+                                st.divider()
+
+                                st.write(tov_fig)
+                                st.divider()
+
+                                st.write(threept_fig)
+                                st.divider()
+
+                                st.write(fgper_fig)
+                                st.divider()
+
+                                st.write(threeptper_fig)
+                                st.divider()
+
+                                st.write(ftper_fig)
+                                st.divider()
+                                
+                                st.write(mp_fig) 
+                                st.divider() 
+
+                                st.write(fouls_fig)
+                                
                 elif stat_options == 'Team':
                         if st.session_state.league == 'NBA': 
                                 nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
