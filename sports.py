@@ -497,7 +497,7 @@ if option == 'Stats':
                         stat_pts, stat_ast, stat_trb, stat_stl, stat_blk, stat_tov, stat_three_pm, stat_fg_per, stat_three_pt_per, stat_ft_per, stat_mp = st.tabs(['PTS', 'AST', 'TRB', 'STL',
                                                                                                                                                                    'BLK', 'TOV', '3PM', 'FG%', '3P%',
                                                                                                                                                                    'FT%', 'MP'])
-                      
+                        
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
                   
@@ -515,6 +515,9 @@ if option == 'Stats':
                         stl_mean = selected_player_gamelogs['STL'].mean()
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
+
+                        #TIME SERIES OF PLAYER
+                        
 
                         #CALCULATION OF SHOOTING SPLITS
                         try:
@@ -586,6 +589,11 @@ if option == 'Stats':
                   
                         with st.expander('Gamelogs'):
                                 st.dataframe(selected_player_gamelogs)
+
+                        with st.expander('Stat Time Series'):
+                                st.write("Hello")
+                                
+                                
 
                 elif stat_options == 'Team':
                         if st.session_state.league == 'NBA': 
