@@ -660,7 +660,6 @@ if option == 'Stats':
                         with player_col2:
                                 with stat_pts:
                                         st.metric(label='**PTS**', value=round(pts_mean, 2))
-                                        st.write(pts_fig)
 
                                 with stat_ast:
                                         st.metric(label='**AST**', value=round(ast_mean, 2))
@@ -693,6 +692,7 @@ if option == 'Stats':
                                         st.metric(label='**MP**', value=round(mp_mean, 2))
                           
                         st.divider()
+                        st.markdown('**Summary**')
                         
                         with st.expander('Info'):
                                 st.write(f'**Current Team:** {selected_player_gamelogs['Team_Name'][
@@ -707,6 +707,9 @@ if option == 'Stats':
                         with st.expander('Gamelogs'):
                                 st.dataframe(selected_player_gamelogs)
 
+                        st.divider()
+
+                        st.markdown('**Statistics**')
                         with st.expander('PTS Time Series'):
                                 st.write(pts_fig)
                          
