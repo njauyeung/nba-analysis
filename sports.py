@@ -77,6 +77,10 @@ if 'teams_data' not in st.session_state:
 if 'league' not in st.session_state:
         st.session_state.league = None
 
+#INITIALIZE SESSION STATE FOR SEASON
+if 'season' not in st.session_state:
+        st.session_state.season = None
+
 #INITIALIZE SESSION STATE FOR BOOKMAKER
 if 'bookmaker' not in st.session_state:
         st.session_state.bookmaker = None
@@ -266,10 +270,10 @@ with st.sidebar:
 
         #INPUT - SEASON SELECTION
         if st.session_state.league == 'NBA':
-                st.session_state.season = st.number_input('Season', value=nba_season_year, step=1, key='season')
+                season_selected = st.number_input('Season', value=nba_season_year, step=1, key='season')
 
         elif st.session_state.league == 'NCAAB':
-                st.session_state.season = st.number_input('Season', value=ncaab_season_year, step=1, key='season')
+                season_selected = st.number_input('Season', value=ncaab_season_year, step=1, key='season')
 
 ######################################################################################################################
 ######################################################################################################################
@@ -2484,7 +2488,7 @@ if option == 'Teams':
                         
                 #INPUT - SEASON SELECTION
                 with col2:
-                        season = st.session_state.season
+                        season = season_selected
                         st.markdown(f'**Season**: \n\n{season}')
           
                 ######################################################################################################
@@ -4101,7 +4105,7 @@ elif option == 'Players':
                         player_prop = st.selectbox('Player Prop', options=props, on_change=reset_players_page_number)                    
                         
                 with col2:
-                        season = st.session_state.season
+                        season = season_selected
                         st.markdown(f'**Season**: \n\n{season}')    
                         
                         #INPUT - NUMBER OF SIMULATIONS
