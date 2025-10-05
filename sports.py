@@ -706,46 +706,46 @@ if option == 'Stats':
                         with st.expander('Gamelogs'):
                                 st.dataframe(selected_player_gamelogs)
 
-                        with st.expander('Stat Time Series'):
+                        with st.expander('PTS Time Series'):
                                 st.write(pts_fig)
-                                st.divider()
-                                
+                         
+                        with st.expander('AST Time Series'):                                
                                 st.write(ast_fig)
-                                st.divider()
-                                
+
+                        with st.expander('ORB Time Series'):                         
                                 st.write(orb_fig)
-                                st.divider()
-                                
+                         
+                        with st.expander('DRB Time Series'):                                  
                                 st.write(drb_fig)
-                                st.divider()      
-                                
+                         
+                        with st.expander('TRB Time Series'):                                  
                                 st.write(trb_fig)
-                                st.divider()
-
+                         
+                        with st.expander('STL Time Series'):
                                 st.write(stl_fig)
-                                st.divider()
-
+                         
+                        with st.expander('BLK Time Series'):
                                 st.write(blk_fig)
-                                st.divider()
 
+                        with st.expander('TOV Time Series'):
                                 st.write(tov_fig)
-                                st.divider()
 
+                        with st.expander('3PM Time Series'):
                                 st.write(threept_fig)
-                                st.divider()
-
+                         
+                        with st.expander('FG% Time Series'):
                                 st.write(fgper_fig)
-                                st.divider()
-
+                         
+                        with st.expander('3P% Series'):
                                 st.write(threeptper_fig)
-                                st.divider()
 
+                        with st.expander('FT% Time Series'):
                                 st.write(ftper_fig)
-                                st.divider()
-                                
-                                st.write(mp_fig) 
-                                st.divider() 
 
+                        with st.expander('MP Time Series'):                                
+                                st.write(mp_fig) 
+
+                        with st.expander('Fouls Time Series'):
                                 st.write(fouls_fig)
                                 
                 elif stat_options == 'Team':
