@@ -4369,6 +4369,7 @@ elif option == 'Players':
                                         #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
                                         injury_report = get_injury_data(players_roster=players_roster)
                                 except:
+                                        injury_report = pd.DataFrame()
                                         st.info('Injury Report Unavailable')
                                         pass
 
