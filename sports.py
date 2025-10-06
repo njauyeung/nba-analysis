@@ -484,15 +484,18 @@ if option == 'Stats':
                                 nba_player_list = nba_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', nba_player_list)
                                 selected_player_gamelogs_raw = nba_players_stats[nba_players_stats['Player'] == selected_player]
-                                selected_player_gamelogs = selected_player_gamelogs_raw[nba_selected_players_columns]
+                                adjusted_selected_player_gamelogs = selected_player_gamelogs_raw[nba_selected_players_columns]
 
                         elif st.session_state.league == 'NCAAB':
                                 ncaab_player_list = mbb_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', ncaab_player_list)
                                 selected_player_gamelogs_raw = mbb_players_stats[mbb_players_stats['Player'] == selected_player]
-                                selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns]
+                                adjusted_selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns]
 
                         #REMOVE ALL STAR GAMES / SHOWCASE GAMES
+                        selected_player_gamelogs = adjusted_selected_player_gamelogs[
+                                adjusted_selected_player_gamelogs['Team_Name'].isin(nba_team_names)
+                        ]
                         
                         #COLUMNS FOR DATA
                         player_col1, player_col2 = st.columns(2)
@@ -732,6 +735,8 @@ if option == 'Stats':
                         with st.expander('TOV Ratio'):
                                 st.markdown('TOV Ratio is AST / TOV & Displays Possession Efficiency')
                                 st.write(tov_ratio_fig)
+
+                        st.divider()
 
                         #BASIC STATISTICS
                         st.markdown('**Basic Stats**')
