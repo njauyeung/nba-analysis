@@ -225,7 +225,36 @@ player_names_replacement_dict = {
 ######################################################################################################
 
 nba_team_names = [
-        "LA Clippers"
+        "Atlanta Hawks",
+        "Miami Heat",
+        "Charlotte Hornets",
+        "New York Knicks",
+        "Toronto Raptors",
+        "Phoenix Suns",
+        "Dallas Mavericks",
+        "Minnesota Timberwolves",
+        "Philadelphia 76ers",
+        "Detroit Pistons",
+        "Washington Wizards",
+        "Chicago Bulls",
+        "Brooklyn Nets",
+        "Los Angeles Lakers",
+        "LA Clippers",
+        "Denver Nuggets",
+        "Memphis Grizzlies",
+        "Cleveland Cavaliers",
+        "New Orleans Pelicans",
+        "Oklahoma City Thunder",
+        "Utah Jazz",
+        "Boston Celtics",
+        "Indiana Pacers",
+        "Portland Trail Blazers",
+        "Golden State Warriors",
+        "Sacramento Kings",
+        "Milwaukee Bucks",
+        "Houston Rockets",
+        "San Antonio Spurs",
+        "Orlando Magic"
 ]
 
 ######################################################################################################
