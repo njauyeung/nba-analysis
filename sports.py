@@ -492,6 +492,8 @@ if option == 'Stats':
                                 selected_player_gamelogs_raw = mbb_players_stats[mbb_players_stats['Player'] == selected_player]
                                 selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns]
 
+                        #REMOVE ALL STAR GAMES / SHOWCASE GAMES
+                        
                         #COLUMNS FOR DATA
                         player_col1, player_col2 = st.columns(2)
                         stat_pts, stat_ast, stat_trb, stat_stl, stat_blk, stat_tov, stat_three_pm, stat_fg_per, stat_three_pt_per, stat_ft_per, stat_mp = st.tabs(['PTS', 'AST', 'TRB', 'STL',
@@ -516,19 +518,22 @@ if option == 'Stats':
                         blk_mean = selected_player_gamelogs['BLK'].mean()                                
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
                         
-                        #CALCULATION OF SHOOTING SPLITS
+                        #CALCULATION OF AD HOC STATISTICS
+                        #FG%
                         try:
                                 fg_per_mean = fg_mean / fga_mean
                                 selected_player_gamelogs['FG%'] = selected_player_gamelogs['FG'] / selected_player_gamelogs['FGA']
                         except ZeroDivisionError:
                                 fg_per_mean = 0
 
+                        #3P%
                         try:
                                 threept_per_mean = threept_mean / threepta_mean
                                 selected_player_gamelogs['3P%'] = selected_player_gamelogs['3PM'] / selected_player_gamelogs['3PA']
                         except ZeroDivsionError:
                                 threept_per_mean = 0
-                        
+
+                        #FT%
                         try:
                                 ft_per_mean = ft_mean / fta_mean
                                 selected_player_gamelogs['FT%'] = selected_player_gamelogs['FT'] / selected_player_gamelogs['FTA']
@@ -705,11 +710,17 @@ if option == 'Stats':
                                                          selected_player_gamelogs['Game_Date'] == selected_player_gamelogs['Game_Date'].max()].iloc[0]}')
                   
                         with st.expander('Gamelogs'):
+                                st.markdown(f"**Games Played**: {len(selected_player_gamelogs)}")
                                 st.dataframe(selected_player_gamelogs)
 
                         st.divider()
 
-                        st.markdown('**Statistics**')
+                        #ADVANCED STATISTICS
+                        st.markdown('**Advanced Stats**')
+                        with st.markdown(
+
+                        #BASIC STATISTICS
+                        st.markdown('**Basic Stats**')
                         with st.expander('PTS Time Series'):
                                 st.write(pts_fig)
                          
