@@ -4387,7 +4387,7 @@ elif option == 'Players':
                         players_list = bb_players_results['players_list']
 
                         #NBA - SPECIFIC FILTERS
-                        if nba_ncaab == 'NBA':
+                        if st.session_state.league == 'NBA':
                                 try:
                                         #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
                                         injury_report = get_injury_data(players_roster=players_roster)
@@ -4401,9 +4401,12 @@ elif option == 'Players':
                                         adjusted_players_stats['Team_Name'].isin(nba_team_names)
                                 ]
                                 
-                        else:
+                        elif st.session_state.league == 'NCAAB':
                                 #INJURIES DATA
                                 injury_report = pd.DataFrame()
+
+                                #PLAYER STATS DATAFRAME 
+                                players_stats = adjusted_players_stats
                                 
                         #UPDATE PROGRESS BAR
                         api_pull_progress_bar.progress(3 / 10)
