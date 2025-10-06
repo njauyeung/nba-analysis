@@ -519,27 +519,31 @@ if option == 'Stats':
                         tov_mean = selected_player_gamelogs['TOV'].mean()  
                         
                         #CALCULATION OF AD HOC STATISTICS
-                        #FG%
+                        #FG% MEAN
                         try:
                                 fg_per_mean = fg_mean / fga_mean
-                                selected_player_gamelogs['FG%'] = selected_player_gamelogs['FG'] / selected_player_gamelogs['FGA']
                         except ZeroDivisionError:
                                 fg_per_mean = 0
 
-                        #3P%
+                        #3P% MEAN
                         try:
                                 threept_per_mean = threept_mean / threepta_mean
-                                selected_player_gamelogs['3P%'] = selected_player_gamelogs['3PM'] / selected_player_gamelogs['3PA']
                         except ZeroDivsionError:
                                 threept_per_mean = 0
 
-                        #FT%
+                        #FT% MEAN
                         try:
                                 ft_per_mean = ft_mean / fta_mean
-                                selected_player_gamelogs['FT%'] = selected_player_gamelogs['FT'] / selected_player_gamelogs['FTA']
                         except ZeroDivisionError:
                                 ft_per_mean = 0
-                        
+
+                        #OTHER AD HOC STATISTICS
+                        selected_player_gamelogs['FG%'] = selected_player_gamelogs['FG'] / selected_player_gamelogs['FGA']         #FG%
+                        selected_player_gamelogs['AST/TOV'] = selected_player_gamelogs['AST'] / selected_player_gamelogs['TOV']    #TOV RATIO
+                        selected_player_gamelogs['3P%'] = selected_player_gamelogs['3PM'] / selected_player_gamelogs['3PA']        #3P%
+                        selected_player_gamelogs['FT%'] = selected_player_gamelogs['FT'] / selected_player_gamelogs['FTA']         #FT%                     
+
+                        #SELECTED PLAYER IMAGE DISPLAY
                         if selected_player_image:
                                 with player_col1:
                                         st.image(selected_player_image, width=200)
@@ -660,7 +664,15 @@ if option == 'Stats':
                                 value_column = "PF",
                                 chart_title = f"{selected_player} Fouls",
                                 x_column_name = "Date",
-                                y_column_name = "Fouls")                        
+                                y_column_name = "Fouls")
+
+                        tov_ratio_fig = line_chart_visualization(
+                                df = selected_player_gamelogs,
+                                date_column = "Game_Date",
+                                value_column = "AST/TOV",
+                                chart_title = f"{selected_player} TOV Ratio",
+                                x_column_name = "Date",
+                                y_column_name = "TOV Ratio")
                  
                         with player_col2:
                                 with stat_pts:
@@ -717,7 +729,9 @@ if option == 'Stats':
 
                         #ADVANCED STATISTICS
                         st.markdown('**Advanced Stats**')
-                        with st.markdown(
+                        with st.expander('TOV Ratio'):
+                                st.markdown('TOV Ratio is AST / TOV & Displays Possession Efficiency')
+                                st.write(tov_ratio_fig)
 
                         #BASIC STATISTICS
                         st.markdown('**Basic Stats**')
