@@ -1666,17 +1666,13 @@ if option == 'Backtest':
                                         df_away_off = nba_df_away_off
                                         home_gamelogs = nba_home_gamelogs
                                         away_gamelogs = nba_away_gamelogs
-                                        players_stats = nba_players_stats
+                                        adjusted_players_stats = nba_players_stats
                                         injury_report = nba_injury_report
 
                                         #REMOVE ALL STAR GAMES / SHOWCASE GAMES
-                                        st.dataframe(home_gamelogs)
-                                        st.dataframe(away_gamelogs)
-                                        st.dataframe(players_stats)
-                                        st.dataframe(gamelog)
-                                        #players_stats = players_stats[
-                                        #        players_stats['Team_Name'].isin(nba_team_names)
-                                        #]
+                                        players_stats = adjusted_players_stats[
+                                                adjusted_players_stats['Team_Name'].isin(nba_team_names)
+                                        ]
 
                                         #CHECK FOR GAME DATE AND SEASON
                                         game_date_season = get_nba_season_year(current_date=game_date, current_year=game_date_year)
