@@ -495,12 +495,7 @@ if option == 'Stats':
                                 ncaab_player_list = mbb_players_stats['Player'].unique().tolist()
                                 selected_player = st.selectbox('Player', ncaab_player_list)
                                 selected_player_gamelogs_raw = mbb_players_stats[mbb_players_stats['Player'] == selected_player]
-                                adjusted_selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns]
-                                
-                                #REMOVE ALL STAR GAMES / SHOWCASE GAMES
-                                selected_player_gamelogs = adjusted_selected_player_gamelogs[
-                                        adjusted_selected_player_gamelogs['Team_Name'].isin(nba_team_names)
-                                ]
+                                selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns] 
                         
                         #COLUMNS FOR DATA
                         player_col1, player_col2 = st.columns(2)
@@ -1673,6 +1668,11 @@ if option == 'Backtest':
                                         away_gamelogs = nba_away_gamelogs
                                         players_stats = nba_players_stats
                                         injury_report = nba_injury_report
+
+                                        #REMOVE ALL STAR GAMES / SHOWCASE GAMES
+                                        players_stats = players_stats[
+                                                players_stats['Team_Name'].isin(nba_team_names)
+                                        ]
 
                                         #CHECK FOR GAME DATE AND SEASON
                                         game_date_season = get_nba_season_year(current_date=game_date, current_year=game_date_year)
