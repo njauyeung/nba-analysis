@@ -493,9 +493,9 @@ if option == 'Stats':
                                 adjusted_selected_player_gamelogs = selected_player_gamelogs_raw[ncaab_selected_players_columns]
 
                         #REMOVE ALL STAR GAMES / SHOWCASE GAMES
-                        #selected_player_gamelogs = adjusted_selected_player_gamelogs[
-                        #        adjusted_selected_player_gamelogs['Team_Name'].isin(nba_team_names)
-                        #]
+                        selected_player_gamelogs = adjusted_selected_player_gamelogs[
+                                adjusted_selected_player_gamelogs['Team_Name'].isin(nba_team_names)
+                        ]
                         
                         #COLUMNS FOR DATA
                         player_col1, player_col2 = st.columns(2)
