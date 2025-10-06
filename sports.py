@@ -4365,8 +4365,12 @@ elif option == 'Players':
 
                         #NBA - SPECIFIC FILTERS
                         if nba_ncaab == 'NBA':
-                                #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
-                                injury_report = get_injury_data(players_roster=players_roster)
+                                try:
+                                        #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
+                                        injury_report = get_injury_data(players_roster=players_roster)
+                                except:
+                                        st.info('Injury Report Unavailable')
+                                        pass
 
                                 #REMOVE ALL STAR GAMES / SHOWCASE GAMES                              
                                 players_stats = adjusted_players_stats[
