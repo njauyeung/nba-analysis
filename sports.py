@@ -1669,9 +1669,14 @@ if option == 'Backtest':
                                         adjusted_players_stats = nba_players_stats
                                         injury_report = nba_injury_report
 
+                                        #REMOVE ALL STAR GAMES / SHOWCASE GAMES
+                                        players_stats = adjusted_players_stats[
+                                                adjusted_players_stats['Team_Name'].isin(nba_team_names)
+                                        ]
+                                 
                                         #CHECK FOR GAME DATE AND SEASON
                                         game_date_season = get_nba_season_year(current_date=game_date, current_year=game_date_year)
-                                        if nba_season_year != game_date_season:
+                                        if st.session_state.season != game_date_season:
 
                                                 model_tracker.at[idx, 'New_Kelly_Criterion'] = None
                                                 model_tracker.at[idx, 'New_Expected_Value'] = None
@@ -1701,7 +1706,7 @@ if option == 'Backtest':
 
                                         #CHECK FOR GAME DATE AND SEASON
                                         game_date_season = get_ncaab_season_year(current_date=game_date, current_year=game_date_year)
-                                        if ncaab_season_year != game_date_season:
+                                        if st.session_state.season != game_date_season:
 
                                                 model_tracker.at[idx, 'New_Kelly_Criterion'] = None
                                                 model_tracker.at[idx, 'New_Expected_Value'] = None
@@ -4354,13 +4359,19 @@ elif option == 'Players':
                         home_gamelogs = bb_results['home_gamelogs']
 
                         #PLAYERS DATA
-                        players_stats = bb_players_results['players_stats']
+                        adjusted_players_stats = bb_players_results['players_stats']
                         players_roster = bb_players_results['players_roster']
                         players_list = bb_players_results['players_list']
 
-                        #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
+                        #NBA - SPECIFIC FILTERS
                         if nba_ncaab == 'NBA':
+                                #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
                                 injury_report = get_injury_data(players_roster=players_roster)
+
+                                #REMOVE ALL STAR GAMES / SHOWCASE GAMES                              
+                                players_stats = adjusted_players_stats[
+                                        adjusted_players_stats['Team_Name'].isin(nba_team_names)
+                                ]
                                 
                         else:
                                 #INJURIES DATA
