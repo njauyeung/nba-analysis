@@ -1623,17 +1623,17 @@ if option == 'Backtest':
                 ######################################################################################################################
                 #CALCULATE HISTORICAL INJURY REPORT
                 ######################################################################################################################
-
-                if st.session_state.league == 'NCAAB':
-                        #OBTAIN DATA
-                        nba_injury_report = nba_players_stats[nba_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
-                        mbb_injury_report = mbb_players_stats[mbb_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
-                        
-                elif st.session_state.league == 'NBA':
+                 
+                if st.session_state.league == 'NBA':
                         #RENAME COLUMNS
+                        nba_injury_report = nba_players_stats[nba_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
                         nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
+                        
+                elif st.session_state.league == 'NCAAB':
+                        #OBTAIN DATA
+                        mbb_injury_report = mbb_players_stats[mbb_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
                         mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
-          
+                        
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
@@ -1676,9 +1676,9 @@ if option == 'Backtest':
                                 #DEFINING LEAGUE
                                 ##############################################################################################################                        
                                 
-                                bet_league = row['League']
+
         
-                                if bet_league == 'NBA':
+                                if st.session_state.league == 'NBA':
                                         teams_df = nba_teams_df
                                         gamelog = nba_gamelog
                                         avg_away_def = nba_avg_away_def
@@ -1713,7 +1713,7 @@ if option == 'Backtest':
                                         
                                                 continue
                                 
-                                elif bet_league == 'NCAAB':
+                                elif st.session_state.league == 'NCAAB':
                                         teams_df = mbb_teams_df
                                         gamelog = mbb_gamelog
                                         avg_away_def = mbb_avg_away_def
