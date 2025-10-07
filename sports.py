@@ -1112,11 +1112,7 @@ if option == 'Stats':
 
                                         if not ranking_stats_totals_df.empty:
                                                 ranking_stats_totals_df_sorted = ranking_stats_totals_df[
-                                                        ranking_stats_totals_df
-                                                ].sort_values(
-                                                        by=ranking_stats_selected,
-                                                        ascending=False
-                                                )
+                                                        ranking_stats_selected].sort_values(ascending=False)
                                                 
                                                 st.dataframe(ranking_stats_totals_df)
 
@@ -1129,11 +1125,7 @@ if option == 'Stats':
 
                                         if not ranking_stats_means_df.empty:
                                                 ranking_stats_means_df_sorted = ranking_stats_means_df[
-                                                        ranking_stats_totals_df
-                                                ].sort_values(
-                                                        by=ranking_stats_selected,
-                                                        ascending=False
-                                                )
+                                                        ranking_stats_selected].sort_values(ascending=False)
 
                                                 st.dataframe(ranking_stats_means_df_sorted)
                                                 
