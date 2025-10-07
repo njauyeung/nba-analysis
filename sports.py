@@ -1117,7 +1117,7 @@ if option == 'Stats':
   
                                                 #GET TOTALS OF DATAFRAME
                                                 ranking_stats_totals_df_sorted['Totals'] = sum(ranking_stats_totals_df_sorted[
-                                                        ranking_stats_selected] * ranking_stats_multipliers[col] for col in ranking_stats_selected)
+                                                        col] * ranking_stats_multipliers[col] for col in ranking_stats_selected)
                                                                                                
 
                                                 #SORTING BY TOTALS OF DATAFRAME
