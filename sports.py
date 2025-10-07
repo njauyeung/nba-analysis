@@ -1118,7 +1118,7 @@ if option == 'Stats':
 
                                                 #SORTING BY TOTALS OF DATAFRAME
                                                 ranking_stats_totals_df_sorted.sort_values(
-                                                        by=ranking_stats_selected[0],
+                                                        by='Totals',
                                                         ascending=False)
 
                                                 #DROP NA VALUES
