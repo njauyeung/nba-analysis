@@ -1106,11 +1106,11 @@ if option == 'Stats':
                                 ranking_stats_selected = st.multiselect('Ranking Stat', options=ranking_stats_list)
 
                                 with st.expander('Stat Rankings by Totals'):
-                                        ranking_stats_totals_df = player_summary_sum[['Player'] + ranking_stats_selected]]
+                                        ranking_stats_totals_df = player_summary_sum[['Player'] + ranking_stats_selected]
                                         st.dataframe(ranking_stats_totals_df)
                                 
                                 with st.expander('Stat Rankings by Mean'):
-                                        ranking_stats_means_df = player_summary_mean[['Player'] + ranking_stats_selected]]
+                                        ranking_stats_means_df = player_summary_mean[['Player'] + ranking_stats_selected]
                                         st.dataframe(ranking_stats_means_df)
 
                                 with st.expander('All Rankings by Totals'):
