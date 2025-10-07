@@ -1541,7 +1541,10 @@ if option == 'Backtest':
                 #ACCESS SESSION STATE - TEAMS DATA    
                 ######################################################################################################
                 
-                if 'players_database_data' in st.session_state and st.session_state.players_database_data is not None:
+                if ('players_database_data' in st.session_state and 
+                    st.session_state.players_database_data is not None and
+                    'backtest_model_tracker' in st.session_state and
+                    st.session_state.backtest_model_tracker is not None):
                         
                         ###########################################################################################
                         #NBA DATA - ACCESS SESSION STATE
