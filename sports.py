@@ -1105,6 +1105,9 @@ if option == 'Stats':
                                         'Ranking Stat', 
                                         options=ranking_stats_list
                                 )
+
+                                #POSITIVE AND NEGATIVE VALUES FOR RANKING OF STATS
+                                ranking_stats_multipliers = {col: -1 if col == 'TOV' else 1 for col in ranking_stats_selected}
                                 
                                 with st.expander('Stat Rankings by Totals'):
                                         #GET THE DATAFRAME AND PULL THE STATS
@@ -1113,8 +1116,9 @@ if option == 'Stats':
                                                 ranking_stats_totals_df_sorted = player_summary_sum[ranking_stats_selected]
   
                                                 #GET TOTALS OF DATAFRAME
-                                                ranking_stats_totals_df_sorted['Totals'] = ranking_stats_totals_df_sorted[
-                                                        ranking_stats_selected].sum(axis=1)
+                                                ranking_stats_totals_df_sorted['Totals'] = sum(ranking_stats_totals_df_sorted[
+                                                        ranking_stats_selected] * ranking_stats_multipliers[col] for col in ranking_stats_selected)
+                                                                                               
 
                                                 #SORTING BY TOTALS OF DATAFRAME
                                                 ranking_stats_totals_df_sorted = ranking_stats_totals_df_sorted.sort_values(
