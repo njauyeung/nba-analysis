@@ -1551,19 +1551,19 @@ if option == 'Backtest':
                         ###########################################################################################
 
                         if st.session_state.league == 'NBA':
-                                nba_teams_df = st.session_state.players_database_data[f'nba_teams_table_{st.session_state.season}']
-                                nba_gamelog = st.session_state.players_database_data[f'nba_gamelog_{st.session_state.season}']
-                                nba_avg_away_def = st.session_state.players_database_data[f'nba_avg_away_def_{st.session_state.season}']
-                                nba_avg_home_def = st.session_state.players_database_data[f'nba_avg_home_def_{st.session_state.season}']
-                                nba_avg_away_off = st.session_state.players_database_data[f'nba_avg_away_off_{st.session_state.season}']
-                                nba_avg_home_off = st.session_state.players_database_data[f'nba_avg_home_off_{st.session_state.season}']
-                                nba_df_home_def = st.session_state.players_database_data[f'nba_df_home_def_{st.session_state.season}']
-                                nba_df_away_def = st.session_state.players_database_data[f'nba_df_away_def_{st.session_state.season}']
-                                nba_df_home_off = st.session_state.players_database_data[f'nba_df_home_off_{st.session_state.season}']
-                                nba_df_away_off = st.session_state.players_database_data[f'nba_df_away_off_{st.session_state.season}']
-        
-                                #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
+                                #TRY/eXCEPT STATEMENT IN CASES WHERE DATA HAS NOT BEEN PULLED YET
                                 try:
+                                        nba_teams_df = st.session_state.players_database_data[f'nba_teams_table_{st.session_state.season}']
+                                        nba_gamelog = st.session_state.players_database_data[f'nba_gamelog_{st.session_state.season}']
+                                        nba_avg_away_def = st.session_state.players_database_data[f'nba_avg_away_def_{st.session_state.season}']
+                                        nba_avg_home_def = st.session_state.players_database_data[f'nba_avg_home_def_{st.session_state.season}']
+                                        nba_avg_away_off = st.session_state.players_database_data[f'nba_avg_away_off_{st.session_state.season}']
+                                        nba_avg_home_off = st.session_state.players_database_data[f'nba_avg_home_off_{st.session_state.season}']
+                                        nba_df_home_def = st.session_state.players_database_data[f'nba_df_home_def_{st.session_state.season}']
+                                        nba_df_away_def = st.session_state.players_database_data[f'nba_df_away_def_{st.session_state.season}']
+                                        nba_df_home_off = st.session_state.players_database_data[f'nba_df_home_off_{st.session_state.season}']
+                                        nba_df_away_off = st.session_state.players_database_data[f'nba_df_away_off_{st.session_state.season}']
+
                                         nba_home_gamelogs = st.session_state.players_database_data[f'nba_home_gamelogs_{st.session_state.season}']
                                         nba_away_gamelogs = st.session_state.players_database_data[f'nba_away_gamelogs_{st.session_state.season}']
         
@@ -1582,19 +1582,19 @@ if option == 'Backtest':
                         ###########################################################################################
 
                         elif st.session_state.league == 'NCAAB':
-                                mbb_teams_df = st.session_state.players_database_data[f'mbb_teams_table_{st.session_state.season}']
-                                mbb_gamelog = st.session_state.players_database_data[f'mbb_gamelog_{st.session_state.season}']
-                                mbb_avg_away_def = st.session_state.players_database_data[f'mbb_avg_away_def_{st.session_state.season}']
-                                mbb_avg_home_def = st.session_state.players_database_data[f'mbb_avg_home_def_{st.session_state.season}']
-                                mbb_avg_away_off = st.session_state.players_database_data[f'mbb_avg_away_off_{st.session_state.season}']
-                                mbb_avg_home_off = st.session_state.players_database_data[f'mbb_avg_home_off_{st.session_state.season}']
-                                mbb_df_home_def = st.session_state.players_database_data[f'mbb_df_home_def_{st.session_state.season}']
-                                mbb_df_away_def = st.session_state.players_database_data[f'mbb_df_away_def_{st.session_state.season}']
-                                mbb_df_home_off = st.session_state.players_database_data[f'mbb_df_home_off_{st.session_state.season}']
-                                mbb_df_away_off = st.session_state.players_database_data[f'mbb_df_away_off_{st.session_state.season}']
-                                
-                                #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
+                                #TRY/eXCEPT STATEMENT IN CASES WHERE DATA HAS NOT BEEN PULLED YET
                                 try:
+                                        mbb_teams_df = st.session_state.players_database_data[f'mbb_teams_table_{st.session_state.season}']
+                                        mbb_gamelog = st.session_state.players_database_data[f'mbb_gamelog_{st.session_state.season}']
+                                        mbb_avg_away_def = st.session_state.players_database_data[f'mbb_avg_away_def_{st.session_state.season}']
+                                        mbb_avg_home_def = st.session_state.players_database_data[f'mbb_avg_home_def_{st.session_state.season}']
+                                        mbb_avg_away_off = st.session_state.players_database_data[f'mbb_avg_away_off_{st.session_state.season}']
+                                        mbb_avg_home_off = st.session_state.players_database_data[f'mbb_avg_home_off_{st.session_state.season}']
+                                        mbb_df_home_def = st.session_state.players_database_data[f'mbb_df_home_def_{st.session_state.season}']
+                                        mbb_df_away_def = st.session_state.players_database_data[f'mbb_df_away_def_{st.session_state.season}']
+                                        mbb_df_home_off = st.session_state.players_database_data[f'mbb_df_home_off_{st.session_state.season}']
+                                        mbb_df_away_off = st.session_state.players_database_data[f'mbb_df_away_off_{st.session_state.season}']
+                                
                                         mbb_home_gamelogs = st.session_state.players_database_data[f'mbb_home_gamelogs_{st.session_state.season}']
                                         mbb_away_gamelogs = st.session_state.players_database_data[f'mbb_away_gamelogs_{st.session_state.season}']
         
