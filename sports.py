@@ -1101,7 +1101,11 @@ if option == 'Stats':
 
                                 #SELECTION OF STATS
                                 ranking_stats_list = player_summary_sum.columns.tolist()
-                                ranking_stats_selected = st.multiselect('Ranking Stat', options=ranking_stats_list)
+                                ranking_stats_selected = st.multiselect(
+                                        'Ranking Stat', 
+                                        options=ranking_stats_list,
+                                        default=ranking_stats_list[0]
+                                )
 
                                 with st.expander('Stat Rankings by Totals'):
                                         ranking_stats_totals_df = player_summary_sum[['Player'] + ranking_stats_selected]
