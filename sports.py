@@ -1112,7 +1112,7 @@ if option == 'Stats':
                                                 ranking_stats_selected].sort_values(ascending=False)
                                         
                                         if not ranking_stats_totals_df_sorted.empty:
-                                                st.dataframe(ranking_stats_totals_df)
+                                                st.dataframe(ranking_stats_totals_df_sorted)
 
                                         else:
                                                 st.info('Select Stat for Ranking')
