@@ -1116,13 +1116,13 @@ if option == 'Stats':
                                                 ranking_stats_totals_df_sorted = player_summary_sum[ranking_stats_selected]
   
                                                 #GET TOTALS OF DATAFRAME
-                                                ranking_stats_totals_df_sorted['Totals'] = sum(ranking_stats_totals_df_sorted[
+                                                ranking_stats_totals_df_sorted['Totals Less TOV'] = sum(ranking_stats_totals_df_sorted[
                                                         col] * ranking_stats_multipliers[col] for col in ranking_stats_selected)
                                                                                                
 
                                                 #SORTING BY TOTALS OF DATAFRAME
                                                 ranking_stats_totals_df_sorted = ranking_stats_totals_df_sorted.sort_values(
-                                                        by='Totals',
+                                                        by='Totals Less TOV',
                                                         ascending=False)
 
                                                 #DROP NA VALUES
