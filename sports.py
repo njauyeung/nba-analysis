@@ -940,14 +940,6 @@ if option == 'Stats':
                                 st.dataframe(selected_team_gamelogs)
           
                 elif stat_options == 'Fantasy':
-                        with st.container():
-                                selection_col1, selection_col2 = st.columns(2)
-                          
-                                with selection_col1:                  
-                                        selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
-        
-                                with selection_col2:
-                                        opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
 
                         #TABS FOR FANTASY FEATURES
                         (h2h_tab, ranking_tab) = st.tabs(['H2H', 'Ranking'])
@@ -957,6 +949,16 @@ if option == 'Stats':
                         ###########################################################################################
                          
                         with h2h_tab:
+                         
+                                #SELECTION - PLAYERS AND OPPONENT PLAYERS
+                                with st.container():
+                                selection_col1, selection_col2 = st.columns(2)
+                          
+                                with selection_col1:                  
+                                        selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
+        
+                                with selection_col2:
+                                        opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
                         
                                 h2h_col1, h2h_col2 = st.columns(2)
                                 
