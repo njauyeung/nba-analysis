@@ -1080,18 +1080,44 @@ if option == 'Stats':
                                         aggfunc='sum'
                                 )
 
-                                #PIVOT TABLE MEAN OF STATS
+                                #CALCULATION OF TOTALS PERCENTAGES
+                                player_summary_sum['FT%'] = player_summary_sum['FT'] / player_summary_sum['FTA']
+                                player_summary_sum['FG%'] = player_summary_sum['FG'] / player_summary_sum['FGA']
+                                player_summary_sum['TOV Ratio'] = player_summary_sum['AST'] / player_summary_sum['TOV']
+
+                                #PIVOT TABLE MEAN OF STATS - ROUNDED TO TWO DECIMAL POINTS
                                 player_summary_mean = ranking_df.pivot_table(
                                         index='Player',
                                         values=fantasy_value_columns,
                                         aggfunc='mean'
                                 )
 
-                                st.dataframe(player_summary_sum)
-                                st.dataframe(player_summary_mean)
-                                
-                                
+                                player_summary_mean = player_summary_mean.round(2)    
 
+                                #CALCULATION OF MEANS PERCENTAGES
+                                player_summary_mean['FT%'] = player_summary_mean['FT'] / player_summary_mean['FTA']
+                                player_summary_mean['FG%'] = player_summary_mean['FG'] / player_summary_mean['FGA']
+                                player_summary_mean['TOV Ratio'] = player_summary_mean['AST'] / player_summary_mean['TOV']
+
+                                #SELECTION OF STATS
+                                ranking_stats_list = player_summary_sum.columns.tolist()
+                                st.write(ranking_stats_list)
+                                ranking_stats_list.remove('Player')
+                                ranking_stats_selected = st.multiselect('Ranking Stat', options=ranking_stats_list)
+
+                                with st.expander('Stat Rankings by Totals'):
+                                        ranking_stats_totals_df = player_summary_sum[['Player'] + ranking_stats_selected]]
+                                        st.dataframe(ranking_stats_totals_df)
+                                
+                                with st.expander('Stat Rankings by Mean'):
+                                        ranking_stats_means_df = player_summary_mean[['Player'] + ranking_stats_selected]]
+                                        st.dataframe(ranking_stats_means_df)
+
+                                with st.expander('All Rankings by Totals'):
+                                        st.dataframe(player_summary_sum)
+
+                                with st.expander('All Rankings by Mean'):
+                                        st.dataframe(player_summary_mean)
                                 
                 #DISPLAY STATISTICS
                 elif stat_options == 'Stats':
