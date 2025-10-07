@@ -1108,8 +1108,6 @@ if option == 'Stats':
                                 
                                 with st.expander('Stat Rankings by Totals'):
                                         #GET THE DATAFRAME AND PULL THE STATS
-                                        ranking_stats_totals_df = player_summary_sum[ranking_stats_selected]
-
                                         if not ranking_stats_totals_df.empty:
                                                 ranking_stats_totals_df_sorted = player_summary_sum[
                                                         ranking_stats_selected].sort_values(ascending=False)
@@ -1121,8 +1119,6 @@ if option == 'Stats':
                                 
                                 with st.expander('Stat Rankings by Mean'):
                                         #GET THE DATAFRAME AND PULL THE STATS
-                                        ranking_stats_means_df = player_summary_mean[ranking_stats_selected]
-
                                         if not ranking_stats_means_df.empty:
                                                 ranking_stats_means_df_sorted = player_summary_sum[
                                                         ranking_stats_selected].sort_values(ascending=False)
