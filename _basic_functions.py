@@ -381,7 +381,7 @@ def get_db_table(table_names: list,
                                         tables_data[table_name] = df
                                   
                 except Exception as e:
-                        st.info(f'Error Executing "get_db_table" Function')
+                        st.info(f'Error Executing "get_db_table" for {table_name}')
                         tables_data[table_name] = pd.DataFrame()
 
         return tables_data
