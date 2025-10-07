@@ -1071,16 +1071,28 @@ if option == 'Stats':
                         with ranking_tab:
 
                                 #COMBINING THE DATAFRAMES
-                                selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
-                                selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
+                                ranking_df = nba_players_stats[fantasy_relevant_stats]
 
-                                st.dataframe(selected_players_df)
+                                st.dataframe(ranking_df)
                                 
                                 #PIVOT TABLE SUM OF STATS
-                                st.markdown("Hello")
+                                player_summary_sum = ranking_df.pivot_table(
+                                        index='Player',
+                                        values=fantasy_relevant_stats,
+                                        aggfunc='sum'
+                                )
 
                                 #PIVOT TABLE MEAN OF STATS
-                                player_summary_mean = pd.Dataframe()
+                                player_summary_mean = ranking_df.pivot_table(
+                                        index='Player',
+                                        values=fantasy_relevant_stats,
+                                        aggfunc='mean'
+                                )
+
+                                st.dataframe(player_summary_sum)
+                                st.dataframe(player_summary_mean)
+                                
+                                
 
                                 
                 #DISPLAY STATISTICS
