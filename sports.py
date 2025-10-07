@@ -948,111 +948,128 @@ if option == 'Stats':
         
                                 with selection_col2:
                                         opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
-                                  
-                        fantasy_col1, fantasy_col2 = st.columns(2)
+
+                        #TABS FOR FANTASY FEATURES
+                        (h2h_tab, ranking_tab) = st.tabs(['H2H', 'Ranking'])
+                        
+                        ###########################################################################################
+                        #FANTASY DATA - #HEAD TO HEAD
+                        ###########################################################################################
+                         
+                        with h2h_tab:
+                        
+                                h2h_col1, h2h_col2 = st.columns(2)
+                                
+                                with h2h_col1: 
+                                        #COMBINING THE DATAFRAMES
+                                        selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
+                                        selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
+                
+                                        if not selected_players_df.empty:
+                                                totals = selected_players_df.select_dtypes(include='number').sum()
+                                                totals['FT%'] = (totals['FT'] / totals['FTA'] if totals['FTA'] != 0 else 0) * 100
+                                                totals['FG%'] = (totals['FG'] / totals['FGA'] if totals['FGA'] != 0 else 0) * 100
+                
+                                                #DROP THE NON-REQUIRED COLUMNS
+                                                totals = totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
+                                                                     
+                                                st.subheader('Team #1 Totals')
+                                                st.dataframe(totals.to_frame(name='Team Total Stats'))
+        
+                                                #LIST OUT THE PLAYERS
+                                                for player in selected_players:
+                                                        #SUB-COLUMNS
+                                                        fantasy_player_col1, fantasy_player_col2 = st.columns(2)
+                                                  
+                                                        #PLAYER STATS AND IMAGE
+                                                        selected_player_image = selected_players_df[selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
+                                                        fantasy_pts = selected_players_df[selected_players_df['Player'] == player]['PTS'].sum()
+                                                        fantasy_ast = selected_players_df[selected_players_df['Player'] == player]['AST'].sum()
+                                                        fantasy_trb = selected_players_df[selected_players_df['Player'] == player]['TRB'].sum()
+                                                        fantasy_3pm = selected_players_df[selected_players_df['Player'] == player]['3PM'].sum()
+                                                        fantasy_stl = selected_players_df[selected_players_df['Player'] == player]['STL'].sum()
+                                                        fantasy_blk = selected_players_df[selected_players_df['Player'] == player]['BLK'].sum()
+                                                        fantasy_tov = selected_players_df[selected_players_df['Player'] == player]['TOV'].sum()
+        
+                                                        with fantasy_player_col1:
+                                                                st.image(selected_player_image, width=100)
+                                                                st.markdown(f'**{player}**')
+        
+                                                        with fantasy_player_col2:
+                                                                st.markdown(f'**PTS: {fantasy_pts}**')
+                                                                st.markdown(f'**AST: {fantasy_ast}**')
+                                                                st.markdown(f'**TRB: {fantasy_trb}**')
+                                                                
+                                                        with st.expander('Other Stats'):
+                                                                st.markdown(f'**3PM: {fantasy_3pm}**')
+                                                                st.markdown(f'**STL: {fantasy_stl}**')
+                                                                st.markdown(f'**BLK: {fantasy_blk}**')
+                                                                st.markdown(f'**TOV: {fantasy_tov}**')
+        
+                                                        st.divider()
+                
+                                        else:
+                                                pass
+        
+                                with h2h_col2:         
+                                        #COMBINING THE OPPONENT DATAFRAMES
+                                        opp_selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(opp_selected_players)]
+                                        opp_selected_players_df = opp_selected_players_df_raw[fantasy_relevant_stats]
+                
+                                        if not opp_selected_players_df.empty:
+                                                opp_totals = opp_selected_players_df.select_dtypes(include='number').sum()
+                                                opp_totals['FT%'] = (opp_totals['FT'] / opp_totals['FTA'] if opp_totals['FTA'] != 0 else 0) * 100
+                                                opp_totals['FG%'] = (opp_totals['FG'] / opp_totals['FGA'] if opp_totals['FGA'] != 0 else 0) * 100
+                
+                                                #DROP THE NON-REQUIRED COLUMNS
+                                                opp_totals = opp_totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
+                                                                     
+                                                st.subheader('Team #2 Totals')
+                                                st.dataframe(opp_totals.to_frame(name='Opponent Total Stats'))
+        
+                                                #LIST OUT THE PLAYERS
+                                                for player in opp_selected_players:
+                                                        #SUB-COLUMNS
+                                                        opp_fantasy_player_col1, opp_fantasy_player_col2 = st.columns(2)
+                                                  
+                                                        #DISPLAY SELECTED PLAYER IMAGE
+                                                        opp_selected_player_image = opp_selected_players_df[opp_selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
+                                                        opp_fantasy_pts = opp_selected_players_df[opp_selected_players_df['Player'] == player]['PTS'].sum()
+                                                        opp_fantasy_ast = opp_selected_players_df[opp_selected_players_df['Player'] == player]['AST'].sum()
+                                                        opp_fantasy_trb = opp_selected_players_df[opp_selected_players_df['Player'] == player]['TRB'].sum()
+                                                        opp_fantasy_3pm = opp_selected_players_df[opp_selected_players_df['Player'] == player]['3PM'].sum()
+                                                        opp_fantasy_stl = opp_selected_players_df[opp_selected_players_df['Player'] == player]['STL'].sum()
+                                                        opp_fantasy_blk = opp_selected_players_df[opp_selected_players_df['Player'] == player]['BLK'].sum()
+                                                        opp_fantasy_tov = opp_selected_players_df[opp_selected_players_df['Player'] == player]['TOV'].sum()
+        
+                                                        with opp_fantasy_player_col1:
+                                                                st.image(opp_selected_player_image, width=100)
+                                                                st.markdown(f'**{player}**')
+        
+                                                        with opp_fantasy_player_col2:
+                                                                st.markdown(f'**PTS: {opp_fantasy_pts}**')
+                                                                st.markdown(f'**AST: {opp_fantasy_ast}**')
+                                                                st.markdown(f'**TRB: {opp_fantasy_trb}**')
+                                                                
+                                                        with st.expander('Other Stats'):
+                                                                st.markdown(f'**3PM: {opp_fantasy_3pm}**')
+                                                                st.markdown(f'**STL: {opp_fantasy_stl}**')
+                                                                st.markdown(f'**BLK: {opp_fantasy_blk}**')
+                                                                st.markdown(f'**TOV: {opp_fantasy_tov}**')
+        
+                                                        st.divider()
                   
-                        with fantasy_col1: 
-                                #COMBINING THE DATAFRAMES
-                                selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
-                                selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
-        
-                                if not selected_players_df.empty:
-                                        totals = selected_players_df.select_dtypes(include='number').sum()
-                                        totals['FT%'] = (totals['FT'] / totals['FTA'] if totals['FTA'] != 0 else 0) * 100
-                                        totals['FG%'] = (totals['FG'] / totals['FGA'] if totals['FGA'] != 0 else 0) * 100
-        
-                                        #DROP THE NON-REQUIRED COLUMNS
-                                        totals = totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
-                                                             
-                                        st.subheader('Team #1 Totals')
-                                        st.dataframe(totals.to_frame(name='Team Total Stats'))
+                                        else:
+                                                pass               
+                                                
+                        ###########################################################################################
+                        #FANTASY DATA - RANKING
+                        ###########################################################################################
+                        
+                        with ranking_tab:
+                                st.markdown("Hello")
 
-                                        #LIST OUT THE PLAYERS
-                                        for player in selected_players:
-                                                #SUB-COLUMNS
-                                                fantasy_player_col1, fantasy_player_col2 = st.columns(2)
-                                          
-                                                #PLAYER STATS AND IMAGE
-                                                selected_player_image = selected_players_df[selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
-                                                fantasy_pts = selected_players_df[selected_players_df['Player'] == player]['PTS'].sum()
-                                                fantasy_ast = selected_players_df[selected_players_df['Player'] == player]['AST'].sum()
-                                                fantasy_trb = selected_players_df[selected_players_df['Player'] == player]['TRB'].sum()
-                                                fantasy_3pm = selected_players_df[selected_players_df['Player'] == player]['3PM'].sum()
-                                                fantasy_stl = selected_players_df[selected_players_df['Player'] == player]['STL'].sum()
-                                                fantasy_blk = selected_players_df[selected_players_df['Player'] == player]['BLK'].sum()
-                                                fantasy_tov = selected_players_df[selected_players_df['Player'] == player]['TOV'].sum()
-
-                                                with fantasy_player_col1:
-                                                        st.image(selected_player_image, width=100)
-                                                        st.markdown(f'**{player}**')
-
-                                                with fantasy_player_col2:
-                                                        st.markdown(f'**PTS: {fantasy_pts}**')
-                                                        st.markdown(f'**AST: {fantasy_ast}**')
-                                                        st.markdown(f'**TRB: {fantasy_trb}**')
-                                                        
-                                                with st.expander('Other Stats'):
-                                                        st.markdown(f'**3PM: {fantasy_3pm}**')
-                                                        st.markdown(f'**STL: {fantasy_stl}**')
-                                                        st.markdown(f'**BLK: {fantasy_blk}**')
-                                                        st.markdown(f'**TOV: {fantasy_tov}**')
-
-                                                st.divider()
-        
-                                else:
-                                        pass
-
-                        with fantasy_col2:         
-                                #COMBINING THE OPPONENT DATAFRAMES
-                                opp_selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(opp_selected_players)]
-                                opp_selected_players_df = opp_selected_players_df_raw[fantasy_relevant_stats]
-        
-                                if not opp_selected_players_df.empty:
-                                        opp_totals = opp_selected_players_df.select_dtypes(include='number').sum()
-                                        opp_totals['FT%'] = (opp_totals['FT'] / opp_totals['FTA'] if opp_totals['FTA'] != 0 else 0) * 100
-                                        opp_totals['FG%'] = (opp_totals['FG'] / opp_totals['FGA'] if opp_totals['FGA'] != 0 else 0) * 100
-        
-                                        #DROP THE NON-REQUIRED COLUMNS
-                                        opp_totals = opp_totals.drop(labels=['FG', 'FGA', 'FT', 'FTA'])
-                                                             
-                                        st.subheader('Team #2 Totals')
-                                        st.dataframe(opp_totals.to_frame(name='Opponent Total Stats'))
-
-                                        #LIST OUT THE PLAYERS
-                                        for player in opp_selected_players:
-                                                #SUB-COLUMNS
-                                                opp_fantasy_player_col1, opp_fantasy_player_col2 = st.columns(2)
-                                          
-                                                #DISPLAY SELECTED PLAYER IMAGE
-                                                opp_selected_player_image = opp_selected_players_df[opp_selected_players_df['Player'] == player]['Headshot'].unique().tolist()[0]
-                                                opp_fantasy_pts = opp_selected_players_df[opp_selected_players_df['Player'] == player]['PTS'].sum()
-                                                opp_fantasy_ast = opp_selected_players_df[opp_selected_players_df['Player'] == player]['AST'].sum()
-                                                opp_fantasy_trb = opp_selected_players_df[opp_selected_players_df['Player'] == player]['TRB'].sum()
-                                                opp_fantasy_3pm = opp_selected_players_df[opp_selected_players_df['Player'] == player]['3PM'].sum()
-                                                opp_fantasy_stl = opp_selected_players_df[opp_selected_players_df['Player'] == player]['STL'].sum()
-                                                opp_fantasy_blk = opp_selected_players_df[opp_selected_players_df['Player'] == player]['BLK'].sum()
-                                                opp_fantasy_tov = opp_selected_players_df[opp_selected_players_df['Player'] == player]['TOV'].sum()
-
-                                                with opp_fantasy_player_col1:
-                                                        st.image(opp_selected_player_image, width=100)
-                                                        st.markdown(f'**{player}**')
-
-                                                with opp_fantasy_player_col2:
-                                                        st.markdown(f'**PTS: {opp_fantasy_pts}**')
-                                                        st.markdown(f'**AST: {opp_fantasy_ast}**')
-                                                        st.markdown(f'**TRB: {opp_fantasy_trb}**')
-                                                        
-                                                with st.expander('Other Stats'):
-                                                        st.markdown(f'**3PM: {opp_fantasy_3pm}**')
-                                                        st.markdown(f'**STL: {opp_fantasy_stl}**')
-                                                        st.markdown(f'**BLK: {opp_fantasy_blk}**')
-                                                        st.markdown(f'**TOV: {opp_fantasy_tov}**')
-
-                                                st.divider()
-          
-                                else:
-                                        pass                        
-
+                                
                 #DISPLAY STATISTICS
                 elif stat_options == 'Stats':
                                            
