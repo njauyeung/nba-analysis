@@ -387,7 +387,8 @@ def get_db_table(table_names: list,
 
         if error_tables_list:
                 with st.expander('Error Log'):
-                        st.info(f'Error Executing "get_db_table" for {error_tables_list}')
+                        for error in error_tables_list:
+                                st.info(f'Error Executing "get_db_table" for {error}')
         
                 st.stop()
 
