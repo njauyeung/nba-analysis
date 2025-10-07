@@ -1103,8 +1103,7 @@ if option == 'Stats':
                                 ranking_stats_list = player_summary_sum.columns.tolist()
                                 ranking_stats_selected = st.selectbox(
                                         'Ranking Stat', 
-                                        options=ranking_stats_list,
-                                        default=ranking_stats_list[0]
+                                        options=ranking_stats_list
                                 )
                                 
                                 with st.expander('Stat Rankings by Totals'):
