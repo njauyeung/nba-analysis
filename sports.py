@@ -952,13 +952,13 @@ if option == 'Stats':
                          
                                 #SELECTION - PLAYERS AND OPPONENT PLAYERS
                                 with st.container():
-                                selection_col1, selection_col2 = st.columns(2)
-                          
-                                with selection_col1:                  
-                                        selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
-        
-                                with selection_col2:
-                                        opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
+                                        selection_col1, selection_col2 = st.columns(2)
+                                  
+                                        with selection_col1:                  
+                                                selected_players = st.multiselect('Team Players', nba_players_stats['Player'].unique())
+                
+                                        with selection_col2:
+                                                opp_selected_players = st.multiselect('Opponent Players', nba_players_stats['Player'].unique())
                         
                                 h2h_col1, h2h_col2 = st.columns(2)
                                 
