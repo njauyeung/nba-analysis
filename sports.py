@@ -510,9 +510,15 @@ if option == 'Stats':
                         
                         #COLUMNS FOR DATA
                         player_col1, player_col2 = st.columns(2)
-                        stat_pts, stat_ast, stat_trb, stat_stl, stat_blk, stat_tov, stat_three_pm, stat_fg_per, stat_three_pt_per, stat_ft_per, stat_mp = st.tabs(['PTS', 'AST', 'TRB', 'STL',
-                                                                                                                                                                   'BLK', 'TOV', '3PM', 'FG%', '3P%',
-                                                                                                                                                                   'FT%', 'MP'])
+                        (
+                         stat_pts, stat_ast, stat_trb, stat_stl, 
+                         stat_blk, stat_tov, stat_three_pm, stat_fg_per, 
+                         stat_three_pt_per, stat_ft_per, stat_mp
+                        ) = st.tabs([
+                                'PTS', 'AST', 'TRB', 
+                                'STL', 'BLK', 'TOV', 
+                                '3PM', 'FG%', '3P%',
+                                'FT%', 'MP'])
                         
                         #IMAGE OF THE PLAYER
                         selected_player_image = selected_player_gamelogs_raw['Headshot'].unique().tolist()[0]
