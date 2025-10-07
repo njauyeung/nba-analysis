@@ -1107,12 +1107,15 @@ if option == 'Stats':
                                         default=ranking_stats_list[0]
                                 )
 
+                                ranking_columns_calculated = ['Player']
+                                ranking_columns_calculated = ranking_columns_calculated + ranking_stats_selected
+                                
                                 with st.expander('Stat Rankings by Totals'):
-                                        ranking_stats_totals_df = player_summary_sum[['Player'] + ranking_stats_selected]
+                                        ranking_stats_totals_df = player_summary_sum[ranking_columns_calculated]
                                         st.dataframe(ranking_stats_totals_df)
                                 
                                 with st.expander('Stat Rankings by Mean'):
-                                        ranking_stats_means_df = player_summary_mean[['Player'] + ranking_stats_selected]
+                                        ranking_stats_means_df = player_summary_mean[ranking_columns_calculated]
                                         st.dataframe(ranking_stats_means_df)
 
                                 with st.expander('All Rankings by Totals'):
