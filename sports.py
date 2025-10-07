@@ -1078,14 +1078,14 @@ if option == 'Stats':
                                 #PIVOT TABLE SUM OF STATS
                                 player_summary_sum = ranking_df.pivot_table(
                                         index='Player',
-                                        values=fantasy_relevant_stats,
+                                        values='MP',
                                         aggfunc='sum'
                                 )
 
                                 #PIVOT TABLE MEAN OF STATS
                                 player_summary_mean = ranking_df.pivot_table(
                                         index='Player',
-                                        values=fantasy_relevant_stats,
+                                        values='MP',
                                         aggfunc='mean'
                                 )
 
