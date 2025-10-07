@@ -366,6 +366,7 @@ def get_db_table(table_names: list,
                    
         #INITIALIZE EMPTY DICTIONARY TO STORE THE TABLES
         tables_data = {}
+        error_tables_list = []
                    
         for table_name in table_names:
                 #SET THE QUERY
@@ -381,8 +382,14 @@ def get_db_table(table_names: list,
                                         tables_data[table_name] = df
                                   
                 except Exception as e:
-                        st.info(f'Error Executing "get_db_table" for {table_name}')
+                        error_tables_list.append(table_name)
                         tables_data[table_name] = pd.DataFrame()
+
+        if error_tables_list:
+                with st.expander('Error Log'):
+                        st.info(f'Error Executing "get_db_table" for {error_tables_list}')
+        
+                st.stop()
 
         return tables_data
 
