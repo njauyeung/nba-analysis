@@ -1109,19 +1109,21 @@ if option == 'Stats':
                                 with st.expander('Stat Rankings by Totals'):
                                         #GET THE DATAFRAME AND PULL THE STATS
                                         try:
-                                                #SORT DATAFRAME
-                                                ranking_stats_totals_df_sorted = player_summary_sum[
-                                                        ranking_stats_selected].sort_values(
-                                                                by=ranking_stats_selected[0],
-                                                                ascending=False)
+                                                #GET SUBSET OF DATAFRAME
+                                                ranking_stats_totals_df_sorted = player_summary_sum[ranking_stats_selected]
+  
+                                                #GET TOTALS OF DATAFRAME
+                                                ranking_stats_totals_df_sorted['Totals'] = ranking_stats_totals_df_sorted[
+                                                        ranking_stats_selected].sum(axis=1)
+
+                                                #SORTING BY TOTALS OF DATAFRAME
+                                                ranking_stats_totals_df_sorted.sort_values(
+                                                        by=ranking_stats_selected[0],
+                                                        ascending=False)
 
                                                 #DROP NA VALUES
                                                 ranking_stats_totals_df_sorted = ranking_stats_totals_df_sorted.dropna(
                                                         subset=ranking_stats_selected)
-
-                                                #CALCULATING TOTALS COLUMN
-                                                ranking_stats_totals_df_sorted['Totals'] = ranking_stats_totals_df_sorted[
-                                                        ranking_stats_selected].sum(axis=1)
 
                                                 #CHECK IF DATAFRAME IS EMPTY
                                                 if not ranking_stats_totals_df_sorted.empty:
