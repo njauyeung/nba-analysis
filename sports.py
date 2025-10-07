@@ -1113,16 +1113,18 @@ if option == 'Stats':
                                                         ranking_stats_selected].sort_values(
                                                                 by=ranking_stats_selected[0],
                                                                 ascending=False)
-
+                                                
+                                                if not ranking_stats_totals_df_sorted.empty:
+                                                        st.dataframe(ranking_stats_totals_df_sorted)
+        
+                                                else:
+                                                        st.info('Select Stat for Ranking')
+                                                        
                                         except IndexError:
                                                 ranking_stats_totals_df_sorted = pd.DataFrame()
                                                 st.info('Select Stat for Ranking')
                                  
-                                        if not ranking_stats_totals_df_sorted.empty:
-                                                st.dataframe(ranking_stats_totals_df_sorted)
 
-                                        else:
-                                                st.info('Select Stat for Ranking')
                                 
                                 with st.expander('Stat Rankings by Mean'):
                                         #GET THE DATAFRAME AND PULL THE STATS
@@ -1131,16 +1133,18 @@ if option == 'Stats':
                                                         ranking_stats_selected].sort_values(
                                                                 by=ranking_stats_selected[0],
                                                                 ascending=False)
+                                                
+                                                if not ranking_stats_means_df_sorted.empty:
+                                                        st.dataframe(ranking_stats_means_df_sorted)
+
+                                                else:
+                                                        st.info('Select Stat for Ranking')
 
                                         except IndexError:
                                                 ranking_stats_means_df_sorted = pd.DataFrame()
                                                 st.info('Select Stat for Ranking')
                                         
-                                        if not ranking_stats_means_df_sorted.empty:
-                                                st.dataframe(ranking_stats_means_df_sorted)
-                                                
-                                        else:
-                                                st.info('Select Stat for Ranking')
+
 
                                 with st.expander('All Rankings by Totals'):
                                         st.dataframe(player_summary_sum)
