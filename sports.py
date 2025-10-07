@@ -1115,6 +1115,7 @@ if option == 'Stats':
                                                                 ascending=False)
 
                                         except IndexError:
+                                                ranking_stats_totals_df_sorted = pd.DataFrame()
                                                 st.info('Select Stat for Ranking')
                                  
                                         if not ranking_stats_totals_df_sorted.empty:
@@ -1132,6 +1133,7 @@ if option == 'Stats':
                                                                 ascending=False)
 
                                         except IndexError:
+                                                ranking_stats_means_df_sorted = pd.DataFrame()
                                                 st.info('Select Stat for Ranking')
                                         
                                         if not ranking_stats_means_df_sorted.empty:
