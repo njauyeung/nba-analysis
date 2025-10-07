@@ -1101,7 +1101,7 @@ if option == 'Stats':
 
                                 #SELECTION OF STATS
                                 ranking_stats_list = player_summary_sum.columns.tolist()
-                                ranking_stats_selected = st.selectbox(
+                                ranking_stats_selected = st.multiselect(
                                         'Ranking Stat', 
                                         options=ranking_stats_list
                                 )
@@ -1109,9 +1109,9 @@ if option == 'Stats':
                                 with st.expander('Stat Rankings by Totals'):
                                         #GET THE DATAFRAME AND PULL THE STATS
                                         ranking_stats_totals_df_sorted = player_summary_sum[
-                                                ranking_stats_selected].sort_values(ascending=False)
-
-                                        ranking_stats_totals_df_sorted.replace(r'^\s*$', np.nan, regex=True, inplace=True)
+                                                ranking_stats_selected].sort_values(
+                                                        by=ranking_stats_selected[0],
+                                                        ascending=False)
                                  
                                         if not ranking_stats_totals_df_sorted.empty:
                                                 st.dataframe(ranking_stats_totals_df_sorted)
@@ -1123,8 +1123,6 @@ if option == 'Stats':
                                         #GET THE DATAFRAME AND PULL THE STATS
                                         ranking_stats_means_df_sorted = player_summary_sum[
                                                 ranking_stats_selected].sort_values(ascending=False)
-
-                                        ranking_stats_means_df_sorted.replace(r'^\s*$', np.nan, regex=True, inplace=True)
                                         
                                         if not ranking_stats_means_df_sorted.empty:
                                                 st.dataframe(ranking_stats_means_df_sorted)
