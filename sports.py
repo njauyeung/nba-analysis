@@ -1117,7 +1117,7 @@ if option == 'Stats':
                                                         ranking_stats_selected].sum(axis=1)
 
                                                 #SORTING BY TOTALS OF DATAFRAME
-                                                ranking_stats_totals_df_sorted.sort_values(
+                                                ranking_stats_totals_df_sorted = ranking_stats_totals_df_sorted.sort_values(
                                                         by='Totals',
                                                         ascending=False)
 
