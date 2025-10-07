@@ -364,6 +364,7 @@ team_gamelogs_rename_dict = {#REVERSE OPPONENT COLUMNS DICTIONARY
 ######################################################################################################
 
 fantasy_relevant_stats = ['Player', 'Headshot', 'MP', '3PM', 'FG', 'FGA', 'FT', 'FTA', 'PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV']
+fantasy_value_columns = ['MP', '3PM', 'FG', 'FGA', 'FT', 'FTA', 'PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV']
 
 ######################################################################################################
 # LEAGUE SELECTION
