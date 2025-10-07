@@ -1119,6 +1119,10 @@ if option == 'Stats':
                                                 ranking_stats_totals_df_sorted = ranking_stats_totals_df_sorted.dropna(
                                                         subset=ranking_stats_selected)
 
+                                                #CALCULATING TOTALS COLUMN
+                                                ranking_stats_totals_df_sorted['Totals'] = ranking_stats_totals_df_sorted[
+                                                        ranking_stats_selected].sum(axis=1)
+
                                                 #CHECK IF DATAFRAME IS EMPTY
                                                 if not ranking_stats_totals_df_sorted.empty:
                                                         st.dataframe(ranking_stats_totals_df_sorted)
@@ -1126,29 +1130,6 @@ if option == 'Stats':
                                                 else:
                                                         st.info('Select Stat for Ranking')
                                                         
-                                        except IndexError:
-                                                st.info('Select Stat for Ranking')
-                                
-                                with st.expander('Stat Rankings by Mean'):
-                                        #GET THE DATAFRAME AND PULL THE STATS
-                                        try:
-                                                #SORT DATAFRAME
-                                                ranking_stats_means_df_sorted = player_summary_mean[
-                                                        ranking_stats_selected].sort_values(
-                                                                by=ranking_stats_selected[0],
-                                                                ascending=False)
-                                                
-                                                #DROP NA VALUES
-                                                ranking_stats_means_df_sorted = ranking_stats_means_df_sorted.dropna(
-                                                        subset=ranking_stats_selected)
-
-                                                #CHECK IF DATAFRAME IS EMPTY
-                                                if not ranking_stats_means_df_sorted.empty:
-                                                        st.dataframe(ranking_stats_means_df_sorted)
-
-                                                else:
-                                                        st.info('Select Stat for Ranking')
-
                                         except IndexError:
                                                 st.info('Select Stat for Ranking')
 
