@@ -1072,6 +1072,7 @@ if option == 'Stats':
 
                                 #COMBINING THE DATAFRAMES
                                 ranking_df = nba_players_stats[fantasy_relevant_stats]
+                                st.write(fantasy_relevant_stats)
 
                                 st.dataframe(ranking_df)
                                 
