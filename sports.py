@@ -1101,19 +1101,39 @@ if option == 'Stats':
 
                                 #SELECTION OF STATS
                                 ranking_stats_list = player_summary_sum.columns.tolist()
-                                ranking_stats_selected = st.multiselect(
+                                ranking_stats_selected = st.selectbox(
                                         'Ranking Stat', 
                                         options=ranking_stats_list,
                                         default=ranking_stats_list[0]
                                 )
                                 
                                 with st.expander('Stat Rankings by Totals'):
+                                        #GET THE DATAFRAME AND PULL THE STATS
                                         ranking_stats_totals_df = player_summary_sum[ranking_stats_selected]
-                                        st.dataframe(ranking_stats_totals_df)
+
+                                        if not ranking_stats_totals_df.empty:
+                                                ranking_stats_totals_df_sorted = ranking_stats_totals_df.sort_values(
+                                                        by=ranking_stats_selected,
+                                                        ascending=False)
+                                                
+                                                st.dataframe(ranking_stats_totals_df)
+
+                                        else:
+                                                st.info('Select Stat for Ranking')
                                 
                                 with st.expander('Stat Rankings by Mean'):
+                                        #GET THE DATAFRAME AND PULL THE STATS
                                         ranking_stats_means_df = player_summary_mean[ranking_stats_selected]
-                                        st.dataframe(ranking_stats_means_df)
+
+                                        if not ranking_stats_means_df.empty:
+                                                ranking_stats_means_df_sorted = ranking_stats_means_df.sort_values(
+                                                        by=ranking_stats_selected,
+                                                        ascending=False)
+
+                                                st.dataframe(ranking_stats_means_df_sorted)
+                                                
+                                        else:
+                                                st.info('Select Stat for Ranking')
 
                                 with st.expander('All Rankings by Totals'):
                                         st.dataframe(player_summary_sum)
