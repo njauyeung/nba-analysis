@@ -1072,21 +1072,18 @@ if option == 'Stats':
 
                                 #COMBINING THE DATAFRAMES
                                 ranking_df = nba_players_stats[fantasy_relevant_stats]
-                                st.write(fantasy_relevant_stats)
-
-                                st.dataframe(ranking_df)
                                 
                                 #PIVOT TABLE SUM OF STATS
                                 player_summary_sum = ranking_df.pivot_table(
                                         index='Player',
-                                        values='MP',
+                                        values=fantasy_value_columns,
                                         aggfunc='sum'
                                 )
 
                                 #PIVOT TABLE MEAN OF STATS
                                 player_summary_mean = ranking_df.pivot_table(
                                         index='Player',
-                                        values='MP',
+                                        values=fantasy_value_columns,
                                         aggfunc='mean'
                                 )
 
