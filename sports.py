@@ -1111,9 +1111,12 @@ if option == 'Stats':
                                         ranking_stats_totals_df = player_summary_sum[ranking_stats_selected]
 
                                         if not ranking_stats_totals_df.empty:
-                                                ranking_stats_totals_df_sorted = ranking_stats_totals_df.sort_values(
+                                                ranking_stats_totals_df_sorted = ranking_stats_totals_df[
+                                                        ranking_stats_totals_df
+                                                ].sort_values(
                                                         by=ranking_stats_selected,
-                                                        ascending=False)
+                                                        ascending=False
+                                                )
                                                 
                                                 st.dataframe(ranking_stats_totals_df)
 
@@ -1125,9 +1128,12 @@ if option == 'Stats':
                                         ranking_stats_means_df = player_summary_mean[ranking_stats_selected]
 
                                         if not ranking_stats_means_df.empty:
-                                                ranking_stats_means_df_sorted = ranking_stats_means_df.sort_values(
+                                                ranking_stats_means_df_sorted = ranking_stats_means_df[
+                                                        ranking_stats_totals_df
+                                                ].sort_values(
                                                         by=ranking_stats_selected,
-                                                        ascending=False)
+                                                        ascending=False
+                                                )
 
                                                 st.dataframe(ranking_stats_means_df_sorted)
                                                 
