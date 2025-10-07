@@ -1083,21 +1083,21 @@ if option == 'Stats':
                                 #CALCULATION OF TOTALS PERCENTAGES
                                 player_summary_sum['FT%'] = player_summary_sum['FT'] / player_summary_sum['FTA']
                                 player_summary_sum['FG%'] = player_summary_sum['FG'] / player_summary_sum['FGA']
-                                player_summary_sum['TOV Ratio'] = player_summary_sum['AST'] / player_summary_sum['TOV']
+                                player_summary_sum['TOV Ratio'] = player_summary_sum['AST'] / player_summary_sum['TOV'].replace(0, np.nan)
 
                                 #PIVOT TABLE MEAN OF STATS - ROUNDED TO TWO DECIMAL POINTS
                                 player_summary_mean = ranking_df.pivot_table(
                                         index='Player',
                                         values=fantasy_value_columns,
                                         aggfunc='mean'
-                                )
-
-                                player_summary_mean = player_summary_mean.round(2)    
+                                ) 
 
                                 #CALCULATION OF MEANS PERCENTAGES
                                 player_summary_mean['FT%'] = player_summary_mean['FT'] / player_summary_mean['FTA']
                                 player_summary_mean['FG%'] = player_summary_mean['FG'] / player_summary_mean['FGA']
-                                player_summary_mean['TOV Ratio'] = player_summary_mean['AST'] / player_summary_mean['TOV']
+                                player_summary_mean['TOV Ratio'] = player_summary_mean['AST'] / player_summary_mean['TOV'].replace(0, np.nan)
+
+                                player_summary_mean = player_summary_mean.round(2)   
 
                                 #SELECTION OF STATS
                                 ranking_stats_list = player_summary_sum.columns.tolist()
@@ -1109,11 +1109,17 @@ if option == 'Stats':
                                 with st.expander('Stat Rankings by Totals'):
                                         #GET THE DATAFRAME AND PULL THE STATS
                                         try:
+                                                #SORT DATAFRAME
                                                 ranking_stats_totals_df_sorted = player_summary_sum[
                                                         ranking_stats_selected].sort_values(
                                                                 by=ranking_stats_selected[0],
                                                                 ascending=False)
-                                                
+
+                                                #DROP NA VALUES
+                                                ranking_stats_totals_df_sorted = ranking_stats_totals_df_sorted.dropna(
+                                                        subset=ranking_stats_selected)
+
+                                                #CHECK IF DATAFRAME IS EMPTY
                                                 if not ranking_stats_totals_df_sorted.empty:
                                                         st.dataframe(ranking_stats_totals_df_sorted)
         
@@ -1121,19 +1127,22 @@ if option == 'Stats':
                                                         st.info('Select Stat for Ranking')
                                                         
                                         except IndexError:
-                                                ranking_stats_totals_df_sorted = pd.DataFrame()
                                                 st.info('Select Stat for Ranking')
-                                 
-
                                 
                                 with st.expander('Stat Rankings by Mean'):
                                         #GET THE DATAFRAME AND PULL THE STATS
                                         try:
+                                                #SORT DATAFRAME
                                                 ranking_stats_means_df_sorted = player_summary_mean[
                                                         ranking_stats_selected].sort_values(
                                                                 by=ranking_stats_selected[0],
                                                                 ascending=False)
                                                 
+                                                #DROP NA VALUES
+                                                ranking_stats_means_df_sorted = ranking_stats_means_df_sorted.dropna(
+                                                        subset=ranking_stats_selected)
+
+                                                #CHECK IF DATAFRAME IS EMPTY
                                                 if not ranking_stats_means_df_sorted.empty:
                                                         st.dataframe(ranking_stats_means_df_sorted)
 
@@ -1141,10 +1150,7 @@ if option == 'Stats':
                                                         st.info('Select Stat for Ranking')
 
                                         except IndexError:
-                                                ranking_stats_means_df_sorted = pd.DataFrame()
                                                 st.info('Select Stat for Ranking')
-                                        
-
 
                                 with st.expander('All Rankings by Totals'):
                                         st.dataframe(player_summary_sum)
