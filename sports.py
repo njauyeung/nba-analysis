@@ -692,7 +692,7 @@ if option == 'Stats':
                                 y_column_name = "Fouls")
 
                         tov_ratio_fig = line_chart_visualization(
-                                df = selected_player_gamelogs,
+                                df = selected_player_gamelogs.dropna(subset=['AST/TOV']),
                                 date_column = "Game_Date",
                                 value_column = "AST/TOV",
                                 chart_title = f"{selected_player} TOV Ratio",
