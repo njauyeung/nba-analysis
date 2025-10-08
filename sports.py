@@ -1084,6 +1084,9 @@ if option == 'Stats':
                                 player_summary_sum['FT%'] = player_summary_sum['FT'] / player_summary_sum['FTA']
                                 player_summary_sum['FG%'] = player_summary_sum['FG'] / player_summary_sum['FGA']
                                 player_summary_sum['TOV Ratio'] = player_summary_sum['AST'] / player_summary_sum['TOV'].replace(0, np.nan)
+                                player_summary_sum['TS%'] = player_summary_sum['PTS'] / (2 * (
+                                        player_summary_sum['FGA'] + 0.44 * player_summary_sum['FTA']
+                                ))
 
                                 #PIVOT TABLE MEAN OF STATS - ROUNDED TO TWO DECIMAL POINTS
                                 player_summary_mean = ranking_df.pivot_table(
