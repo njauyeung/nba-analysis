@@ -566,6 +566,8 @@ if option == 'Stats':
                                 selected_player_gamelogs['FGA'] + 0.44 * selected_player_gamelogs['FTA']
                         ))
 
+                        st.dataframe(selected_player_gamelogs)
+                 
                         #SELECTED PLAYER IMAGE DISPLAY
                         if selected_player_image:
                                 with player_col1:
