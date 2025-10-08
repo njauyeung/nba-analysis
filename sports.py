@@ -559,7 +559,7 @@ if option == 'Stats':
 
                         #OTHER AD HOC STATISTICS
                         selected_player_gamelogs['FG%'] = selected_player_gamelogs['FG'] / selected_player_gamelogs['FGA']         #FG%
-                        selected_player_gamelogs['AST/TOV'] = selected_player_gamelogs['AST'] / selected_player_gamelogs['TOV']    #TOV RATIO
+                        selected_player_gamelogs['AST/TOV'] = selected_player_gamelogs['AST'] / selected_player_gamelogs['TOV'].replace(0, np.nan)    #TOV RATIO
                         selected_player_gamelogs['3P%'] = selected_player_gamelogs['3PM'] / selected_player_gamelogs['3PA']        #3P%
                         selected_player_gamelogs['FT%'] = selected_player_gamelogs['FT'] / selected_player_gamelogs['FTA']         #FT% 
                         selected_player_gamelogs['TS%'] = selected_player_gamelogs['PTS'] / (2 * (                                 #TS%
