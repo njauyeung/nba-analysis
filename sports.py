@@ -1039,7 +1039,7 @@ if option == 'Stats':
                                                                 st.markdown(f'**TOV: {fantasy_tov}**')
                                                                 st.markdown(f'**FG%: {round(fantasy_fg_per, 2)}%**')
                                                                 st.markdown(f'**FT%: {round(fantasy_ft_per, 2)}%**')
-                                                                st.markdown(f'**TS%: {round(fantasy_ts_per, 2)}%**')
+                                                                st.markdown(f'**TS%: {round(fantasy_ts_per, 2)}**')
                                                                 st.markdown(f'**TOV Ratio: {round(fantasy_tov_ratio, 2)}**')
 
                                                         st.divider()
@@ -1107,7 +1107,7 @@ if option == 'Stats':
                                                                 st.markdown(f'**TOV: {opp_fantasy_tov}**')
                                                                 st.markdown(f'**FG%: {round(opp_fantasy_fg_per, 2)}%**')
                                                                 st.markdown(f'**FT%: {round(opp_fantasy_ft_per, 2)}%**')
-                                                                st.markdown(f'**TS%: {round(opp_fantasy_ts_per, 2)}%**')
+                                                                st.markdown(f'**TS%: {round(opp_fantasy_ts_per, 2)}**')
                                                                 st.markdown(f'**TOV Ratio: {round(opp_fantasy_tov_ratio, 2)}**')
         
                                                         st.divider()
