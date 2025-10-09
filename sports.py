@@ -1010,11 +1010,11 @@ if option == 'Stats':
                                                         #CALCULATING ADDITIONAL STATISTICS
                                                         fantasy_players_stats = nba_players_stats[nba_players_stats['Player'] == player]
 
-                                                        fantasy_tov_ratio = fantasy_players_stats['AST'] / fantasy_players_stats['TOV'].replace(0, np.nan)
-                                                        fantasy_fg_per = fantasy_players_stats['FG'] / fantasy_players_stats['FGA']
-                                                        fantasy_ft_per = fantasy_players_stats['FT'] / fantasy_players_stats['FTA']
-                                                        fantasy_ts_per = fantasy_players_stats['PTS'] / (2 * (
-                                                                fantasy_players_stats['FGA'] + 0.44 * fantasy_players_stats['FTA']
+                                                        fantasy_tov_ratio = fantasy_players_stats['AST'].sum() / fantasy_players_stats['TOV'].replace(0, np.nan).sum()
+                                                        fantasy_fg_per = fantasy_players_stats['FG'].sum() / fantasy_players_stats['FGA'].sum()
+                                                        fantasy_ft_per = fantasy_players_stats['FT'].sum() / fantasy_players_stats['FTA'].sum()
+                                                        fantasy_ts_per = fantasy_players_stats['PTS'].sum() / (2 * (
+                                                                fantasy_players_stats['FGA'].sum() + 0.44 * fantasy_players_stats['FTA'].sum()
                                                         ))
         
                                                         with fantasy_player_col1:
