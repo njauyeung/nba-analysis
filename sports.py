@@ -1077,7 +1077,18 @@ if option == 'Stats':
                                                         opp_fantasy_stl = opp_selected_players_df[opp_selected_players_df['Player'] == player]['STL'].sum()
                                                         opp_fantasy_blk = opp_selected_players_df[opp_selected_players_df['Player'] == player]['BLK'].sum()
                                                         opp_fantasy_tov = opp_selected_players_df[opp_selected_players_df['Player'] == player]['TOV'].sum()
-        
+                                                        
+                                                        #CALCULATING ADDITIONAL STATISTICS
+                                                        opp_fantasy_players_stats = nba_players_stats[nba_players_stats['Player'] == player]
+
+                                                        opp_fantasy_games_started = fantasy_players_stats['Starter'].sum()
+                                                        opp_fantasy_tov_ratio = fantasy_players_stats['AST'].sum() / fantasy_players_stats['TOV'].replace(0, np.nan).sum()
+                                                        opp_fantasy_fg_per = fantasy_players_stats['FG'].sum() / fantasy_players_stats['FGA'].sum()
+                                                        opp_fantasy_ft_per = fantasy_players_stats['FT'].sum() / fantasy_players_stats['FTA'].sum()
+                                                        opp_fantasy_ts_per = fantasy_players_stats['PTS'].sum() / (2 * (
+                                                                fantasy_players_stats['FGA'].sum() + 0.44 * fantasy_players_stats['FTA'].sum()
+                                                        ))
+                                                        
                                                         with opp_fantasy_player_col1:
                                                                 st.image(opp_selected_player_image, width=100)
                                                                 st.markdown(f'**{player}**')
@@ -1088,10 +1099,16 @@ if option == 'Stats':
                                                                 st.markdown(f'**TRB: {opp_fantasy_trb}**')
                                                                 
                                                         with st.expander('Other Stats'):
+                                                                st.markdown(f'**GP: {len(opp_fantasy_players_stats)}**')
+                                                                st.markdown(f'**Started: {opp_fantasy_games_started}**')
                                                                 st.markdown(f'**3PM: {opp_fantasy_3pm}**')
                                                                 st.markdown(f'**STL: {opp_fantasy_stl}**')
                                                                 st.markdown(f'**BLK: {opp_fantasy_blk}**')
                                                                 st.markdown(f'**TOV: {opp_fantasy_tov}**')
+                                                                st.markdown(f'**FG%: {round(opp_fantasy_fg_per, 2)}%**')
+                                                                st.markdown(f'**FT%: {round(opp_fantasy_ft_per, 2)}%**')
+                                                                st.markdown(f'**TS%: {round(opp_fantasy_ts_per, 2)}%**')
+                                                                st.markdown(f'**TOV Ratio: {round(opp_fantasy_tov_ratio, 2)}**')
         
                                                         st.divider()
                   
