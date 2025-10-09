@@ -1035,7 +1035,7 @@ if option == 'Stats':
                                                                 st.markdown(f'**FG%: {fantasy_fg_per}**')
                                                                 st.markdown(f'**FT%: {fantasy_ft_per}**')
                                                                 st.markdown(f'**TS%: {fantasy_ts_per}**')
-                                                                st.markdown(f'**TOV Ratio': {fantasy_tov_ratio}**')
+                                                                st.markdown(f'**TOV Ratio: {fantasy_tov_ratio}**')
         
                                                         st.divider()
                 
