@@ -1010,6 +1010,7 @@ if option == 'Stats':
                                                         #CALCULATING ADDITIONAL STATISTICS
                                                         fantasy_players_stats = nba_players_stats[nba_players_stats['Player'] == player]
 
+                                                        fantasy_games_started = fantasy_players_stats['Starter'].sum()
                                                         fantasy_tov_ratio = fantasy_players_stats['AST'].sum() / fantasy_players_stats['TOV'].replace(0, np.nan).sum()
                                                         fantasy_fg_per = fantasy_players_stats['FG'].sum() / fantasy_players_stats['FGA'].sum()
                                                         fantasy_ft_per = fantasy_players_stats['FT'].sum() / fantasy_players_stats['FTA'].sum()
@@ -1028,6 +1029,7 @@ if option == 'Stats':
                                                                 
                                                         with st.expander('Other Stats'):
                                                                 st.markdown(f'**GP: {len(fantasy_players_stats)}**')
+                                                                st.markdown(f'**Started: {fantasy_games_started}**')
                                                                 st.markdown(f'**3PM: {fantasy_3pm}**')
                                                                 st.markdown(f'**STL: {fantasy_stl}**')
                                                                 st.markdown(f'**BLK: {fantasy_blk}**')
@@ -1036,7 +1038,7 @@ if option == 'Stats':
                                                                 st.markdown(f'**FT%: {round(fantasy_ft_per, 2)}%**')
                                                                 st.markdown(f'**TS%: {round(fantasy_ts_per, 2)}%**')
                                                                 st.markdown(f'**TOV Ratio: {round(fantasy_tov_ratio, 2)}**')
-                                                        st.dataframe(fantasy_players_stats)
+
                                                         st.divider()
                 
                                         else:
