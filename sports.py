@@ -751,9 +751,12 @@ if option == 'Stats':
 
                                 st.write(f'**Starter:** {selected_player_gamelogs['Starter'][
                                                          selected_player_gamelogs['Game_Date'] == selected_player_gamelogs['Game_Date'].max()].iloc[0]}')
+
+                                st.markdown(f"**Games Played**: {len(selected_player_gamelogs)}")
+
+                                st.markdown(f"**Games Started**: {selected_player_gamelogs['Starter'].sum()}")
                   
                         with st.expander('Gamelogs'):
-                                st.markdown(f"**Games Played**: {len(selected_player_gamelogs)}")
                                 st.dataframe(selected_player_gamelogs)
 
                         st.divider()
