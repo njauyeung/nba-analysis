@@ -980,6 +980,9 @@ if option == 'Stats':
                                         #COMBINING THE DATAFRAMES
                                         selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
                                         selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
+
+                                        #CALCULATING ADDITIONAL STATISTICS
+                                        st.dataframe(selected_players_df)
                 
                                         if not selected_players_df.empty:
                                                 totals = selected_players_df.select_dtypes(include='number').sum()
@@ -1006,6 +1009,8 @@ if option == 'Stats':
                                                         fantasy_stl = selected_players_df[selected_players_df['Player'] == player]['STL'].sum()
                                                         fantasy_blk = selected_players_df[selected_players_df['Player'] == player]['BLK'].sum()
                                                         fantasy_tov = selected_players_df[selected_players_df['Player'] == player]['TOV'].sum()
+
+                                                        fantasy_tov_ratio = selected
         
                                                         with fantasy_player_col1:
                                                                 st.image(selected_player_image, width=100)
