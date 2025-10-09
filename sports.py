@@ -1081,12 +1081,12 @@ if option == 'Stats':
                                                         #CALCULATING ADDITIONAL STATISTICS
                                                         opp_fantasy_players_stats = nba_players_stats[nba_players_stats['Player'] == player]
 
-                                                        opp_fantasy_games_started = fantasy_players_stats['Starter'].sum()
-                                                        opp_fantasy_tov_ratio = fantasy_players_stats['AST'].sum() / fantasy_players_stats['TOV'].replace(0, np.nan).sum()
-                                                        opp_fantasy_fg_per = fantasy_players_stats['FG'].sum() / fantasy_players_stats['FGA'].sum()
-                                                        opp_fantasy_ft_per = fantasy_players_stats['FT'].sum() / fantasy_players_stats['FTA'].sum()
-                                                        opp_fantasy_ts_per = fantasy_players_stats['PTS'].sum() / (2 * (
-                                                                fantasy_players_stats['FGA'].sum() + 0.44 * fantasy_players_stats['FTA'].sum()
+                                                        opp_fantasy_games_started = opp_fantasy_players_stats['Starter'].sum()
+                                                        opp_fantasy_tov_ratio = opp_fantasy_players_stats['AST'].sum() / opp_fantasy_players_stats['TOV'].replace(0, np.nan).sum()
+                                                        opp_fantasy_fg_per = opp_fantasy_players_stats['FG'].sum() / opp_fantasy_players_stats['FGA'].sum()
+                                                        opp_fantasy_ft_per = opp_fantasy_players_stats['FT'].sum() / opp_fantasy_players_stats['FTA'].sum()
+                                                        opp_fantasy_ts_per = opp_fantasy_players_stats['PTS'].sum() / (2 * (
+                                                                opp_fantasy_players_stats['FGA'].sum() + 0.44 * opp_fantasy_players_stats['FTA'].sum()
                                                         ))
                                                         
                                                         with opp_fantasy_player_col1:
