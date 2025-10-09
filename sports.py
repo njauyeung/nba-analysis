@@ -980,9 +980,6 @@ if option == 'Stats':
                                         #COMBINING THE DATAFRAMES
                                         selected_players_df_raw = nba_players_stats[nba_players_stats['Player'].isin(selected_players)]
                                         selected_players_df = selected_players_df_raw[fantasy_relevant_stats]
-
-                                        #CALCULATING ADDITIONAL STATISTICS
-                                        st.dataframe(selected_players_df)
                 
                                         if not selected_players_df.empty:
                                                 totals = selected_players_df.select_dtypes(include='number').sum()
@@ -1010,7 +1007,15 @@ if option == 'Stats':
                                                         fantasy_blk = selected_players_df[selected_players_df['Player'] == player]['BLK'].sum()
                                                         fantasy_tov = selected_players_df[selected_players_df['Player'] == player]['TOV'].sum()
 
-                                                        fantasy_tov_ratio = selected
+                                                        #CALCULATING ADDITIONAL STATISTICS
+                                                        fantasy_players_stats = nba_players_stats[nba_players_stats['Player'] == player]
+
+                                                        fantasy_tov_ratio = fantasy_players_stats['AST'] / fantasy_players_stats['TOV'].replace(0, np.nan)
+                                                        fantasy_fg_per = fantasy_players_stats['FG'] / fantasy_players_stats['FGA']
+                                                        fantasy_ft_per = fantasy_players_stats['FT'] / fantasy_players_stats['FTA']
+                                                        fantasy_ts_per = fantasy_players_stats['PTS'] / (2 * (
+                                                                fantasy_players_stats['FGA'] + 0.44 * fantasy_players_stats['FTA']
+                                                        ))
         
                                                         with fantasy_player_col1:
                                                                 st.image(selected_player_image, width=100)
@@ -1022,10 +1027,15 @@ if option == 'Stats':
                                                                 st.markdown(f'**TRB: {fantasy_trb}**')
                                                                 
                                                         with st.expander('Other Stats'):
+                                                                st.markdown(f'**GP: {len(fantasy_players_stats)}**')
                                                                 st.markdown(f'**3PM: {fantasy_3pm}**')
                                                                 st.markdown(f'**STL: {fantasy_stl}**')
                                                                 st.markdown(f'**BLK: {fantasy_blk}**')
                                                                 st.markdown(f'**TOV: {fantasy_tov}**')
+                                                                st.markdown(f'**FG%: {fantasy_fg_per}**')
+                                                                st.markdown(f'**FT%: {fantasy_ft_per}**')
+                                                                st.markdown(f'**TS%: {fantasy_ts_per}**')
+                                                                st.markdown(f'**TOV Ratio': {fantasy_tov_ratio}**')
         
                                                         st.divider()
                 
