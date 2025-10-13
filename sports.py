@@ -299,7 +299,7 @@ if option == 'Tests':
         st.subheader(option)
 
         #INITIALIZE RUN TEST BUTTON
-        if 'run_test_button_count' not in st.session_state:
+        if 'run_test_button' not in st.session_state:
                 st.session_state.run_test_button = 0        
         
         def run_test_button():
