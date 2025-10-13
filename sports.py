@@ -692,7 +692,9 @@ if option == 'Tests':
                                                                 engine=engine
                                                         )
 
-                                                        players_roster = players_roster_df[f'nba_players_roster_{st.session_state.season}']                                                       
+                                                        players_roster = players_roster_df[f'nba_players_roster_{st.session_state.season}']      
+
+                                                        st.dataframe(players_roster)
                                                         
                                                         #TEST API - INJURIES DATA FOR NBA
                                                         injury_report = get_injury_data(players_roster=players_roster)
