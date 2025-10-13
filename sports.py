@@ -298,21 +298,80 @@ with st.sidebar:
 if option == 'Tests':
         st.subheader(option)
 
-        try:
-                with st.container():
-                        st.subheader('Data Pulls')
+        #INITIALIZE RUN TEST BUTTON
+        if 'run_test_button_count' not in st.session_state:
+                st.session_state.run_test_button = 0        
+        
+        def run_test_button():
+                st.session_state.run_test_button += 1
+
+
+        
+        
+        st.button('Run', on_click=run_test_button)
+
+        unit_test_option = st.multiselect('Select Unit Tests',
+                                           options=[
+                                                   'Unit Test - Database Table Pull',
+                                                   'Unit Test - Database Query'
+                                           ])
+        
+        unit_test_progress_col = st.columns(1)
+
+        if st.session_state.run_test_button > 0:
+
+                ######################################################################################################
+                #UNIT TESTS - INITIALIZE PROGRESS COLUMN
+                ######################################################################################################
+
+                if unit_test_option:
+                        with unit_test_progress_col[0]:
+                                unit_test_progress_bar = st.progress(0, 'Running Unit Test')
+
+                else:
+                        #IF NO SELECTION - RESET PROGRESS BAR
+                        unit_test_progress_col.empty()
+                        unit_test_progress_bar.empty()
+                        
+                        st.warning('Select Unit Test')
+                        st.stop()
+
+                ######################################################################################################
+                #UNIT TESTS - DATA PULLS
+                ######################################################################################################
                 
-        except Exception as e:
-                with st.expander('Error Log'):
-                        st.write(e)
+                if 'Unit Test - Database Table Pull' in unit_test_option:
+                        try:
+                                with st.container():
+                                        st.subheader('Data Pulls')
+                                
+                        except Exception as e:
+                                with st.expander('Error Log'):
+                                        st.write(e)
 
-        try:
-                with st.container():
-                        st.subheader('Data Queries')
+                ######################################################################################################
+                #UNIT TESTS - DATA QUERIES
+                ######################################################################################################
+                
+                elif 'Unit Test - Database Query' in unit_test_option::
+                        try:
+                                with st.container():
+                                        st.subheader('Data Queries')
+                
+                        except Exception as e:
+                                with st.expander('Error Log'):
+                                        st.write(e)
 
-        except Exception as e:
-                with st.expander('Error Log'):
-                        st.write(e)
+                ######################################################################################################
+                #UNIT TESTS - RESET FOR FUTURE RUN
+                ######################################################################################################
+
+                st.session_state.run_test_button = 0 
+                unit_test_progress_col.empty()
+                unit_test_progress_bar.empty()
+
+        else:
+                st.warning('Run Unit Test')
 
 ######################################################################################################################
 ######################################################################################################################
