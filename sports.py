@@ -368,8 +368,7 @@ if option == 'Tests':
                                                         #TEST TABLE - PULL DATA
                                                         unit_test_table_results = get_db_table(
                                                                 table_names=unit_test_table_names,
-                                                                engine=engine,
-                                                                show_errors=False
+                                                                engine=engine
                                                         )
                         
                                                         #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
