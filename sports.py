@@ -311,9 +311,10 @@ if option == 'Tests':
         unit_test_options = []
         
         with st.expander('Select Unit Tests'):
-                unit_test_selection_col1, unit_test_selection_col2, unit_test_selection_col3 = st.columns(3)
+                unit_test_selection_col1, unit_test_selection_col2 = st.columns(2)
 
                 with unit_test_selection_col1:
+                        st.write('**Unit Tests**')
                         
                         #DATABASE - FUNCTIONS
                         unit_test_database_table_pull = st.toggle('Database - Table Pull')
@@ -321,19 +322,18 @@ if option == 'Tests':
                         if unit_test_database_table_pull:
                                 unit_test_options.append('Unit Test - Database Table Pull')
 
+                        st.divider()
+
                         #DATABASE - FUNCTIONS
                         unit_test_database_query = st.toggle('Database - Query')
 
                         if unit_test_database_query:
                                 unit_test_options.append('Unit Test - Database Query')
 
-                with unit_test_selection_col2:
-                        st.write('Unit Test Col 2')
                         st.divider()
 
-                with unit_test_selection_col3:
-                        st.write('Unit Test Col 3')
-                        st.divider()
+                with unit_test_selection_col2:
+                        st.write('Results')
         
         unit_test_progress_col = st.columns(1)
  
@@ -363,30 +363,31 @@ if option == 'Tests':
                         ##############################################################################################
                         
                         if unit_test == 'Unit Test - Database Table Pull':
+                                
+                                try:
+                                        #TEST TABLE - LIST
+                                        unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
 
-                                with st.expander(unit_test):
-                                        try:
-                                                #TEST TABLE - LIST
-                                                unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
+                                        #TEST TABLE - PULL DATA
+                                        unit_test_results = get_db_table(
+                                                table_names=unit_test_table_names,
+                                                engine=engine,
+                                                show_error=False
+                                        )
 
-                                                #TEST TABLE - PULL DATA
-                                                unit_test_results = get_db_table(
-                                                        table_names=unit_test_table_names,
-                                                        engine=engine,
-                                                        show_error=False
-                                                )
+                                        #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
+                                        if unit_test_results[0].empty:
 
-                                                #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                                if unit_test_results[0].empty:
-                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                        st.error(f'{unit_test} Run Unsuccessful - Empty DataFrame')
+                                                with 
+                                                #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
 
-                                                else:
-                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                        st.success(f'{unit_test} - Run Successful') 
-                                        
-                                        except Exception as e:
-                                                st.error(f'{unit_test} Run Unsuccessful - {e}')
+                                        else:
+                                                #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                st.success(f'{unit_test} - Run Successful') 
+                                
+                                except Exception as e:
+                                        st.error(f'{unit_test} - Run Unsuccessful - {e}')
 
                         ##############################################################################################
                         #UNIT TESTS - DATA QUERIES
@@ -408,6 +409,9 @@ if option == 'Tests':
                         with unit_test_progress_col[0]:
                                 unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
                                 unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
+
+                        with unit_test_selection_col2:
+                                st.divider()
                 
                 ######################################################################################################
                 #UNIT TESTS - RESET FOR FUTURE RUN
