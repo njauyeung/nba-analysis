@@ -339,10 +339,10 @@ if option == 'Tests':
                 unit_test_selections = {}   
 
                 #UNIT TEST - CREATE TOGGLES
-                for unit_test in unit_test_list:
+                for idx, unit_test in enumerate(unit_test_list):
 
                         #UNIT TEST - EACH TEST WITH ROW, TOGGLE, AND RESULT
-                        run_test = st.toggle(f'Run {unit_test}', key=f'toggle_{unit_test}')
+                        run_test = st.toggle(f'{idx + 1}. Run {unit_test}', key=f'toggle_{unit_test}')
                         
                         #UNIT TEST - CREATE PLACEHOLDER FOR DATA
                         unit_test_placeholder_results[unit_test] = st.empty()    
@@ -369,7 +369,7 @@ if option == 'Tests':
                                         
                                         try:                        
                                                 ##############################################################################################
-                                                #UNIT TESTS - DATA PULLS
+                                                #1. UNIT TESTS - DATA PULLS
                                                 ##############################################################################################
                                                 
                                                 if unit_test == 'Unit Test - Database - Table Pull':
@@ -396,7 +396,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful') 
 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET EVENTS ODDS - NBA
+                                                #2. UNIT TESTS - API - GET EVENTS ODDS - NBA
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Event Odds - NBA':
@@ -425,7 +425,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')                                                                 
 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET EVENTS ODDS - NCAAB
+                                                #3. UNIT TESTS - API - GET EVENTS ODDS - NCAAB
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Event Odds - NCAAB':
@@ -454,7 +454,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')   
                                                 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET PLAYERS ODDS
+                                                #4. UNIT TESTS - API - GET PLAYERS ODDS
                                                 ##############################################################################################
                                                 
                                                 if unit_test == 'Unit Test - API - Get Players Odds - NBA':
@@ -485,7 +485,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')       
 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET PLAYERS ODDS
+                                                #5. UNIT TESTS - API - GET PLAYERS ODDS
                                                 ##############################################################################################
                                                 
                                                 if unit_test == 'Unit Test - API - Get Players Odds - NCAAB':
@@ -516,7 +516,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')  
                                                 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET TEAMS ODDS
+                                                #6. UNIT TESTS - API - GET TEAMS ODDS
                                                 ##############################################################################################
                                                 
                                                 if unit_test == 'Unit Test - API - Get Teams Odds - NBA':
@@ -547,7 +547,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')                                                                    
 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET TEAMS ODDS
+                                                #7. UNIT TESTS - API - GET TEAMS ODDS
                                                 ##############################################################################################
                                                 
                                                 if unit_test == 'Unit Test - API - Get Teams Odds - NCAAB':
@@ -578,14 +578,14 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')   
                                                 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET PLAYERS DATA - NBA
+                                                #8. UNIT TESTS - API - GET PLAYERS DATA - NBA
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Players Data - NBA':
 
                                                         #TEST API - GET PLAYERS DATA - NBA
                                                         nba_players_data = get_players_data(
-                                                                league_selection='NBA', 
+                                                                league_selection='nba', 
                                                                 player_drop_cols=player_drop_cols,
                                                                 player_col_headers=player_col_headers,
                                                                 season=st.session_state.season
@@ -603,14 +603,14 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')                                                            
                                                 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET PLAYERS DATA - NCAAB
+                                                #9. UNIT TESTS - API - GET PLAYERS DATA - NCAAB
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Players Data - NCAAB':
 
                                                         #TEST API - GET PLAYERS DATA - NCAAB
                                                         mbb_players_data = get_players_data(
-                                                                league_selection='NBA', 
+                                                                league_selection='mbb', 
                                                                 player_drop_cols=player_drop_cols,
                                                                 player_col_headers=player_col_headers,
                                                                 season=st.session_state.season
@@ -628,14 +628,14 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')      
                                                                         
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET TEAMS DATA - NBA
+                                                #10. UNIT TESTS - API - GET TEAMS DATA - NBA
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Teams Data - NBA':
 
                                                         #TEST API - GET TEAMS DATA - NBA
                                                         nba_teams_data = get_teams_data(
-                                                                league_selection='NBA', 
+                                                                league_selection='nba', 
                                                                 bb_teams_drop_cols=bb_teams_drop_cols,
                                                                 bb_col_headers=bb_col_headers,
                                                                 bb_calc_cols=bb_calc_cols,
@@ -654,14 +654,14 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')                                                            
                                                 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET TEAMS DATA - NCAAB
+                                                #11. UNIT TESTS - API - GET TEAMS DATA - NCAAB
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Teams Data - NCAAB':
                                                         
                                                         #TEST API - GET TEAMS DATA - NCAAB
                                                         mbb_teams_data = get_teams_data(
-                                                                league_selection='NBA', 
+                                                                league_selection='mbb', 
                                                                 bb_teams_drop_cols=bb_teams_drop_cols,
                                                                 bb_col_headers=bb_col_headers,
                                                                 bb_calc_cols=bb_calc_cols,
@@ -680,7 +680,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')     
                                                                         
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET INJURY DATA
+                                                #12. UNIT TESTS - API - GET INJURY DATA
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Injury Data':
@@ -709,7 +709,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful')     
                                                 
                                                 ##############################################################################################
-                                                #UNIT TESTS - CALCULATION - GET NBA SEASON YEAR
+                                                #13. UNIT TESTS - CALCULATION - GET NBA SEASON YEAR
                                                 ##############################################################################################
                                                 
                                                 if unit_test == 'Unit Test - Calculation - Get NBA Season Year':
@@ -731,7 +731,7 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Unsuccessful - Error Calculating Year')                                                                    
 
                                                 ##############################################################################################
-                                                #UNIT TESTS - CALCULATION - GET NCAAB SEASON YEAR
+                                                #14. UNIT TESTS - CALCULATION - GET NCAAB SEASON YEAR
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - Calculation - Get NCAAB Season Year':
