@@ -354,6 +354,7 @@ if option == 'Tests':
                         for idx, (unit_test, run_value) in enumerate(unit_test_selections.items()):
 
                                 if unit_test_selections[unit_test] == True:
+                                        st.write(True)
                         
                                         ##############################################################################################
                                         #UNIT TESTS - DATA PULLS
