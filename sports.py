@@ -368,9 +368,12 @@ if option == 'Tests':
                                                         #TEST TABLE - PULL DATA
                                                         unit_test_table_results = get_db_table(
                                                                 table_names=unit_test_table_names,
-                                                                engine=engine
+                                                                engine=engine,
+                                                                show_error=False
                                                         )
-                        
+
+                                                        st.write(unit_test_table_results)
+                                                        st.dataframe(unit_test_table_results[0])
                                                         #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
                                                         if unit_test_table_results[0].empty:
                                                                 with unit_test_placeholder_results[unit_test]:
