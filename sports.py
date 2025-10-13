@@ -632,7 +632,7 @@ if option == 'Tests':
                                                 #UNIT TESTS - CALCULATION - GET NCAAB SEASON YEAR
                                                 ##############################################################################################
 
-                                                if unit_test = 'Unit Test - Calculation - Get NCAAB Season Year':
+                                                if unit_test == 'Unit Test - Calculation - Get NCAAB Season Year':
                                                         
                                                         #TEST CALCULATION - GET NCAAB SEASON YEAR
                                                         ncaab_season_year = get_ncaab_season_year(
