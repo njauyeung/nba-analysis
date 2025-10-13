@@ -304,19 +304,24 @@ if option == 'Tests':
                 
         st.button('Run', on_click=run_test_button)
 
+        ###############################################################################################################
         #UNIT TEST - INITIALIZE LIST FOR UNIT TESTS
+        ###############################################################################################################
+        
         unit_test_options = []
         
         with st.expander('Select Unit Tests'):
                 unit_test_selection_col1, unit_test_selection_col2, unit_test_selection_col3 = st.columns(3)
 
                 with unit_test_selection_col1:
+                        
+                        #DATABASE - FUNCTIONS
                         unit_test_database_table_pull = st.toggle('Database - Table Pull')
 
                         if unit_test_database_table_pull:
                                 unit_test_options.append('Unit Test - Database Table Pulll')
 
-
+                        #DATABASE - FUNCTIONS
                         unit_test_database_query = st.toggle('Database - Query')
 
                         if unit_test_database_query:
@@ -362,12 +367,22 @@ if option == 'Tests':
                         if unit_test == 'Unit Test - Database Table Pull':
                                 
                                 try:
-                                        with st.container():
-                                                st.subheader(unit_test)
+                                        with st.expander(unit_test):
+
+                                                unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
+                                                
+                                                unit_test_results = get_db_table(
+                                                        table_names=unit_test_table_names,
+                                                        engine=engine
+                                                )
+
+                                                st.success(f'{unit_test} Run Successful')
                                         
                                 except Exception as e:
                                         with st.expander('Error Log'):
-                                                st.write(e)
+                                                st.error(e)
+
+                                st.divider()
 
                         ##############################################################################################
                         #UNIT TESTS - DATA QUERIES
@@ -380,7 +395,9 @@ if option == 'Tests':
                         
                                 except Exception as e:
                                         with st.expander('Error Log'):
-                                                st.write(e)
+                                                st.error(e)
+
+                                st.divider()
 
                         ##############################################################################################
                         #UNIT TESTS - UPDATING PROGRESS COLUMNS
