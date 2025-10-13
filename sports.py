@@ -376,10 +376,14 @@ if option == 'Tests':
                                                         show_error=False
                                                 )
 
-                                                st.dataframe(unit_test_results)
-                                         
-                                                #SUCCESS MESSAGE
-                                                st.success(f'{unit_test} - Run Successful') 
+                                                #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
+                                                if unit_test_results.empty:
+                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                        st.error(f'{unit_test} Run Unsuccessful - Empty DataFrame')
+
+                                                else:
+                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                        st.success(f'{unit_test} - Run Successful') 
                                         
                                         except Exception as e:
                                                 st.error(f'{unit_test} Run Unsuccessful - {e}')
