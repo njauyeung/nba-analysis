@@ -365,39 +365,36 @@ if option == 'Tests':
                         ##############################################################################################
                         
                         if unit_test == 'Unit Test - Database Table Pull':
-                                
-                                try:
-                                        with st.expander(unit_test):
 
+                                with st.expander(unit_test):
+                                        try:
+                                                #TEST TABLE - LIST
                                                 unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
-                                                
+
+                                                #TEST TABLE - PULL DATA
                                                 unit_test_results = get_db_table(
                                                         table_names=unit_test_table_names,
                                                         engine=engine
                                                 )
 
+                                                #SUCCESS MESSAGE
                                                 st.success(f'{unit_test} Run Successful')
                                         
-                                except Exception as e:
-                                        with st.expander('Error Log'):
-                                                st.error(e)
-
-                                st.divider()
+                                        except Exception as e:
+                                                st.error(f'{unit_test} Run Unsuccessful - {e}')
 
                         ##############################################################################################
                         #UNIT TESTS - DATA QUERIES
                         ##############################################################################################
                         
                         if unit_test == 'Unit Test - Database Query':
-                                try:
-                                        with st.container():
-                                                st.subheader(unit_test)
-                        
-                                except Exception as e:
-                                        with st.expander('Error Log'):
-                                                st.error(e)
 
-                                st.divider()
+                                with st.expander(unit_test):
+                                        try:
+                                                st.subheader(unit_test)
+                                
+                                        except Exception as e:
+                                                st.error(f'{unit_test} Run Unsuccessful - {e}')
 
                         ##############################################################################################
                         #UNIT TESTS - UPDATING PROGRESS COLUMNS
