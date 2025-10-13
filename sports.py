@@ -377,7 +377,7 @@ if option == 'Tests':
                                                 )
 
                                                 #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                                if unit_test_results.empty:
+                                                if unit_test_results[0].empty:
                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
                                                         st.error(f'{unit_test} Run Unsuccessful - Empty DataFrame')
 
