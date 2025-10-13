@@ -353,7 +353,7 @@ if option == 'Tests':
                 #UNIT TESTS - DATA QUERIES
                 ######################################################################################################
                 
-                elif 'Unit Test - Database Query' in unit_test_option::
+                elif 'Unit Test - Database Query' in unit_test_option:
                         try:
                                 with st.container():
                                         st.subheader('Data Queries')
