@@ -369,7 +369,7 @@ if option == 'Tests':
                                                         unit_test_table_results = get_db_table(
                                                                 table_names=unit_test_table_names,
                                                                 engine=engine,
-                                                                show_error=False
+                                                                show_errors=False
                                                         )
                         
                                                         #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
