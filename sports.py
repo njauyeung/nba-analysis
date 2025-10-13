@@ -333,7 +333,7 @@ if option == 'Tests':
                                         unit_test_options.append(unit_test)
 
                         #UNIT TEST - STORE UNIQUE PLACEHOLDER FOR EACH UNIT TEST
-                        with col_results:
+                        with unit_test_results:
                                 results_placeholders[unit_test] = st.empty()
  
                                 if st.session_state.run_test_button > 0:
