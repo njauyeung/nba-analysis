@@ -377,17 +377,18 @@ if option == 'Tests':
 
                                         #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
                                         if unit_test_results[0].empty:
-
-                                                with 
-                                                #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
+                                                with unit_test_selection_col2:
+                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
 
                                         else:
-                                                #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                st.success(f'{unit_test} - Run Successful') 
+                                                with unit_test_selection_col2:
+                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                        st.success(f'{unit_test} - Run Successful') 
                                 
                                 except Exception as e:
-                                        st.error(f'{unit_test} - Run Unsuccessful - {e}')
+                                        with unit_test_selection_col2:
+                                                st.error(f'{unit_test} - Run Unsuccessful - {e}')
 
                         ##############################################################################################
                         #UNIT TESTS - DATA QUERIES
