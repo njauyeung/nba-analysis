@@ -367,8 +367,8 @@ if option == 'Tests':
                                                 st.write(e)
 
                         with unit_test_progress_col[0]:
-                                unit_test_progress_bar = st.progress((idx + 1) / total_unit_tests)
-                                unit_test_progress_placeholder = st.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
+                                unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
+                                unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
                 
                 ######################################################################################################
                 #UNIT TESTS - RESET FOR FUTURE RUN
@@ -376,7 +376,7 @@ if option == 'Tests':
 
                 st.session_state.run_test_button = 0 
                 
-                if unit_test_option:
+                if unit_test_options:
                         unit_test_progress_bar.empty()
                         unit_test_progress_placeholder.empty()
 
