@@ -317,7 +317,6 @@ if option == 'Tests':
                                            ])
         
         unit_test_progress_col = st.columns(1)
-        unit_test_progress_bar = st.progress(0)
  
         if st.session_state.run_test_button > 0:
 
@@ -331,10 +330,7 @@ if option == 'Tests':
                                 unit_test_progress_placeholder = st.empty()
 
                 else:
-                        #IF NO SELECTION - RESET PROGRESS BAR
-                        unit_test_progress_bar.empty()
-                        unit_test_progress_placeholder.empty()
-                        
+                        #IF NO SELECTION - RESET PROGRESS BAR                       
                         st.warning('Select Unit Test')
                         st.stop()
 
@@ -369,8 +365,10 @@ if option == 'Tests':
                 ######################################################################################################
 
                 st.session_state.run_test_button = 0 
-                unit_test_progress_bar.empty()
-                unit_test_progress_placeholder.empty()
+                
+                if unit_test_option:
+                        unit_test_progress_bar.empty()
+                        unit_test_progress_placeholder.empty()
 
         else:
                 st.warning('Run Unit Test')
