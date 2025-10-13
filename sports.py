@@ -354,13 +354,12 @@ if option == 'Tests':
                         for idx, (unit_test, run_value) in enumerate(unit_test_selections.items()):
 
                                 if unit_test_selections[unit_test] == True:
-                                        st.write(True)
                         
                                         ##############################################################################################
                                         #UNIT TESTS - DATA PULLS
                                         ##############################################################################################
                                         
-                                        if unit_test == 'Unit Test - Database Table Pull':
+                                        if unit_test == 'Unit Test - Database - Table Pull':
                                                 
                                                 try:
                                                         #TEST TABLE - LIST
@@ -392,7 +391,7 @@ if option == 'Tests':
                                         #UNIT TESTS - DATA QUERIES
                                         ##############################################################################################
                                         
-                                        if unit_test == 'Unit Test - Database Query':
+                                        if unit_test == 'Unit Test - Database - Table Query':
                 
                                                 with st.expander(unit_test):
                                                         try:
