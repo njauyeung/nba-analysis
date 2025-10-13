@@ -1321,7 +1321,7 @@ def get_injury_data(players_roster: pd.DataFrame,
 
         r = requests.get(injury_url)
         if r.status_code != 200:
-                if show_error=True:
+                if show_error:
                         st.info(f'ESPN Injuries API Returned Status {r.status_code}')
 
         data = r.json()
