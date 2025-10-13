@@ -310,7 +310,7 @@ if option == 'Tests':
         
         st.button('Run', on_click=run_test_button)
 
-        unit_test_option = st.multiselect('Select Unit Tests',
+        unit_test_options = st.multiselect('Select Unit Tests',
                                            options=[
                                                    'Unit Test - Database Table Pull',
                                                    'Unit Test - Database Query'
@@ -324,42 +324,51 @@ if option == 'Tests':
                 #UNIT TESTS - INITIALIZE PROGRESS COLUMN
                 ######################################################################################################
 
-                if unit_test_option:
+                if unit_test_options:
                         with unit_test_progress_col[0]:
                                 unit_test_progress_bar = st.progress(0)
                                 unit_test_progress_placeholder = st.empty()
+
+                        total_unit_tests = len(unit_test_options)
 
                 else:
                         #IF NO SELECTION - RESET PROGRESS BAR                       
                         st.warning('Select Unit Test')
                         st.stop()
 
-                ######################################################################################################
-                #UNIT TESTS - DATA PULLS
-                ######################################################################################################
-                
-                if 'Unit Test - Database Table Pull' in unit_test_option:
-                        try:
-                                with st.container():
-                                        st.subheader('Data Pulls')
+                #LOOP THROUGH UNIT TESTS                
+                for idx, unit_test in enumerate(unit_test_options):
+                        
+                        ##############################################################################################
+                        #UNIT TESTS - DATA PULLS
+                        ##############################################################################################
+                        
+                        if unit_test == 'Unit Test - Database Table Pull':
                                 
-                        except Exception as e:
-                                with st.expander('Error Log'):
-                                        st.write(e)
+                                try:
+                                        with st.container():
+                                                st.subheader('Data Pulls')
+                                        
+                                except Exception as e:
+                                        with st.expander('Error Log'):
+                                                st.write(e)
 
-                ######################################################################################################
-                #UNIT TESTS - DATA QUERIES
-                ######################################################################################################
-                
-                elif 'Unit Test - Database Query' in unit_test_option:
-                        try:
-                                with st.container():
-                                        st.subheader('Data Queries')
-                
-                        except Exception as e:
-                                with st.expander('Error Log'):
-                                        st.write(e)
+                        ##############################################################################################
+                        #UNIT TESTS - DATA QUERIES
+                        ##############################################################################################
+                        
+                        if unit_test == 'Unit Test - Database Query':
+                                try:
+                                        with st.container():
+                                                st.subheader('Data Queries')
+                        
+                                except Exception as e:
+                                        with st.expander('Error Log'):
+                                                st.write(e)
 
+                        unit_test_progress_bar = st.progress((idx + 1) / total_unit_tests)
+                        unit_test_progress_placeholder = st.write(f'{unit_test} - {idx + 1} / {total_unit_tests}')
+                
                 ######################################################################################################
                 #UNIT TESTS - RESET FOR FUTURE RUN
                 ######################################################################################################
