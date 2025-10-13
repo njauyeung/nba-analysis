@@ -5543,16 +5543,12 @@ elif option == 'Players':
         
                                 #INJURY REPORT
                                 if not injury_report.empty:
-                                        injury_report['Injury Tag'] = extract_delimiter_dataframe(df = injury_report, 
-                                                               column_name = 'Description', 
-                                                               delimiter = ' -'
-                                                              )
                                         
                                         #INJURY TAG                        
                                         injury_tag = search_and_return(df = injury_report, 
                                                                        search_column = 'Player',
                                                                        search_value = selected_player,
-                                                                       return_column = 'Injury Tag'
+                                                                       return_column = 'Status'
                                                                       )
                                         if injury_tag is not None:
                                                 st.warning(f'Injury: {injury_tag}')
