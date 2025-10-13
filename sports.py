@@ -299,8 +299,17 @@ if option == 'Tests':
         st.subheader(option)
 
         try:
-                st.subheader('Data Pulls')
+                with st.container()
+                        st.subheader('Data Pulls')
                 
+        except Exception as e:
+                with st.expander('Error Log'):
+                        st.write(e)
+
+        try:
+                with st.container()
+                        st.subheader('Data Queries')
+
         except Exception as e:
                 with st.expander('Error Log'):
                         st.write(e)
