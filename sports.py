@@ -372,7 +372,8 @@ if option == 'Tests':
                                                 #TEST TABLE - PULL DATA
                                                 unit_test_results = get_db_table(
                                                         table_names=unit_test_table_names,
-                                                        engine=engine
+                                                        engine=engine,
+                                                        show_error=False
                                                 )
 
                                                 #SUCCESS MESSAGE
