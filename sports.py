@@ -316,18 +316,21 @@ if option == 'Tests':
                         if unit_test_database_table_pull:
                                 unit_test_options.append('Unit Test - Database Table Pulll')
 
-                        st.divider()
 
-                with unit_test_selection_col2:
                         unit_test_database_query = st.toggle('Database - Query')
 
                         if unit_test_database_query:
                                 unit_test_options.append('Unit Test - Database Query')
 
+                with unit_test_selection_col2:
+                        st.write('Unit Test Col 2')
+
                         st.divider()
 
                 with unit_test_selection_col3:
-                        st.write('Unit Test')
+                        st.write('Unit Test Col 3')
+
+                        st.divider()
         
         unit_test_progress_col = st.columns(1)
  
