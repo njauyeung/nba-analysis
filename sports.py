@@ -263,7 +263,7 @@ if 'calculate_backtest_model_tracker' not in st.session_state:
 with st.sidebar:
         option = option_menu(menu_title = None,
         options = [
-                'Unit Test',
+                'Tests',
                 'Stats', 
                 'Backtest', 
                 'Results', 
@@ -295,8 +295,15 @@ with st.sidebar:
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Unit Test':
+if option == 'Tests':
         st.subheader(option)
+
+        try:
+                st.subheader('Data Pulls')
+                
+        except Exception as e:
+                with st.expander('Error Log'):
+                        st.write(e)
 
 ######################################################################################################################
 ######################################################################################################################
