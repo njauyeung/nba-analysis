@@ -314,29 +314,20 @@ if option == 'Tests':
                 #RUN BUTTON
                 st.button('Run', on_click=run_test_button)
 
-                #CREATING UNIT TEST TOGGLES AND RESULTS COLUMNS
-                unit_test_toggles, unit_test_results = st.columns(2)
-
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
                         'Unit Test - Database - Table Query'
                 ]
 
-                results_placeholders = {}
-
+                unit_test_placeholder_results = {}
+                
                 for unit_test in unit_test_list:
                         #UNIT TEST - EACH TEST WITH ROW, TOGGLE, AND RESULT
-                        with unit_test_toggles:
-                                run_test = st.toggle(f'Run {unit_test}', key=f'toggle_{unit_test}')
+                        run_test = st.toggle(f'Run {unit_test}', key=f'toggle_{unit_test}')
 
-                                st.divider()
-
-                                if run_test:
-                                        unit_test_options.append(unit_test)
-
-                        #UNIT TEST - STORE UNIQUE PLACEHOLDER FOR EACH UNIT TEST
-                        with unit_test_results:
-                                results_placeholders[unit_test] = st.empty()
+                        if run_test:
+                                unit_test_options.append(unit_test)
+                                unit_test_placeholder_results[unit_test] = st.empty()
 
                         st.divider()
  
@@ -380,17 +371,17 @@ if option == 'Tests':
 
                                         #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
                                         if unit_test_results[0].empty:
-                                                with unit_test_selection_col2:
+                                                with unit_test_placeholder_results[unit_test]:
                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
                                                         st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
 
                                         else:
-                                                with unit_test_selection_col2:
+                                                with unit_test_placeholder_results[unit_test]:
                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                         st.success(f'{unit_test} - Run Successful') 
                                 
                                 except Exception as e:
-                                        with unit_test_selection_col2:
+                                        with unit_test_placeholder_results[unit_test]:
                                                 st.error(f'{unit_test} - Run Unsuccessful - {e}')
 
                         ##############################################################################################
