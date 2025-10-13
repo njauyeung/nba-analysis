@@ -300,132 +300,131 @@ with st.sidebar:
 ######################################################################################################################
 
 if option == 'Tests':
-        st.subheader(option)      
-                
-        st.button('Run', on_click=run_test_button)
+        st.subheader(f'Unit {option}')      
 
         ###############################################################################################################
         #UNIT TEST - INITIALIZE LIST FOR UNIT TESTS
         ###############################################################################################################
-        
+
+        #INITIALIZE UNIT TESTS LIST AND PROGRESS BAR
         unit_test_options = []
+        unit_test_progress_col = st.columns(1)
         
         with st.expander('Select Unit Tests'):
-                unit_test_selection_col1, unit_test_selection_col2 = st.columns(2)
+                #RUN BUTTON
+                st.button('Run', on_click=run_test_button)
 
-                with unit_test_selection_col1:
-                        st.write('**Unit Tests**')
-                        
-                        #DATABASE - FUNCTIONS
-                        unit_test_database_table_pull = st.toggle('Database - Table Pull')
+                #CREATING UNIT TEST TOGGLES AND RESULTS COLUMNS
+                unit_test_toggles, unit_test_results = st.columns(2)
 
-                        if unit_test_database_table_pull:
-                                unit_test_options.append('Unit Test - Database Table Pull')
+                unit_test_list = [
+                        'Unit Test - Database - Table Pull',
+                        'Unit Test - Database - Table Query'
+                ]
 
-                        st.divider()
+                results_placeholders = {}
 
-                        #DATABASE - FUNCTIONS
-                        unit_test_database_query = st.toggle('Database - Query')
+                for unit_test in unit_test_list:
+                        #UNIT TEST - EACH TEST WITH ROW, TOGGLE, AND RESULT
+                        with unit_test_toggles:
+                                run_test = st.toggle(f'Run {unit_test}', key=f'toggle_{unit_test}')
 
-                        if unit_test_database_query:
-                                unit_test_options.append('Unit Test - Database Query')
+                                if run_test:
+                                        unit_test_options.append(unit_test)
 
-                        st.divider()
-
-                with unit_test_selection_col2:
-                        st.write('Results')
-        
-        unit_test_progress_col = st.columns(1)
+                        #UNIT TEST - STORE UNIQUE PLACEHOLDER FOR EACH UNIT TEST
+                        with col_results:
+                                results_placeholders[unit_test] = st.empty()
  
-        if st.session_state.run_test_button > 0:
-
-                ######################################################################################################
-                #UNIT TESTS - INITIALIZE PROGRESS COLUMN
-                ######################################################################################################
-
-                if unit_test_options:
-                        with unit_test_progress_col[0]:
-                                unit_test_progress_bar = st.progress(0)
-                                unit_test_progress_placeholder = st.empty()
-
-                        total_unit_tests = len(unit_test_options)
-
-                else:
-                        #IF NO SELECTION - RESET PROGRESS BAR                       
-                        st.warning('Select Unit Test')
-                        st.stop()
-
-                #LOOP THROUGH UNIT TESTS                
-                for idx, unit_test in enumerate(unit_test_options):
+                                if st.session_state.run_test_button > 0:
                         
-                        ##############################################################################################
-                        #UNIT TESTS - DATA PULLS
-                        ##############################################################################################
+                                        ######################################################################################################
+                                        #UNIT TESTS - INITIALIZE PROGRESS COLUMN
+                                        ######################################################################################################
                         
-                        if unit_test == 'Unit Test - Database Table Pull':
-                                
-                                try:
-                                        #TEST TABLE - LIST
-                                        unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
-
-                                        #TEST TABLE - PULL DATA
-                                        unit_test_results = get_db_table(
-                                                table_names=unit_test_table_names,
-                                                engine=engine,
-                                                show_error=False
-                                        )
-
-                                        #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                        if unit_test_results[0].empty:
-                                                with unit_test_selection_col2:
-                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
-
+                                        if unit_test_options:
+                                                with unit_test_progress_col[0]:
+                                                        unit_test_progress_bar = st.progress(0)
+                                                        unit_test_progress_placeholder = st.empty()
+                        
+                                                total_unit_tests = len(unit_test_options)
+                        
                                         else:
-                                                with unit_test_selection_col2:
-                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                        st.success(f'{unit_test} - Run Successful') 
-                                
-                                except Exception as e:
-                                        with unit_test_selection_col2:
-                                                st.error(f'{unit_test} - Run Unsuccessful - {e}')
-
-                        ##############################################################################################
-                        #UNIT TESTS - DATA QUERIES
-                        ##############################################################################################
+                                                #IF NO SELECTION - RESET PROGRESS BAR                       
+                                                st.warning('Select Unit Test')
+                                                st.stop()
                         
-                        if unit_test == 'Unit Test - Database Query':
-
-                                with st.expander(unit_test):
-                                        try:
-                                                st.subheader(unit_test)
-                                
-                                        except Exception as e:
-                                                st.error(f'{unit_test} Run Unsuccessful - {e}')
-
-                        ##############################################################################################
-                        #UNIT TESTS - UPDATING PROGRESS COLUMNS
-                        ##############################################################################################
- 
-                        with unit_test_progress_col[0]:
-                                unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
-                                unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
-
-                        with unit_test_selection_col2:
-                                st.divider()
-                
-                ######################################################################################################
-                #UNIT TESTS - RESET FOR FUTURE RUN
-                ######################################################################################################
-
-                st.session_state.run_test_button = 0 
-                
-                if unit_test_options:
-                        unit_test_progress_bar.empty()
-                        unit_test_progress_placeholder.empty()
-
-        else:
-                st.warning('Run Unit Test')
+                                        #LOOP THROUGH UNIT TESTS                
+                                        for idx, unit_test in enumerate(unit_test_options):
+                                                
+                                                ##############################################################################################
+                                                #UNIT TESTS - DATA PULLS
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - Database Table Pull':
+                                                        
+                                                        try:
+                                                                #TEST TABLE - LIST
+                                                                unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
+                        
+                                                                #TEST TABLE - PULL DATA
+                                                                unit_test_results = get_db_table(
+                                                                        table_names=unit_test_table_names,
+                                                                        engine=engine,
+                                                                        show_error=False
+                                                                )
+                        
+                                                                #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
+                                                                if unit_test_results[0].empty:
+                                                                        with unit_test_selection_col2:
+                                                                                #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                                st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
+                        
+                                                                else:
+                                                                        with unit_test_selection_col2:
+                                                                                #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                                st.success(f'{unit_test} - Run Successful') 
+                                                        
+                                                        except Exception as e:
+                                                                with unit_test_selection_col2:
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - {e}')
+                        
+                                                ##############################################################################################
+                                                #UNIT TESTS - DATA QUERIES
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - Database Query':
+                        
+                                                        with st.expander(unit_test):
+                                                                try:
+                                                                        st.subheader(unit_test)
+                                                        
+                                                                except Exception as e:
+                                                                        st.error(f'{unit_test} Run Unsuccessful - {e}')
+                        
+                                                ##############################################################################################
+                                                #UNIT TESTS - UPDATING PROGRESS COLUMNS
+                                                ##############################################################################################
+                         
+                                                with unit_test_progress_col[0]:
+                                                        unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
+                                                        unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
+                        
+                                                with unit_test_selection_col2:
+                                                        st.divider()
+                                        
+                                        ######################################################################################################
+                                        #UNIT TESTS - RESET FOR FUTURE RUN
+                                        ######################################################################################################
+                        
+                                        st.session_state.run_test_button = 0 
+                                        
+                                        if unit_test_options:
+                                                unit_test_progress_bar.empty()
+                                                unit_test_progress_placeholder.empty()
+                        
+                                else:
+                                        st.warning('Run Unit Test')
 
 ######################################################################################################################
 ######################################################################################################################
