@@ -311,15 +311,14 @@ if option == 'Tests':
         
         #INITIALIZE PROGRESS BAR
         unit_test_progress_col = st.columns(1)
-
-        #INITIALIZE THE PROGRESS COLUMN
+        with unit_test_progress_col[0]:
+                unit_test_progress_bar = st.progress(0)
+                unit_test_progress_placeholder = st.empty()     
+        
         if st.session_state.run_test_button > 0:
                 with unit_test_progress_col[0]:
                         unit_test_progress_bar = st.progress(0)
                         unit_test_progress_placeholder = st.empty()      
-
-        else:
-                st.warning('Select Unit Test')
         
         with st.expander('Select Unit Tests'):            
                 
@@ -329,7 +328,7 @@ if option == 'Tests':
                 ]
 
                 unit_test_placeholder_results = {}
-                total_unit_tests = len(unit_test_list)                        
+                total_unit_tests = len(unit_test_list)          
                 
                 for idx, unit_test in enumerate(unit_test_list):
                         #UNIT TEST - CREATE PLACEHOLDER FOR DATA
