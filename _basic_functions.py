@@ -1308,7 +1308,45 @@ def get_ncaab_season_year(current_date,
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
-def get_injury_data(players_roster: pd.DataFrame):
+def get_injury_data(players_roster: pd.DataFrame, 
+                    show_error=True):
+
+        '''
+        Function - Pulls Injury Info from ESPN API
+
+        Returns - DataFrame with Columns: Player, Team, Date, Description
+        '''
+        
+        injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
+
+        r = requests.get(injury_url)
+        if r.status_code != 200:
+                if show_error=True:
+                        st.info(f'ESPN Injuries API Returned Status {r.status_code}')
+
+        data = r.json()
+
+        injury_data = []
+
+        for team in data.get('injuries', []):
+                team_name = team.get('displayName')
+                team_injuries = team.get('injuries', [])
+
+                for injury_log in team_injuries:
+                        player_info = injury_log.get('athlete', {})
+                        injury_data.append({
+                                'Player': player_info.get('displayName'),
+                                'Team': team_name,
+                                'Date': injury_log.get('date'),
+                                'Status': injury_log.get('status'),
+                                'Description': injury_log.get('shortComment')
+                                )}
+
+        df = pd.DataFrame(injury_data)
+        st.dataframe(df)
+        
+        
+  
         #BASKETBALL REFERENCE WEB SCRAPING URL
         injury_url = 'https://www.basketball-reference.com/friv/injuries.fcgi'
 
