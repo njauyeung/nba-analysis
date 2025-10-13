@@ -372,10 +372,8 @@ if option == 'Tests':
                                                                 show_error=False
                                                         )
 
-                                                        st.write(unit_test_table_results)
-                                                        st.dataframe(unit_test_table_results[0])
                                                         #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                                        if unit_test_table_results[0].empty:
+                                                        if unit_test_table_results[unit_test_table_names[0]].empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
                                                                         st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
