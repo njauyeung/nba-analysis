@@ -376,7 +376,7 @@ if option == 'Tests':
                                                 )
 
                                                 #SUCCESS MESSAGE
-                                                st.success(f'{unit_test} Run Successful') 
+                                                st.success(f'{unit_test} - Run Successful') 
                                         
                                         except Exception as e:
                                                 st.error(f'{unit_test} Run Unsuccessful - {e}')
