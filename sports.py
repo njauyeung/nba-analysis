@@ -329,6 +329,8 @@ if option == 'Tests':
                         with unit_test_toggles:
                                 run_test = st.toggle(f'Run {unit_test}', key=f'toggle_{unit_test}')
 
+                                st.divider()
+
                                 if run_test:
                                         unit_test_options.append(unit_test)
 
