@@ -317,6 +317,7 @@ if option == 'Tests':
                                            ])
         
         unit_test_progress_col = st.columns(1)
+        unit_test_progress_bar = st.progress(0)
  
         if st.session_state.run_test_button > 0:
 
