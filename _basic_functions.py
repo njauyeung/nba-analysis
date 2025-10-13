@@ -1367,7 +1367,7 @@ def get_injury_data(players_roster: pd.DataFrame,
         injury_df.loc[missing_player_ids, 'Player_ID'] = unique_ids
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
-        injury_df['Date'] = pd.to_datetime(injury_df['Date'], format='%a, %b %d, %Y')
+        injury_df['Date'] = pd.to_datetime(injury_df['Date'], errors='coerce', utc=True)
         injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')          
 
         st.dataframe(injury_df)
