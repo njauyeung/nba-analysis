@@ -311,14 +311,7 @@ if option == 'Tests':
         
         #INITIALIZE PROGRESS BAR
         unit_test_progress_col = st.columns(1)
-        with unit_test_progress_col[0]:
-                unit_test_progress_bar = st.progress()
-                unit_test_progress_placeholder = st.empty()     
-        
-        if st.session_state.run_test_button > 0:
-                with unit_test_progress_col[0]:
-                        unit_test_progress_bar = st.progress(0)
-                        unit_test_progress_placeholder = st.empty()      
+ 
         
         with st.expander('Select Unit Tests'):            
                 
@@ -327,80 +320,103 @@ if option == 'Tests':
                         'Unit Test - Database - Table Query'
                 ]
 
+                #UNIT TEST - PLACEHOLDER FOR RESULTS
                 unit_test_placeholder_results = {}
-                total_unit_tests = len(unit_test_list)          
-                
-                for idx, unit_test in enumerate(unit_test_list):
+
+                #UNIT TEST - SELECTIONS FOR RUNNING
+                unit_test_selections = {}   
+
+                #UNIT TEST - CREATE TOGGLES
+                for unit_test in unit_test_list:
+
+                        #UNIT TEST - EACH TEST WITH ROW, TOGGLE, AND RESULT
+                        run_test = st.toggle(f'Run {unit_test}', key=f'toggle_{unit_test}')
+                        
                         #UNIT TEST - CREATE PLACEHOLDER FOR DATA
                         unit_test_placeholder_results[unit_test] = st.empty()    
                         
-                        #UNIT TEST - EACH TEST WITH ROW, TOGGLE, AND RESULT
-                        run_test = st.toggle(f'Run {unit_test}', key=f'toggle_{unit_test}')
+                        #UNIT TEST - ADD TO DICTIONARY
+                        unit_test_selections[unit_test] = run_test
 
-                        if run_test and st.session_state.run_test_button > 0:
-                        
-                                ##############################################################################################
-                                #UNIT TESTS - DATA PULLS
-                                ##############################################################################################
-                                
-                                if unit_test == 'Unit Test - Database Table Pull':
-                                        
-                                        try:
-                                                #TEST TABLE - LIST
-                                                unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
-                
-                                                #TEST TABLE - PULL DATA
-                                                unit_test_results = get_db_table(
-                                                        table_names=unit_test_table_names,
-                                                        engine=engine,
-                                                        show_error=False
-                                                )
-                
-                                                #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                                if unit_test_results[0].empty:
-                                                        with unit_test_placeholder_results[unit_test]:
-                                                                #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
-                
-                                                else:
-                                                        with unit_test_placeholder_results[unit_test]:
-                                                                #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                st.success(f'{unit_test} - Run Successful') 
-                                        
-                                        except Exception as e:
-                                                with unit_test_placeholder_results[unit_test]:
-                                                        st.error(f'{unit_test} - Run Unsuccessful - {e}')
+                        st.divider()
 
-                                ##############################################################################################
-                                #UNIT TESTS - DATA QUERIES
-                                ##############################################################################################
-                                
-                                if unit_test == 'Unit Test - Database Query':
-        
-                                        with st.expander(unit_test):
-                                                try:
-                                                        st.subheader(unit_test)
-                                        
-                                                except Exception as e:
-                                                        st.error(f'{unit_test} Run Unsuccessful - {e}')
-
-                                ##############################################################################################
-                                #UNIT TESTS - UPDATING PROGRESS COLUMNS
-                                ##############################################################################################
-         
-                                with unit_test_progress_col[0]:
-                                        unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
-                                        unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
-                
-                ######################################################################################################
-                #UNIT TESTS - RESET FOR FUTURE RUN
-                ######################################################################################################
-        
+                #UNIT TEST - BUTTON PRESS ACTION
                 if st.session_state.run_test_button > 0:
-                        st.session_state.run_test_button = 0 
+
+                        #UNIT TEST - LENGTH OF SELECTIONS
+                        total_unit_tests = len(unit_test_selections)
+
+                        #UNIT TEST - INITIALIZE THE PROGRESS BAR
+                        with unit_test_progress_col[0]:
+                                unit_test_progress_bar = st.progress(0)
+                                unit_test_progress_placeholder = st.empty()  
                 
-                        unit_test_progress_bar.empty()
-                        unit_test_progress_placeholder.empty()
+                        for unit_test, run_value in unit_test_selections.items():
+
+                                if unit_test_selections[unit_test] == True:
+                        
+                                        ##############################################################################################
+                                        #UNIT TESTS - DATA PULLS
+                                        ##############################################################################################
+                                        
+                                        if unit_test == 'Unit Test - Database Table Pull':
+                                                
+                                                try:
+                                                        #TEST TABLE - LIST
+                                                        unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
+                        
+                                                        #TEST TABLE - PULL DATA
+                                                        unit_test_table_results = get_db_table(
+                                                                table_names=unit_test_table_names,
+                                                                engine=engine,
+                                                                show_error=False
+                                                        )
+                        
+                                                        #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
+                                                        if unit_test_table_results[0].empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
+                        
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful') 
+                                                
+                                                except Exception as e:
+                                                        with unit_test_placeholder_results[unit_test]:
+                                                                st.error(f'{unit_test} - Run Unsuccessful - {e}')
+        
+                                        ##############################################################################################
+                                        #UNIT TESTS - DATA QUERIES
+                                        ##############################################################################################
+                                        
+                                        if unit_test == 'Unit Test - Database Query':
+                
+                                                with st.expander(unit_test):
+                                                        try:
+                                                                st.subheader(unit_test)
+                                                
+                                                        except Exception as e:
+                                                                st.error(f'{unit_test} Run Unsuccessful - {e}')
+        
+                                        ##############################################################################################
+                                        #UNIT TESTS - UPDATING PROGRESS COLUMNS
+                                        ##############################################################################################
+                 
+                                        with unit_test_progress_col[0]:
+                                                unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
+                                                unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
+                        
+                        ######################################################################################################
+                        #UNIT TESTS - RESET FOR FUTURE RUN
+                        ######################################################################################################
+                
+                        if st.session_state.run_test_button > 0:
+                                st.session_state.run_test_button = 0 
+                        
+                                unit_test_progress_bar.empty()
+                                unit_test_progress_placeholder.empty()
 
 ######################################################################################################################
 ######################################################################################################################
