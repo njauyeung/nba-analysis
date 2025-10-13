@@ -366,8 +366,9 @@ if option == 'Tests':
                                         with st.expander('Error Log'):
                                                 st.write(e)
 
-                        unit_test_progress_bar = st.progress((idx + 1) / total_unit_tests)
-                        unit_test_progress_placeholder = st.write(f'{unit_test} - {idx + 1} / {total_unit_tests}')
+                        with unit_test_progress_col[0]:
+                                unit_test_progress_bar = st.progress((idx + 1) / total_unit_tests)
+                                unit_test_progress_placeholder = st.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
                 
                 ######################################################################################################
                 #UNIT TESTS - RESET FOR FUTURE RUN
