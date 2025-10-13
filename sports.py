@@ -351,7 +351,7 @@ if option == 'Tests':
                                 unit_test_progress_bar = st.progress(0)
                                 unit_test_progress_placeholder = st.empty()  
                 
-                        for unit_test, run_value in unit_test_selections.items():
+                        for idx, (unit_test, run_value) in enumerate(unit_test_selections.items()):
 
                                 if unit_test_selections[unit_test] == True:
                         
