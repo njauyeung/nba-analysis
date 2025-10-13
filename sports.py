@@ -304,11 +304,30 @@ if option == 'Tests':
                 
         st.button('Run', on_click=run_test_button)
 
-        unit_test_options = st.multiselect('Select Unit Tests',
-                                           options=[
-                                                   'Unit Test - Database Table Pull',
-                                                   'Unit Test - Database Query'
-                                           ])
+        #UNIT TEST - INITIALIZE LIST FOR UNIT TESTS
+        unit_test_options = []
+        
+        with st.expander('Select Unit Tests'):
+                unit_test_selection_col1, unit_test_selection_col2, unit_test_selection_col3 = st.columns(3)
+
+                with unit_test_selection_col1:
+                        unit_test_database_table_pull = st.toggle('Database - Table Pull')
+
+                        if unit_test_database_table_pull:
+                                unit_test_options.append('Unit Test - Database Table Pulll')
+
+                        st.divider()
+
+                with unit_test_selection_col2:
+                        unit_test_database_query = st.toggle('Database - Query')
+
+                        if unit_test_database_query:
+                                unit_test_options.append('Unit Test - Database Query')
+
+                        st.divider()
+
+                with unit_test_selection_col3:
+                        st.write('Unit Test')
         
         unit_test_progress_col = st.columns(1)
  
