@@ -262,9 +262,23 @@ if 'calculate_backtest_model_tracker' not in st.session_state:
 #OMENU BAR & INITIALIZE DISCLAIMERS
 with st.sidebar:
         option = option_menu(menu_title = None,
-        options = ['Stats', 'Backtest', 'Dashboard', 'Teams', 'Players'],
-        icons = ['clipboard-data-fill', 'terminal', 'bar-chart-fill', 'people-fill', 'person-fill'],
-        default_index=0)
+        options = [
+                'Unit Test',
+                'Stats', 
+                'Backtest', 
+                'Summary', 
+                'Teams', 
+                'Players'
+        ],
+        icons = [
+                'gear',
+                'clipboard-data-fill', 
+                'terminal', 
+                'bar-chart-fill', 
+                'people-fill', 
+                'person-fill'
+        ],
+        default_index=1)
 
         st.session_state.league = st.selectbox('League Selection', options=list(league_selection_dict.keys()))
 
@@ -274,6 +288,15 @@ with st.sidebar:
 
         elif st.session_state.league == 'NCAAB':
                 st.session_state.season = st.number_input('Season', value=ncaab_season_year, step=1)
+
+######################################################################################################################
+######################################################################################################################
+#UNIT TEST
+######################################################################################################################
+######################################################################################################################
+
+if option == 'Unit Test':
+        st.subheader(option)
 
 ######################################################################################################################
 ######################################################################################################################
@@ -2469,7 +2492,7 @@ if option == 'Backtest':
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Dashboard':    
+if option == 'Summary':    
         st.subheader(option)
 
         #UPLOAD MODEL TRACKER TO DATABASE - TRY/EXCEPT STATEMENT
