@@ -319,7 +319,7 @@ if option == 'Tests':
                         unit_test_database_table_pull = st.toggle('Database - Table Pull')
 
                         if unit_test_database_table_pull:
-                                unit_test_options.append('Unit Test - Database Table Pulll')
+                                unit_test_options.append('Unit Test - Database Table Pull')
 
                         #DATABASE - FUNCTIONS
                         unit_test_database_query = st.toggle('Database - Query')
