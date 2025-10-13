@@ -329,12 +329,10 @@ if option == 'Tests':
 
                 with unit_test_selection_col2:
                         st.write('Unit Test Col 2')
-
                         st.divider()
 
                 with unit_test_selection_col3:
                         st.write('Unit Test Col 3')
-
                         st.divider()
         
         unit_test_progress_col = st.columns(1)
