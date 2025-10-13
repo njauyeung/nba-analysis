@@ -1340,7 +1340,7 @@ def get_injury_data(players_roster: pd.DataFrame,
                                 'Date': injury_log.get('date'),
                                 'Status': injury_log.get('status'),
                                 'Description': injury_log.get('shortComment')
-                                )}
+                        })
 
         df = pd.DataFrame(injury_data)
         st.dataframe(df)
