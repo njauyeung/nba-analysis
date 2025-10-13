@@ -400,13 +400,19 @@ if option == 'Tests':
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Event Odds - NBA':
-
+                                                        
                                                         #TEST API - GET EVENTS ODDS
-                                                        nba_events_df = get_events_odds_api(
-                                                                sport_key='basketball_nba',
-                                                                odds_api_key=odds_api_key
-                                                        )
-
+                                                        for key, api_key in odds_api_key_dict.items():
+                                                                
+                                                                #TEST API - GET EVENTS ODDS
+                                                                nba_events_df = get_events_odds_api(
+                                                                        sport_key='basketball_nba',
+                                                                        odds_api_key=api_key
+                                                                )
+                                                                
+                                                                if isinstance(nba_events_df, dict):
+                                                                        break
+                                                                        
                                                         #TEST API - CHECK IF DATAFRAME IS EMPTY
                                                         if nba_events_df.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
@@ -423,13 +429,19 @@ if option == 'Tests':
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Event Odds - NCAAB':
-
+                                                        
                                                         #TEST API - GET EVENTS ODDS
-                                                        mbb_events_df = get_events_odds_api(
-                                                                sport_key='basketball_ncaab',
-                                                                odds_api_key=odds_api_key
-                                                        )
-
+                                                        for key, api_key in odds_api_key_dict.items():
+                                                                
+                                                                #TEST API - GET EVENTS ODDS
+                                                                mbb_events_df = get_events_odds_api(
+                                                                        sport_key='basketball_ncaab',
+                                                                        odds_api_key=api_key
+                                                                )
+                                                                
+                                                                if isinstance(mbb_events_df, dict):
+                                                                        break
+                                                        
                                                         #TEST API - CHECK IF DATAFRAME IS EMPTY
                                                         if mbb_events_df.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
