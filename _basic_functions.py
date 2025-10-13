@@ -1341,34 +1341,7 @@ def get_injury_data(players_roster: pd.DataFrame,
                                 'Status': injury_log.get('status'),
                                 'Description': injury_log.get('shortComment')
                         })
-
-        df = pd.DataFrame(injury_data)
-        st.dataframe(df)
         
-        
-  
-        #BASKETBALL REFERENCE WEB SCRAPING URL
-        injury_url = 'https://www.basketball-reference.com/friv/injuries.fcgi'
-
-        #MAKE REQUEST
-        response = requests.get(injury_url)
-        soup = BeautifulSoup(response.content, 'html.parser')
-
-        #PARSE THE TABLE DATA
-        table = soup.find('table', {'id': 'injuries'})
-        rows = table.find_all('tr')
-
-        #EXTRACT THE DATA INTO A LIST OF DICTIONARIES FROM THE REQUIRED TABLE ELEMENTS
-        injury_data = []
-        for row in rows[1:]:
-                cols = row.find_all(['th','td']) #TABLE ELEMENTS
-                if len(cols) == 4:
-                        injury_data.append({
-                                                'Player': cols[0].text.strip(), 
-                                                'Team': cols[1].text.strip(), 
-                                                'Date': cols[2].text.strip(), 
-                                                'Description': cols[3].text.strip()
-                                            })
         #CONVERT TO A DATAFRAME
         injury_df = pd.DataFrame(injury_data)
 
@@ -1395,7 +1368,9 @@ def get_injury_data(players_roster: pd.DataFrame,
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
         injury_df['Date'] = pd.to_datetime(injury_df['Date'], format='%a, %b %d, %Y')
-        injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')                
+        injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')          
+
+        st.dataframe(injury_df)
         
         return injury_df
 
