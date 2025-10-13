@@ -1318,6 +1318,10 @@ def get_injury_data(players_roster: pd.DataFrame):
 
         #PARSE THE TABLE DATA
         table = soup.find('table', {'id': 'injuries'})
+        if table is None:
+                st.write("No Injury Table Found")
+                return pd.DataFrame()
+        
         rows = table.find_all('tr')
 
         #EXTRACT THE DATA INTO A LIST OF DICTIONARIES FROM THE REQUIRED TABLE ELEMENTS
