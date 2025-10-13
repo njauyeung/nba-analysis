@@ -317,7 +317,16 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
-                        'Unit Test - Database - Table Query'
+                        'Unit Test - API - Get Event Odds',
+                        'Unit Test - API - Get Players Odds',
+                        'Unit Test - API - Get Teams Odds',
+                        'Unit Test - API - Get Players Data - NBA',
+                        'Unit Test - API - Get Players Data - NCAAB',
+                        'Unit Test - API - Get Teams Data - NBA',
+                        'Unit Test - API - Get Teams Data - NCAAB',
+                        'Unit Test - API - Get Injury Data',
+                        'Unit Test - Calculation - Get NBA Season Year',
+                        'Unit Test - Calculation - Get NCAAB Season Year',
                 ]
 
                 #UNIT TEST - PLACEHOLDER FOR RESULTS
@@ -354,14 +363,14 @@ if option == 'Tests':
                         for idx, (unit_test, run_value) in enumerate(unit_test_selections.items()):
 
                                 if unit_test_selections[unit_test] == True:
-                        
-                                        ##############################################################################################
-                                        #UNIT TESTS - DATA PULLS
-                                        ##############################################################################################
                                         
-                                        if unit_test == 'Unit Test - Database - Table Pull':
+                                        try:                        
+                                                ##############################################################################################
+                                                #UNIT TESTS - DATA PULLS
+                                                ##############################################################################################
                                                 
-                                                try:
+                                                if unit_test == 'Unit Test - Database - Table Pull':
+                                                        
                                                         #TEST TABLE - LIST
                                                         unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
                         
@@ -371,7 +380,7 @@ if option == 'Tests':
                                                                 engine=engine,
                                                                 show_error=False
                                                         )
-
+        
                                                         #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
                                                         if unit_test_table_results[unit_test_table_names[0]].empty:
                                                                 with unit_test_placeholder_results[unit_test]:
@@ -382,28 +391,274 @@ if option == 'Tests':
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful') 
+
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET EVENTS ODDS
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Event Odds':
+
+                                                        #TEST API - GET EVENTS ODDS
+                                                        events_df = get_events_odds_api(sport_key=sport_key,
+                                                                                        odds_api_key=odds_api_key)
+
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if events_df.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')                                                                 
                                                 
-                                                except Exception as e:
-                                                        with unit_test_placeholder_results[unit_test]:
-                                                                st.error(f'{unit_test} - Run Unsuccessful - {e}')
-        
-                                        ##############################################################################################
-                                        #UNIT TESTS - DATA QUERIES
-                                        ##############################################################################################
-                                        
-                                        if unit_test == 'Unit Test - Database - Table Query':
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET PLAYERS ODDS
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - API - Get Players Odds':
+
+                                                        #TEST API - GET PLAYERS ODDS
+                                                        for key, api_key in odds_api_key_dict.items():
+                                                
+                                                                #TEST API - PULL PLAYERS ODDS DATA
+                                                                players_odds_results = get_odds(
+                                                                        sport_key=odds_league_selection_dict[st.session_state.league],
+                                                                        regions='us',
+                                                                        odds_api_key=api_key,
+                                                                        odds_type=odds_dict[player_prop]
+                                                                )
+                        
+                                                                if isinstance(players_odds_results, dict):
+                                                                        break    
+
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if players_odds_results['odds_df'].empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')      
+                                                        
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET TEAMS ODDS
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - API - Get Teams Odds':
+
+                                                        #TEST API - GET PLAYERS ODDS
+                                                        for key, api_key in odds_api_key_dict.items():
+                                                
+                                                                #TEST API - PULL TEAMS ODDS DATA
+                                                                teams_odds_results = get_odds(
+                                                                        sport_key=odds_league_selection_dict[st.session_state.league],
+                                                                        regions='us',
+                                                                        odds_api_key=api_key,
+                                                                        odds_type=odds_dict['Teams']
+                                                                )
                 
-                                                with st.expander(unit_test):
-                                                        try:
-                                                                st.subheader(unit_test)
+                                                                if isinstance(teams_odds_results, dict):
+                                                                        break
+                                                                        
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if teams_odds_results['odds_df'].empty or not teams_odds_results['odds_results_list']:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')                                                                    
+
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET PLAYERS DATA - NBA
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Players Data - NBA':
+
+                                                        #TEST API - GET PLAYERS DATA - NBA
+                                                        nba_players_data = get_players_data(
+                                                                league_selection='NBA', 
+                                                                player_drop_cols=player_drop_cols,
+                                                                player_col_headers=player_col_headers,
+                                                                season=st.session_state.season
+                                                        )    
+                                                        
+                                                        #TEST API - CHECK IF RESULTS EMPTY  
+                                                        if not nba_players_data:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')                                                            
                                                 
-                                                        except Exception as e:
-                                                                st.error(f'{unit_test} Run Unsuccessful - {e}')
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET PLAYERS DATA - NCAAB
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Players Data - NCAAB':
+
+                                                        #TEST API - GET PLAYERS DATA - NCAAB
+                                                        mbb_players_data = get_players_data(
+                                                                league_selection='NBA', 
+                                                                player_drop_cols=player_drop_cols,
+                                                                player_col_headers=player_col_headers,
+                                                                season=st.session_state.season
+                                                        )   
+                                                        
+                                                        #TEST API - CHECK IF RESULTS EMPTY                                                        
+                                                        if not mbb_players_data:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')      
+                                                                        
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET TEAMS DATA - NBA
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Teams Data - NBA':
+
+                                                        #TEST API - GET TEAMS DATA - NBA
+                                                        nba_teams_data = get_teams_data(
+                                                                league_selection='NBA', 
+                                                                bb_teams_drop_cols=bb_teams_drop_cols,
+                                                                bb_col_headers=bb_col_headers,
+                                                                bb_calc_cols=bb_calc_cols,
+                                                                season=st.session_state.season
+                                                        )                            
+
+                                                        #TEST API - CHECK IF RESULTS EMPTY  
+                                                        if not nba_teams_data:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')                                                            
+                                                
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET TEAMS DATA - NCAAB
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Teams Data - NCAAB':
+                                                        
+                                                        #TEST API - GET TEAMS DATA - NCAAB
+                                                        mbb_teams_data = get_teams_data(
+                                                                league_selection='NBA', 
+                                                                bb_teams_drop_cols=bb_teams_drop_cols,
+                                                                bb_col_headers=bb_col_headers,
+                                                                bb_calc_cols=bb_calc_cols,
+                                                                season=st.session_state.season
+                                                        )                            
+
+                                                        #TEST API - CHECK IF RESULTS EMPTY  
+                                                        if not mbb_teams_data:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                                        
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET INJURY DATA
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Injury Data':
+
+                                                        #TEST API - GET PLAYERS ROSTERS FROM DATABASE
+                                                        players_roster_list = [f'nba_players_roster_{st.session_state.season}']
+                                                        players_roster_df = get_db_table(
+                                                                table_names=players_roster_list,
+                                                                engine=engine
+                                                        )
+
+                                                        players_roster = players_roster_df[f'nba_players_roster_{st.session_state.season}']                                                       
+                                                        
+                                                        #TEST API - INJURIES DATA FOR NBA
+                                                        injury_report = get_injury_data(players_roster=players_roster)
+
+                                                        #TEST API - CHECK IF INJURY REPORT EMPTY
+                                                        if injury_report.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                
+                                                ##############################################################################################
+                                                #UNIT TESTS - CALCULATION - GET NBA SEASON YEAR
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - Calculation - Get NBA Season Year':
+
+                                                        #TEST CALCULATION - GET NBA SEASON YEAR
+                                                        nba_season_year = get_nba_season_year(
+                                                                current_date=current_date, 
+                                                                current_year=current_year
+                                                        )
+
+                                                        if nba_season_year:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')      
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Unsuccessful - Error Calculating Year')                                                                    
+
+                                                ##############################################################################################
+                                                #UNIT TESTS - CALCULATION - GET NCAAB SEASON YEAR
+                                                ##############################################################################################
+
+                                                if unit_test = 'Unit Test - Calculation - Get NCAAB Season Year':
+                                                        
+                                                        #TEST CALCULATION - GET NCAAB SEASON YEAR
+                                                        ncaab_season_year = get_ncaab_season_year(
+                                                                current_date=current_date, 
+                                                                current_year=current_year
+                                                        )
+
+                                                        if ncaab_season_year:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')      
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Unsuccessful - Error Calculating Year')   
+                                
         
                                         ##############################################################################################
                                         #UNIT TESTS - UPDATING PROGRESS COLUMNS
                                         ##############################################################################################
-                 
+                                        
+                                        except Exception as e:
+                                                with unit_test_placeholder_results[unit_test]
+                                                st.error(f'{unit_test} Run Unsuccessful - {e}')        
+                                                
                                         with unit_test_progress_col[0]:
                                                 unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
                                                 unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
