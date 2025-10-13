@@ -376,6 +376,8 @@ if option == 'Tests':
                                                         show_error=False
                                                 )
 
+                                                st.dataframe(unit_test_results)
+                                         
                                                 #SUCCESS MESSAGE
                                                 st.success(f'{unit_test} - Run Successful') 
                                         
@@ -402,8 +404,6 @@ if option == 'Tests':
                         with unit_test_progress_col[0]:
                                 unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
                                 unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
-
-                                time.sleep(2)
                 
                 ######################################################################################################
                 #UNIT TESTS - RESET FOR FUTURE RUN
