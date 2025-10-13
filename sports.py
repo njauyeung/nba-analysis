@@ -317,9 +317,12 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
-                        'Unit Test - API - Get Event Odds',
-                        'Unit Test - API - Get Players Odds',
-                        'Unit Test - API - Get Teams Odds',
+                        'Unit Test - API - Get Event Odds - NBA',
+                        'Unit Test - API - Get Event Odds - NCAAB',
+                        'Unit Test - API - Get Players Odds - NBA',
+                        'Unit Test - API - Get Players Odds - NCAAB',
+                        'Unit Test - API - Get Teams Odds - NBA',
+                        'Unit Test - API - Get Teams Odds - NCAAB',
                         'Unit Test - API - Get Players Data - NBA',
                         'Unit Test - API - Get Players Data - NCAAB',
                         'Unit Test - API - Get Teams Data - NBA',
@@ -393,17 +396,19 @@ if option == 'Tests':
                                                                         st.success(f'{unit_test} - Run Successful') 
 
                                                 ##############################################################################################
-                                                #UNIT TESTS - API - GET EVENTS ODDS
+                                                #UNIT TESTS - API - GET EVENTS ODDS - NBA
                                                 ##############################################################################################
 
-                                                if unit_test == 'Unit Test - API - Get Event Odds':
+                                                if unit_test == 'Unit Test - API - Get Event Odds - NBA':
 
                                                         #TEST API - GET EVENTS ODDS
-                                                        events_df = get_events_odds_api(sport_key=sport_key,
-                                                                                        odds_api_key=odds_api_key)
+                                                        nba_events_df = get_events_odds_api(
+                                                                sport_key='basketball_nba',
+                                                                odds_api_key=odds_api_key
+                                                        )
 
                                                         #TEST API - CHECK IF DATAFRAME IS EMPTY
-                                                        if events_df.empty:
+                                                        if nba_events_df.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
                                                                         st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
@@ -412,22 +417,45 @@ if option == 'Tests':
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')                                                                 
+
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET EVENTS ODDS - NCAAB
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Event Odds - NCAAB':
+
+                                                        #TEST API - GET EVENTS ODDS
+                                                        mbb_events_df = get_events_odds_api(
+                                                                sport_key='basketball_ncaab',
+                                                                odds_api_key=odds_api_key
+                                                        )
+
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if mbb_events_df.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')   
                                                 
                                                 ##############################################################################################
                                                 #UNIT TESTS - API - GET PLAYERS ODDS
                                                 ##############################################################################################
                                                 
-                                                if unit_test == 'Unit Test - API - Get Players Odds':
+                                                if unit_test == 'Unit Test - API - Get Players Odds - NBA':
 
                                                         #TEST API - GET PLAYERS ODDS
                                                         for key, api_key in odds_api_key_dict.items():
                                                 
-                                                                #TEST API - PULL PLAYERS ODDS DATA
+                                                                #TEST API - PULL PLAYERS ODDS DATA - PTS FOR REFERENCE
                                                                 players_odds_results = get_odds(
-                                                                        sport_key=odds_league_selection_dict[st.session_state.league],
+                                                                        sport_key='basketball_nba',
                                                                         regions='us',
                                                                         odds_api_key=api_key,
-                                                                        odds_type=odds_dict[player_prop]
+                                                                        odds_type=odds_dict['PTS']
                                                                 )
                         
                                                                 if isinstance(players_odds_results, dict):
@@ -442,20 +470,51 @@ if option == 'Tests':
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Successful')      
-                                                        
+                                                                        st.success(f'{unit_test} - Run Successful')       
+
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET PLAYERS ODDS
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - API - Get Players Odds - NCAAB':
+
+                                                        #TEST API - GET PLAYERS ODDS
+                                                        for key, api_key in odds_api_key_dict.items():
+                                                
+                                                                #TEST API - PULL PLAYERS ODDS DATA - PTS FOR REFERENCE
+                                                                players_odds_results = get_odds(
+                                                                        sport_key='basketball_ncaab',
+                                                                        regions='us',
+                                                                        odds_api_key=api_key,
+                                                                        odds_type=odds_dict['PTS']
+                                                                )
+                        
+                                                                if isinstance(players_odds_results, dict):
+                                                                        break    
+
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if players_odds_results['odds_df'].empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')  
+                                                
                                                 ##############################################################################################
                                                 #UNIT TESTS - API - GET TEAMS ODDS
                                                 ##############################################################################################
                                                 
-                                                if unit_test == 'Unit Test - API - Get Teams Odds':
+                                                if unit_test == 'Unit Test - API - Get Teams Odds - NBA':
 
                                                         #TEST API - GET PLAYERS ODDS
                                                         for key, api_key in odds_api_key_dict.items():
                                                 
                                                                 #TEST API - PULL TEAMS ODDS DATA
                                                                 teams_odds_results = get_odds(
-                                                                        sport_key=odds_league_selection_dict[st.session_state.league],
+                                                                        sport_key='basketball_nba',
                                                                         regions='us',
                                                                         odds_api_key=api_key,
                                                                         odds_type=odds_dict['Teams']
@@ -475,6 +534,37 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')                                                                    
 
+                                                ##############################################################################################
+                                                #UNIT TESTS - API - GET TEAMS ODDS
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - API - Get Teams Odds - NCAAB':
+
+                                                        #TEST API - GET PLAYERS ODDS
+                                                        for key, api_key in odds_api_key_dict.items():
+                                                
+                                                                #TEST API - PULL TEAMS ODDS DATA
+                                                                teams_odds_results = get_odds(
+                                                                        sport_key='basketball_ncaab',
+                                                                        regions='us',
+                                                                        odds_api_key=api_key,
+                                                                        odds_type=odds_dict['Teams']
+                                                                )
+                
+                                                                if isinstance(teams_odds_results, dict):
+                                                                        break
+                                                                        
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if teams_odds_results['odds_df'].empty or not teams_odds_results['odds_results_list']:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')   
+                                                
                                                 ##############################################################################################
                                                 #UNIT TESTS - API - GET PLAYERS DATA - NBA
                                                 ##############################################################################################
