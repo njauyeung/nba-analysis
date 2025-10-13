@@ -687,14 +687,14 @@ if option == 'Tests':
 
                                                         #TEST API - GET PLAYERS ROSTERS FROM DATABASE
                                                         players_roster_list = [f'nba_players_roster_{st.session_state.season}']
+                                                 
                                                         players_roster_df = get_db_table(
                                                                 table_names=players_roster_list,
-                                                                engine=engine
+                                                                engine=engine,
+                                                                show_error=False
                                                         )
 
                                                         players_roster = players_roster_df[f'nba_players_roster_{st.session_state.season}']      
-
-                                                        st.dataframe(players_roster)
                                                         
                                                         #TEST API - INJURIES DATA FOR NBA
                                                         injury_report = get_injury_data(players_roster=players_roster)
