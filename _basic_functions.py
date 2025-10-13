@@ -362,7 +362,8 @@ def execute_query(query: str,
 
 #DATABASE FUNCTION - PULL DATA FROM TABLE (ST.CACHE_DATA UNAVAILABLE)
 def get_db_table(table_names: list,
-                 engine: Engine):
+                 engine: Engine,
+                 show_error=True):
                    
         #INITIALIZE EMPTY DICTIONARY TO STORE THE TABLES
         tables_data = {}
@@ -386,11 +387,15 @@ def get_db_table(table_names: list,
                         tables_data[table_name] = pd.DataFrame()
 
         if error_tables_list:
-                with st.expander('Error Log'):
-                        for error in error_tables_list:
-                                st.info(f'Error Executing "get_db_table" for {error}')
-        
-                st.stop()
+                if show_error:
+                        with st.expander('Error Log'):
+                                for error in error_tables_list:
+                                        st.info(f'Error Executing "get_db_table" for {error}')
+                
+                        st.stop()
+
+                else:
+                        pass
 
         return tables_data
 
