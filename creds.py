@@ -15,14 +15,6 @@ db_name = st.secrets['database']['db_name']
 db_url = f'postgresql+psycopg2://{db_username}:{db_password}@{db_host}:{db_port}/{db_name}?sslmode=require'
 
 ######################################################################################################
-# YAHOO DEVELOPER - API KEY
-######################################################################################################
-
-yfantasy_client_id = st.secrets['yahoo_developer']['yahoo_cient_id']
-yfantasy_client_secret = st.secrets['yahoo_developer']['yahoo_client_secret']
-yfantasy_app_id = st.secrets['yahoo_developer']['yahoo_app_id']
-
-######################################################################################################
 # THE ODDS API - API KEY
 ######################################################################################################
 
