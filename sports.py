@@ -257,6 +257,10 @@ if 'backtest_model_tracker' not in st.session_state:
 if 'calculate_backtest_model_tracker' not in st.session_state:
         st.session_state.calculate_backtest_model_tracker = False
 
+#INITIALIZE RUN TEST BUTTON
+if 'run_test_button' not in st.session_state:
+        st.session_state.run_test_button = 0  
+
 ######################################################################################################################
 
 #OMENU BAR & INITIALIZE DISCLAIMERS
@@ -296,18 +300,8 @@ with st.sidebar:
 ######################################################################################################################
 
 if option == 'Tests':
-        st.subheader(option)
-
-        #INITIALIZE RUN TEST BUTTON
-        if 'run_test_button' not in st.session_state:
-                st.session_state.run_test_button = 0        
-        
-        def run_test_button():
-                st.session_state.run_test_button += 1
-
-
-        
-        
+        st.subheader(option)      
+                
         st.button('Run', on_click=run_test_button)
 
         unit_test_options = st.multiselect('Select Unit Tests',
