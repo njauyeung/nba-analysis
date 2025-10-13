@@ -312,7 +312,7 @@ if option == 'Tests':
         #INITIALIZE PROGRESS BAR
         unit_test_progress_col = st.columns(1)
         with unit_test_progress_col[0]:
-                unit_test_progress_bar = st.progress(0)
+                unit_test_progress_bar = st.progress()
                 unit_test_progress_placeholder = st.empty()     
         
         if st.session_state.run_test_button > 0:
