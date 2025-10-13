@@ -347,7 +347,7 @@ if option == 'Tests':
                                 
                                 try:
                                         with st.container():
-                                                st.subheader('Data Pulls')
+                                                st.subheader(unit_test)
                                         
                                 except Exception as e:
                                         with st.expander('Error Log'):
@@ -360,12 +360,16 @@ if option == 'Tests':
                         if unit_test == 'Unit Test - Database Query':
                                 try:
                                         with st.container():
-                                                st.subheader('Data Queries')
+                                                st.subheader(unit_test)
                         
                                 except Exception as e:
                                         with st.expander('Error Log'):
                                                 st.write(e)
 
+                        ##############################################################################################
+                        #UNIT TESTS - UPDATING PROGRESS COLUMNS
+                        ##############################################################################################
+ 
                         with unit_test_progress_col[0]:
                                 unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
                                 unit_test_progress_placeholder.write(f'[{idx + 1} / {total_unit_tests}] - {unit_test}')
