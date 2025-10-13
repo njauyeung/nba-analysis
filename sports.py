@@ -266,7 +266,7 @@ with st.sidebar:
                 'Unit Test',
                 'Stats', 
                 'Backtest', 
-                'Summary', 
+                'Results', 
                 'Teams', 
                 'Players'
         ],
@@ -2492,7 +2492,7 @@ if option == 'Backtest':
 ######################################################################################################################
 ######################################################################################################################
 
-if option == 'Summary':    
+if option == 'Results':    
         st.subheader(option)
 
         #UPLOAD MODEL TRACKER TO DATABASE - TRY/EXCEPT STATEMENT
