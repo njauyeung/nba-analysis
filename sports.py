@@ -332,8 +332,9 @@ if option == 'Tests':
                         'Unit Test - Calculation - Get NCAAB Season Year',
                 ]
 
-                #UNIT TEST - PLACEHOLDER FOR RESULTS
+                #UNIT TEST - PLACEHOLDER FOR RESULTS AND DATA FOR REFERENCE
                 unit_test_placeholder_results = {}
+                unit_test_placeholder_data = {}
 
                 #UNIT TEST - SELECTIONS FOR RUNNING
                 unit_test_selections = {}   
@@ -346,6 +347,7 @@ if option == 'Tests':
                         
                         #UNIT TEST - CREATE PLACEHOLDER FOR DATA
                         unit_test_placeholder_results[unit_test] = st.empty()    
+                        unit_test_placeholder_data[unit_test] = st.empty()
                         
                         #UNIT TEST - ADD TO DICTIONARY
                         unit_test_selections[unit_test] = run_test
@@ -382,22 +384,23 @@ if option == 'Tests':
                                                                 table_names=unit_test_table_names,
                                                                 engine=engine,
                                                                 show_error=False
-                                                        )
-                                                                        
-                                                        with unit_test_placeholder_results[unit_test]:       
+                                                        ) 
                                                                 
-                                                                #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                                                if unit_test_table_results[unit_test_table_names[0]].empty:
+                                                        #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
+                                                        if unit_test_table_results[unit_test_table_names[0]].empty:
+                                                                with unit_test_placeholder_results[unit_test]:      
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
                                                                         st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
-                                
-                                                                else:
+                        
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:      
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful') 
-                                                                
-                                                                        #TEST - WRITE RESULTS
-                                                                        with st.expander(unit_test):
-                                                                                st.write(unit_test_table_results)
+
+                                                        with unit_test_placeholder_data[unit_test]:
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(unit_test_table_results)
 
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET EVENTS ODDS - NBA
@@ -428,7 +431,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')     
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(nba_events_df)
@@ -462,7 +465,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')  
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:        
+                                                        with unit_test_placeholder_data[unit_test]:        
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(mbb_events_df)
@@ -498,7 +501,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')    
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(players_odds_results)
@@ -534,7 +537,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')  
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(players_odds_results)  
@@ -570,7 +573,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')  
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:        
+                                                        with unit_test_placeholder_data[unit_test]:        
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(teams_odds_results)  
@@ -606,7 +609,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')  
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(teams_odds_results)        
@@ -636,7 +639,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')   
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(nba_players_data)        
@@ -666,7 +669,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')     
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(mbb_players_data)       
@@ -697,7 +700,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(nba_teams_data)        
@@ -728,7 +731,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')     
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(mbb_teams_data)        
@@ -764,7 +767,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')   
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(injury_report)     
@@ -791,7 +794,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.warning(f'{unit_test} - Run Unsuccessful - Error Calculating Year')     
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:        
+                                                        with unit_test_placeholder_data[unit_test]:        
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(nba_season_year)   
@@ -818,7 +821,7 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.warning(f'{unit_test} - Run Unsuccessful - Error Calculating Year')   
                                                                         
-                                                        with unit_test_placeholder_results[unit_test]:                                                                        
+                                                        with unit_test_placeholder_data[unit_test]:                                                                        
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(ncaab_season_year)                                   
