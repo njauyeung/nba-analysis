@@ -395,9 +395,9 @@ if option == 'Tests':
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful') 
                                                                 
-                                                                #TEST - WRITE RESULTS
-                                                                with st.expander(unit_test):
-                                                                        st.write(unit_test_table_results)
+                                                                        #TEST - WRITE RESULTS
+                                                                        with st.expander(unit_test):
+                                                                                st.write(unit_test_table_results)
 
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET EVENTS ODDS - NBA
