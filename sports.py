@@ -388,16 +388,17 @@ if option == 'Tests':
                                                         if unit_test_table_results[unit_test_table_names[0]].empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
                         
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful') 
-
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(unit_test_table_results)
+                                                                        
+                                                        with unit_test_placeholder_results[unit_test]:        
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(unit_test_table_results)
 
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET EVENTS ODDS - NBA
@@ -421,16 +422,17 @@ if option == 'Tests':
                                                         if nba_events_df.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')     
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(nba_events_df)
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(nba_events_df)
 
                                                 ##############################################################################################
                                                 #3. UNIT TESTS - API - GET EVENTS ODDS - NCAAB
@@ -454,16 +456,17 @@ if option == 'Tests':
                                                         if mbb_events_df.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Successful')   
-
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(mbb_events_df)
+                                                                        st.success(f'{unit_test} - Run Successful')  
+                                                                        
+                                                        with unit_test_placeholder_results[unit_test]:        
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(mbb_events_df)
                                                 
                                                 ##############################################################################################
                                                 #4. UNIT TESTS - API - GET PLAYERS ODDS
@@ -489,16 +492,17 @@ if option == 'Tests':
                                                         if players_odds_results['odds_df'].empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')    
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(players_odds_results)
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(players_odds_results)
                                                                 
                                                 ##############################################################################################
                                                 #5. UNIT TESTS - API - GET PLAYERS ODDS
@@ -524,16 +528,17 @@ if option == 'Tests':
                                                         if players_odds_results['odds_df'].empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')  
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(players_odds_results)  
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(players_odds_results)  
                                                                 
                                                 ##############################################################################################
                                                 #6. UNIT TESTS - API - GET TEAMS ODDS
@@ -559,16 +564,17 @@ if option == 'Tests':
                                                         if teams_odds_results['odds_df'].empty or not teams_odds_results['odds_results_list']:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Successful')    
-
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(teams_odds_results)  
+                                                                        st.success(f'{unit_test} - Run Successful')  
+                                                                        
+                                                        with unit_test_placeholder_results[unit_test]:        
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(teams_odds_results)  
 
                                                 ##############################################################################################
                                                 #7. UNIT TESTS - API - GET TEAMS ODDS
@@ -594,16 +600,17 @@ if option == 'Tests':
                                                         if teams_odds_results['odds_df'].empty or not teams_odds_results['odds_results_list']:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')  
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(teams_odds_results)        
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(teams_odds_results)        
                                                                 
                                                 ##############################################################################################
                                                 #8. UNIT TESTS - API - GET PLAYERS DATA - NBA
@@ -623,16 +630,17 @@ if option == 'Tests':
                                                         if not nba_players_data:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - No Results Returned')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Successful')       
+                                                                        st.success(f'{unit_test} - Run Successful')   
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(nba_players_data)        
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(nba_players_data)        
                                                                 
                                                 ##############################################################################################
                                                 #9. UNIT TESTS - API - GET PLAYERS DATA - NCAAB
@@ -652,16 +660,17 @@ if option == 'Tests':
                                                         if not mbb_players_data:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - No Results Returned')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Successful')      
+                                                                        st.success(f'{unit_test} - Run Successful')     
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(mbb_players_data)       
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(mbb_players_data)       
                                                                 
                                                 ##############################################################################################
                                                 #10. UNIT TESTS - API - GET TEAMS DATA - NBA
@@ -682,16 +691,17 @@ if option == 'Tests':
                                                         if not nba_teams_data:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - No Results Returned')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(nba_teams_data)        
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(nba_teams_data)        
                                                                 
                                                 ##############################################################################################
                                                 #11. UNIT TESTS - API - GET TEAMS DATA - NCAAB
@@ -712,16 +722,17 @@ if option == 'Tests':
                                                         if not mbb_teams_data:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - No Results Returned')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - No Results Returned')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful')     
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(mbb_teams_data)        
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(mbb_teams_data)        
                                                                 
                                                 ##############################################################################################
                                                 #12. UNIT TESTS - API - GET INJURY DATA
@@ -747,16 +758,17 @@ if option == 'Tests':
                                                         if injury_report.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.error(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
 
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                                        st.success(f'{unit_test} - Run Successful')   
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(injury_report)     
+                                                        with unit_test_placeholder_results[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(injury_report)     
                                                                 
                                                 ##############################################################################################
                                                 #13. UNIT TESTS - CALCULATION - GET NBA SEASON YEAR
@@ -778,11 +790,12 @@ if option == 'Tests':
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Unsuccessful - Error Calculating Year')                                                                    
-
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(nba_season_year)   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Error Calculating Year')     
+                                                                        
+                                                        with unit_test_placeholder_results[unit_test]:        
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(nba_season_year)   
                                                 
                                                 ##############################################################################################
                                                 #14. UNIT TESTS - CALCULATION - GET NCAAB SEASON YEAR
@@ -804,11 +817,12 @@ if option == 'Tests':
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Unsuccessful - Error Calculating Year')   
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Error Calculating Year')   
                                                                         
-                                                        #TEST - WRITE RESULTS
-                                                        with st.expander(unit_test):
-                                                                st.write(ncaab_season_year)                                   
+                                                        with unit_test_placeholder_results[unit_test]:                                                                        
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(ncaab_season_year)                                   
         
                                         ##############################################################################################
                                         #UNIT TESTS - UPDATING PROGRESS COLUMNS
