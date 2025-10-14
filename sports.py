@@ -383,19 +383,18 @@ if option == 'Tests':
                                                                 engine=engine,
                                                                 show_error=False
                                                         )
-        
-                                                        #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                                        if unit_test_table_results[unit_test_table_names[0]].empty:
-                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        
+                                                        with unit_test_placeholder_results[unit_test]:       
+                                                                
+                                                                #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
+                                                                if unit_test_table_results[unit_test_table_names[0]].empty:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
                                                                         st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
-                        
-                                                        else:
-                                                                with unit_test_placeholder_results[unit_test]:
+                                
+                                                                else:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
                                                                         st.success(f'{unit_test} - Run Successful') 
-                                                                        
-                                                        with unit_test_placeholder_results[unit_test]:        
+                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
                                                                         st.write(unit_test_table_results)
