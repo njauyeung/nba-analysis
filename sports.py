@@ -6470,12 +6470,6 @@ elif option == 'Players':
         else:   
                 #DISPLAY THE ERROR LOGS
                 if error_logs:
-                        #OBTAINING PLAYER NAMES FROM DATABASE TO QUICKLY FIX AND UPDATE
-                        st.markdown(f'**Players from Database**')
-                        unique_players_db = players_stats['Player'].unique()
-                        st.dataframe(unique_players_db)
-
-                        st.divider()
                   
                         with st.expander('Error Logs'):
                                 for error in error_logs:
