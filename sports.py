@@ -6606,7 +6606,7 @@ elif option == 'Players':
                                                                     'Prop_Type': [prop_type],
                                                                     'Prop': [prop],
                                                                     'Over_Under': [over_under],
-                                                                    'Bet_Wager': [bet_wager],
+                                                                    'Bet_Wager': [bet_wager], 
                                                                     'Bet_Return': [bet_return],
                                                                     'Result': [result],
                                                                     'Odds_Type': [odds_type],
