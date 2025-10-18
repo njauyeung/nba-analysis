@@ -19,7 +19,7 @@ import zipfile
 # API - PLAYER / INJURY / TEAMS DATA
 ######################################################################################################
 
-#FUNCTION TO GET TEAMS IDS
+#HELPER FUNCTION - GET TEAMS IDS
 def get_teams_ids(
         league_selection: str,
         limit=400,
@@ -27,7 +27,7 @@ def get_teams_ids(
 ):
         
         '''
-        Function - Pulls Basketball Team ID
+        Function - Pulls Team IDs for a League
 
         Parameters
         - league_selection: League Selection
@@ -70,7 +70,36 @@ def get_teams_ids(
 
         return teams_df
 
+######################################################################################################
 
+#HELPER FUNCTION - GET TEAMS SCHEDULES
+def get_teams_schedule(
+        league_selection: str,
+        season: int,
+        team_id: int
+):
+        '''
+        Function - Pulls a Team's Schedule
+
+        Parameters
+        - league_selection: League Selection
+        - season: Selected Season
+        - team_id: Team ID for selection
+
+        Returns
+        - Players Gamelogs: pd.DataFrame of Players Gamelogs
+        - Players Stats: pd.DataFrame of Players Stats
+        '''       
+
+        #DATA - API URL
+        url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams/{team_id}/schedule?season={season}'
+        r = requests.get(url)
+        data = r.json()
+
+        #DATA - IMPLEMENT URL CODE
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'API Returned Status {r.status_code}')        
 
         
 
