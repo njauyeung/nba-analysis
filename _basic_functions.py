@@ -26,7 +26,7 @@ def get_teams_ids(
         league_selection: str,
         limit=400,
         show_error=False,
-        headers_list: list
+        headers_list: list = None
 ):
         
         '''
@@ -384,7 +384,7 @@ def get_teams_data(league_selection: str,
 def get_injury_data(
         players_roster: pd.DataFrame, 
         show_error=True,
-        headers_list: list
+        headers_list: list = None
 ):
 
         '''
