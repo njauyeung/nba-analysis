@@ -77,18 +77,18 @@ def get_teams_schedule(
 
         for game in events_data:
                 #DATA - EVENT ID
-                game_id = events_data.get('id')
+                game_id = game.get('id')
 
                 #DATA - GAME DATE
-                game_date = events_data.get('date')
+                game_date = game.get('date')
                 if game_date:
                         game_date = datetime.fromisoformat(game_date.replace('Z', '+00:00')).date()
 
                 #DATA - SEASON TYPE INFO
-                season_type = events_data.get('seasonType', {}).get('name')
+                season_type = game.get('seasonType', {}).get('name')
 
                 #DATA - TEAMS
-                for competition in events_data.get('competitions', []):
+                for competition in game.get('competitions', []):
                         for competitor in competition.get('competitors', []):
                                 team_info = competitor.get('team', {})
 
@@ -109,8 +109,6 @@ def get_teams_schedule(
 
         #DATA - CONVERT TO DATAFRAME
         games_df = pd.DataFrame(games_list)
-
-        st.dataframe(games_df)
         
         return games_df
 
