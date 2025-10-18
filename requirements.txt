@@ -10,3 +10,4 @@ sportsdataverse
 sqlalchemy
 streamlit
 streamlit-option-menu
+xgboost>=1.7.6
