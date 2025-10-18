@@ -2,12 +2,14 @@
 from bs4 import BeautifulSoup
 import datetime as dt
 from datetime import datetime, timedelta
+from headers import headers_list
 from io import BytesIO
 from names_props_list import *
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import random
 import requests
 #import sportsdataverse as sdv
 from sqlalchemy import create_engine, inspect, text
@@ -23,7 +25,8 @@ import zipfile
 def get_teams_ids(
         league_selection: str,
         limit=400,
-        show_error=False
+        show_error=False,
+        headers_list: list
 ):
         
         '''
@@ -33,14 +36,18 @@ def get_teams_ids(
         - league_selection: League Selection
         - limit: Amount of Teams to Pull - Default is 400
         - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
 
         Returns
         - Team ID: pd.DataFrame of Teams ID
         '''
 
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choise(headers_list)
+        
         #DATA - API URL
         url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams?limit={limit}'
-        r = requests.get(url)
+        r = requests.get(url, headers=headers)
         data = r.json()
 
         #DATA - IMPLEMENT URL CODE
@@ -374,18 +381,31 @@ def get_teams_data(league_selection: str,
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
-def get_injury_data(players_roster: pd.DataFrame, 
-                    show_error=True):
+def get_injury_data(
+        players_roster: pd.DataFrame, 
+        show_error=True,
+        headers_list: list
+):
 
         '''
-        Function - Pulls Injury Info from ESPN API
+        Function - Pulls Latest Injuries Data for Players in a League
 
-        Returns - DataFrame with Columns: Player, Team, Date, Description
-        '''
+        Parameters
+        - players_roster: pd.DataFrame that includes the players roster
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
         
-        injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
+        Returns
+        injury_df: pd.DataFrame with Columns: Player, Team, Date, Description
+        '''
 
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choise(headers_list)
+        
+        #DATA - API URL
+        injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
         r = requests.get(injury_url)
+        
         if r.status_code != 200:
                 if show_error:
                         st.info(f'ESPN Injuries API Returned Status {r.status_code}')
