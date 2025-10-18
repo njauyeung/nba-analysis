@@ -426,7 +426,7 @@ if option == 'Tests':
                                                         with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
-                                                                        st.write(nba_events_df)
+                                                                        st.write(teams_ids)
                                                 
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET EVENTS ODDS - NBA
