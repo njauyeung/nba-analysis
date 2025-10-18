@@ -16,8 +16,56 @@ import streamlit as st
 import zipfile
 
 ######################################################################################################
+# API - PLAYER / INJURY / TEAMS DATA
+######################################################################################################
 
-#FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
+#FUNCTION TO GET TEAMS IDS
+def get_teams_ids(
+        league_selection: str,
+        limit=400
+):
+        
+        '''
+        Function - Pulls Basketball Team ID
+
+        Parameters
+        - league_selection: League Selection
+
+        Returns
+        - Team ID: pd.DataFrame of Teams ID
+        '''
+
+        #DATA - API URL
+        url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams?limit={limit}'
+        data = requests.get(url).json()
+
+        #DATA - NAVIGATE TO TEAMS LIST
+        teams_data = data['sports'][0]['leagues'][0]['teams']
+
+        #DATA - EXTRACT REQUIRED FIELDS
+        teams_list = []
+        for i in teams_data:
+                team = i['team']
+                logo = team['logos'][0]['href'] if team.get('logos') else None
+
+                teams_list.append({
+                        'Team_ID': team.get('id'),
+                        'Abbreviation': team.get('abbreviation'),
+                        'Team_Name': team.get('displayName'),
+                        'Location': team.get('location'),
+                        'Logo': logo
+                })
+
+        #DATA - CONVERT TO DATAFRAME
+        teams_df = pd.DataFrame(teams_list)
+
+
+
+        
+
+######################################################################################################
+
+#FUNCTION TO GET BASKETBALL PLAYERS DATA (NBA & NCAAB)
 def get_players_data(league_selection: str, 
                      player_drop_cols: list, 
                      player_col_headers: list, 
@@ -283,8 +331,6 @@ def get_teams_data(league_selection: str,
 
         return results_dict
 
-######################################################################################################
-# API - PLAYER / INJURY / TEAMS DATA
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
