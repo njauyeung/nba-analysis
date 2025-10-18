@@ -43,6 +43,8 @@ def get_teams_ids(
         r = requests.get(url)
         data = r.json()
 
+        st.write(data)
+
         if r.status_code != 200:
                 if show_error:
                         st.info(f'ESPN Injuries API Returned Status {r.status_code}')
