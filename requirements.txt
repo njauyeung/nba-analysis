@@ -9,6 +9,6 @@ requests
 setuptools
 sqlalchemy
 sportsdataverse
-streamlit<1.50.0
+streamlit
 streamlit-option-menu
 unidecode
