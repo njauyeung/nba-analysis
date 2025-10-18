@@ -317,6 +317,7 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
+                        'Unit Test - API - Get Teams ID - NBA',
                         'Unit Test - API - Get Event Odds - NBA',
                         'Unit Test - API - Get Event Odds - NCAAB',
                         'Unit Test - API - Get Players Odds - NBA',
@@ -402,6 +403,31 @@ if option == 'Tests':
                                                                 with st.expander(unit_test):
                                                                         st.write(unit_test_table_results)
 
+                                                ##############################################################################################
+                                                #2. UNIT TESTS - API - GET TEAMS IDS - NBA
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Teams ID - NBA':
+
+                                                        #TEST API - GET NBA DATA
+                                                        teams_ids = get_teams_ids(league_selection='nba')
+
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if teams_ids.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                                        
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(nba_events_df)
+                                                
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET EVENTS ODDS - NBA
                                                 ##############################################################################################
