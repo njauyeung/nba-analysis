@@ -69,7 +69,48 @@ def get_teams_schedule(
                 if show_error:
                         st.info(f'API Returned Status {r.status_code}')        
 
-        
+        #DATA - SCHEDULE LIST
+        games_list = []
+
+        #DATA - NAVIGATE TO EVENTS
+        events_data = data['events']     
+
+        for game in events_data:
+                #DATA - EVENT ID
+                game_id = events_data.get('id')
+
+                #DATA - GAME DATE
+                game_date = events_data.get('date')
+                if game_date:
+                        game_date = datetime.fromisoformat(game_date.replace('Z', '+00:00')).date()
+
+                #DATA - SEASON TYPE INFO
+                season_type = events_data.get('seasonType', {}).get('name')
+
+                #DATA - TEAMS
+                for competition in events_data.get('competitions', []):
+                        for competitor in competition.get('competitors', []):
+                                team_info = competitor.get('team', {})
+
+                                #DATA - TEAMS - LOGO
+                                logo = None
+                                if team_info.get('logos'):
+                                        logo = team_info['logos'][0].get('href')
+
+                                games_list.append({
+                                        'Game_ID': game_id,
+                                        'Game_Date': game_date,
+                                        'Season_Type': season_type,
+                                        'Abbreviation': team_info.get('abbreviation'),
+                                        'Team_Name': team_info.get('displayName'),
+                                        'Home_Away': competitor.get('homeAway'),
+                                        'Logo': logo
+                                })
+
+        #DATA - CONVERT TO DATAFRAME
+        games_df = pd.DataFrame(games_list)
+
+        return games_df
 
 ######################################################################################################
 
