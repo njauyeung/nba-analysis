@@ -4,7 +4,6 @@ import datetime as dt
 from datetime import datetime, timedelta
 from io import BytesIO
 from names_props_list import *
-from nba_api.stats.endpoints import commonallplayers
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -348,14 +347,6 @@ def get_injury_data(players_roster: pd.DataFrame,
         injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')          
         
         return injury_df
-
-######################################################################################################
-
-#GET LEAGUE PLAYERS FOR SELECTED SEASON FROM NBA_API
-def get_league_players(season: int):
-        all_players = commonallplayers.CommonAllPlayers(is_only_current_season=1, season=season)
-        all_players_df = all_players.get_data_frames()[0]
-        return all_players_df
 
 ######################################################################################################
 
