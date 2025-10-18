@@ -110,6 +110,8 @@ def get_teams_schedule(
         #DATA - CONVERT TO DATAFRAME
         games_df = pd.DataFrame(games_list)
 
+        st.dataframe(games_df)
+        
         return games_df
 
 ######################################################################################################
