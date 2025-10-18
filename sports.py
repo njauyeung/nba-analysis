@@ -411,7 +411,10 @@ if option == 'Tests':
                                                 if unit_test == 'Unit Test - API - Get Teams ID - NBA':
 
                                                         #TEST API - GET NBA DATA
-                                                        teams_ids = get_teams_ids(league_selection='nba')
+                                                        teams_ids = get_teams_ids(
+                                                                league_selection='nba',
+                                                                headers_list=headers_list
+                                                        )
 
                                                         #TEST API - CHECK IF DATAFRAME IS EMPTY
                                                         if teams_ids.empty:
@@ -781,7 +784,10 @@ if option == 'Tests':
                                                         players_roster = players_roster_df[f'nba_players_roster_{st.session_state.season}']      
                                                         
                                                         #TEST API - INJURIES DATA FOR NBA
-                                                        injury_report = get_injury_data(players_roster=players_roster)
+                                                        injury_report = get_injury_data(
+                                                                players_roster=players_roster,
+                                                                headers_list=headers_list
+                                                        )
 
                                                         #TEST API - CHECK IF INJURY REPORT EMPTY
                                                         if injury_report.empty:
