@@ -23,7 +23,7 @@ import zipfile
 def get_teams_ids(
         league_selection: str,
         limit=400,
-        show_error=True
+        show_error=False
 ):
         
         '''
@@ -43,11 +43,10 @@ def get_teams_ids(
         r = requests.get(url)
         data = r.json()
 
-        st.write(data)
-
+        #DATA - IMPLEMENT URL CODE
         if r.status_code != 200:
                 if show_error:
-                        st.info(f'ESPN Injuries API Returned Status {r.status_code}')
+                        st.info(f'API Returned Status {r.status_code}')
         
         #DATA - NAVIGATE TO TEAMS LIST
         teams_data = data['sports'][0]['leagues'][0]['teams']
@@ -68,6 +67,8 @@ def get_teams_ids(
 
         #DATA - CONVERT TO DATAFRAME
         teams_df = pd.DataFrame(teams_list)
+
+        return teams_df
 
 
 
