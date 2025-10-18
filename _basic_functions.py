@@ -404,7 +404,7 @@ def get_injury_data(
         
         #DATA - API URL
         injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
-        r = requests.get(injury_url)
+        r = requests.get(injury_url, headers=headers)
         
         if r.status_code != 200:
                 if show_error:
