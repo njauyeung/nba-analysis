@@ -21,69 +21,12 @@ import zipfile
 # API - PLAYER / INJURY / TEAMS DATA
 ######################################################################################################
 
-#HELPER FUNCTION - GET TEAMS IDS
-def get_teams_ids(
-        league_selection: str,
-        limit=400,
-        show_error=False,
-        headers_list: list = None
-):
-        
-        '''
-        Function - Pulls Team IDs for a League
-
-        Parameters
-        - league_selection: League Selection
-        - limit: Amount of Teams to Pull - Default is 400
-        - show_error: Display Error - Default is True
-        - headers_list: List of Headers for Web Browser Simulation
-
-        Returns
-        - Team ID: pd.DataFrame of Teams ID
-        '''
-
-        #DATA - SELECT RANDOM HEADER
-        headers = random.choice(headers_list)
-        
-        #DATA - API URL
-        url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams?limit={limit}'
-        r = requests.get(url, headers=headers)
-        data = r.json()
-
-        #DATA - IMPLEMENT URL CODE
-        if r.status_code != 200:
-                if show_error:
-                        st.info(f'API Returned Status {r.status_code}')
-        
-        #DATA - NAVIGATE TO TEAMS LIST
-        teams_data = data['sports'][0]['leagues'][0]['teams']
-
-        #DATA - EXTRACT REQUIRED FIELDS
-        teams_list = []
-        for i in teams_data:
-                team = i['team']
-                logo = team['logos'][0]['href'] if team.get('logos') else None
-
-                teams_list.append({
-                        'Team_ID': team.get('id'),
-                        'Abbreviation': team.get('abbreviation'),
-                        'Team_Name': team.get('displayName'),
-                        'Location': team.get('location'),
-                        'Logo': logo
-                })
-
-        #DATA - CONVERT TO DATAFRAME
-        teams_df = pd.DataFrame(teams_list)
-
-        return teams_df
-
-######################################################################################################
-
 #HELPER FUNCTION - GET TEAMS SCHEDULES
 def get_teams_schedule(
         league_selection: str,
         season: int,
         team_id: int,
+        season_type=2,
         show_error=False,
         headers_list: list = None
 ):
@@ -95,6 +38,10 @@ def get_teams_schedule(
         - league_selection: League Selection
         - season: Selected Season
         - team_id: Team ID for selection
+        - season_type: Selection of Games - Default is Regular Season (2)
+                - 1 = Pre-Season
+                - 2 = Regular Season
+                - 3 = Post Season
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
 
@@ -107,7 +54,13 @@ def get_teams_schedule(
         headers = random.choice(headers_list)
         
         #DATA - API URL
-        url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams/{team_id}/schedule?season={season}'
+        url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
+               f'{league_selection}/'
+               f'teams/{team_id}/'
+               f'schedule?season={season}&'
+               f'seasontype={season_type}'
+        )
+        
         r = requests.get(url)
         data = r.json()
 
@@ -385,7 +338,68 @@ def get_teams_data(league_selection: str,
                         }
 
         return results_dict
+                           
+######################################################################################################
 
+#HELPER FUNCTION - GET TEAMS IDS
+def get_teams_ids(
+        league_selection: str,
+        limit=400,
+        show_error=False,
+        headers_list: list = None
+):
+        
+        '''
+        Function - Pulls Team IDs for a League
+
+        Parameters
+        - league_selection: League Selection
+        - limit: Amount of Teams to Pull - Default is 400
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
+
+        Returns
+        - Team ID: pd.DataFrame of Teams ID
+        '''
+
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choice(headers_list)
+        
+        #DATA - API URL
+        url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
+               f'{league_selection}/teams?'
+               f'limit={limit}'
+        )
+        r = requests.get(url, headers=headers)
+        data = r.json()
+
+        #DATA - IMPLEMENT URL CODE
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'API Returned Status {r.status_code}')
+        
+        #DATA - NAVIGATE TO TEAMS LIST
+        teams_data = data['sports'][0]['leagues'][0]['teams']
+
+        #DATA - EXTRACT REQUIRED FIELDS
+        teams_list = []
+        for i in teams_data:
+                team = i['team']
+                logo = team['logos'][0]['href'] if team.get('logos') else None
+
+                teams_list.append({
+                        'Team_ID': team.get('id'),
+                        'Abbreviation': team.get('abbreviation'),
+                        'Team_Name': team.get('displayName'),
+                        'Location': team.get('location'),
+                        'Logo': logo
+                })
+
+        #DATA - CONVERT TO DATAFRAME
+        teams_df = pd.DataFrame(teams_list)
+
+        return teams_df
+        
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
