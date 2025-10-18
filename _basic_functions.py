@@ -39,20 +39,6 @@ def get_players_data(league_selection: str,
         team_roster_url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams'
         data = requests.get(players_data_url).json()
                              
-        #DATA - EXTRACT GAMES
-        games = {}
-
-        for event in data['events']:
-                game_id = event['id']
-                
-
-        
-
-
-
-
-                       
-                             
         #PREVIOUS SEASON SELECTION
         previous_season = season - 1
                        
