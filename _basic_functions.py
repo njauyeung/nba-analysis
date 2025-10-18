@@ -17,7 +17,7 @@ import streamlit as st
 import zipfile
 
 ######################################################################################################
-# ODDS API - GET ODDS
+# API - GET ODDS FROM ODDS APID
 ######################################################################################################
 
 #FUNCTION TO EXTRACT PLAYER ODDS FROM ODDS DATAFRAME
@@ -246,7 +246,6 @@ def get_odds(sport_key: str,
                        }
                      
         return results_dict
-                                        
 
 ######################################################################################################
 
@@ -280,7 +279,325 @@ def get_events_odds_api(sport_key: str,
                 #400 - BAD REQUEST
                 #404 - NOT FOUND
                 return response.status_code
-                                            
+
+######################################################################################################
+# API - PLAYER / INJURY / TEAMS DATA
+######################################################################################################
+
+#FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
+def get_injury_data(players_roster: pd.DataFrame, 
+                    show_error=True):
+
+        '''
+        Function - Pulls Injury Info from ESPN API
+
+        Returns - DataFrame with Columns: Player, Team, Date, Description
+        '''
+        
+        injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
+
+        r = requests.get(injury_url)
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'ESPN Injuries API Returned Status {r.status_code}')
+
+        data = r.json()
+
+        injury_data = []
+
+        for team in data.get('injuries', []):
+                team_name = team.get('displayName')
+                team_injuries = team.get('injuries', [])
+
+                for injury_log in team_injuries:
+                        player_info = injury_log.get('athlete', {})
+                        injury_data.append({
+                                'Player': player_info.get('displayName'),
+                                'Team': team_name,
+                                'Date': injury_log.get('date'),
+                                'Status': injury_log.get('status'),
+                                'Description': injury_log.get('shortComment')
+                        })
+        
+        #CONVERT TO A DATAFRAME
+        injury_df = pd.DataFrame(injury_data)
+
+        #REPLACE DUPLICATE NAMES
+        injury_df = injury_df.drop_duplicates(subset='Player', keep='first')
+
+        #REPLACE NAMES IN INJURY DATAFRAME TO MATCH SPORTSDATAVERSE API
+        injury_df = replace_names(df=injury_df, 
+                                  column_name='Player', 
+                                  replace_dict=player_names_replacement_dict)
+  
+        #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
+        injury_df = injury_df.merge(players_roster[['Player', 'Player_ID']], on='Player', how='left')
+  
+        #SEARCH NONE/NA VALUES IN PLAYER_ID COLUMN
+        missing_player_ids = injury_df['Player_ID'].isna()
+  
+        #UNIQUE IDENTIFIER FOR NONE PLAYER_ID VALUES
+        start_id = 1000001
+        unique_ids = np.arange(start_id, start_id + missing_player_ids.sum())
+
+        #ASSIGN UNIQUE IDs TO MISSING PLAYER_ID VALUES
+        injury_df.loc[missing_player_ids, 'Player_ID'] = unique_ids
+
+        #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
+        injury_df['Date'] = pd.to_datetime(injury_df['Date'], errors='coerce', utc=True)
+        injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')          
+        
+        return injury_df
+
+######################################################################################################
+
+#GET LEAGUE PLAYERS FOR SELECTED SEASON FROM NBA_API
+def get_league_players(season: int):
+        all_players = commonallplayers.CommonAllPlayers(is_only_current_season=1, season=season)
+        all_players_df = all_players.get_data_frames()[0]
+        return all_players_df
+
+######################################################################################################
+
+#FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
+def get_players_data(league_selection: str, 
+                     player_drop_cols: list, 
+                     player_col_headers: list, 
+                     season: int):
+
+        #PREVIOUS SEASON SELECTION
+        previous_season = season - 1
+                       
+        #LEAGUE SELECTION - PREVIOUS SEASON & CURRENT SEASON
+        if league_selection == 'mbb':
+                players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
+                previous_players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=previous_season, return_as_pandas=True)
+        elif league_selection == 'nba':
+                players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
+                previous_players_stats = sdv.nba.load_nba_player_boxscore(seasons=previous_season, return_as_pandas=True)
+
+        ######################################################################################################
+        #CURRENT SEASON
+        ######################################################################################################
+
+        #DEFINE THE COLUMNS TO DROP & RENAME
+        columns_to_drop = [col for col in player_drop_cols if col in players_stats.columns]
+        columns_to_rename = {col: new_col for col, new_col in player_col_headers.items() if col in players_stats.columns}
+                       
+        #PLAYER STATS DATAFRAME
+        players_stats = players_stats.drop(columns=columns_to_drop).rename(columns=columns_to_rename)
+
+        #DROP COLUMNS WHERE PLAYER ID AND PLAYER NAME ARE NONE
+        players_stats = players_stats[~(players_stats.duplicated(subset='Game_ID') &
+                                        players_stats['Player_ID'].isna() &
+                                        players_stats['Player'].isna()
+                                       )]
+
+        #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
+        players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
+
+        #PLAYERS ROSTER DATAFRAME
+        players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot', 'Game_Date']]
+                       
+        ######################################################################################################
+        #PREVIOUS SEASON
+        ######################################################################################################
+
+        #DEFINE THE COLUMNS TO DROP & RENAME
+        previous_columns_to_drop = [col for col in player_drop_cols if col in previous_players_stats.columns]
+        previous_columns_to_rename = {col: new_col for col, new_col in player_col_headers.items() if col in previous_players_stats.columns}
+                       
+        #PLAYER STATS DATAFRAME
+        previous_players_stats = previous_players_stats.drop(columns=previous_columns_to_drop).rename(columns=previous_columns_to_rename)
+
+        #DROP COLUMNS WHERE PLAYER ID AND PLAYER NAME ARE NONE
+        previous_players_stats = previous_players_stats[~(previous_players_stats.duplicated(subset='Game_ID') &
+                                                          previous_players_stats['Player_ID'].isna() &
+                                                          previous_players_stats['Player'].isna()
+                                                          )]
+                             
+        #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
+        previous_players_stats['Game_Date'] = pd.to_datetime(previous_players_stats['Game_Date'])
+  
+        #PLAYERS ROSTER DATAFRAME
+        previous_players_roster = previous_players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot', 'Game_Date']]
+
+        ######################################################################################################
+        #PLAYERS ROSTER COMBINED
+        ######################################################################################################
+
+        #COMBINING PREVIOUS SEASON & CURRENT SEASON PLAYERS
+        players_roster = pd.concat([players_roster, previous_players_roster], ignore_index=True)
+                       
+        #PLAYERS ROSTER DATAFRAME - KEEP ONLY THE MOST RECENT ROW FOR EACH PLAYER
+        players_roster = (players_roster.sort_values(by=['Player_ID', 'Game_Date'], ascending=[True, False]) #SORT PLAYER_ID & GAME_DATE DESCENDING
+                                        .drop_duplicates(subset='Player_ID', keep='first')
+                                        .drop(columns=['Game_Date'])
+                         )
+                             
+        #PLAYERS LISTING
+        players_list = players_roster['Player'].tolist()
+
+        ######################################################################################################
+        #CLEANUP - HANDLE NULL VALUES ON PLAYER_ID FOR ROSTER AND PLAYER STATS
+        ######################################################################################################
+                             
+        #PLAYER STATS - HANDLE NULL VALUES IN PLAYER ID
+        if players_stats['Player_ID'].isna().sum() > 0:
+                stats_start_id = 1000001
+                stats_missing_player_ids = players_stats['Player_ID'].isna()
+                stats_unique_ids = np.arange(stats_start_id, stats_start_id + stats_missing_player_ids.sum())
+
+                #PLAYER STATS - ASSIGN UNIQUE IDENTIFIERS TO MISSING PLAYER_ID VALUES
+                players_stats.loc[stats_missing_player_ids, 'Player_ID'] = stats_unique_ids
+
+        #PLAYERS ROSTER - HANDLE NULL VALUES IN PLAYER ID
+        if players_roster['Player_ID'].isna().sum() > 0:
+                roster_start_id = 1000001
+                roster_missing_player_ids = players_roster['Player_ID'].isna()
+                roster_unique_ids = np.arange(roster_start_id, roster_start_id + roster_missing_player_ids.sum())   
+
+                #PLAYER ROSTER - ASSIGN UNIQUE IDENTIFIERS TO MISSING PLAYER_ID VALUES
+                players_roster.loc[roster_missing_player_ids, 'Player_ID'] = roster_unique_ids                             
+                
+        #COMBINING STRINGS OF PLAYER_ID
+        players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
+
+        #FINAL CHECK DROPPING DUPLICATES OF GAME_ID_PLAYER_ID COMBINING STRINGS OF PLAYER_ID
+        players_stats = players_stats.drop_duplicates(subset='Game_ID_Player_ID', keep='first')
+        
+        #RETURN RESULTS DICTIONARY                     
+        results_dict = {'players_stats': players_stats,
+                        'players_roster': players_roster,
+                        'players_list': players_list,
+                        }
+
+        return results_dict 
+
+######################################################################################################
+
+#FUNCTION TO GET BASKETBALL TEAMS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
+def get_teams_data(league_selection: str, 
+                   bb_teams_drop_cols: list, 
+                   bb_col_headers: list, 
+                   bb_calc_cols: list,
+                   season: int):    
+                     
+        ######################################################################################################
+        #NBA & NCAAB SELECTION
+        ######################################################################################################
+        
+        if league_selection == 'mbb':
+                teams = sdv.mbb.espn_mbb_teams(return_as_pandas=True)
+                team_gamelogs = sdv.mbb.load_mbb_team_boxscore(seasons=season, return_as_pandas=True)
+                
+        elif league_selection == 'nba':
+                teams = sdv.nba.espn_nba_teams(return_as_pandas=True)
+                team_gamelogs = sdv.nba.load_nba_team_boxscore(seasons=season, return_as_pandas=True)
+                
+        ######################################################################################################
+        #TEAM NAMES - LIST
+        ######################################################################################################
+
+        teams = teams.drop(columns=bb_teams_drop_cols).rename(columns=bb_col_headers)
+        teams['Team_ID'] = teams['Team_ID'].astype(str)
+        teams_list = teams['Team_Name'].tolist()
+
+        ######################################################################################################
+        #TEAM GAMELOGS
+        ######################################################################################################
+        
+        team_gamelogs_results = combine_game_id(df=team_gamelogs,
+                                                drop_cols=bb_drop_cols,
+                                                rename_cols=bb_col_headers,
+                                                game_id_col='Game_ID',
+                                                col_headers=bb_col_headers)
+
+        gamelogs = team_gamelogs_results['combined_df']
+        away_gamelogs = team_gamelogs_results['away_df']
+        home_gamelogs = team_gamelogs_results['home_df']
+
+        ######################################################################################################
+        #BOXSCORES
+        ######################################################################################################
+        
+        boxscores = gamelogs[[#GAME ID AND GAME DATE
+                              'Game_ID', 
+                              'Game_Date',
+
+                              #AWAY BOXSCORES COLUMNS
+                              'Team_Name', 
+                              'Home_Away', 
+                              'PTS',
+
+                              #HOME BOXSCORES COLUMNS
+                              'Opp_Team_Name',
+                              'Opp_Home_Away',
+                              'Opp_PTS'        
+                             ]].copy()
+                     
+        ######################################################################################################
+        #CALCULATING TEAM AVERAGES - HOME & AWAY - OFFENSE
+        ######################################################################################################
+        
+        #OFFENSIVE STATISTICS - AWAY
+        df_away_off = gamelogs[['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + bb_calc_cols]
+        df_away_off = df_away_off.rename(columns=bb_off_def_rename_dict)
+
+        avg_away_off = calculate_off_def(gamelog_df=away_gamelogs,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
+
+        #OFFENSIVE STATISTICS - HOME
+        df_home_off = gamelogs[['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
+        df_home_off = df_home_off.rename(columns=bb_off_def_rename_dict)
+
+        avg_home_off = calculate_off_def(gamelog_df=home_gamelogs,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
+
+        ######################################################################################################
+        #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
+        ######################################################################################################
+        
+        #DEFENSIVE STATISTICS - AWAY
+        df_away_def = gamelogs[['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
+        df_away_def = df_away_def.rename(columns=bb_off_def_rename_dict)
+
+        avg_away_def = calculate_off_def(gamelog_df=df_away_def,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
+
+        #DEFENSIVE STATISTICS - HOME
+        df_home_def = gamelogs[['Game_Date','Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] + bb_calc_cols]
+        df_home_def = df_home_def.rename(columns=bb_off_def_rename_dict)
+
+        avg_home_def = calculate_off_def(gamelog_df=df_home_def,
+                                         merge_df=teams,
+                                         bb_calc_cols=bb_calc_cols)
+
+        ######################################################################################################
+        #RESULTS DICT
+        ######################################################################################################
+        
+        results_dict = {'teams_list': teams_list,
+                        'teams_df': teams,
+                        'gamelogs': gamelogs,
+                        'away_gamelogs': away_gamelogs,
+                        'home_gamelogs': home_gamelogs,
+                        'boxscores': boxscores,
+                        'avg_away_def': avg_away_def,
+                        'avg_home_def': avg_home_def,
+                        'avg_away_off': avg_away_off,
+                        'avg_home_off': avg_home_off,
+                        'df_away_off': df_away_off,
+                        'df_home_off': df_home_off,
+                        'df_away_def': df_away_def,
+                        'df_home_def': df_home_def,
+                        }
+
+        return results_dict
+
 ######################################################################################################
 # DATABASE FUNCTIONS
 ######################################################################################################
@@ -1304,322 +1621,6 @@ def get_ncaab_season_year(current_date,
 
         else:
                 return current_year #NOT IN NCAAB SEASON
-
-######################################################################################################
-
-#FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
-def get_injury_data(players_roster: pd.DataFrame, 
-                    show_error=True):
-
-        '''
-        Function - Pulls Injury Info from ESPN API
-
-        Returns - DataFrame with Columns: Player, Team, Date, Description
-        '''
-        
-        injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
-
-        r = requests.get(injury_url)
-        if r.status_code != 200:
-                if show_error:
-                        st.info(f'ESPN Injuries API Returned Status {r.status_code}')
-
-        data = r.json()
-
-        injury_data = []
-
-        for team in data.get('injuries', []):
-                team_name = team.get('displayName')
-                team_injuries = team.get('injuries', [])
-
-                for injury_log in team_injuries:
-                        player_info = injury_log.get('athlete', {})
-                        injury_data.append({
-                                'Player': player_info.get('displayName'),
-                                'Team': team_name,
-                                'Date': injury_log.get('date'),
-                                'Status': injury_log.get('status'),
-                                'Description': injury_log.get('shortComment')
-                        })
-        
-        #CONVERT TO A DATAFRAME
-        injury_df = pd.DataFrame(injury_data)
-
-        #REPLACE DUPLICATE NAMES
-        injury_df = injury_df.drop_duplicates(subset='Player', keep='first')
-
-        #REPLACE NAMES IN INJURY DATAFRAME TO MATCH SPORTSDATAVERSE API
-        injury_df = replace_names(df=injury_df, 
-                                  column_name='Player', 
-                                  replace_dict=player_names_replacement_dict)
-  
-        #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
-        injury_df = injury_df.merge(players_roster[['Player', 'Player_ID']], on='Player', how='left')
-  
-        #SEARCH NONE/NA VALUES IN PLAYER_ID COLUMN
-        missing_player_ids = injury_df['Player_ID'].isna()
-  
-        #UNIQUE IDENTIFIER FOR NONE PLAYER_ID VALUES
-        start_id = 1000001
-        unique_ids = np.arange(start_id, start_id + missing_player_ids.sum())
-
-        #ASSIGN UNIQUE IDs TO MISSING PLAYER_ID VALUES
-        injury_df.loc[missing_player_ids, 'Player_ID'] = unique_ids
-
-        #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
-        injury_df['Date'] = pd.to_datetime(injury_df['Date'], errors='coerce', utc=True)
-        injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')          
-        
-        return injury_df
-
-######################################################################################################
-
-#GET LEAGUE PLAYERS FOR SELECTED SEASON FROM NBA_API
-def get_league_players(season: int):
-        all_players = commonallplayers.CommonAllPlayers(is_only_current_season=1, season=season)
-        all_players_df = all_players.get_data_frames()[0]
-        return all_players_df
-
-######################################################################################################
-
-#FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
-def get_players_data(league_selection: str, 
-                     player_drop_cols: list, 
-                     player_col_headers: list, 
-                     season: int):
-
-        #PREVIOUS SEASON SELECTION
-        previous_season = season - 1
-                       
-        #LEAGUE SELECTION - PREVIOUS SEASON & CURRENT SEASON
-        if league_selection == 'mbb':
-                players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=season, return_as_pandas=True)
-                previous_players_stats = sdv.mbb.load_mbb_player_boxscore(seasons=previous_season, return_as_pandas=True)
-        elif league_selection == 'nba':
-                players_stats = sdv.nba.load_nba_player_boxscore(seasons=season, return_as_pandas=True)
-                previous_players_stats = sdv.nba.load_nba_player_boxscore(seasons=previous_season, return_as_pandas=True)
-
-        ######################################################################################################
-        #CURRENT SEASON
-        ######################################################################################################
-
-        #DEFINE THE COLUMNS TO DROP & RENAME
-        columns_to_drop = [col for col in player_drop_cols if col in players_stats.columns]
-        columns_to_rename = {col: new_col for col, new_col in player_col_headers.items() if col in players_stats.columns}
-                       
-        #PLAYER STATS DATAFRAME
-        players_stats = players_stats.drop(columns=columns_to_drop).rename(columns=columns_to_rename)
-
-        #DROP COLUMNS WHERE PLAYER ID AND PLAYER NAME ARE NONE
-        players_stats = players_stats[~(players_stats.duplicated(subset='Game_ID') &
-                                        players_stats['Player_ID'].isna() &
-                                        players_stats['Player'].isna()
-                                       )]
-
-        #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
-        players_stats['Game_Date'] = pd.to_datetime(players_stats['Game_Date'])
-
-        #PLAYERS ROSTER DATAFRAME
-        players_roster = players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot', 'Game_Date']]
-                       
-        ######################################################################################################
-        #PREVIOUS SEASON
-        ######################################################################################################
-
-        #DEFINE THE COLUMNS TO DROP & RENAME
-        previous_columns_to_drop = [col for col in player_drop_cols if col in previous_players_stats.columns]
-        previous_columns_to_rename = {col: new_col for col, new_col in player_col_headers.items() if col in previous_players_stats.columns}
-                       
-        #PLAYER STATS DATAFRAME
-        previous_players_stats = previous_players_stats.drop(columns=previous_columns_to_drop).rename(columns=previous_columns_to_rename)
-
-        #DROP COLUMNS WHERE PLAYER ID AND PLAYER NAME ARE NONE
-        previous_players_stats = previous_players_stats[~(previous_players_stats.duplicated(subset='Game_ID') &
-                                                          previous_players_stats['Player_ID'].isna() &
-                                                          previous_players_stats['Player'].isna()
-                                                          )]
-                             
-        #CONVERT GAME_DATE COLUMN TO DATETIME IF NOT ALREADY
-        previous_players_stats['Game_Date'] = pd.to_datetime(previous_players_stats['Game_Date'])
-  
-        #PLAYERS ROSTER DATAFRAME
-        previous_players_roster = previous_players_stats[['Player_ID', 'Player', 'Position', 'Team_Name', 'Headshot', 'Game_Date']]
-
-        ######################################################################################################
-        #PLAYERS ROSTER COMBINED
-        ######################################################################################################
-
-        #COMBINING PREVIOUS SEASON & CURRENT SEASON PLAYERS
-        players_roster = pd.concat([players_roster, previous_players_roster], ignore_index=True)
-                       
-        #PLAYERS ROSTER DATAFRAME - KEEP ONLY THE MOST RECENT ROW FOR EACH PLAYER
-        players_roster = (players_roster.sort_values(by=['Player_ID', 'Game_Date'], ascending=[True, False]) #SORT PLAYER_ID & GAME_DATE DESCENDING
-                                        .drop_duplicates(subset='Player_ID', keep='first')
-                                        .drop(columns=['Game_Date'])
-                         )
-                             
-        #PLAYERS LISTING
-        players_list = players_roster['Player'].tolist()
-
-        ######################################################################################################
-        #CLEANUP - HANDLE NULL VALUES ON PLAYER_ID FOR ROSTER AND PLAYER STATS
-        ######################################################################################################
-                             
-        #PLAYER STATS - HANDLE NULL VALUES IN PLAYER ID
-        if players_stats['Player_ID'].isna().sum() > 0:
-                stats_start_id = 1000001
-                stats_missing_player_ids = players_stats['Player_ID'].isna()
-                stats_unique_ids = np.arange(stats_start_id, stats_start_id + stats_missing_player_ids.sum())
-
-                #PLAYER STATS - ASSIGN UNIQUE IDENTIFIERS TO MISSING PLAYER_ID VALUES
-                players_stats.loc[stats_missing_player_ids, 'Player_ID'] = stats_unique_ids
-
-        #PLAYERS ROSTER - HANDLE NULL VALUES IN PLAYER ID
-        if players_roster['Player_ID'].isna().sum() > 0:
-                roster_start_id = 1000001
-                roster_missing_player_ids = players_roster['Player_ID'].isna()
-                roster_unique_ids = np.arange(roster_start_id, roster_start_id + roster_missing_player_ids.sum())   
-
-                #PLAYER ROSTER - ASSIGN UNIQUE IDENTIFIERS TO MISSING PLAYER_ID VALUES
-                players_roster.loc[roster_missing_player_ids, 'Player_ID'] = roster_unique_ids                             
-                
-        #COMBINING STRINGS OF PLAYER_ID
-        players_stats['Game_ID_Player_ID'] = players_stats['Game_ID'].astype(str) + '_' + players_stats['Player_ID'].astype(str)
-
-        #FINAL CHECK DROPPING DUPLICATES OF GAME_ID_PLAYER_ID COMBINING STRINGS OF PLAYER_ID
-        players_stats = players_stats.drop_duplicates(subset='Game_ID_Player_ID', keep='first')
-        
-        #RETURN RESULTS DICTIONARY                     
-        results_dict = {'players_stats': players_stats,
-                        'players_roster': players_roster,
-                        'players_list': players_list,
-                        }
-
-        return results_dict 
-
-######################################################################################################
-
-#FUNCTION TO GET BASKETBALL TEAMS DATA FROM SPORTSDATAVERSE API (NBA & NCAAB)
-def get_teams_data(league_selection: str, 
-                   bb_teams_drop_cols: list, 
-                   bb_col_headers: list, 
-                   bb_calc_cols: list,
-                   season: int):    
-                     
-        ######################################################################################################
-        #NBA & NCAAB SELECTION
-        ######################################################################################################
-        
-        if league_selection == 'mbb':
-                teams = sdv.mbb.espn_mbb_teams(return_as_pandas=True)
-                team_gamelogs = sdv.mbb.load_mbb_team_boxscore(seasons=season, return_as_pandas=True)
-                
-        elif league_selection == 'nba':
-                teams = sdv.nba.espn_nba_teams(return_as_pandas=True)
-                team_gamelogs = sdv.nba.load_nba_team_boxscore(seasons=season, return_as_pandas=True)
-                
-        ######################################################################################################
-        #TEAM NAMES - LIST
-        ######################################################################################################
-
-        teams = teams.drop(columns=bb_teams_drop_cols).rename(columns=bb_col_headers)
-        teams['Team_ID'] = teams['Team_ID'].astype(str)
-        teams_list = teams['Team_Name'].tolist()
-
-        ######################################################################################################
-        #TEAM GAMELOGS
-        ######################################################################################################
-        
-        team_gamelogs_results = combine_game_id(df=team_gamelogs,
-                                                drop_cols=bb_drop_cols,
-                                                rename_cols=bb_col_headers,
-                                                game_id_col='Game_ID',
-                                                col_headers=bb_col_headers)
-
-        gamelogs = team_gamelogs_results['combined_df']
-        away_gamelogs = team_gamelogs_results['away_df']
-        home_gamelogs = team_gamelogs_results['home_df']
-
-        ######################################################################################################
-        #BOXSCORES
-        ######################################################################################################
-        
-        boxscores = gamelogs[[#GAME ID AND GAME DATE
-                              'Game_ID', 
-                              'Game_Date',
-
-                              #AWAY BOXSCORES COLUMNS
-                              'Team_Name', 
-                              'Home_Away', 
-                              'PTS',
-
-                              #HOME BOXSCORES COLUMNS
-                              'Opp_Team_Name',
-                              'Opp_Home_Away',
-                              'Opp_PTS'        
-                             ]].copy()
-                     
-        ######################################################################################################
-        #CALCULATING TEAM AVERAGES - HOME & AWAY - OFFENSE
-        ######################################################################################################
-        
-        #OFFENSIVE STATISTICS - AWAY
-        df_away_off = gamelogs[['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + bb_calc_cols]
-        df_away_off = df_away_off.rename(columns=bb_off_def_rename_dict)
-
-        avg_away_off = calculate_off_def(gamelog_df=away_gamelogs,
-                                         merge_df=teams,
-                                         bb_calc_cols=bb_calc_cols)
-
-        #OFFENSIVE STATISTICS - HOME
-        df_home_off = gamelogs[['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
-        df_home_off = df_home_off.rename(columns=bb_off_def_rename_dict)
-
-        avg_home_off = calculate_off_def(gamelog_df=home_gamelogs,
-                                         merge_df=teams,
-                                         bb_calc_cols=bb_calc_cols)
-
-        ######################################################################################################
-        #CALCULATING TEAM AVERAGES - HOME & AWAY - DEFENSE
-        ######################################################################################################
-        
-        #DEFENSIVE STATISTICS - AWAY
-        df_away_def = gamelogs[['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
-        df_away_def = df_away_def.rename(columns=bb_off_def_rename_dict)
-
-        avg_away_def = calculate_off_def(gamelog_df=df_away_def,
-                                         merge_df=teams,
-                                         bb_calc_cols=bb_calc_cols)
-
-        #DEFENSIVE STATISTICS - HOME
-        df_home_def = gamelogs[['Game_Date','Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] + bb_calc_cols]
-        df_home_def = df_home_def.rename(columns=bb_off_def_rename_dict)
-
-        avg_home_def = calculate_off_def(gamelog_df=df_home_def,
-                                         merge_df=teams,
-                                         bb_calc_cols=bb_calc_cols)
-
-        ######################################################################################################
-        #RESULTS DICT
-        ######################################################################################################
-        
-        results_dict = {'teams_list': teams_list,
-                        'teams_df': teams,
-                        'gamelogs': gamelogs,
-                        'away_gamelogs': away_gamelogs,
-                        'home_gamelogs': home_gamelogs,
-                        'boxscores': boxscores,
-                        'avg_away_def': avg_away_def,
-                        'avg_home_def': avg_home_def,
-                        'avg_away_off': avg_away_off,
-                        'avg_home_off': avg_home_off,
-                        'df_away_off': df_away_off,
-                        'df_home_off': df_home_off,
-                        'df_away_def': df_away_def,
-                        'df_home_def': df_home_def,
-                        }
-
-        return results_dict
 
 ######################################################################################################
 
