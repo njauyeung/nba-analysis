@@ -22,7 +22,8 @@ import zipfile
 #FUNCTION TO GET TEAMS IDS
 def get_teams_ids(
         league_selection: str,
-        limit=400
+        limit=400,
+        show_error=True
 ):
         
         '''
@@ -30,6 +31,8 @@ def get_teams_ids(
 
         Parameters
         - league_selection: League Selection
+        - limit: Amount of Teams to Pull - Default is 400
+        - show_error: Display Error - Default is True
 
         Returns
         - Team ID: pd.DataFrame of Teams ID
@@ -37,8 +40,13 @@ def get_teams_ids(
 
         #DATA - API URL
         url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams?limit={limit}'
-        data = requests.get(url).json()
+        r = requests.get(url)
+        data = r.json()
 
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'ESPN Injuries API Returned Status {r.status_code}')
+        
         #DATA - NAVIGATE TO TEAMS LIST
         teams_data = data['sports'][0]['leagues'][0]['teams']
 
