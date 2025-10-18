@@ -318,6 +318,7 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
+                        'Unit Test - API - Get Teams Schedule - NBA',
                         'Unit Test - API - Get Teams ID - NBA',
                         'Unit Test - API - Get Event Odds - NBA',
                         'Unit Test - API - Get Event Odds - NCAAB',
@@ -404,6 +405,38 @@ if option == 'Tests':
                                                                 with st.expander(unit_test):
                                                                         st.write(unit_test_table_results)
 
+
+                                                ##############################################################################################
+                                                #2. UNIT TESTS - API - GET TEAMS SCHEDULES - NBA
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Teams Schedule - NBA':
+
+                                                        #TEST API - GET NBA DATA
+                                                        teams_schedule = get_teams_schedule(
+                                                                league_selection='nba',
+                                                                season=st.session_state.season,
+                                                                team_id=2,
+                                                                headers_list=headers_list
+                                                        )
+
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if teams_schedule.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                                        
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(teams_schedule)                                        
+
+                                         
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET TEAMS IDS - NBA
                                                 ##############################################################################################
