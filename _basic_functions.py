@@ -33,8 +33,16 @@ def get_players_data(league_selection: str,
         - Players Gamelogs: pd.DataFrame of Players Gamelogs
         - Players Stats: pd.DataFrame of Players Stats
         '''
-                             
-        players_data_url = ''
+
+        #DATA - API URL
+        players_data_url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/'
+
+        
+
+
+
+
+                       
                              
         #PREVIOUS SEASON SELECTION
         previous_season = season - 1
