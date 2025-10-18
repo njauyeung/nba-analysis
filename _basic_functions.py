@@ -43,7 +43,7 @@ def get_teams_ids(
         '''
 
         #DATA - SELECT RANDOM HEADER
-        headers = random.choise(headers_list)
+        headers = random.choice(headers_list)
         
         #DATA - API URL
         url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams?limit={limit}'
@@ -83,8 +83,11 @@ def get_teams_ids(
 def get_teams_schedule(
         league_selection: str,
         season: int,
-        team_id: int
+        team_id: int,
+        show_error=False,
+        headers_list: list = None
 ):
+        
         '''
         Function - Pulls a Team's Schedule
 
@@ -92,12 +95,17 @@ def get_teams_schedule(
         - league_selection: League Selection
         - season: Selected Season
         - team_id: Team ID for selection
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
 
         Returns
         - Players Gamelogs: pd.DataFrame of Players Gamelogs
         - Players Stats: pd.DataFrame of Players Stats
         '''       
 
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choice(headers_list)
+        
         #DATA - API URL
         url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams/{team_id}/schedule?season={season}'
         r = requests.get(url)
@@ -400,7 +408,7 @@ def get_injury_data(
         '''
 
         #DATA - SELECT RANDOM HEADER
-        headers = random.choise(headers_list)
+        headers = random.choice(headers_list)
         
         #DATA - API URL
         injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
