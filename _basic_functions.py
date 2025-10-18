@@ -27,6 +27,7 @@ def get_teams_schedule(
         season: int,
         team_id: int,
         season_type=2,
+        limit=200,
         show_error=False,
         headers_list: list = None
 ):
@@ -42,6 +43,7 @@ def get_teams_schedule(
                 - 1 = Pre-Season
                 - 2 = Regular Season
                 - 3 = Post Season
+        - limit: Amount of Entries to Pull - Default is 200
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
 
@@ -395,7 +397,7 @@ def get_teams_ids(
 
         Parameters
         - league_selection: League Selection
-        - limit: Amount of Teams to Pull - Default is 400
+        - limit: Amount of Entries to Pull - Default is 400
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
 
@@ -446,6 +448,7 @@ def get_teams_ids(
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
 def get_injury_data(
         players_roster: pd.DataFrame, 
+        limit=200,        
         show_error=True,
         headers_list: list = None
 ):
@@ -455,6 +458,7 @@ def get_injury_data(
 
         Parameters
         - players_roster: pd.DataFrame that includes the players roster
+        - limit: Amount of Entries to Pull - Default is 200
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
         
