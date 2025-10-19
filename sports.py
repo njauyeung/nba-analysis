@@ -414,7 +414,7 @@ if option == 'Tests':
 
                                                         gamelogs = get_gamelogs(
                                                                 league_selection='nba',
-                                                                event_id=,
+                                                                event_id=401705225,
                                                                 headers_list=headers_list
                                                         )
 
