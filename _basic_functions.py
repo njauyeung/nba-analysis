@@ -46,26 +46,6 @@ def get_gamelogs(
         - box_scores: pd.DataFrame of Box Scores
         '''       
 
-        teams_stats = [
-                'FG%',
-                '3P%",
-                'FT%",
-                'REB',
-                'OR',
-                'DR',
-                'AST',
-                'STL',
-                'BLK',
-                'ToTO',
-                'TECH',
-                'FLAG',
-                'Points Conceded Off Turnovers',
-                'FBPs',
-                'PIP',
-                'PF',
-                'LL'
-        ]
-
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
         
@@ -86,8 +66,17 @@ def get_gamelogs(
         #DATA - DEFINE SECTION
         gamelog = data['boxscore']
 
+        #DATA - DEFINE GAME DATE & FORMAT IN YYYY-MM-DD
+        game_date_str = data.get('header', {}).get('competitions', [])[0].get('date')
+
+        if game_date_str:
+                game_date = datetime.fromisoformat(game_date_str.replate('Z', '+00:00'))
+                game_date = game_date.strftime('%Y-%m-%d')
+        else:
+                game_date = None
+                
         #DATA - INITIALIZE BOX SCORES / TEAM / PLAYER LISTS
-        box_scores = []
+        box_scores_list = []
         teams_list = []        
         players_list = []
         
@@ -96,9 +85,6 @@ def get_gamelogs(
         ##############################################################################################
 
         for comp in data.get('header', {}).get('competitions', []):
-
-                #DATA - GAME DATE
-                game_date = comp.get('date')
                 
                 for competitor in comp.get('competitors', []):
 
@@ -118,8 +104,11 @@ def get_gamelogs(
                                         'PTS': team.get('score')
                                 }
 
-                        box_scores.append(scores)
-
+                        box_scores_list.append(scores)
+                        
+        #DATA - BOXSCORES DATAFRAME
+        box_scores = pd.DataFrame(box_scores_list)
+        
         ##############################################################################################
         #DATA - TEAMS
         ##############################################################################################
@@ -130,24 +119,68 @@ def get_gamelogs(
                 #DATA - TEAM INFO
                 team_info = t.get('team', {})
 
-                #DATA - DATE INFO
-
+                #DATA - TEAMS STATS COLUMNS
+                teams_stats_columns = {
+                        'fieldGoalsMade-fieldGoalsAttempted': 'FGM_FGA',
+                        'fieldGoalPct': 'FG%',
+                        'threePointFieldGoalsMade-threePointFieldGoalsAttempted': '3PM_3PA',
+                        'threePointFieldGoalPct': '3P%',
+                        'freeThrowsMade-freeThrowsAttempted': 'FTM_FTA',
+                        'freeThrowPct': 'FT%',
+                        'totalRebounds': 'TRB',
+                        'offensiveRebounds': 'ORB',
+                        'defensiveRebounds': 'DRB',
+                        'assists': 'AST',
+                        'steals': 'STL',
+                        'blocks': 'BLK',
+                        'turnovers': 'TOV',
+                        'totalTechnicalFouls': 'Technical_Fouls',
+                        'flagrantFouls': 'Flagrant_Fouls',
+                        'turnoverPoints': 'TOV_PTS',
+                        'fastBreakPoints': 'Fast_Break_PTS',
+                        'pointsInPaint': 'PTS_In_Paint',
+                        'fouls': 'PF',
+                        'largestLead': 'Largest_Lead'
+                }
+                
                 #DATA - INITIALIZE TEAM STATS DICTIONARY
                 team_stats = {
                         'Game_ID': event_id,
+                        'Game_Date': game_date,
                         'Team_ID': team_info.get('id'),
                         'Team_Name': team_info.get('displayName'),
                         'Abbreviation': team_info.get('abbreviation'),
                         'Logo': team_info.get('logo'),
-                        'Home_Away': t.get('homeAway')
+                        'Home_Away': t.get('homeAway'),
                 }
 
                 #DATA - STATISTICS INTO LABELLED COLUMNS
                 for stat in t.get('statistics', []):
-                        label = stat.get('abbreviation')
-                        value = stat.get('displayValue')
-                        if label:
-                                team_stats[label] = value
+                        stat_name = stat.get('name')
+                        display_value = stat.get('displayValue')
+                        
+                        if stat_name in teams_stats_columns:
+                                col_name = teams_stats_columns[stat_name]
+
+                                #DATA - SPLIT MAKES & ATTEMPTS FROM SPLIT
+                                if col_name in ['FGA_FGM', '3PM_3PA', 'FTM_FTA']:
+                                        if isinstance(display_value, str) and '-' in display_value:
+                                                made, attempted = display_value.split('-')
+                                                if col_name == 'FGA_FGM':
+                                                        team_stats['FGM'] = int(made)
+                                                        team_stats['FGA'] = int(attempted)
+
+                                                elif col_name == '3PM_3PA':
+                                                        team_stats['3PM'] = int(made)
+                                                        team_stats['3PA'] = int(attempted)
+
+                                                elif col_name == 'FTM_FTA':
+                                                        team_stats['FTM'] = int(made)
+                                                        team_stats['FTA'] = int(attempted)
+
+                                #DATA - STORE ALL OTHER STATS AS IS
+                                else:
+                                        teams_stats[col_name] = display_value
 
                 teams_list.append(team_stats)
 
@@ -178,6 +211,7 @@ def get_gamelogs(
                                 #DATA - INITIALIZE PLAYER STATS DICTIONARY
                                 player_stats = {
                                         'Game_ID': event_id,
+                                        'Game_Date': game_date,
                                         'Player_ID': player_info.get('id'),
                                         'Player': player_info.get('displayName'),
                                         'Team_Name': team_name,
