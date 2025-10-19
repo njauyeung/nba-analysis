@@ -26,7 +26,7 @@ def get_players_data_updated(
         league_selection: str,
         season: int,
         show_error=False,
-        engine: Engine,
+        engine: Engine = None,
         headers_list: list = None
 ):
         '''
