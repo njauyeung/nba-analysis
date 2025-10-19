@@ -125,7 +125,7 @@ def get_gamelogs(
                 team_info = t.get('team', {})
 
                 #DATA - TEAMS STATS COLUMNS
-                teams_stats_columns = {
+                team_stats_columns = {
                         'fieldGoalsMade-fieldGoalsAttempted': 'FGM_FGA',
                         'fieldGoalPct': 'FG%',
                         'threePointFieldGoalsMade-threePointFieldGoalsAttempted': '3PM_3PA',
@@ -149,7 +149,7 @@ def get_gamelogs(
                 }
                 
                 #DATA - INITIALIZE TEAM STATS DICTIONARY
-                teams_stats = {
+                team_stats = {
                         'Game_ID': event_id,
                         'Game_Date': game_date,
                         'Team_ID': team_info.get('id'),
@@ -164,8 +164,8 @@ def get_gamelogs(
                         stat_name = stat.get('name')
                         display_value = stat.get('displayValue')
                         
-                        if stat_name in teams_stats_columns:
-                                col_name = teams_stats_columns[stat_name]
+                        if stat_name in team_stats_columns:
+                                col_name = team_stats_columns[stat_name]
 
                                 #DATA - SPLIT MAKES & ATTEMPTS FROM SPLIT
                                 if col_name in ['FGM_FGA', '3PM_3PA', 'FTM_FTA']:
@@ -190,9 +190,9 @@ def get_gamelogs(
                                                 display_value = display_value.replace('%', '')
                                                 diplay_value = float(display_value)
                                         
-                                        teams_stats[col_name] = display_value
+                                        team_stats[col_name] = display_value
 
-                teams_list.append(teams_stats)
+                teams_list.append(team_stats)
 
         #DATA - TEAMS DATAFRAME
         teams_df = pd.DataFrame(teams_list)
