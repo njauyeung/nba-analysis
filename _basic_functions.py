@@ -57,12 +57,35 @@ def get_players_data_updated(
         else:
                 st.write('Does Not Exist')
 
+                #DATA - PULL TEAM IDS
                 teams_ids = get_teams_ids(
                         league_selection=league_selection,
                         headers_list=headers_list
                 )
 
                 st.write(teams_ids)
+
+                teams_schedules = []
+                
+                #DATA - PULL THE TEAM SCHEDULES FOR EACH TEAM
+                for team_id in teams_ids['Team_ID']:
+
+                        #DATA - PULL TEAM SCHEDULE
+                        teams_schedule = get_teams_schedule(
+                                league_selection=league_selection,
+                                season=season,
+                                team_id=team_id,
+                                headers_list=headers_list
+                        )
+
+                        #DATA - APPEND TEAM SCHEDULE
+                        teams_schedules.append(teams_schedule)
+
+                #DATA - COBMINE DATAFRAMES TOGETHER
+                teams_schedules_df = pd.concat(teams_schedules)
+
+                st.write(teams_schedules_df)
+          
 
                 
 
