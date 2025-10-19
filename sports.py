@@ -406,7 +406,33 @@ if option == 'Tests':
                                                                 with st.expander(unit_test):
                                                                         st.write(unit_test_table_results)
 
+                                                ##############################################################################################
+                                                #2. UNIT TESTS - API - GET ROSTER - NBA
+                                                ##############################################################################################
 
+                                                if unit_test == 'Unit Test - API - Get Roster - NBA':
+
+                                                        roster = get_team_roster(
+                                                                league_selection='nba',
+                                                                team_id=2,
+                                                                headers_list=headers_list
+                                                        )
+
+                                                        if roster.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                                        
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(roster)
+                                                
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET GAMELOGS - NBA
                                                 ##############################################################################################
