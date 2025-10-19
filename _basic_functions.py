@@ -43,7 +43,6 @@ def get_gamelogs(
         Returns
         - player_df: pd.DataFrame of Players Stats
         - team_df: pd.DataFrame of Teams Stats
-        - box_scores: pd.DataFrame of Box Scores
         '''       
 
         #DATA - SELECT RANDOM HEADER
@@ -76,43 +75,21 @@ def get_gamelogs(
                 game_date = None
                 
         #DATA - INITIALIZE BOX SCORES / TEAM / PLAYER LISTS
-        box_scores_list = []
+        team_scores = {}
         teams_list = []        
         players_list = []
         
         ##############################################################################################
-        #DATA - BOX SCORES
+        #DATA - BOX SCORES & WINNER
         ##############################################################################################
 
         for comp in data.get('header', {}).get('competitions', []):
                 
                 for competitor in comp.get('competitors', []):
-
-                        #DATA - HOME OR AWAY
-                        home_away = competitor.get('homeAway')
-
-                        #DATA - WINNER
-                        winner = competitor.get('winner')
-
-                        #DATA - TEAM
-                        team = competitor.get('team', {})
                         
-                        #DATA - INITIALIZE BOXSCORES DICTIONARY
-                        scores = {
-                                'Game_ID': event_id,
-                                'Game_Date': game_date,
-                                'Team_ID': team.get('id'),
-                                'Abbreviation': team.get('abbreviation'),
-                                'Team_Name': team.get('displayName'),
-                                'Home_Away': home_away,
-                                'Winner': winner,
-                                'PTS': competitor.get('score')
-                        }
-
-                        box_scores_list.append(scores)
-                        
-        #DATA - BOXSCORES DATAFRAME
-        box_scores = pd.DataFrame(box_scores_list)
+                        #DATA - TEAM ID
+                        team_id = competitor.get('team', {}).get('id')
+                        team_scores[team_id] = competitor.get('score')
         
         ##############################################################################################
         #DATA - TEAMS
@@ -157,6 +134,7 @@ def get_gamelogs(
                         'Abbreviation': team_info.get('abbreviation'),
                         'Logo': team_info.get('logo'),
                         'Home_Away': t.get('homeAway'),
+                        'PTS': team_scores.get(team_id)
                 }
 
                 #DATA - STATISTICS INTO LABELLED COLUMNS
@@ -240,103 +218,8 @@ def get_gamelogs(
 
         return {
                 'teams': teams_df, 
-                'players': players_df,
-                'scores': box_scores
+                'players': players_df
         }
-                        
-######################################################################################################
-
-#HELPER FUNCTION - GET TEAMS SCHEDULES
-def get_teams_schedule(
-        league_selection: str,
-        season: int,
-        team_id: int,
-        season_type=2,
-        limit=200,
-        show_error=False,
-        headers_list: list = None
-):
-        
-        '''
-        Function - Pulls a Team's Schedule
-
-        Parameters
-        - league_selection: League Selection
-        - season: Selected Season
-        - team_id: Team ID for selection
-        - season_type: Selection of Games - Default is Regular Season (2)
-                - 1 = Pre-Season
-                - 2 = Regular Season
-                - 3 = Post Season
-        - limit: Amount of Entries to Pull - Default is 200
-        - show_error: Display Error - Default is True
-        - headers_list: List of Headers for Web Browser Simulation
-
-        Returns
-        - games_df: pd.DataFrame of Team Schedule
-        '''       
-
-        #DATA - SELECT RANDOM HEADER
-        headers = random.choice(headers_list)
-        
-        #DATA - API URL
-        url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
-               f'{league_selection}/'
-               f'teams/{team_id}/'
-               f'schedule?season={season}&'
-               f'seasontype={season_type}'
-        )
-        
-        r = requests.get(url)
-        data = r.json()
-
-        #DATA - IMPLEMENT URL CODE
-        if r.status_code != 200:
-                if show_error:
-                        st.info(f'API Returned Status {r.status_code}')        
-
-        #DATA - SCHEDULE LIST
-        games_list = []
-
-        #DATA - NAVIGATE TO EVENTS
-        events_data = data['events']     
-
-        for game in events_data:
-                #DATA - EVENT ID
-                game_id = game.get('id')
-
-                #DATA - GAME DATE
-                game_date = game.get('date')
-                if game_date:
-                        game_date = datetime.fromisoformat(game_date.replace('Z', '+00:00')).date()
-
-                #DATA - SEASON TYPE INFO
-                season_type = game.get('seasonType', {}).get('name')
-
-                #DATA - TEAMS
-                for competition in game.get('competitions', []):
-                        for competitor in competition.get('competitors', []):
-                                team_info = competitor.get('team', {})
-
-                                #DATA - TEAMS - LOGO
-                                logo = None
-                                if team_info.get('logos'):
-                                        logo = team_info['logos'][0].get('href')
-
-                                games_list.append({
-                                        'Game_ID': game_id,
-                                        'Game_Date': game_date,
-                                        'Season_Type': season_type,
-                                        'Abbreviation': team_info.get('abbreviation'),
-                                        'Team_Name': team_info.get('displayName'),
-                                        'Home_Away': competitor.get('homeAway'),
-                                        'Logo': logo
-                                })
-
-        #DATA - CONVERT TO DATAFRAME
-        games_df = pd.DataFrame(games_list)
-        
-        return games_df
 
 ######################################################################################################
 
@@ -605,7 +488,101 @@ def get_teams_data(league_selection: str,
                         }
 
         return results_dict
-                           
+
+######################################################################################################
+
+#HELPER FUNCTION - GET TEAMS SCHEDULES
+def get_teams_schedule(
+        league_selection: str,
+        season: int,
+        team_id: int,
+        season_type=2,
+        limit=200,
+        show_error=False,
+        headers_list: list = None
+):
+        
+        '''
+        Function - Pulls a Team's Schedule
+
+        Parameters
+        - league_selection: League Selection
+        - season: Selected Season
+        - team_id: Team ID for selection
+        - season_type: Selection of Games - Default is Regular Season (2)
+                - 1 = Pre-Season
+                - 2 = Regular Season
+                - 3 = Post Season
+        - limit: Amount of Entries to Pull - Default is 200
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
+
+        Returns
+        - games_df: pd.DataFrame of Team Schedule
+        '''       
+
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choice(headers_list)
+        
+        #DATA - API URL
+        url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
+               f'{league_selection}/'
+               f'teams/{team_id}/'
+               f'schedule?season={season}&'
+               f'seasontype={season_type}'
+        )
+        
+        r = requests.get(url)
+        data = r.json()
+
+        #DATA - IMPLEMENT URL CODE
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'API Returned Status {r.status_code}')        
+
+        #DATA - SCHEDULE LIST
+        games_list = []
+
+        #DATA - NAVIGATE TO EVENTS
+        events_data = data['events']     
+
+        for game in events_data:
+                #DATA - EVENT ID
+                game_id = game.get('id')
+
+                #DATA - GAME DATE
+                game_date = game.get('date')
+                if game_date:
+                        game_date = datetime.fromisoformat(game_date.replace('Z', '+00:00')).date()
+
+                #DATA - SEASON TYPE INFO
+                season_type = game.get('seasonType', {}).get('name')
+
+                #DATA - TEAMS
+                for competition in game.get('competitions', []):
+                        for competitor in competition.get('competitors', []):
+                                team_info = competitor.get('team', {})
+
+                                #DATA - TEAMS - LOGO
+                                logo = None
+                                if team_info.get('logos'):
+                                        logo = team_info['logos'][0].get('href')
+
+                                games_list.append({
+                                        'Game_ID': game_id,
+                                        'Game_Date': game_date,
+                                        'Season_Type': season_type,
+                                        'Abbreviation': team_info.get('abbreviation'),
+                                        'Team_Name': team_info.get('displayName'),
+                                        'Home_Away': competitor.get('homeAway'),
+                                        'Logo': logo
+                                })
+
+        #DATA - CONVERT TO DATAFRAME
+        games_df = pd.DataFrame(games_list)
+        
+        return games_df
+
 ######################################################################################################
 
 #HELPER FUNCTION - GET TEAMS IDS
