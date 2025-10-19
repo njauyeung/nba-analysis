@@ -318,6 +318,7 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
+                        'Unit Test - API - Get Players Data - NBA',
                         'Unit Test - API - Get Roster - NBA',
                         'Unit Test - API - Get Gamelogs - NBA',
                         'Unit Test - API - Get Teams Schedule - NBA',
@@ -407,6 +408,20 @@ if option == 'Tests':
                                                                 with st.expander(unit_test):
                                                                         st.write(unit_test_table_results)
 
+                                                ##############################################################################################
+                                                #2. UNIT TESTS - API - GET PLAYERS DATA - NBA
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Players Data - NBA':
+
+                                                        get_players_data_updated(
+                                                                league_selection='nba',
+                                                                season=st.session_state.season,
+                                                                engine=engine,
+                                                                headers_list=headers_list
+                                                        )
+
+                                         
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET ROSTER - NBA
                                                 ##############################################################################################
