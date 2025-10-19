@@ -137,7 +137,7 @@ def get_gamelogs(
                         players_list.append(player_stats)
 
         #DATA - PLAYERS DATAFRAME
-        players_df = pd.DataFrame(players_list
+        players_df = pd.DataFrame(players_list)
 
         return {
                 'teams': teams_df, 
