@@ -41,9 +41,30 @@ def get_gamelogs(
         - headers_list: List of Headers for Web Browser Simulation
 
         Returns
-        - player_gamelogs: pd.DataFrame of Players Stats
-        - team_gamelogs: pd.DataFrame of Teams Stats
+        - player_df: pd.DataFrame of Players Stats
+        - team_df: pd.DataFrame of Teams Stats
+        - box_scores: pd.DataFrame of Box Scores
         '''       
+
+        teams_stats = [
+                'FG%',
+                '3P%",
+                'FT%",
+                'REB',
+                'OR',
+                'DR',
+                'AST',
+                'STL',
+                'BLK',
+                'ToTO',
+                'TECH',
+                'FLAG',
+                'Points Conceded Off Turnovers',
+                'FBPs',
+                'PIP',
+                'PF',
+                'LL'
+        ]
 
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
@@ -65,29 +86,65 @@ def get_gamelogs(
         #DATA - DEFINE SECTION
         gamelog = data['boxscore']
 
+        #DATA - INITIALIZE BOX SCORES / TEAM / PLAYER LISTS
+        box_scores = []
+        teams_list = []        
+        players_list = []
+        
+        ##############################################################################################
+        #DATA - BOX SCORES
+        ##############################################################################################
+
+        for comp in data.get('header', {}).get('competitions', []):
+
+                #DATA - GAME DATE
+                game_date = comp.get('date')
+                
+                for competitor in comp.get('competitors', []):
+
+                        #DATA - HOME OR AWAY
+                        home_away = competitor.get('homeAway')
+                        winner = competitor.get('winner')
+                        
+                        for team in competitor.get('team', {}):
+
+                                #DATA - INITIALIZE BOXSCORES DICTIONARY
+                                scores = {
+                                        'Game_ID': event_id,
+                                        'Game_Date': game_date,
+                                        'Team_ID': team.get('id'),
+                                        'Abbreviation': team.get('abbreviation'),
+                                        'Team_Name': team.get('displayName')
+                                        'PTS': team.get('score')
+                                }
+
+                        box_scores.append(scores)
+
         ##############################################################################################
         #DATA - TEAMS
         ##############################################################################################
         
-        #DATA - TEAMS LIST
-        teams_list = []
-
         #DATA - NAVIGATE TO GAMELOG
         for t in gamelog.get('teams', []):
 
                 #DATA - TEAM INFO
                 team_info = t.get('team', {})
 
+                #DATA - DATE INFO
+
                 #DATA - INITIALIZE TEAM STATS DICTIONARY
                 team_stats = {
+                        'Game_ID': event_id,
+                        'Team_ID': team_info.get('id'),
                         'Team_Name': team_info.get('displayName'),
                         'Abbreviation': team_info.get('abbreviation'),
-                        'Logo': team_info.get('logo')
+                        'Logo': team_info.get('logo'),
+                        'Home_Away': t.get('homeAway')
                 }
 
                 #DATA - STATISTICS INTO LABELLED COLUMNS
                 for stat in t.get('statistics', []):
-                        label = stat.get('label')
+                        label = stat.get('abbreviation')
                         value = stat.get('displayValue')
                         if label:
                                 team_stats[label] = value
@@ -100,9 +157,6 @@ def get_gamelogs(
         ##############################################################################################
         #DATA - PLAYERS
         ##############################################################################################
-
-        #DATA - PLAYERS LIST
-        players_list = []
 
         #DATA - NAVIGATE TO GAMELOG
         for p in gamelog.get('players', []):
@@ -123,6 +177,7 @@ def get_gamelogs(
 
                                 #DATA - INITIALIZE PLAYER STATS DICTIONARY
                                 player_stats = {
+                                        'Game_ID': event_id,
                                         'Player_ID': player_info.get('id'),
                                         'Player': player_info.get('displayName'),
                                         'Team_Name': team_name,
@@ -141,7 +196,8 @@ def get_gamelogs(
 
         return {
                 'teams': teams_df, 
-                'players': players_df
+                'players': players_df,
+                'scores': box_scores
         }
                         
 ######################################################################################################
