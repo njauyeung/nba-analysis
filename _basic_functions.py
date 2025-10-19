@@ -136,7 +136,7 @@ def get_gamelogs(
                         'Abbreviation': team_info.get('abbreviation'),
                         'Logo': team_info.get('logo'),
                         'Home_Away': t.get('homeAway'),
-                        'PTS': team_scores.get(team_id)
+                        'PTS': team_scores[team_id]
                 }
 
                 #DATA - STATISTICS INTO LABELLED COLUMNS
