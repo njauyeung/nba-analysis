@@ -171,6 +171,8 @@ def get_gamelogs(
                                 if col_name in ['FGA_FGM', '3PM_3PA', 'FTM_FTA']:
                                         if isinstance(display_value, str) and '-' in display_value:
                                                 made, attempted = display_value.split('-')
+                                                st.write(made)
+                                                st.write(attempted)
                                                 if col_name == 'FGA_FGM':
                                                         team_stats['FGM'] = int(made)
                                                         team_stats['FGA'] = int(attempted)
