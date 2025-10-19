@@ -91,6 +91,8 @@ def get_players_data_updated(
                                         key_column_name='Team_ID'
                                 )
 
+                                st.write(f'{teams_ids_table_name} Pulled from API')
+
                         else:
                                 
                                 #DATA - PULL TEAM IDS FROM DATABASE
@@ -138,9 +140,7 @@ def get_players_data_updated(
                                 key_column_name='UID'
                         )
 
-                        ##############################################################################
-                        #DATA - PULL THE TEAM SCHEDULES FOR EACH TEAM
-                        ##############################################################################
+                        st.write(f'{teams_schedules_table_name} Pulled from API')
                 
                 else:
                         teams_schedules_df = select_table(
