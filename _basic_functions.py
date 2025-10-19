@@ -152,8 +152,8 @@ def get_gamelogs(
                                 if col_name in ['FGM_FGA', '3PM_3PA', 'FTM_FTA']:
                                         if isinstance(display_value, str) and '-' in display_value:
                                                 made, attempted = display_value.split('-')
-                                                if col_name == 'FGA_FGM':
-                                                        team_stats['FGM'] = int(made)
+                                                if col_name == 'FGM_FGA':
+                                                        team_stats['FG'] = int(made)
                                                         team_stats['FGA'] = int(attempted)
 
                                                 elif col_name == '3PM_3PA':
@@ -161,7 +161,7 @@ def get_gamelogs(
                                                         team_stats['3PA'] = int(attempted)
 
                                                 elif col_name == 'FTM_FTA':
-                                                        team_stats['FTM'] = int(made)
+                                                        team_stats['FT'] = int(made)
                                                         team_stats['FTA'] = int(attempted)
 
                                 #DATA - STORE ALL OTHER STATS AS IS
@@ -190,13 +190,31 @@ def get_gamelogs(
                 team_name = team_info.get('displayName')
                 team_abbr = team_info.get('abbreviation')
 
+                #DATA - PLAYERS STATS COLUMNS
+                player_stats_columns = {
+                        'minutes': 'MP',
+                        'fieldGoalsMade-fieldGoalsAttempted': 'FGM_FGA',
+                        'threePointFieldGoalsMade-threePointFieldGoalsAttempted': '3PM_3PA',
+                        'freeThrowsMade-freeThrowsAttempted': 'FTM_FTA',
+                        'offensiveRebounds': 'ORB',
+                        'defensiveRebounds': 'DRB',
+                        'rebounds': 'TRB',
+                        'assists': 'AST',
+                        'steals': 'STL',
+                        'blocks': 'BLK',
+                        'turnovers': 'TOV',
+                        'fouls': 'PF',
+                        'plusMinus': 'Plus_Minus',
+                        'points': 'PTS'
+                }
+                
                 #DATA - INITIALIZE PLAYER STATS DICTIONARY
                 for stat_group in p.get('statistics', []):
-                        stat_names = stat_group.get('names', [])
-                        stat_labels = stat_group.get('labels', [])
-                        players = stat_group.get('athletes', [])
+                        stat_keys = stat_group.get('keys', [])
 
-                        for player in players:
+                        for player in stat_group.get('athletes', []):
+                        
+                                #DATA - PLAYER INFO
                                 player_info = player.get('athlete', {})
 
                                 #DATA - INITIALIZE PLAYER STATS DICTIONARY
@@ -206,14 +224,46 @@ def get_gamelogs(
                                         'Player_ID': player_info.get('id'),
                                         'Player': player_info.get('displayName'),
                                         'Team_Name': team_name,
-                                        'Abbreviation': team_abbr
+                                        'Abbreviation': team_abbr,
+                                        'Starter': player.get('starter'),
+                                        'Did_Not_Play': player.get('didNotPlay'),
+                                        'Ejected': player.get('ejected'),
+                                        'Reason': player.get('reason'),
+                                        'Headshot':  player_info.get('headshot', {}).get('href'),
+                                        'Position': player_info.get('position', {}).get('abbreviation')
                                 }
 
-                        #DATA - MAP STATS TO COLUMNS
-                        stats = player.get('stats', [])
-                        for label, value in zip(stat_labels, stats):
-                                player_stats[label] = value
+                                #DATA - MAP STATS TO COLUMNS
+                                stats = player.get('stats', [])
+                                for key, display_value in zip(stat_keys, stats):
+                                        col_name = player_stats_columns.get(key, key)
 
+                                        #DATA - SPLIT MAKES & ATTEMPTS FROM SPLIT
+                                        if col_name in ['FGM_FGA', '3PM_3PA', 'FTM_FTA']:
+                                                if isinstance(display_value, str) and '-' in display_value:
+                                                        made, attempted = display_value.split('-')
+                                                        if col_name == 'FGM_FGA':
+                                                                player_stats['FG'] = int(made)
+                                                                player_stats['FGA'] = int(attempted)
+                        
+                                                        elif col_name == '3PM_3PA':
+                                                                player_stats['3PM'] = int(made)
+                                                                player_stats['3PA'] = int(attempted)
+        
+                                                        elif col_name == 'FTM_FTA':
+                                                                player_stats['FT'] = int(made)
+                                                                player_stats['FTA'] = int(attempted)
+
+                                        #DATA - STORE ALL OTHER STATS AS IS
+                                        else:
+                                                
+                                                #DATA - CONVERT TO FLOAT OR INT IF NUMERIC (REMOVE % FIRST)
+                                                if isinstance(display_value, str):
+                                                        display_value = display_value.replace('%', '')
+                                                        display_value = float(display_value)        
+                                        
+                                                player_stats[col_name] = display_value
+                        
                         players_list.append(player_stats)
 
         #DATA - PLAYERS DATAFRAME
