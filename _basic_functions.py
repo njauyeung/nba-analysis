@@ -104,7 +104,9 @@ def get_gamelogs(
                                 'Team_ID': team.get('id'),
                                 'Abbreviation': team.get('abbreviation'),
                                 'Team_Name': team.get('displayName'),
-                                'PTS': team.get('score')
+                                'Home_Away': home_away,
+                                'Winner': winner,
+                                'PTS': competitor.get('score')
                         }
 
                         box_scores_list.append(scores)
