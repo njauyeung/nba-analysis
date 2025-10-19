@@ -73,7 +73,7 @@ def get_team_roster(
                         'Team_ID': team_id,
                         'Weight_Pounds': player.get('weight'),
                         'Height_Inches': player.get('height'),
-                        'Headshot': player.get('headshot'),
+                        'Headshot': player.get('headshot', {}).get('href'),
                         'Age': player.get('age'),
                         'Position': player.get('position', {}).get('abbreviation')
                 }                
