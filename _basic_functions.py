@@ -70,7 +70,7 @@ def get_gamelogs(
         game_date_str = data.get('header', {}).get('competitions', [])[0].get('date')
 
         if game_date_str:
-                game_date = datetime.fromisoformat(game_date_str.replate('Z', '+00:00'))
+                game_date = datetime.fromisoformat(game_date_str.replace('Z', '+00:00'))
                 game_date = game_date.strftime('%Y-%m-%d')
         else:
                 game_date = None
