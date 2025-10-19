@@ -318,6 +318,7 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
+                        'Unit Test - API - Get Roster - NBA',
                         'Unit Test - API - Get Gamelogs - NBA',
                         'Unit Test - API - Get Teams Schedule - NBA',
                         'Unit Test - API - Get Teams ID - NBA',
