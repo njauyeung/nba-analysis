@@ -88,7 +88,7 @@ def get_gamelogs(
                 for competitor in comp.get('competitors', []):
                         
                         #DATA - TEAM ID
-                        team_id = competitor.get('team', {}).get('id')
+                        team_id = competitor.get('id')
                         team_scores[team_id] = competitor.get('score')
         
         ##############################################################################################
