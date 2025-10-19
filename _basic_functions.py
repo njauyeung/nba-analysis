@@ -266,7 +266,6 @@ def get_gamelogs(
                                                 #DATA - CONVERT TO FLOAT OR INT IF NUMERIC (REMOVE % FIRST)
                                                 if isinstance(display_value, str):
                                                         display_value = display_value.replace('%', '')
-                                                        display_value = display_value.replace('+', '')
                                                         try:
                                                                 display_value = float(display_value)      
                                                         except:
