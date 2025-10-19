@@ -236,11 +236,15 @@ def get_gamelogs(
                                 #DATA - MAP STATS TO COLUMNS
                                 stats = player.get('stats', [])
 
+                                #DATA - ZIP UP THE STATS TO THE COLUMNS
                                 stats_dict = dict(zip(stat_keys, stats))
-                                st.write(stats_dict)
+                                stats_dict_mapped = {
+                                        player_stats_columns.get(k, k): v for k, v in stats_dict.items()
+                                }
+                                
+                                st.write(stats_dict_mapped)
 
-                                for key, display_value in zip(stat_keys, stats):
-                                        col_name = player_stats_columns.get(key, key)
+                                for col_name, display_value in stats_dict_mapped:
 
                                         #DATA - SPLIT MAKES & ATTEMPTS FROM SPLIT
                                         if col_name in ['FGM_FGA', '3PM_3PA', 'FTM_FTA']:
