@@ -156,12 +156,6 @@ def get_players_data_updated(
                 )
 
         st.write(players_gamelogs_table_name)
-
-        return {
-                'teams_ids': teams_ids,
-                'teams_schedules_df': teams_schedules_df,
-                'players_gamelogs': players_gamelogs
-        }
         
 ######################################################################################################
         
