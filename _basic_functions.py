@@ -236,7 +236,7 @@ def get_gamelogs(
                                 #DATA - MAP STATS TO COLUMNS
                                 stats = player.get('stats', [])
 
-                                stats_dict = zip(stat_keys, stats)
+                                stats_dict = dict(zip(stat_keys, stats))
                                 st.write(stats_dict)
 
                                 for key, display_value in zip(stat_keys, stats):
