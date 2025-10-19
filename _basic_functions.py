@@ -88,8 +88,8 @@ def get_gamelogs(
                 for competitor in comp.get('competitors', []):
                         
                         #DATA - TEAM ID
-                        team_id = competitor.get('id')
-                        team_scores[team_id] = competitor.get('score')
+                        team_id = competitor.get('team', {}).get('id')
+                        team_scores[team_id] = int(competitor.get('score', 0))
         
         ##############################################################################################
         #DATA - TEAMS
@@ -134,7 +134,7 @@ def get_gamelogs(
                         'Abbreviation': team_info.get('abbreviation'),
                         'Logo': team_info.get('logo'),
                         'Home_Away': t.get('homeAway'),
-                        'PTS': team_scores.get(team_info.get('id'))
+                        'PTS': team_scores.get(team_id)
                 }
 
                 #DATA - STATISTICS INTO LABELLED COLUMNS
