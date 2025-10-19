@@ -318,7 +318,7 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
-                        'Unit Test - API - Get Players Data - NBA',
+                        'Unit Test - API - Get Players Data - Updated - NBA',
                         'Unit Test - API - Get Roster - NBA',
                         'Unit Test - API - Get Gamelogs - NBA',
                         'Unit Test - API - Get Teams Schedule - NBA',
@@ -412,7 +412,7 @@ if option == 'Tests':
                                                 #2. UNIT TESTS - API - GET PLAYERS DATA - NBA
                                                 ##############################################################################################
 
-                                                if unit_test == 'Unit Test - API - Get Players Data - NBA':
+                                                if unit_test == 'Unit Test - API - Get Players Data - Updated - NBA':
 
                                                         get_players_data_updated(
                                                                 league_selection='nba',
