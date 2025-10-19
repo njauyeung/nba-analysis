@@ -90,8 +90,6 @@ def get_gamelogs(
                         #DATA - TEAM ID
                         team_id = competitor.get('team', {}).get('id')
                         team_scores[team_id] = int(competitor.get('score', 0))
-
-        st.write(team_scores)
         
         ##############################################################################################
         #DATA - TEAMS
@@ -168,7 +166,7 @@ def get_gamelogs(
                                         #DATA - CONVERT TO FLOAT OR INT IF NUMERIC (REMOVE % FIRST)
                                         if isinstance(display_value, str):
                                                 display_value = display_value.replace('%', '')
-                                                diplay_value = float(display_value)
+                                                display_value = float(display_value)
                                         
                                         team_stats[col_name] = display_value
 
