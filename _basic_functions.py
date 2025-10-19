@@ -90,25 +90,28 @@ def get_gamelogs(
 
                         #DATA - HOME OR AWAY
                         home_away = competitor.get('homeAway')
-                        winner = competitor.get('winner')
-                        
-                        for team in competitor.get('team', {}):
 
-                                #DATA - INITIALIZE BOXSCORES DICTIONARY
-                                scores = {
-                                        'Game_ID': event_id,
-                                        'Game_Date': game_date,
-                                        'Team_ID': team.get('id'),
-                                        'Abbreviation': team.get('abbreviation'),
-                                        'Team_Name': team.get('displayName'),
-                                        'PTS': team.get('score')
-                                }
+                        #DATA - WINNER
+                        winner = competitor.get('winner')
+
+                        #DATA - TEAM
+                        team = competitor.get('team', {})
+                        
+                        #DATA - INITIALIZE BOXSCORES DICTIONARY
+                        scores = {
+                                'Game_ID': event_id,
+                                'Game_Date': game_date,
+                                'Team_ID': team.get('id'),
+                                'Abbreviation': team.get('abbreviation'),
+                                'Team_Name': team.get('displayName'),
+                                'PTS': team.get('score')
+                        }
 
                         box_scores_list.append(scores)
                         
         #DATA - BOXSCORES DATAFRAME
         box_scores = pd.DataFrame(box_scores_list)
-        st.write(box_scores)
+        
         ##############################################################################################
         #DATA - TEAMS
         ##############################################################################################
