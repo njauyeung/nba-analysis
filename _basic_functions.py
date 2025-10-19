@@ -21,6 +21,71 @@ import zipfile
 # API - PLAYER / INJURY / TEAMS DATA
 ######################################################################################################
 
+#HELPER FUNCTION - GET TEAMS CURRENT ROSTER
+def get_team_roster(
+        league_selection: str,
+        team_id: int,
+        limit=400,
+        show_error=False,
+        headers_list: list = None
+):
+
+        '''
+        Function - Pulls Current Team Roster for a League
+
+        Parameters
+        - league_selection: League Selection
+        - team_id: Team ID
+        - limit: Amount of Entries to Pull - Default is 400
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
+
+        Returns
+        - team_roster: pd.DataFrame of Current Team Roster
+        '''       
+
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choice(headers_list)
+        
+        #DATA - API URL
+        url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
+               f'{league_selection}/teams/'
+               f'{team_id}/roster'
+        )
+        
+        r = requests.get(url)
+        data = r.json()
+
+        #DATA - IMPLEMENT URL CODE
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'API Returned Status {r.status_code}')        
+
+        #DATA - INITIALIZE ROSTER LIST
+        roster_list = []
+
+        for player in data['athletes']:
+                
+                #DATA - INITIALIZE ROSTER DICTIONARY
+                roster_player = {
+                        'Player_ID': player.get('id'),
+                        'Player': player.get('displayName'),
+                        'Team_ID': team_id,
+                        'Weight_Pounds': player.get('weight'),
+                        'Height_Inches': player.get('height'),
+                        'Headshot': player.get('headshot'),
+                        'Age': player.get('age'),
+                        'Position': player.get('position', {}).get('abbreviation')
+                }                
+
+                roster_list.append(roster_player)
+
+        roster_df = pd.DataFrame(roster_list)
+
+        return roster_df)
+
+######################################################################################################
+
 #HELPER FUNCTION - GET TEAMS SCHEDULES
 def get_gamelogs(
         league_selection: str,
