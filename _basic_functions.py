@@ -50,10 +50,8 @@ def get_gamelogs(
         
         #DATA - API URL
         url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
-               f'{league_selection}/'
-               f'teams/{team_id}/'
-               f'schedule?season={season}&'
-               f'seasontype={season_type}'
+               f'{league_selection}/summary?'
+               f'event={event_id}/'
         )
         
         r = requests.get(url)
