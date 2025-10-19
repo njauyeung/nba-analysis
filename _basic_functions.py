@@ -101,6 +101,9 @@ def get_gamelogs(
                 #DATA - TEAM INFO
                 team_info = t.get('team', {})
 
+                #DATA - TEAM ID
+                team_id = team_info.get('id')
+
                 #DATA - TEAMS STATS COLUMNS
                 team_stats_columns = {
                         'fieldGoalsMade-fieldGoalsAttempted': 'FGM_FGA',
@@ -129,7 +132,7 @@ def get_gamelogs(
                 team_stats = {
                         'Game_ID': event_id,
                         'Game_Date': game_date,
-                        'Team_ID': team_info.get('id'),
+                        'Team_ID': team_id,
                         'Team_Name': team_info.get('displayName'),
                         'Abbreviation': team_info.get('abbreviation'),
                         'Logo': team_info.get('logo'),
