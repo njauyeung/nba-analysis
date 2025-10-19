@@ -40,8 +40,9 @@ def get_players_data_updated(
         - headers_list: List of Headers for Web Browser Simulation
 
         Returns
-        - Players Gamelogs: pd.DataFrame of Players Gamelogs for Season and League
-        - Players Stats: pd.DataFrame of Players Stats
+        - teams_ids: pd.DataFrame of Teams in League for Season
+        - teams_schedules: pd.DataFrame of All Teams Schedules in League for Season
+        - players_gamelogs: pd.DataFrame of All Players Gamelogs in League for Season
         '''
 
         #DATA - DEFINING TODAY
@@ -58,7 +59,6 @@ def get_players_data_updated(
         ############################################################################################
         
         if players_gamelogs_table_name not in inspector.get_table_names():
-                st.write(f'{players_gamelogs_table_name} Table Does Not Exist')
 
                 ########################################################################################
                 #DATA - CHECK 2 - TEAMS SCHEDULE EXIST
@@ -146,6 +146,8 @@ def get_players_data_updated(
                                 engine=engine
                         )        
 
+                st.write(teams_schedules_df)
+        
         else:
                 #DATA - PULL PLAYERS_GAMELOGS_TABLE
                 players_gamelogs = select_table(
