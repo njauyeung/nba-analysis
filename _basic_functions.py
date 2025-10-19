@@ -62,11 +62,88 @@ def get_gamelogs(
                 if show_error:
                         st.info(f'API Returned Status {r.status_code}')        
 
-        #DATA - SCHEDULE LIST
-        games_list = []
+        #DATA - DEFINE SECTION
+        gamelog = data['boxscore']
 
-        #DATA - NAVIGATE TO EVENTS
+        ##############################################################################################
+        #DATA - TEAMS
+        ##############################################################################################
+        
+        #DATA - TEAMS LIST
+        teams_list = []
 
+        #DATA - NAVIGATE TO GAMELOG
+        for t in gamelog.get('teams', []):
+
+                #DATA - TEAM INFO
+                team_info = t.get('team', {})
+
+                #DATA - INITIALIZE TEAM STATS DICTIONARY
+                team_stats = {
+                        'Team_Name': team_info.get('displayName'),
+                        'Abbreviation': team_info.get('abbreviation'),
+                        'Logo': team_info.get('logo')
+                }
+
+                #DATA - STATISTICS INTO LABELLED COLUMNS
+                for stat in t.get('statistics', []):
+                        label = stat.get('label')
+                        value = stat.get('displayValue')
+                        if label:
+                                team_stats[label] = value
+
+                teams_list.append(team_stats)
+
+        #DATA - TEAMS DATAFRAME
+        teams_df = pd.DataFrame(teams_list)
+
+        ##############################################################################################
+        #DATA - PLAYERS
+        ##############################################################################################
+
+        #DATA - PLAYERS LIST
+        players_list = []
+
+        #DATA - NAVIGATE TO GAMELOG
+        for p in box.get('players', []):
+
+                #DATA - TEAM INFO
+                team_info = p.get('team', {})
+                team_name = team_info.get('displayName')
+                team_abbr = team_info.get('abbreviation')
+
+                #DATA - INITIALIZE PLAYER STATS DICTIONARY
+                for stat_group in p.get('statistics', []):
+                        stat_names = stat_group.get('names', [])
+                        stat_labels = stat_group.get('labels', [])
+                        players = stat_group.get('athletes', [])
+
+                        for player in players:
+                                player_info = player.get('athlete', {})
+
+                                #DATA - INITIALIZE PLAYER STATS DICTIONARY
+                                player_stats = {
+                                        'Player_ID': player_info.get('id'),
+                                        'Player': player_info.get('displayName'),
+                                        'Team_Name': team_name,
+                                        'Abbreviation': team_abbr
+                                }
+
+                        #DATA - MAP STATS TO COLUMNS
+                        stats = player.get('stats', [])
+                        for label, value in zip(stat_labels, stats):
+                                player_stats[label] = value
+
+                        players_list.append(player_stats)
+
+        #DATA - PLAYERS DATAFRAME
+        players_df = pd.DataFrame(players_list
+
+        return {
+                'teams': teams_df, 
+                'players': players_df
+        }
+                        
 ######################################################################################################
 
 #HELPER FUNCTION - GET TEAMS SCHEDULES
