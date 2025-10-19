@@ -83,6 +83,14 @@ def get_players_data_updated(
                                         headers_list=headers_list
                                 )
 
+                                #DATA - WRITE TEAMS TO DATABASE
+                                replace_db_table(
+                                        new_df=teams_ids,
+                                        table_name=teams_ids_table_name,
+                                        engine=engine,
+                                        key_column_name='Team_ID'
+                                )
+
                         else:
                                 
                                 #DATA - PULL TEAM IDS FROM DATABASE
@@ -112,11 +120,22 @@ def get_players_data_updated(
         
                         #DATA - COBMINE DATAFRAMES TOGETHER
                         teams_schedules_df = pd.concat(teams_schedules)
-        
+
+                        #DATA - ADD UID
+                        teams_schedules_df['UID'] = teams_schedules_df['Game_ID'] + '_' + teams_schedules_df['Abbreviation']
+                        
                         #DATA - DROP DUPLICATE GAMES
                         teams_schedules_df = teams_schedules_df.drop_duplicates(
-                                subset=['Game_ID', 'Abbreviation'],
+                                subset=['UID'],
                                 keep='first'
+                        )
+
+                        #DATA - WRITE TEAMS SCHEDULES TO DATABASE
+                        replace_db_table(
+                                new_df=teams_schedules_df,
+                                table_name=teams_schedules_table_name,
+                                engine=engine,
+                                key_column_name='UID'
                         )
 
                         ##############################################################################
