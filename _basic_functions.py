@@ -241,8 +241,6 @@ def get_gamelogs(
                                 stats_dict_mapped = {
                                         player_stats_columns.get(k, k): v for k, v in stats_dict.items()
                                 }
-
-                                st.write(stats_dict_mapped)
                                 
                                 for col_name, display_value in stats_dict_mapped.items():
 
