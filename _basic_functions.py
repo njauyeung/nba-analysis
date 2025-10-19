@@ -100,7 +100,7 @@ def get_gamelogs(
                                         'Game_Date': game_date,
                                         'Team_ID': team.get('id'),
                                         'Abbreviation': team.get('abbreviation'),
-                                        'Team_Name': team.get('displayName')
+                                        'Team_Name': team.get('displayName'),
                                         'PTS': team.get('score')
                                 }
 
