@@ -90,6 +90,8 @@ def get_gamelogs(
                         #DATA - TEAM ID
                         team_id = competitor.get('team', {}).get('id')
                         team_scores[team_id] = int(competitor.get('score', 0))
+
+        st.write(team_scores)
         
         ##############################################################################################
         #DATA - TEAMS
