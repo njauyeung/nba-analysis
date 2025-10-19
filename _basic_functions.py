@@ -105,7 +105,7 @@ def get_gamelogs(
         players_list = []
 
         #DATA - NAVIGATE TO GAMELOG
-        for p in box.get('players', []):
+        for p in gamelog.get('players', []):
 
                 #DATA - TEAM INFO
                 team_info = p.get('team', {})
