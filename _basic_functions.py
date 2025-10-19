@@ -44,51 +44,100 @@ def get_players_data_updated(
         - Players Stats: pd.DataFrame of Players Stats
         '''
 
+        #DATA - DEFINING TODAY
+        today = dt.date.today()
+        
         #DATA - CHECK IF TABLES EXIST IN DATABASE
         inspector = inspect(engine)
-        players_gamelogs_table= f'{league_selection}_players_stats_{season}'
+        players_gamelogs_table_name= f'{league_selection}_players_stats_{season}'
+        teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
+        teams_ids_table_name = f'{league_selection}_teams_{season}'
 
-        #DATA - IF EXISTS
-        if players_gamelogs_table in inspector.get_table_names():
-                st.write('Exists')
+        ############################################################################################
+        #DATA - CHECK 1 - GAMELOGS EXIST
+        ############################################################################################
+        
+        if players_gamelogs_table_name not in inspector.get_table_names():
+                st.write(f'{players_gamelogs_table_name} Table Does Not Exist')
 
+                ########################################################################################
+                #DATA - CHECK 2 - TEAMS SCHEDULE EXIST
+                ########################################################################################
                 
-        #DATA - IF DOESN'T EXIST
-        else:
-                st.write('Does Not Exist')
+                if teams_schedules_table_name not in inspector.get_table_names():
+                        st.write(f'{teams_schedules_table_name} Table Does Not Exist')    
 
-                #DATA - PULL TEAM IDS
-                teams_ids = get_teams_ids(
-                        league_selection=league_selection,
-                        headers_list=headers_list
-                )
+                        #DATA - INITIALIZE TEAMS SCHEDULES
+                        teams_schedules = []
+                        
+                        ##############################################################################
+                        #DATA - CHECK 3 - TEAM IDS EXIST
+                        ##############################################################################
+                        
+                        if teams_ids_table_name not in inspector.get_table_names():
+                                st.write(f'{teams_ids_table_name} Table Does Not Exist')
+                                
+                                #DATA - PULL TEAM IDS FROM API
+                                teams_ids = get_teams_ids(
+                                        league_selection=league_selection,
+                                        headers_list=headers_list
+                                )
 
-                st.write(teams_ids)
+                        else:
+                                
+                                #DATA - PULL TEAM IDS FROM DATABASE
+                                teams_ids = select_table(
+                                        table_name=teams_ids_table_name,
+                                        engine=engine
+                                )
 
-                teams_schedules = []
-                
-                #DATA - PULL THE TEAM SCHEDULES FOR EACH TEAM
-                for team_id in teams_ids['Team_ID']:
+                        st.write(teams_ids)
 
-                        #DATA - PULL TEAM SCHEDULE
-                        teams_schedule = get_teams_schedule(
-                                league_selection=league_selection,
-                                season=season,
-                                team_id=team_id,
-                                headers_list=headers_list
+                        ##############################################################################
+                        #DATA - PULL THE TEAM SCHEDULES FOR EACH TEAM
+                        ##############################################################################
+                        
+                        for team_id in teams_ids['Team_ID']:
+        
+                                #DATA - PULL TEAM SCHEDULE
+                                teams_schedule = get_teams_schedule(
+                                        league_selection=league_selection,
+                                        season=season,
+                                        team_id=team_id,
+                                        headers_list=headers_list
+                                )
+        
+                                #DATA - APPEND TEAM SCHEDULE
+                                teams_schedules.append(teams_schedule)
+        
+                        #DATA - COBMINE DATAFRAMES TOGETHER
+                        teams_schedules_df = pd.concat(teams_schedules)
+        
+                        #DATA - DROP DUPLICATE GAMES
+                        teams_schedules_df = teams_schedules_df.drop_duplicates(
+                                subset=['Game_ID', 'Abbreviation'],
+                                keep='first'
                         )
 
-                        #DATA - APPEND TEAM SCHEDULE
-                        teams_schedules.append(teams_schedule)
-
-                #DATA - COBMINE DATAFRAMES TOGETHER
-                teams_schedules_df = pd.concat(teams_schedules)
-
-                st.write(teams_schedules_df)
-          
-
+                        ##############################################################################
+                        #DATA - PULL THE TEAM SCHEDULES FOR EACH TEAM
+                        ##############################################################################
                 
+                else:
+                        teams_schedules_df = select_table(
+                                table_name=teams_schedules_table_name,
+                                engine=engine
+                        )
+        
+                st.write(teams_schedules_df)           
 
+        else:
+                players_gamelogs_table_name = select_table(
+                        table_name=players_gamelogs_table_name,
+                        engine=engine
+                )
+
+        st.write(players_gamelogs_table_name)
 
         
         
@@ -767,8 +816,9 @@ def get_teams_schedule(
                                         'Game_ID': game_id,
                                         'Game_Date': game_date,
                                         'Season_Type': season_type,
-                                        'Abbreviation': team_info.get('abbreviation'),
+                                        'Team_ID': team_info.get('id'),
                                         'Team_Name': team_info.get('displayName'),
+                                        'Abbreviation': team_info.get('abbreviation'),
                                         'Home_Away': competitor.get('homeAway'),
                                         'Logo': logo
                                 })
