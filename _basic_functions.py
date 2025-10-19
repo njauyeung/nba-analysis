@@ -149,7 +149,7 @@ def get_gamelogs(
                 }
                 
                 #DATA - INITIALIZE TEAM STATS DICTIONARY
-                team_stats = {
+                teams_stats = {
                         'Game_ID': event_id,
                         'Game_Date': game_date,
                         'Team_ID': team_info.get('id'),
@@ -185,6 +185,11 @@ def get_gamelogs(
 
                                 #DATA - STORE ALL OTHER STATS AS IS
                                 else:
+                                        #DATA - CONVERT TO FLOAT OR INT IF NUMERIC (REMOVE % FIRST)
+                                        if isinstance(display_value, str):
+                                                display_value = display_value.replace('%', '')
+                                                diplay_value = float(display_value)
+                                        
                                         teams_stats[col_name] = display_value
 
                 teams_list.append(team_stats)
