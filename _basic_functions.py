@@ -21,6 +21,56 @@ import zipfile
 # API - PLAYER / INJURY / TEAMS DATA
 ######################################################################################################
 
+#FUNCTION TO GET BASKETBALL PLAYERS DATA
+def get_players_data_updated(
+        league_selection: str,
+        season: int,
+        show_error=False,
+        engine: Engine,
+        headers_list: list = None
+):
+        '''
+        Function - Pulls Basketball Player Data
+
+        Parameters
+        - league_selection: League Selection
+        - season: Season Selection
+        - engine: Database Engine Object for Inspection
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
+
+        Returns
+        - Players Gamelogs: pd.DataFrame of Players Gamelogs for Season and League
+        - Players Stats: pd.DataFrame of Players Stats
+        '''
+
+        #DATA - CHECK IF TABLES EXIST IN DATABASE
+        inspector = inspect(engine)
+        players_gamelogs_table= f'{league_selection}_players_stats_{season}'
+
+        #DATA - IF EXISTS
+        if players_gamelogs_table in inspector.get_table_names():
+                st.write('Exists')
+
+                
+        #DATA - IF DOESN'T EXIST
+        else:
+                st.write('Does Not Exist')
+
+                teams_ids = get_teams_ids(
+                        league_selection=league_selection,
+                        headers_list=headers_list
+                )
+
+                st.write(teams_ids)
+
+                
+
+
+        
+        
+######################################################################################################
+        
 #FUNCTION TO GET BASKETBALL PLAYERS DATA (NBA & NCAAB)
 def get_players_data(league_selection: str, 
                      player_drop_cols: list, 
@@ -37,11 +87,6 @@ def get_players_data(league_selection: str,
         - Players Gamelogs: pd.DataFrame of Players Gamelogs
         - Players Stats: pd.DataFrame of Players Stats
         '''
-
-        #DATA - API URL
-        #players_data_url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/summary'
-        #team_roster_url = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{league_selection}/teams'
-        #data = requests.get(players_data_url).json()
                              
         #PREVIOUS SEASON SELECTION
         previous_season = season - 1
