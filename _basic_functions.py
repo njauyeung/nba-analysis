@@ -242,7 +242,7 @@ def get_gamelogs(
                                         player_stats_columns.get(k, k): v for k, v in stats_dict.items()
                                 }
 
-                                for col_name, display_value in stats_dict_mapped:
+                                for col_name, display_value in stats_dict_mapped.items():
 
                                         #DATA - SPLIT MAKES & ATTEMPTS FROM SPLIT
                                         if col_name in ['FGM_FGA', '3PM_3PA', 'FTM_FTA']:
@@ -266,6 +266,7 @@ def get_gamelogs(
                                                 #DATA - CONVERT TO FLOAT OR INT IF NUMERIC (REMOVE % FIRST)
                                                 if isinstance(display_value, str):
                                                         display_value = display_value.replace('%', '')
+                                                        display_value = display_value.replace('+', '')
                                                         try:
                                                                 display_value = float(display_value)      
                                                         except:
