@@ -82,7 +82,7 @@ def get_team_roster(
 
         roster_df = pd.DataFrame(roster_list)
 
-        return roster_df)
+        return roster_df
 
 ######################################################################################################
 
