@@ -241,8 +241,6 @@ def get_gamelogs(
                                 stats_dict_mapped = {
                                         player_stats_columns.get(k, k): v for k, v in stats_dict.items()
                                 }
-                                
-                                st.write(stats_dict_mapped)
 
                                 for col_name, display_value in stats_dict_mapped:
 
@@ -268,7 +266,10 @@ def get_gamelogs(
                                                 #DATA - CONVERT TO FLOAT OR INT IF NUMERIC (REMOVE % FIRST)
                                                 if isinstance(display_value, str):
                                                         display_value = display_value.replace('%', '')
-                                                        display_value = float(display_value)        
+                                                        try:
+                                                                display_value = float(display_value)      
+                                                        except:
+                                                                pass
                                         
                                                 player_stats[col_name] = display_value
                         
