@@ -65,7 +65,6 @@ def get_players_data_updated(
                 ########################################################################################
                 
                 if teams_schedules_table_name not in inspector.get_table_names():
-                        st.write(f'{teams_schedules_table_name} Table Does Not Exist')    
 
                         #DATA - INITIALIZE TEAMS SCHEDULES
                         teams_schedules = []
@@ -75,7 +74,6 @@ def get_players_data_updated(
                         ##############################################################################
                         
                         if teams_ids_table_name not in inspector.get_table_names():
-                                st.write(f'{teams_ids_table_name} Table Does Not Exist')
                                 
                                 #DATA - PULL TEAM IDS FROM API
                                 teams_ids = get_teams_ids(
@@ -91,8 +89,6 @@ def get_players_data_updated(
                                         key_column_name='Team_ID'
                                 )
 
-                                st.write(f'{teams_ids_table_name} Pulled from API')
-
                         else:
                                 
                                 #DATA - PULL TEAM IDS FROM DATABASE
@@ -100,8 +96,6 @@ def get_players_data_updated(
                                         table_name=teams_ids_table_name,
                                         engine=engine
                                 )
-
-                        st.write(teams_ids)
 
                         ##############################################################################
                         #DATA - PULL THE TEAM SCHEDULES FOR EACH TEAM
@@ -124,7 +118,11 @@ def get_players_data_updated(
                         teams_schedules_df = pd.concat(teams_schedules)
 
                         #DATA - ADD UID
-                        teams_schedules_df['UID'] = teams_schedules_df['Game_ID'] + '_' + teams_schedules_df['Abbreviation']
+                        teams_schedules_df['UID'] = (
+                                teams_schedules_df['Game_ID'].astype(str) + 
+                                '_' + 
+                                teams_schedules_df['Abbreviation'].astype(str)
+                        )
                         
                         #DATA - DROP DUPLICATE GAMES
                         teams_schedules_df = teams_schedules_df.drop_duplicates(
@@ -139,26 +137,29 @@ def get_players_data_updated(
                                 engine=engine,
                                 key_column_name='UID'
                         )
-
-                        st.write(f'{teams_schedules_table_name} Pulled from API')
                 
                 else:
+                        
+                        #DATA - PULL TEAMS SCHEDULES FROM DATABASE
                         teams_schedules_df = select_table(
                                 table_name=teams_schedules_table_name,
                                 engine=engine
-                        )
-        
-                st.write(teams_schedules_df)           
+                        )        
 
         else:
-                players_gamelogs_table_name = select_table(
+                #DATA - PULL PLAYERS_GAMELOGS_TABLE
+                players_gamelogs = select_table(
                         table_name=players_gamelogs_table_name,
                         engine=engine
                 )
 
         st.write(players_gamelogs_table_name)
 
-        
+        return {
+                'teams_ids': teams_ids,
+                'teams_schedules_df': teams_schedules_df,
+                'players_gamelogs': players_gamelogs
+        }
         
 ######################################################################################################
         
