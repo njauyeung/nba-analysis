@@ -22,6 +22,56 @@ import zipfile
 ######################################################################################################
 
 #HELPER FUNCTION - GET TEAMS SCHEDULES
+def get_gamelogs(
+        league_selection: str,
+        event_id: int,
+        limit=200,
+        show_error=False,
+        headers_list: list = None
+):
+        
+        '''
+        Function - Pulls the Team and Players of an Event from a League
+
+        Parameters
+        - league_selection: League Selection
+        - event_id: Event ID for a Specific Game
+        - limit: Amount of Entries to Pull - Default is 200
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
+
+        Returns
+        - player_gamelogs: pd.DataFrame of Players Stats
+        - team_gamelogs: pd.DataFrame of Teams Stats
+        '''       
+
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choice(headers_list)
+        
+        #DATA - API URL
+        url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
+               f'{league_selection}/'
+               f'teams/{team_id}/'
+               f'schedule?season={season}&'
+               f'seasontype={season_type}'
+        )
+        
+        r = requests.get(url)
+        data = r.json()
+
+        #DATA - IMPLEMENT URL CODE
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'API Returned Status {r.status_code}')        
+
+        #DATA - SCHEDULE LIST
+        games_list = []
+
+        #DATA - NAVIGATE TO EVENTS
+
+######################################################################################################
+
+#HELPER FUNCTION - GET TEAMS SCHEDULES
 def get_teams_schedule(
         league_selection: str,
         season: int,
@@ -48,8 +98,7 @@ def get_teams_schedule(
         - headers_list: List of Headers for Web Browser Simulation
 
         Returns
-        - Players Gamelogs: pd.DataFrame of Players Gamelogs
-        - Players Stats: pd.DataFrame of Players Stats
+        - games_df: pd.DataFrame of Team Schedule
         '''       
 
         #DATA - SELECT RANDOM HEADER
