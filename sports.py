@@ -421,6 +421,7 @@ if option == 'Tests':
 
                                                         teams_df = gamelogs['teams']
                                                         players_df = gamelogs['players']
+                                                        box_scores = gamelogs['scores']
 
                                                         #TEST API - CHECK IF DATAFRAME IS EMPTY
                                                         if teams_df.empty:
@@ -431,8 +432,13 @@ if option == 'Tests':
                                                         elif players_df.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Players Empty DataFrame')   
-
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Players Empty DataFrame') 
+                                                                        
+                                                        elif box_scores.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Boxscores Empty DataFrame')   
+                                                                        
                                                         else:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
@@ -448,6 +454,11 @@ if option == 'Tests':
 
                                                                         st.write('Players DataFrame')
                                                                         st.write(players_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Boxscores')
+                                                                        st.write(box_scores)
                                          
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET TEAMS SCHEDULES - NBA
