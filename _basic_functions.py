@@ -158,13 +158,6 @@ def get_players_data_updated(
                                 engine=engine,
                                 key_column_name='UID'
                         )
-                              
-        else:
-                #DATA - PULL PLAYERS_GAMELOGS FROM DATABASE
-                players_gamelogs_df = select_table(
-                        table_name=players_gamelogs_table_name,
-                        engine=engine
-                ) 
 
         ############################################################################################
         #DATA - TEAMS SCHEDULES
@@ -180,9 +173,16 @@ def get_players_data_updated(
         teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
 
         #DATA - ONLY PULL NEW GAMES IF PLAYERS_GAMELOGS TABLE EXISTS
-        if players_gamelogs_df is not None and not players_gamelogs_df.empty:
+        if players_gamelogs_table_name in inspector.get_table_names():
+
+                #DATA - PULL PLAYERS_GAMELOGS FROM DATABASE
+                players_gamelogs_df = select_table(
+                        table_name=players_gamelogs_table_name,
+                        engine=engine
+                )                 
+
                 teams_schedules_df = teams_schedules_df[
-                        ~teams_schedules_df['Game_ID'].isin(players_gamelogs['Game_ID'])
+                        ~teams_schedules_df['Game_ID'].isin(players_gamelogs_df['Game_ID'])
                 ]
 
         #DATA - UNIQUE LIST OF GAME_IDs FOR GAME DATES
