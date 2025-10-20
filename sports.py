@@ -941,10 +941,7 @@ if option == 'Tests':
                                                         players_roster = players_roster_df[f'nba_players_roster_{st.session_state.season}']      
                                                         
                                                         #TEST API - INJURIES DATA FOR NBA
-                                                        injury_report = get_injury_data(
-                                                                players_roster=players_roster,
-                                                                headers_list=headers_list
-                                                        )
+                                                        injury_report = get_injury_data(headers_list=headers_list)
 
                                                         #TEST API - CHECK IF INJURY REPORT EMPTY
                                                         if injury_report.empty:
@@ -5311,7 +5308,7 @@ elif option == 'Players':
                         if st.session_state.league == 'NBA':
                                 try:
                                         #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
-                                        injury_report = get_injury_data(players_roster=players_roster)
+                                        injury_report = get_injury_data(headers_list=headers_list))
                                 except:
                                         injury_report = pd.DataFrame()
                                         st.info('Injury Report Unavailable')
