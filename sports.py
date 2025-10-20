@@ -982,8 +982,10 @@ if option == 'Tests':
                                         ##############################################################################################
                                         
                                         except Exception as e:
+                                                traceback_error = traceback.format_exc()
+                                         
                                                 with unit_test_placeholder_results[unit_test]:
-                                                        st.error(f'{unit_test} Run Unsuccessful - {e}')        
+                                                        st.error(f'{unit_test} Run Unsuccessful - {traceback_error}')        
                                                 
                                         with unit_test_progress_col[0]:
                                                 unit_test_progress_bar.progress((idx + 1) / total_unit_tests)
