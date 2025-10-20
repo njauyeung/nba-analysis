@@ -251,11 +251,10 @@ def get_players_data_updated(
         ############################################################################################     
 
         #DATA - PULL TEAMS_IDS TABLE IF NOT ALREADY PULLED
-        if teams_ids is None or teams_ids.empty:
-                teams_ids = select_table(
-                        table_name=teams_ids_table_name,
-                        engine=engine
-                )          
+        teams_ids = select_table(
+                table_name=teams_ids_table_name,
+                engine=engine
+        )          
 
         #DATA - PULL PLAYERS ROSTER
         for team_id in teams_ids['Team_ID']:
