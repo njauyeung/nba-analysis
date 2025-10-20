@@ -1170,7 +1170,14 @@ def get_injury_data(
 
                 for injury_log in team_injuries:
                         player_info = injury_log.get('athlete', {})
-                        player_id = player_info.get('headshot').split('/')[-1].split('.')[0]
+                        headshot_url = player_info.get('headshot', {}).get('href')
+
+                        if headshot_url:
+                                player_id = headshot_url.split('/')[-1].split('.')[0]
+
+                        else:
+                                player_id = None
+                                
                         injury_data.append({
                                 'Player_ID': player_id,
                                 'Player': player_info.get('displayName'),
