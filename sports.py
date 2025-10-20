@@ -1960,8 +1960,8 @@ if option == 'Stats':
                 #DISPLAY STATISTICS
                 elif stat_options == 'Stats':
 
-                        if st.session_state.league == 'NBA':
-                                
+                        if st.session_state.league == 'NBA':                         
+                         
                                 ###########################################################################################
                                 #TEAM DATA - NBA TEAM GAMELOGS
                                 ###########################################################################################
@@ -1982,6 +1982,15 @@ if option == 'Stats':
                                         
                                 with st.expander('Away Offensive Gamelogs'):
                                         st.dataframe(nba_df_away_off)
+
+                                with st.expander('Boxscores'):
+                                        st.dataframe(nba_box_scores)
+
+                                with st.expander('Home Gamelogs'):
+                                        st.dataframe(nba_home_gamelogs)
+
+                                with st.expander('Away Gamelogs'):
+                                        st.dataframe(nba_away_gamelogs)
                 
                                 st.divider()
 
@@ -2013,6 +2022,9 @@ if option == 'Stats':
                                 
                                 with st.expander('Player Gamelogs'):
                                         st.dataframe(nba_players_stats)
+
+                                with st.expander('Players Roster'):
+                                        st.dataframe(nba_players_roster)
                 
                                 st.divider()
                                 
@@ -2039,7 +2051,16 @@ if option == 'Stats':
                 
                                 with st.expander('Away Offensive Gamelogs'):
                                         st.dataframe(mbb_df_away_off)
-                
+
+                                with st.expander('Boxscores'):
+                                        st.dataframe(mbb_box_scores)
+
+                                with st.expander('Home Gamelogs'):
+                                        st.dataframe(mbb_home_gamelogs)
+
+                                with st.expander('Away Gamelogs'):
+                                        st.dataframe(mbb_away_gamelogs)
+                                
                                 st.divider()
                 
                                 ###########################################################################################
@@ -2071,6 +2092,9 @@ if option == 'Stats':
                                 
                                 with st.expander('Player Gamelogs'):
                                         st.dataframe(mbb_players_stats)
+
+                                with st.expander('Players Roster'):
+                                        st.dataframe(mbb_players_roster)
         
         #WARNING - PULL TEAMS & PLAYERS DATA
         else:
