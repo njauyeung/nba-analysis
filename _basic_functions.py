@@ -60,6 +60,10 @@ def get_players_data_updated(
         
         if players_gamelogs_table_name not in inspector.get_table_names():
 
+                #DATA - INITIALIZE GAMELOGS
+                players_gamelogs = []
+                teams_gamelogs = []
+                
                 ########################################################################################
                 #DATA - CHECK 2 - TEAMS SCHEDULE EXIST
                 ########################################################################################
@@ -146,7 +150,39 @@ def get_players_data_updated(
                                 engine=engine
                         )        
 
+                #DATA - FILTER FOR ONLY GAME DATES THAT ARE < TODAY FOR PAST GAMES
+                teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
+                
+                #DATA - UNIQUE LIST OF GAME_IDs FOR GAME DATES
+                unique_games_dict = {
+                        row['Game_ID']: row['Game_Date']
+                        for _, row in teams_schedules_df.drop_duplicates('Game_ID').iterrows()
+                }
+                
+                #DATA - PULL GAMELOGS FOR EACH GAME_ID IN SCHEDULES
+                for game_id, game_date in unique_games_dict.items():
+                        
+                        #DATA - PULL GAMELOGS
+                        results = get_gamelogs(
+                                league_selection=league_selection,
+                                event_id=game_id,
+                                headers_list=headers_list
+                        )
+
+                        players_gamelog = results['players']
+                        teams_gamelog = results['teams']
+
+                        #DATA - APPEND GAMELOGS
+                        players_gamelogs.append(players_gamelog)
+                        teams_gamelogs.append(teams_gamelog)
+
+                #DATA - COBMINE DATAFRAMES TOGETHER
+                players_gamelogs_df = pd.concat(players_gamelogs)    
+                teams_gamelogs_df = pd.concat(teams_gamelogs)
+
                 st.write(teams_schedules_df)
+                st.dataframe(players_gamelogs_df)
+                st.dataframe(teams_gamelogs_df)
         
         else:
                 #DATA - PULL PLAYERS_GAMELOGS_TABLE
@@ -154,8 +190,6 @@ def get_players_data_updated(
                         table_name=players_gamelogs_table_name,
                         engine=engine
                 )
-
-        st.write(players_gamelogs_table_name)
         
 ######################################################################################################
         
