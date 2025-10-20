@@ -1106,8 +1106,9 @@ def get_injury_data(
 
                 for injury_log in team_injuries:
                         player_info = injury_log.get('athlete', {})
+                        player_id = player_info.get('headshot').split('/')[-].split('.')[0]
                         injury_data.append({
-                                'Player_ID': injury_log.get('id'),
+                                'Player_ID': player_id,
                                 'Player': player_info.get('displayName'),
                                 'Team': team_name,
                                 'Date': injury_log.get('date'),
@@ -1125,6 +1126,8 @@ def get_injury_data(
         injury_df = replace_names(df=injury_df, 
                                   column_name='Player', 
                                   replace_dict=player_names_replacement_dict)
+
+        #REPLACE NAMES WITH THE INJURY DATAFRAME
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
         injury_df['Date'] = pd.to_datetime(injury_df['Date'], errors='coerce', utc=True)
