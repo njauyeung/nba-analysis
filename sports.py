@@ -1193,6 +1193,7 @@ if option == 'Stats':
                         #TRY/eXCEPT STATEMENT IN CASES WHERE DATA HAS NOT BEEN PULLED YET
                         try:
                                 nba_teams_df = st.session_state.players_database_data[f'nba_teams_table_{st.session_state.season}']
+                                nba_box_scores = st.session_state.players_database_data[f'nba_boxscore_{st.session_state.season}']
                                 nba_gamelog = st.session_state.players_database_data[f'nba_gamelog_{st.session_state.season}']
                                 nba_avg_away_def = st.session_state.players_database_data[f'nba_avg_away_def_{st.session_state.season}']
                                 nba_avg_home_def = st.session_state.players_database_data[f'nba_avg_home_def_{st.session_state.season}']
@@ -1215,6 +1216,8 @@ if option == 'Stats':
                         nba_players_stats['Game_Date'] = pd.to_datetime(nba_players_stats['Game_Date'])
                         nba_players_stats['Game_Date'] = nba_players_stats['Game_Date'].dt.date
 
+                        nba_players_roster = st.session_state.players_database_data[f'nba_players_roster_{st.session_state.season}']  
+
                 ###########################################################################################
                 #NCAAB DATA - ACCESS SESSION STATE
                 ###########################################################################################
@@ -1223,6 +1226,7 @@ if option == 'Stats':
                         #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
                         try:
                                 mbb_teams_df = st.session_state.players_database_data[f'mbb_teams_table_{st.session_state.season}']
+                                mbb_box_scores = st.session_state.players_database_data[f'mbb_boxscore_{st.session_state.season}']
                                 mbb_gamelog = st.session_state.players_database_data[f'mbb_gamelog_{st.session_state.season}']
                                 mbb_avg_away_def = st.session_state.players_database_data[f'mbb_avg_away_def_{st.session_state.season}']
                                 mbb_avg_home_def = st.session_state.players_database_data[f'mbb_avg_home_def_{st.session_state.season}']
@@ -1244,6 +1248,8 @@ if option == 'Stats':
                         mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{st.session_state.season}']
                         mbb_players_stats['Game_Date'] = pd.to_datetime(mbb_players_stats['Game_Date'])
                         mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
+
+                        mbb_players_roster = st.session_state.players_database_data[f'nba_players_roster_{st.session_state.season}']  
 
                 stat_options = option_menu(menu_title=None,
                                            options=['Player', 'Team', 'Fantasy', 'Stats'],
