@@ -289,7 +289,7 @@ def get_players_data_updated(
 
         #RETURN - PULL INJURIES DATAFRAME FROM API
         injury_df = get_injury_data(
-                players_roster: pd.DataFrame, 
+                players_roster=teams_rosters_df, 
                 headers_list=headers_list
         )
         
