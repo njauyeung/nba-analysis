@@ -166,7 +166,10 @@ def get_players_data_updated(
         teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
 
         #DATA - ONLY PULL NEW GAMES IF PLAYERS_GAMELOGS TABLE EXISTS
-        if players_gamelogs is not None and not players_gamelogs.empty:
+        if players_gamelogs is not None and (
+                (isinstance(players_gamelogs, pd.DataFrame) and not players_gamelogs.empty) or
+                (isinstance(players_gamelogs, list) and len(players_gamelogs) > 0)
+        ):
                 teams_schedules_df = teams_schedules_df[
                         ~teams_schedules_df['Game_ID'].isin(players_gamelogs['Game_ID'])
                 ]
