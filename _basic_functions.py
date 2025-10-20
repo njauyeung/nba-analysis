@@ -47,6 +47,12 @@ def get_players_data_updated(
 
         #DATA - DEFINING TODAY
         today = dt.date.today()
+
+        #DATA - GET SEASON YEARS
+        nba_season_year = get_nba_season_year(
+                current_date=today,
+                current_year=today.year
+        )
         
         #DATA - CHECK IF TABLES EXIST IN DATABASE
         inspector = inspect(engine)
@@ -288,8 +294,17 @@ def get_players_data_updated(
         #DATA - PLAYERS INJURIES
         ############################################################################################        
 
-        #RETURN - PULL INJURIES DATAFRAME FROM API
-        injury_df = get_injury_data(headers_list=headers_list)
+        #DATA - ONLY PULL INJURIES DATA FOR NBA
+        if (nba_season_year == season and
+            league_selection == 'nba'
+        ):
+        
+                #RETURN - PULL INJURIES DATAFRAME FROM API
+                injury_df = get_injury_data(headers_list=headers_list)
+
+        else:
+                #RETURN - EMPTY INJURIES DATAFRAME FROM API
+                injury_df = pd.DataFrame()
         
         #RETURN RESULTS DICTIONARY                     
         results_dict = {'players_gamelogs_df': players_gamelogs_df,
