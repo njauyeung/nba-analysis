@@ -301,7 +301,7 @@ def get_players_data_updated(
         results_dict = {'players_gamelogs_df': players_gamelogs_df,
                         'teams_gamelogs_df': teams_gamelogs_df,
                         'teams_roster_df': teams_roster_df,
-                        'players_list': players_list
+                        'players_list': players_list,
                         'injury_df': injury_df
                         }
 
