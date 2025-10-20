@@ -294,10 +294,6 @@ def get_players_data_updated(
                 headers_list=headers_list
         )
         
-        
-        st.dataframe(players_gamelogs_df)
-        st.dataframe(teams_gamelogs_df)
-        
         #RETURN RESULTS DICTIONARY                     
         results_dict = {'players_gamelogs_df': players_gamelogs_df,
                         'teams_gamelogs_df': teams_gamelogs_df,
