@@ -189,7 +189,7 @@ def get_players_data_updated(
                 players_gamelogs = select_table(
                         table_name=players_gamelogs_table_name,
                         engine=engine
-                )
+                ) 
         
 ######################################################################################################
         
