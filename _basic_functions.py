@@ -177,8 +177,13 @@ def get_players_data_updated(
                         teams_gamelogs.append(teams_gamelog)
 
                 #DATA - COBMINE DATAFRAMES TOGETHER
-                players_gamelogs_df = pd.concat(players_gamelogs)    
-                teams_gamelogs_df = pd.concat(teams_gamelogs)
+                try:
+                        players_gamelogs_df = pd.concat(players_gamelogs)    
+                        teams_gamelogs_df = pd.concat(teams_gamelogs)
+
+                except:
+                        players_gamelogs_df = pd.DataFrame()
+                        teams_gamelogs_df = pd.DataFrame()
 
                 st.write(teams_schedules_df)
                 st.dataframe(players_gamelogs_df)
