@@ -1170,7 +1170,7 @@ def get_injury_data(
 
                 for injury_log in team_injuries:
                         player_info = injury_log.get('athlete', {})
-                        player_id = player_info.get('headshot').split('/')[-].split('.')[0]
+                        player_id = player_info.get('headshot').split('/')[-1].split('.')[0]
                         injury_data.append({
                                 'Player_ID': player_id,
                                 'Player': player_info.get('displayName'),
