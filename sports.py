@@ -414,13 +414,52 @@ if option == 'Tests':
 
                                                 if unit_test == 'Unit Test - API - Get Players Data - Updated - NBA':
 
-                                                        get_players_data_updated(
+                                                        results = get_players_data_updated(
                                                                 league_selection='nba',
                                                                 season=st.session_state.season,
                                                                 engine=engine,
                                                                 headers_list=headers_list
                                                         )
 
+                                                        players_gamelogs_df = results['players_gamelogs_df']
+                                                        teams_gamelogs_df = results['teams_gamelogs_df']
+                                                        teams_rosters_df = results['teams_rosters_df']
+                                                        injury_df = results['injury_df']
+
+                                                        if (players_gamelogs_df.empty or
+                                                            teams_gamelogs_df.empty or
+                                                            teams_rosters_df.empty or
+                                                            injury_df.empty
+                                                        ):
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                                        
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):  
+                                                                        st.write('Players Gamelogs')
+                                                                        st.write(players_gamelogs_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Teams Gamelogs')
+                                                                        st.write(teams_gamelogs_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Teams Rosters')
+                                                                        st.write(teams_rosters_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Injuries')
+                                                                        st.write(injury_df)
                                          
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET ROSTER - NBA
