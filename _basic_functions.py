@@ -157,11 +157,10 @@ def get_players_data_updated(
         ############################################################################################
         
         #DATA - PULL TEAMS SCHEDULE FROM DATABASE
-        if teams_schedules_df is not None and not teams_schedules_df.empty:
-                teams_schedules_df = select_table(
-                        table_name=teams_schedules_table_name,
-                        engine=engine
-                )
+        teams_schedules_df = select_table(
+                table_name=teams_schedules_table_name,
+                engine=engine
+        )
 
         #DATA - FILTER FOR ONLY GAME DATES THAT ARE < TODAY FOR PAST GAMES
         teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
