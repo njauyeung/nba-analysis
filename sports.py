@@ -428,7 +428,7 @@ if option == 'Tests':
 
                                                         if (players_gamelogs_df.empty or
                                                             teams_gamelogs_df.empty or
-                                                            teams_rosters_df.empty or
+                                                            teams_rosters_df.empty
                                                         ):
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
