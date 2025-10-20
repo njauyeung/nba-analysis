@@ -54,6 +54,9 @@ def get_players_data_updated(
         teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
         teams_ids_table_name = f'{league_selection}_teams_{season}'
 
+        #DATA - INITIALIZE TEAMS ROSTERS
+        teams_rosters = []
+
         ############################################################################################
         #DATA - CHECK 1 - GAMELOGS EXIST
         ############################################################################################
@@ -64,9 +67,9 @@ def get_players_data_updated(
                 players_gamelogs = []
                 teams_gamelogs = []
                 
-                ########################################################################################
+                ######################################################################################
                 #DATA - CHECK 2 - TEAMS SCHEDULE EXIST
-                ########################################################################################
+                ######################################################################################
                 
                 if teams_schedules_table_name not in inspector.get_table_names():
 
@@ -141,60 +144,168 @@ def get_players_data_updated(
                                 engine=engine,
                                 key_column_name='UID'
                         )
-                
-                else:
-                        
-                        #DATA - PULL TEAMS SCHEDULES FROM DATABASE
-                        teams_schedules_df = select_table(
-                                table_name=teams_schedules_table_name,
-                                engine=engine
-                        )        
-
-                #DATA - FILTER FOR ONLY GAME DATES THAT ARE < TODAY FOR PAST GAMES
-                teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
-                
-                #DATA - UNIQUE LIST OF GAME_IDs FOR GAME DATES
-                unique_games_dict = {
-                        row['Game_ID']: row['Game_Date']
-                        for _, row in teams_schedules_df.drop_duplicates('Game_ID').iterrows()
-                }
-                
-                #DATA - PULL GAMELOGS FOR EACH GAME_ID IN SCHEDULES
-                for game_id, game_date in unique_games_dict.items():
-                        
-                        #DATA - PULL GAMELOGS
-                        results = get_gamelogs(
-                                league_selection=league_selection,
-                                event_id=game_id,
-                                headers_list=headers_list
-                        )
-
-                        players_gamelog = results['players']
-                        teams_gamelog = results['teams']
-
-                        #DATA - APPEND GAMELOGS
-                        players_gamelogs.append(players_gamelog)
-                        teams_gamelogs.append(teams_gamelog)
-
-                #DATA - COBMINE DATAFRAMES TOGETHER
-                try:
-                        players_gamelogs_df = pd.concat(players_gamelogs)    
-                        teams_gamelogs_df = pd.concat(teams_gamelogs)
-
-                except:
-                        players_gamelogs_df = pd.DataFrame()
-                        teams_gamelogs_df = pd.DataFrame()
-
-                st.write(teams_schedules_df)
-                st.dataframe(players_gamelogs_df)
-                st.dataframe(teams_gamelogs_df)
-        
+                              
         else:
-                #DATA - PULL PLAYERS_GAMELOGS_TABLE
+                #DATA - PULL PLAYERS_GAMELOGS FROM DATABASE
                 players_gamelogs = select_table(
                         table_name=players_gamelogs_table_name,
                         engine=engine
                 ) 
+
+        ############################################################################################
+        #DATA - TEAMS SCHEDULES
+        ############################################################################################
+        
+        #DATA - PULL TEAMS SCHEDULE FROM DATABASE
+        if teams_schedules_df is not None and not teams_schedules_df.empty:
+                teams_schedules_df = select_table(
+                        table_name=teams_schedules_table_name,
+                        engine=engine
+                )
+
+        #DATA - FILTER FOR ONLY GAME DATES THAT ARE < TODAY FOR PAST GAMES
+        teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
+
+        #DATA - ONLY PULL NEW GAMES IF PLAYERS_GAMELOGS TABLE EXISTS
+        if players_gamelogs is not None and not players_gamelogs.empty:
+                teams_schedules_df = teams_schedules_df[
+                        ~teams_schedules_df['Game_ID'].isin(players_gamelogs['Game_ID'])
+                ]
+
+        #DATA - UNIQUE LIST OF GAME_IDs FOR GAME DATES
+        unique_games_dict = {
+                row['Game_ID']: row['Game_Date']
+                for _, row in teams_schedules_df.drop_duplicates('Game_ID').iterrows()
+        }
+        
+        ############################################################################################
+        #DATA - PLAYERS GAMELOGS
+        ############################################################################################        
+                
+        #DATA - PULL GAMELOGS FOR EACH GAME_ID IN SCHEDULES
+        for game_id, game_date in unique_games_dict.items():
+                
+                #DATA - PULL GAMELOGS
+                results = get_gamelogs(
+                        league_selection=league_selection,
+                        event_id=game_id,
+                        headers_list=headers_list
+                )
+
+                players_gamelog = results['players']
+                teams_gamelog = results['teams']
+
+                #DATA - APPEND GAMELOGS
+                players_gamelogs.append(players_gamelog)
+                teams_gamelogs.append(teams_gamelog)
+
+        #DATA - COBMINE DATAFRAMES TOGETHER
+        try:
+                #RETURN - GAMELOGS
+                players_gamelogs_df = pd.concat(players_gamelogs)    
+                teams_gamelogs_df = pd.concat(teams_gamelogs)
+
+                #DATA - ADD GAME_ID_PLAYER_ID UNIQUE IDENTIFIERS
+                players_gamelogs_df['Game_ID_Player_ID'] = (
+                        players_gamelogs_df['Game_ID'].astype(str) +
+                        '_' +
+                        players_gamelogs_df['Player_ID'].astype(str)
+                )
+
+                #DATA - REMOVE DUPLICATES OF GAME_ID_PLAYER_ID
+                players_gamelogs_df = players_gamelogs_df.drop_duplicates(
+                        subset='Game_ID_Player_ID',
+                        keep='first'
+                )
+                
+                #DATA - ADD GAME_ID_TEAM_ID UNIQUE IDENTIFIERS
+                teams_gamelogs_df['Game_ID_Team_ID'] = (
+                        teams_gamelogs_df['Game_ID'].astype(str) +
+                        '_' +
+                        teams_gamelogs_df['Team_ID'].astype(str)
+                )
+
+                #DATA - REMOVE DUPLICATES OF GAME_ID_TEAM_ID
+                teams_gamelogs_df = teams_gamelogs_df.drop_duplicates(
+                        subset='Game_ID_Team_ID',
+                        keep='first'
+                )
+
+                #RETURN - GAMELOGS RESULTS
+                teams_gamelogs_empty = False
+                players_gamelogs_empty = False
+        
+        except:
+                #RETURN - GAMELOGS
+                players_gamelogs_df = pd.DataFrame()
+                teams_gamelogs_df = pd.DataFrame()
+
+                #RETURN - GAMELOGS RESULTS
+                teams_gamelogs_empty = True
+                players_gamelogs_empty = True
+
+        ############################################################################################
+        #DATA - PLAYERS ROSTER
+        ############################################################################################     
+
+        #DATA - PULL TEAMS_IDS TABLE IF NOT ALREADY PULLED
+        if teams_ids is None or teams_ids.empty:
+                teams_ids = select_table(
+                        table_name=teams_ids_table_name,
+                        engine=engine
+                )          
+
+        #DATA - PULL PLAYERS ROSTER
+        for team_id in teams_ids['Team_ID']:
+                
+                team_roster = get_team_roster(
+                        league_selection=league_selection,
+                        team_id=team_id,
+                        headers_list=headers_list
+                )
+
+                teams_rosters.append(team_roster)
+
+        #DATA - COMBINE DATAFRAMES TOGETHER
+        try:
+                teams_rosters_pre_merge = pd.concat(teams_rosters)
+
+        except:
+                teams_rosters_pre_merge = pd.DataFrame()
+
+        #RETURN - ADD TEAM_NAME TO COLUMN
+        teams_rosters_df = teams_rosters_pre_merge.merge(
+                teams_ids[['Team_ID', 'Abbreviation', 'Team_Name']],
+                on='Team_ID',
+                how='left'
+        )
+
+        #RETURN - PULL PLAYER ID AND PLAYER NAME
+        players_list = teams_rosters_df['Player'].tolist()
+
+        ############################################################################################
+        #DATA - PLAYERS INJURIES
+        ############################################################################################        
+
+        #RETURN - PULL INJURIES DATAFRAME FROM API
+        injury_df = get_injury_data(
+                players_roster: pd.DataFrame, 
+                headers_list=headers_list
+        )
+        
+        
+        st.dataframe(players_gamelogs_df)
+        st.dataframe(teams_gamelogs_df)
+        
+        #RETURN RESULTS DICTIONARY                     
+        results_dict = {'players_gamelogs_df': players_gamelogs_df,
+                        'teams_gamelogs_df': teams_gamelogs_df,
+                        'teams_roster_df': teams_roster_df,
+                        'players_list': players_list
+                        'injury_df': injury_df
+                        }
+
+        return results_dict 
         
 ######################################################################################################
         
@@ -410,7 +521,7 @@ def get_teams_data(league_selection: str,
                                          bb_calc_cols=bb_calc_cols)
 
         #OFFENSIVE STATISTICS - HOME
-        df_home_off = gamelogs[['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away']+ ['Opp_' + col for col in bb_calc_cols]]
+        df_home_off = gamelogs[['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] + ['Opp_' + col for col in bb_calc_cols]]
         df_home_off = df_home_off.rename(columns=bb_off_def_rename_dict)
 
         avg_home_off = calculate_off_def(gamelog_df=home_gamelogs,
