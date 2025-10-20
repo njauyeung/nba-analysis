@@ -1056,7 +1056,6 @@ def get_teams_ids(
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
 def get_injury_data(
-        players_roster: pd.DataFrame, 
         limit=200,        
         show_error=True,
         headers_list: list = None
@@ -1066,7 +1065,6 @@ def get_injury_data(
         Function - Pulls Latest Injuries Data for Players in a League
 
         Parameters
-        - players_roster: pd.DataFrame that includes the players roster
         - limit: Amount of Entries to Pull - Default is 200
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
@@ -1097,6 +1095,7 @@ def get_injury_data(
                 for injury_log in team_injuries:
                         player_info = injury_log.get('athlete', {})
                         injury_data.append({
+                                'Player_ID': injury_log.get('id')
                                 'Player': player_info.get('displayName'),
                                 'Team': team_name,
                                 'Date': injury_log.get('date'),
@@ -1114,23 +1113,10 @@ def get_injury_data(
         injury_df = replace_names(df=injury_df, 
                                   column_name='Player', 
                                   replace_dict=player_names_replacement_dict)
-  
-        #ADD KEY COLUMN AS PLAYER_ID FROM PLAYER ROSTER
-        injury_df = injury_df.merge(players_roster[['Player', 'Player_ID']], on='Player', how='left')
-  
-        #SEARCH NONE/NA VALUES IN PLAYER_ID COLUMN
-        missing_player_ids = injury_df['Player_ID'].isna()
-  
-        #UNIQUE IDENTIFIER FOR NONE PLAYER_ID VALUES
-        start_id = 1000001
-        unique_ids = np.arange(start_id, start_id + missing_player_ids.sum())
-
-        #ASSIGN UNIQUE IDs TO MISSING PLAYER_ID VALUES
-        injury_df.loc[missing_player_ids, 'Player_ID'] = unique_ids
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
         injury_df['Date'] = pd.to_datetime(injury_df['Date'], errors='coerce', utc=True)
-        injury_df['Date'] = injury_df['Date'].dt.strftime('%d/%m/%y')          
+        injury_df['Date'] = injury_df['Date'].dt.strftime('%y/%m/%d')          
         
         return injury_df
 
