@@ -5308,7 +5308,7 @@ elif option == 'Players':
                         if st.session_state.league == 'NBA':
                                 try:
                                         #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
-                                        injury_report = get_injury_data(headers_list=headers_list))
+                                        injury_report = get_injury_data(headers_list=headers_list)
                                 except:
                                         injury_report = pd.DataFrame()
                                         st.info('Injury Report Unavailable')
