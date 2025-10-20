@@ -289,10 +289,7 @@ def get_players_data_updated(
         ############################################################################################        
 
         #RETURN - PULL INJURIES DATAFRAME FROM API
-        injury_df = get_injury_data(
-                players_roster=teams_rosters_df, 
-                headers_list=headers_list
-        )
+        injury_df = get_injury_data(headers_list=headers_list)
         
         #RETURN RESULTS DICTIONARY                     
         results_dict = {'players_gamelogs_df': players_gamelogs_df,
@@ -1095,7 +1092,7 @@ def get_injury_data(
                 for injury_log in team_injuries:
                         player_info = injury_log.get('athlete', {})
                         injury_data.append({
-                                'Player_ID': injury_log.get('id')
+                                'Player_ID': injury_log.get('id'),
                                 'Player': player_info.get('displayName'),
                                 'Team': team_name,
                                 'Date': injury_log.get('date'),
