@@ -82,7 +82,7 @@ def get_players_data_updated(
         inspector = inspect(engine)
 
         #PLAYERS - TABLE NAMES
-        players_gamelogs_table_name= f'{league_selection}_players_stats_{season}'
+        players_gamelogs_table_name = f'{league_selection}_players_stats_{season}'
         players_roster_table_name = f'{league_selection}_players_roster_{season}'
 
         #TEAMS - BASIC - TABLE NAMES
@@ -308,7 +308,14 @@ def get_players_data_updated(
                         players_gamelogs_df = new_players_gamelogs_df
 
                 else:
-                        st.info('Check if Append Rows to Database')
+
+                        #DATA - APPEND PLAYERS STATS TO DATABASE
+                        append_db_table_rows(
+                                 new_df=players_gamelogs_df,
+                                 table_name=players_gamelogs_table_name,
+                                 engine=engine,
+                                 key_column_name='Game_ID_Player_ID'
+                        )
 
                 ##################################################################################### 
                 #DATA - WRITE TEAMS STATS TO DATABASE IF NOT EXIST
@@ -376,7 +383,14 @@ def get_players_data_updated(
                         teams_gamelogs_df = new_teams_gamelogs_df
                 
                 else:
-                        st.info('Check if Append Rows to Database')
+                        
+                        #DATA - APPEND TEAMS STATS TO DATABASE
+                        append_db_table_rows(
+                                 new_df=teams_gamelogs_df,
+                                 table_name=teams_gamelogs_table_name,
+                                 engine=engine,
+                                 key_column_name='Game_ID'
+                        )
 
                 #DATA - CALCULATION COLUMNS
                 teams_gamelogs_calculation_columns = [
@@ -1845,7 +1859,7 @@ def get_engine(db_url: str):
 
 ######################################################################################################
 
-#DATABASE FUNCTION - APPEND ROWS TO TABLE (ST.CACHE_DATA UNAVAILABLE)
+#DATABASE FUNCTION - APPEND ROWS TO TABLE
 def append_db_table_rows(new_df: pd.DataFrame,
                          table_name: str,
                          engine: Engine,
