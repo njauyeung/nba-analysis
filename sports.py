@@ -1973,6 +1973,9 @@ if option == 'Stats':
                                 ###########################################################################################
                                 
                                 st.subheader('NBA - Team Gamelogs')
+
+                                with st.expander('Teams'):
+                                        st.dataframe(nba_teams_df)
                                 
                                 with st.expander('Team Gamelogs'):
                                         st.dataframe(nba_gamelog)
@@ -2042,6 +2045,9 @@ if option == 'Stats':
                                 
                                 #DISPLAY DATA - NCAAB
                                 st.subheader('NCAAB - Team Gamelogs')
+
+                                with st.expander('Teams'):
+                                        st.dataframe(mbb_teams_df)
                                 
                                 with st.expander('Team Gamelogs'):              
                                         st.dataframe(mbb_gamelog)
