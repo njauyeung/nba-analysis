@@ -61,16 +61,30 @@ def get_players_data_updated(
         
         #DATA - CHECK IF TABLES EXIST IN DATABASE
         inspector = inspect(engine)
+
+        #PLAYERS - TABLE NAMES
         players_gamelogs_table_name= f'{league_selection}_players_stats_{season}'
         players_roster_table_name = f'{league_selection}_players_roster_{season}'
-        
-        teams_gamelogs_table_name = f'{league_selection}_gamelog_{season}'
-        teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
-        teams_ids_table_name = f'{league_selection}_teams_{season}'
 
+        #TEAMS - BASIC - TABLE NAMES
+        teams_ids_table_name = f'{league_selection}_teams_{season}'
+        teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
+
+        #TEAMS - GAMELOGS - TABLE NAMES
+        teams_gamelogs_table_name = f'{league_selection}_gamelog_{season}'
         home_gamelogs_table_name = f'{league_selection}_home_gamelogs_{season}'
         away_gamelogs_table_name = f'{league_selection}_away_gamelogs_{season}'
         boxscores_table_name = f'{league_selection}_boxscores_{season}'
+
+        #TEAMS - HOME / AWAY - TABLE NAMES
+        avg_away_def_table_name = f'{league_selection}_avg_away_def_{season}'
+        avg_home_def_table_name = f'{league_selection}_avg_home_def_{season}'
+        avg_away_off_table_name = f'{league_selection}_avg_away_off_{season}'
+        avg_home_off_table_name = f'{league_selection}_avg_home_off_{season}'
+        df_home_def_table_name = f'{league_selection}_df_home_def_{season}'
+        df_away_def_table_name = f'{league_selection}_df_away_def_{season}'
+        df_home_off_table_name = f'{league_selection}_df_home_off_{season}'
+        df_away_off_table_name = f'{league_selection}_df_away_off_{season}'        
 
         #DATA - INITIALIZE TEAMS ROSTERS
         teams_rosters = []
@@ -444,7 +458,7 @@ def get_players_data_updated(
                         merge_df=teams_ids,
                         bb_calc_cols=teams_gamelogs_calculation_columns
                 )
-
+                
                 #DATA - DEFENSIVE STATISTICS - HOME
                 home_def_df = teams_gamelogs_df[
                         ['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] +
@@ -457,6 +471,74 @@ def get_players_data_updated(
                         gamelog_df=home_def_df,
                         merge_df=teams_ids,
                         bb_calc_cols=teams_gamelogs_calculation_columns
+                )
+
+                ##################################################################################### 
+                #DATA - WRITE TABLES TO DATABASE
+                ##################################################################################### 
+                
+                #DATA - WRITE AWAY OFFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=away_off_df,
+                        table_name=df_away_off_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
+                )
+
+                #DATA - WRITE HOME OFFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=home_off_df,
+                        table_name=df_home_off_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
+                )
+
+                #DATA - WRITE AWAY DEFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=away_def_df,
+                        table_name=df_away_def_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
+                )
+
+                #DATA - WRITE HOME DEFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=home_def_df,
+                        table_name=df_home_def_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
+                )
+
+                #DATA - WRITE AVG AWAY DEFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=avg_away_def,
+                        table_name=avg_away_def_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
+                )
+
+                #DATA - WRITE AVG HOME DEFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=avg_home_def,
+                        table_name=avg_home_def_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
+                )
+
+                #DATA - WRITE AVG AWAY OFFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=avg_away_off,
+                        table_name=avg_away_off_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
+                )
+
+                #DATA - WRITE AVG HOME OFFENSIVE TO DATABASE
+                replace_db_table(
+                        new_df=avg_home_off,
+                        table_name=avg_home_off_table_name,
+                        engine=engine,
+                        key_column_name='Game_ID'
                 )
 
                 #RETURN - GAMELOGS RESULTS
@@ -474,13 +556,7 @@ def get_players_data_updated(
 
         ############################################################################################
         #DATA - PLAYERS ROSTER
-        ############################################################################################     
-
-        #DATA - PULL TEAMS_IDS TABLE IF NOT ALREADY PULLED
-        teams_ids = select_table(
-                table_name=teams_ids_table_name,
-                engine=engine
-        )          
+        ############################################################################################            
 
         #DATA - PULL PLAYERS ROSTER
         for team_id in teams_ids['Team_ID']:
