@@ -40,11 +40,30 @@ def get_players_data_updated(
         - headers_list: List of Headers for Web Browser Simulation
 
         Returns
-        - teams_ids: pd.DataFrame of Teams in League for Season
-        - teams_schedules: pd.DataFrame of All Teams Schedules in League for Season
-        - players_gamelogs: pd.DataFrame of All Players Gamelogs in League for Season
-        '''
+        - players_gamelogs_df: pd.DataFrame of All Players Gamelogs in League for Season
+        - players_list: list of Players in League for Season
+        - players_gamelogs_empty: boolean if players_gamelogs_df Empty
+        - injury_df: pd.DataFrame of Injuries
 
+        - teams_df: pd.DataFrame of Teams in League for Season       
+        - teams_list: list of Teams in League for Season
+        - teams_rosters_df: pd.DataFrame of Teams Roster
+        - teams_gamelogs_df: pd.DataFrame of All Teams Gamelogs in League for Season
+        - teams_gamelogs_empty: boolean if teams_gamelogs_df Empty
+        - away_gamelogs: pd.DataFrame of Away Gamelogs
+        - home_gamelogs: pd.DataFrame of Home Gamelogs
+        - boxscores: pd.DataFrame of Boxscores
+
+        - avg_away_def: pd.DataFrame of Average Away Defensive Stats
+        - avg_home_def: pd.DataFrame of Average Home Defensive Stats
+        - avg_away_off: pd.DataFrame of Average Away Offensive Stats
+        - avg_home_off: pd.DataFrame of Average Home Offensive Stats
+        - df_away_off: pd.DataFrame of Away Offensive Stats
+        - df_home_off: pd.DataFrame of Home Offensive Stats
+        - df_away_def: pd.DataFrame of Away Defensive Stats
+        - df_home_def: pd.DataFrame of Home Defensive Stats
+        '''
+        
         #DATA - DEFINING TODAY
         today = dt.date.today()
 
@@ -621,14 +640,19 @@ def get_players_data_updated(
         
         #RETURN RESULTS DICTIONARY                     
         results_dict = {'players_gamelogs_df': players_gamelogs_df,
+                        'players_list': players_list,
                         'players_gamelogs_empty': players_gamelogs_empty,
+                        'injury_df': injury_df
+
+                        'teams_df': teams_ids,
+                        'teams_list': teams_list,
+                        'teams_rosters_df': teams_rosters_df,
                         'teams_gamelogs_df': teams_gamelogs_df,
                         'teams_gamelogs_empty': teams_gamelogs_empty,
                         'away_gamelogs': away_gamelogs,
                         'home_gamelogs': home_gamelogs,
                         'boxscores': boxscores,
-                        'teams_df': teams_ids,
-                        'teams_list': teams_list,
+
                         'avg_away_def': avg_away_def,
                         'avg_home_def': avg_home_def,
                         'avg_away_off': avg_away_off,
@@ -636,10 +660,7 @@ def get_players_data_updated(
                         'df_away_off': away_off_df,
                         'df_home_off': home_off_df,
                         'df_away_def': away_def_df,
-                        'df_home_def': home_def_df,
-                        'teams_rosters_df': teams_rosters_df,
-                        'players_list': players_list,
-                        'injury_df': injury_df
+                        'df_home_def': home_def_df
                         }
 
         return results_dict 
