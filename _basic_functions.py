@@ -514,7 +514,7 @@ def get_players_data_updated(
                         new_df=avg_away_def,
                         table_name=avg_away_def_table_name,
                         engine=engine,
-                        key_column_name='Game_ID'
+                        key_column_name='Team_ID'
                 )
 
                 #DATA - WRITE AVG HOME DEFENSIVE TO DATABASE
@@ -522,7 +522,7 @@ def get_players_data_updated(
                         new_df=avg_home_def,
                         table_name=avg_home_def_table_name,
                         engine=engine,
-                        key_column_name='Game_ID'
+                        key_column_name='Team_ID'
                 )
 
                 #DATA - WRITE AVG AWAY OFFENSIVE TO DATABASE
@@ -530,7 +530,7 @@ def get_players_data_updated(
                         new_df=avg_away_off,
                         table_name=avg_away_off_table_name,
                         engine=engine,
-                        key_column_name='Game_ID'
+                        key_column_name='Team_ID'
                 )
 
                 #DATA - WRITE AVG HOME OFFENSIVE TO DATABASE
@@ -538,7 +538,7 @@ def get_players_data_updated(
                         new_df=avg_home_off,
                         table_name=avg_home_off_table_name,
                         engine=engine,
-                        key_column_name='Game_ID'
+                        key_column_name='Team_ID'
                 )
 
                 #RETURN - GAMELOGS RESULTS
