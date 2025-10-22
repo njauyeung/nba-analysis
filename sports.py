@@ -9,7 +9,6 @@ import plotly.graph_objects as go
 import pytz 
 import re
 import requests  
-#import sportsdataverse as sdv
 import statistics
 import streamlit as st 
 from streamlit_option_menu import option_menu
