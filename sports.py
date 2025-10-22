@@ -427,7 +427,7 @@ if option == 'Tests':
                                                         players_list = results['players_list']
                                                         injury_df = results['injury_df']
 
-                                                        teams_ids = results['teams_ids']
+                                                        teams_ids = results['teams_df']
                                                         teams_list = results['teams_list']
                                                         teams_rosters_df = results['teams_rosters_df']
                                                         teams_gamelogs_df = results['teams_gamelogs_df']
