@@ -372,7 +372,7 @@ fantasy_value_columns = ['MP', '3PM', 'FG', 'FGA', 'FT', 'FTA', 'PTS', 'TRB', 'A
 
 league_selection_dict = {
                         'NBA': 'nba',
-                        'NCAAB': 'mbb'
+                        'NCAAB': 'mens-college-basketball'
                         }
 
 ######################################################################################################
