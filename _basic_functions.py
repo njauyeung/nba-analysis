@@ -168,7 +168,7 @@ def get_basketball_data(
                 msg='Data - Pulling Teams and Schedules...'
         )
         
-        if teams_schedules_table_name in db_existing_tables:
+        if teams_schedules_table_name not in db_existing_tables:
 
                 #DATA - INITIALIZE TEAMS SCHEDULES
                 teams_schedules = []
@@ -177,7 +177,7 @@ def get_basketball_data(
                 #DATA - CHECK 2 - TEAM IDS EXIST
                 ##############################################################################
                 
-                if teams_ids_table_name in db_existing_tables:
+                if teams_ids_table_name not in db_existing_tables:
                          
                         #DATA - PULL TEAM IDS FROM API
                         teams_ids = get_teams_ids(
@@ -2040,6 +2040,21 @@ def get_max_id(table_name: str,
                 data = result.fetchone()
 
         return data[0] if data[0] is not None else 0
+
+######################################################################################################
+
+#DELETE DATABASE TABLE
+def drop_table(engine: Engine, table_name):
+        try:
+                with engine.connect() as connection:
+                        query = text(f'DROP TABLE IF EXISTS {table_name};')
+                        connection.execute(query)
+                        connection.commit()
+
+                return True
+
+        except Exception as e:
+                return False
 
 ######################################################################################################
 
