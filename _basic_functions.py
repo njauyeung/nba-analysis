@@ -372,7 +372,7 @@ def get_basketball_data(
                 msg='Data - Combining Gamelogs and Calculating Efficiencies...'
         )
         
-        if players_gamelogs and teams_gamelogs:
+        if len(players_gamelogs) > 0 and len(teams_gamelogs) > 0:
 
                 ##################################################################################### 
                 #DATA - PLAYERS GAMELOGS
