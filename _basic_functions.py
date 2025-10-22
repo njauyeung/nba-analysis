@@ -178,7 +178,7 @@ def get_basketball_data(
                 ##############################################################################
                 
                 if teams_ids_table_name in db_existing_tables:
-                        
+                         
                         #DATA - PULL TEAM IDS FROM API
                         teams_ids = get_teams_ids(
                                 league_selection=league_selection,
