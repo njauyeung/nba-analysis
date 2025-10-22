@@ -438,7 +438,7 @@ def get_players_data_updated(
                 
                 if players_gamelogs_table_name not in db_existing_tables:
 
-                        if new_players_gamelogs_df is not None and not new_players_gamelogs.empty:
+                        if new_players_gamelogs_df is not None and not new_players_gamelogs_df.empty:
                         
                                 #DATA - WRITE PLAYERS STATS TO DATABASE
                                 replace_db_table(
@@ -851,7 +851,7 @@ def get_players_data_updated(
                 #PROGRESS - CALCULATE PROGRESS BETWEEN START AND END PERCENTAGES
                 updated_pct = (
                         teams_rosters_start_pct + 
-                        (team / teams_to_pull) * 
+                        (team / teams_rosters_to_pull) * 
                         (teams_rosters_end_pct - teams_rosters_start_pct)
                 )
 
