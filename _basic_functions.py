@@ -84,6 +84,7 @@ def get_players_data_updated(
         #PLAYERS - TABLE NAMES
         players_gamelogs_table_name = f'{league_selection}_players_stats_{season}'
         players_roster_table_name = f'{league_selection}_players_roster_{season}'
+        players_injuries_table_name = f'{league_selection}_injuries_{season}'
 
         #TEAMS - BASIC - TABLE NAMES
         teams_ids_table_name = f'{league_selection}_teams_{season}'
@@ -174,11 +175,10 @@ def get_players_data_updated(
                 #DATA - WRITE INJURIES TO DATABASE
                 replace_db_table(
                         new_df=injury_df,
-                        table_name=players_gamelogs_table_name,
+                        table_name=players_injuries_table_name,
                         engine=engine,
                         key_column_name='Player_ID'
                 )
-                
 
         else:
                 #RETURN - EMPTY INJURIES DATAFRAME FROM API
