@@ -183,10 +183,6 @@ if 'append_db_over_bets_button_count' not in st.session_state:
 if 'append_db_under_bets_button_count' not in st.session_state:
         st.session_state.append_db_under_bets_button_count = 0        
 
-#INITIALIZE SESSION STATE FOR PLAYERS API PULL
-if 'players_data' not in st.session_state:
-        st.session_state.players_data = None
-
 #INITIALIZE SESSION STATE FOR INJURIES API PULL  
 if 'injury_data' not in st.session_state:
         st.session_state.injury_data = None
@@ -5120,7 +5116,6 @@ elif option == 'Players':
                                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
-                        st.session_state.players_data = bb_results
                         st.session_state.injury_data = injury_report
                         st.session_state.players_api_pull_button_count = 0
 
@@ -5207,7 +5202,7 @@ elif option == 'Players':
                                 #ACCESS SESSION STATE - TEAMS DATA
                                 teams_list = st.session_state.teams_data['teams_list']
                                 teams_df = st.session_state.teams_data['teams_df']
-                                gamelog = st.session_state.teams_data['gamelogs']
+                                gamelog = st.session_state.teams_data['teams_gamelogs_df']
                                 box_scores = st.session_state.teams_data['boxscores']
                                 avg_away_def = st.session_state.teams_data['avg_away_def']
                                 avg_home_def = st.session_state.teams_data['avg_home_def']
@@ -5219,8 +5214,8 @@ elif option == 'Players':
                                 df_away_off = st.session_state.teams_data['df_away_off']
                                 
                                 #ACCESS SESSION STATE - PLAYERS DATA
-                                players_stats = st.session_state.teams_data['players_stats']
-                                players_roster = st.session_state.teams_data['players_roster']
+                                players_stats = st.session_state.teams_data['players_gamelogs_df']
+                                players_roster = st.session_state.teams_data['teams_rosters_df']
                                 players_list = st.session_state.teams_data['players_list']
                 
                                 #ACCESS SESSION STATE - INJURY DATA
