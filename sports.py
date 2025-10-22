@@ -3523,20 +3523,21 @@ if option == 'Teams':
                         st.session_state.teams_db_pull_button_count = 0
 
                         with progress_col[0]:
-                                api_pull_progress_bar = st.progress(0, 'Pulling API Data')    
+                                api_pull_progress_bar = st.progress(0)
+                                api_pull_progress_text = st.empty()
 
                         #API - DATA PULL
-                        bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
-                                                    bb_teams_drop_cols=bb_teams_drop_cols,
-                                                    bb_col_headers=bb_col_headers,
-                                                    bb_calc_cols=bb_calc_cols,
-                                                    season=season)   
+                        bb_results = get_basketball_data(
+                                league_selection=league_selection_dict[st.session_state.league],
+                                season=st.session_state.season,
+                                engine=engine,
+                                headers_list=headers_list,
+                                progress_text=api_pull_progress_text,
+                                progress_bar=api_pull_progress_bar
+                        )
 
                         #STORING THE RESULTS IN SESSION STATE TO AVOID REPEATED API PULLS
                         st.session_state.teams_data = bb_results
-
-                        #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(1 / 7)
                             
                         #DATA 
                         teams_list = bb_results['teams_list']
@@ -3554,75 +3555,13 @@ if option == 'Teams':
                         away_gamelogs = bb_results['away_gamelogs']
                         home_gamelogs = bb_results['home_gamelogs']
 
-                        #APPEND ROWS FROM API PULL TO DATABASE
-                        try:
-                                
-                                append_db_table_rows(new_df=teams_df, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}', 
-                                                     key_column_name='Team_ID',                                                     
-                                                     engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(2 / 7)
-                                
-                                append_db_table_rows(new_df=gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
-                                                     key_column_name='Game_ID',                                                     
-                                                     engine=engine)
-                          
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(3 / 7)
-                          
-                                append_db_table_rows(new_df=away_gamelogs, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelogs_{season}', 
-                                                     key_column_name='Game_ID',                                                     
-                                                     engine=engine)
-                          
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(4 / 7)
-                          
-                                append_db_table_rows(new_df=home_gamelogs, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}', 
-                                                     key_column_name='Game_ID',                                                     
-                                                     engine=engine)
-                          
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(5 / 7)
-                          
-                                append_db_table_rows(new_df=box_scores, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
-                                                     key_column_name='Game_ID',
-                                                     engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(6 / 7)
-                                
-                                #REPLACE DATABASE TABLES FROM API PULL
-                                replacement_db_tables = {f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
-                                                        }
-                                
-                                replace_multiple_db_tables(table_dict=replacement_db_tables, 
-                                                           engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(7 / 7)
-                        
-                        except Exception as e:
-                                st.error(f'Error Updating Database: {e}')
-
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
                         st.session_state.teams_api_pull_button_count = 0
 
                         #RESET THE PROGRESS BAR
                         api_pull_progress_bar.empty()
+                        api_pull_progress_text.empty()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
