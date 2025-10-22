@@ -419,6 +419,8 @@ if option == 'Tests':
                                                                 season=st.session_state.season,
                                                                 engine=engine,
                                                                 headers_list=headers_list
+                                                                progress_text=unit_test_progress_placeholder,
+                                                                progress_bar=unit_test_progress_bar
                                                         )
 
                                                         players_gamelogs_df = results['players_gamelogs_df']
