@@ -51,6 +51,7 @@ def get_basketball_data(
         - teams_df: pd.DataFrame of Teams in League for Season       
         - teams_list: list of Teams in League for Season
         - teams_rosters_df: pd.DataFrame of Teams Roster
+        - teams_schedules_df: pd.DataFrame of Teams Schedules in League for Season
         - teams_gamelogs_df: pd.DataFrame of All Teams Gamelogs in League for Season
         - away_gamelogs: pd.DataFrame of Away Gamelogs
         - home_gamelogs: pd.DataFrame of Home Gamelogs
@@ -249,6 +250,9 @@ def get_basketball_data(
                         table_name=teams_schedules_table_name,
                         engine=engine
                 )                
+
+                #RETURN - TEAMS SCHEDULES FOR RETURN CALL
+                teams_schedules_pulled = teams_schedules_df
 
                 #DATA - PULL TEAMS FROM DATABASE
                 teams_ids = select_table(
@@ -923,6 +927,7 @@ def get_basketball_data(
 
                         'teams_df': teams_ids,
                         'teams_list': teams_list,
+                        'teams_schedules_df': teams_schedules_pulled,
                         'teams_rosters_df': teams_rosters_df,
                         'teams_gamelogs_df': teams_gamelogs_df,
                         'away_gamelogs': away_gamelogs,
