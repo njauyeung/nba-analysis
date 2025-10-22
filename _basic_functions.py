@@ -100,7 +100,7 @@ def get_basketball_data(
         players_injuries_table_name = f'{league_selection}_injuries_{season}'
 
         #TEAMS - BASIC - TABLE NAMES
-        teams_ids_table_name = f'{league_selection}_teams_{season}'
+        teams_ids_table_name = f'{league_selection}_teams_table_{season}'
         teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
 
         #TEAMS - GAMELOGS - TABLE NAMES
