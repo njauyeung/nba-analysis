@@ -62,44 +62,6 @@ backtest_disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
-
-
-def rename_table(engine, old_table_name: str, new_table_name: str):
-    """
-    Rename a table in the database.
-
-    Parameters:
-    - engine: SQLAlchemy Engine object
-    - old_table_name: str, current table name
-    - new_table_name: str, new table name
-    """
-    try:
-        inspector = inspect(engine)
-        if old_table_name in inspector.get_table_names():
-            query = text(f"ALTER TABLE {old_table_name} RENAME TO {new_table_name};")
-            with engine.connect() as conn:
-                conn.execute(query)
-                conn.commit()
-            print(f"Table renamed from {old_table_name} to {new_table_name}.")
-            return True
-        else:
-            print(f"Table {old_table_name} does not exist.")
-            return False
-    except Exception as e:
-        print(f"Error renaming table: {e}")
-        return False
-
-rename_table(engine=engine, old_table_name='nba_teams_2026', new_table_name='nba_teams_table_2026')
-rename_table(engine=engine, old_table_name='nba_boxscores_2026', new_table_name='nba_boxscore_2026')
-
-
-
-
-
-
-
-
-
 ######################################################################################################################
 ######################################################################################################################
 #SESSION STATES
