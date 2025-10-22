@@ -3542,7 +3542,7 @@ if option == 'Teams':
                         #DATA 
                         teams_list = bb_results['teams_list']
                         teams_df = bb_results['teams_df']
-                        gamelog = bb_results['gamelogs']
+                        gamelog = bb_results['teams_gamelogs_df']
                         box_scores = bb_results['boxscores']
                         avg_away_def = bb_results['avg_away_def']
                         avg_home_def = bb_results['avg_home_def']
