@@ -371,11 +371,11 @@ def get_basketball_data(
                 pct=0.85,
                 msg='Data - Combining Gamelogs and Calculating Efficiencies...'
         )
-
-        st.write(players_gamelogs)
-        st.write(teams_gamelogs)
         
-        if len(players_gamelogs) > 0 or len(teams_gamelogs) > 0:
+        if (
+                (any(not df.empty for df in players_gamelogs)) or 
+                (any(not df.empty for df in teams_gamelogs))
+        ):
 
                 ##################################################################################### 
                 #DATA - PLAYERS GAMELOGS
@@ -875,7 +875,7 @@ def get_basketball_data(
         )
         
         #DATA - CHECK IF LIST IS NOT EMPTY
-        if teams_rosters:
+        if any(not df.empty for df in teams_rosters):
                 
                 #DATA - COMBINE DATAFRAMES TOGETHER
                 teams_rosters_pre_merge = pd.concat(teams_rosters, ignore_index=True)
