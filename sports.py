@@ -318,7 +318,7 @@ if option == 'Tests':
                 
                 unit_test_list = [
                         'Unit Test - Database - Table Pull',
-                        'Unit Test - API - Get Players Data - Updated - NBA',
+                        'Unit Test - API - Get Players Data - Updated',
                         'Unit Test - API - Get Roster - NBA',
                         'Unit Test - API - Get Gamelogs - NBA',
                         'Unit Test - API - Get Teams Schedule - NBA',
@@ -429,6 +429,7 @@ if option == 'Tests':
 
                                                         teams_ids = results['teams_df']
                                                         teams_list = results['teams_list']
+                                                        teams_schedules_df = results['teams_schedules_df']
                                                         teams_rosters_df = results['teams_rosters_df']
                                                         teams_gamelogs_df = results['teams_gamelogs_df']
                                                         away_gamelogs = results['away_gamelogs']
@@ -477,6 +478,11 @@ if option == 'Tests':
 
                                                                         st.write('Teams Rosters')
                                                                         st.write(teams_rosters_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Teams Schedules')
+                                                                        st.write(teams_schedules_df)
 
                                                                         st.divider()
                                                                         
