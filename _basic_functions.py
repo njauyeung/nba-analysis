@@ -27,7 +27,9 @@ def get_players_data_updated(
         season: int,
         show_error=False,
         engine: Engine = None,
-        headers_list: list = None
+        headers_list: list = None,
+        progress_text = None,
+        progress_bar = None
 ):
         '''
         Function - Pulls Basketball Player Data
@@ -38,6 +40,8 @@ def get_players_data_updated(
         - engine: Database Engine Object for Inspection
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
+        - progress_text: Streamlit Progress Text Container to Identify Progress
+        - progress_bar: Streamlit Progress Bar Container to Identify Progress
 
         Returns
         - players_gamelogs_df: pd.DataFrame of All Players Gamelogs in League for Season
@@ -75,6 +79,14 @@ def get_players_data_updated(
                 current_date=today,
                 current_year=today.year
         )                
+
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=0.05,
+                msg='Data - Inspecting Database Tables...'
+        )
         
         #DATA - CHECK IF TABLES EXIST IN DATABASE
         inspector = inspect(engine)
@@ -114,6 +126,14 @@ def get_players_data_updated(
         #DATA - PLAYERS INJURIES
         ############################################################################################        
 
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=0.10,
+                msg='Data - Pulling Injuries Data...'
+        )
+        
         #DATA - ONLY PULL INJURIES DATA FOR NBA
         if (nba_season_year == season and
             league_selection == 'nba'
@@ -137,6 +157,14 @@ def get_players_data_updated(
         ######################################################################################
         #DATA - CHECK 1 - TEAMS SCHEDULE EXIST
         ######################################################################################
+
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=0.15,
+                msg='Data - Pulling Teams and Schedules...'
+        )
         
         if teams_schedules_table_name not in db_existing_tables:
 
@@ -231,6 +259,14 @@ def get_players_data_updated(
         ############################################################################################
         #DATA - CHECK 3 - GAMELOGS EXIST
         ############################################################################################
+
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=0.20,
+                msg='Data - Filtering Teams Schedules...'
+        )
         
         if (
                 (players_gamelogs_table_name not in db_existing_tables) or
@@ -276,9 +312,24 @@ def get_players_data_updated(
         ############################################################################################
         #DATA - GAMELOGS
         ############################################################################################        
-                
+
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=0.25,
+                msg='Data - Pulling Gamelogs...'
+        )
+
+        #PROGRESS - LENGTH OF GAME_IDS PULLING
+        games_to_pull = len(unique_games_dict)
+
+        #PROGRESS - DEFINE START AND END PERCENTAGES
+        games_start_pct = 0.25
+        games_end_pct = 0.80
+        
         #DATA - PULL GAMELOGS FOR EACH GAME_ID DEFINED AND FILTERED TEAMS SCHEDULES
-        for game_id, game_date in unique_games_dict.items():
+        for game, (game_id, game_date) in enumerate(unique_games_dict.items(), start=1):
                 
                 #DATA - PULL GAMELOGS
                 results = get_gamelogs(
@@ -294,9 +345,32 @@ def get_players_data_updated(
                 players_gamelogs.append(players_gamelog)
                 teams_gamelogs.append(teams_gamelog)
 
+                #PROGRESS - CALCULATE PROGRESS BETWEEN START AND END PERCENTAGES
+                updated_pct = (
+                        games_start_pct + 
+                        (game / games_to_pull) * 
+                        (games_end_pct - games_start_pct)
+                )
+
+                #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+                update_progress(
+                        progress_bar=progress_bar, 
+                        progress_text=progress_text,
+                        pct=updated_pct,
+                        msg=f'Data - Pulling Game {game} of {games_to_pull} - (Game_ID: {game_id})...'
+                )
+
         ############################################################################################ 
         #DATA - COBMINE NEW GAMELOGS ROWS
         ############################################################################################ 
+
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=0.85,
+                msg='Data - Combining Gamelogs and Calculating Efficiencies...'
+        )
         
         if players_gamelogs and teams_gamelogs:
 
@@ -748,8 +822,23 @@ def get_players_data_updated(
         #DATA - PLAYERS ROSTER
         ############################################################################################            
 
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=0.90,
+                msg='Data - Pulling Teams Rosters...'
+        )
+
+        #PROGRESS - TEAMS ROSTERS TO PULL
+        teams_rosters_to_pull = len(teams_ids)
+
+        #PROGRESS - DEFINE START AND END PERCENTAGES
+        teams_rosters_start_pct = 0.90
+        teams_rosters_end_pct = 0.95
+        
         #DATA - PULL TEAMS ROSTER
-        for team_id in teams_ids['Team_ID']:
+        for team, team_id in enumerate(teams_ids['Team_ID'], start=1):
                 
                 team_roster = get_team_roster(
                         league_selection=league_selection,
@@ -759,6 +848,29 @@ def get_players_data_updated(
 
                 teams_rosters.append(team_roster)
 
+                #PROGRESS - CALCULATE PROGRESS BETWEEN START AND END PERCENTAGES
+                updated_pct = (
+                        teams_rosters_start_pct + 
+                        (team / teams_to_pull) * 
+                        (teams_rosters_end_pct - teams_rosters_start_pct)
+                )
+
+                #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+                update_progress(
+                        progress_bar=progress_bar, 
+                        progress_text=progress_text,
+                        pct=updated_pct,
+                        msg=f'Data - Pulling Team {team} of {teams_to_pull} - (Team_ID: {team_id}...'
+                )        
+
+        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+        update_progress(
+                progress_bar=progress_bar, 
+                progress_text=progress_text,
+                pct=1.00,
+                msg='Data - Appending Teams rosters...'
+        )
+        
         #DATA - CHECK IF LIST IS NOT EMPTY
         if teams_rosters:
                 
@@ -825,6 +937,30 @@ def get_players_data_updated(
                         }
 
         return results_dict 
+
+######################################################################################################
+
+#HELPER FUNCTION - UPDATES PROGRESS BAR
+def update_progress(
+        progress_bar=None,
+        progress_text=None,
+        pct: float,
+        msg: str
+):
+        '''
+        Function - Updates Streamlit Progress Bar
+
+        Parameters
+        - progress_bar: Progress Bar
+        - progress_text: Progress Text
+        - pct: Percentage of Progress in a Decimal (Float) Format
+        - msg: Message of the Progress Text
+        '''
+
+        if progress_bar is not None:
+                progress_bar.progress(pct)
+        if progress_text is not None:
+                progress_text.text(msg)
 
 ######################################################################################################
 
