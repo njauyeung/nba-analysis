@@ -42,14 +42,12 @@ def get_players_data_updated(
         Returns
         - players_gamelogs_df: pd.DataFrame of All Players Gamelogs in League for Season
         - players_list: list of Players in League for Season
-        - players_gamelogs_empty: boolean if players_gamelogs_df Empty
         - injury_df: pd.DataFrame of Injuries
 
         - teams_df: pd.DataFrame of Teams in League for Season       
         - teams_list: list of Teams in League for Season
         - teams_rosters_df: pd.DataFrame of Teams Roster
         - teams_gamelogs_df: pd.DataFrame of All Teams Gamelogs in League for Season
-        - teams_gamelogs_empty: boolean if teams_gamelogs_df Empty
         - away_gamelogs: pd.DataFrame of Away Gamelogs
         - home_gamelogs: pd.DataFrame of Home Gamelogs
         - boxscores: pd.DataFrame of Boxscores
@@ -110,55 +108,6 @@ def get_players_data_updated(
         teams_rosters = []
         players_gamelogs = []
         teams_gamelogs = []
-
-        ############################################################################################
-        #DATA - PLAYERS ROSTER
-        ############################################################################################            
-
-        #DATA - PULL PLAYERS ROSTER
-        for team_id in teams_ids['Team_ID']:
-                
-                team_roster = get_team_roster(
-                        league_selection=league_selection,
-                        team_id=team_id,
-                        headers_list=headers_list
-                )
-
-                teams_rosters.append(team_roster)
-
-        #DATA - COMBINE DATAFRAMES TOGETHER
-        try:
-                teams_rosters_pre_merge = pd.concat(teams_rosters, ignore_index=True)
-
-        except:
-                teams_rosters_pre_merge = pd.DataFrame()
-
-        #RETURN - ADD TEAM_NAME TO COLUMN
-        teams_rosters_df = teams_rosters_pre_merge.merge(
-                teams_ids[['Team_ID', 'Abbreviation', 'Team_Name']],
-                on='Team_ID',
-                how='left'
-        )
-
-        #DATA - ONLY WRITE ROSTER IF CURRENT SEASON
-        if (
-                nba_season_year == season and
-                league_selection == 'nba'
-        ) or (
-                mbb_season_year == season and
-                league_selection == 'mens-college-basketball'
-        ):
-        
-                #DATA - WRITE TEAMS ROSTERS TO DATABASE
-                replace_db_table(
-                        new_df=teams_rosters_df,
-                        table_name=players_roster_table_name,
-                        engine=engine,
-                        key_column_name='Player_ID'
-                )        
-        
-        #RETURN - PULL PLAYER ID AND PLAYER NAME
-        players_list = teams_rosters_df['Player'].tolist()
 
         ############################################################################################
         #DATA - PLAYERS INJURIES
@@ -280,10 +229,14 @@ def get_players_data_updated(
         #DATA - CHECK 3 - GAMELOGS EXIST
         ############################################################################################
         
-        if players_gamelogs_table_name not in inspector.get_table_names():
+        if (
+                (players_gamelogs_table_name not in inspector.get_table_names()) or
+                (teams_gamelogs_table_name not in inspector.get_table_names())
+        ):
 
                 #DATA - DEFINE PLAYERS_GAMELOGS AS NONE
                 players_gamelogs_df = None
+                teams_gamelogs_df = None
                 
                 #DATA - DEFINE TEAMS SCHEDULES TO PULL
                 teams_schedules_df = teams_schedules_df
@@ -342,7 +295,7 @@ def get_players_data_updated(
         #DATA - COBMINE NEW GAMELOGS ROWS
         ############################################################################################ 
         
-        try:
+        if players_gamelogs and teams_gamelogs:
 
                 ##################################################################################### 
                 #DATA - PLAYERS GAMELOGS
@@ -449,37 +402,21 @@ def get_players_data_updated(
 
                 if teams_gamelogs_table_name not in inspector.get_table_names():                
 
-                        #DATA - WRITE TEAMS STATS TO DATABASE
-                        replace_db_table(
-                                new_df=new_teams_gamelogs_df,
-                                table_name=teams_gamelogs_table_name,
-                                engine=engine,
-                                key_column_name='Game_ID'
-                        )
+                        #DATA - WRITE NEW GAMELOGS AND BOXSCORES TABLES TO DATABASE
+                        teams_gamelogs_tables = [
+                                (new_teams_gamelogs_df, teams_gamelogs_table_name, 'Game_ID'),
+                                (new_home_gamelogs, home_gamelogs_table_name, 'Game_ID'),
+                                (new_away_gamelogs, away_gamelogs_table_name, 'Game_ID'),
+                                (new_boxscores, boxscores_table_name, 'Game_ID')
+                        ]
 
-                        #DATA - WRITE TEAMS HOME GAMELOGS TO DATABASE
-                        replace_db_table(
-                                new_df=new_home_gamelogs,
-                                table_name=home_gamelogs_table_name,
-                                engine=engine,
-                                key_column_name='Game_ID'
-                        )
-
-                        #DATA - WRITE TEAMS AWAY GAMELOGS TO DATABASE
-                        replace_db_table(
-                                new_df=new_away_gamelogs,
-                                table_name=away_gamelogs_table_name,
-                                engine=engine,
-                                key_column_name='Game_ID'
-                        )
-
-                        #DATA - WRITE TEAMS AWAY GAMELOGS TO DATABASE
-                        replace_db_table(
-                                new_df=new_boxscores,
-                                table_name=boxscores_table_name,
-                                engine=engine,
-                                key_column_name='Game_ID'
-                        )
+                        for df_to_write, table_name, key in teams_gamelogs_tables:
+                                replace_db_table(
+                                        new_df=df_to_write,
+                                        table_name=table_name,
+                                        engine=engine,
+                                        key_column_name=key
+                                )
 
                         #############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
@@ -492,39 +429,22 @@ def get_players_data_updated(
                         boxscores = new_boxscores
                 
                 else:
-                        
-                        #DATA - APPEND TEAMS STATS TO DATABASE
-                        append_db_table_rows(
-                                 new_df=new_teams_gamelogs_df,
-                                 table_name=teams_gamelogs_table_name,
-                                 engine=engine,
-                                 key_column_name='Game_ID'
-                        )
 
-                        #DATA - APPEND TEAMS STATS TO DATABASE
-                        append_db_table_rows(
-                                 new_df=new_home_gamelogs,
-                                 table_name=home_gamelogs_table_name,
-                                 engine=engine,
-                                 key_column_name='Game_ID'
-                        )
+                        #DATA - APPEND NEW GAMELOGS AND BOXSCORES TABLES TO DATABASE
+                        teams_gamelogs_tables = [
+                                (new_teams_gamelogs_df, teams_gamelogs_table_name, 'Game_ID'),
+                                (new_home_gamelogs, home_gamelogs_table_name, 'Game_ID'),
+                                (new_away_gamelogs, away_gamelogs_table_name, 'Game_ID'),
+                                (new_boxscores, boxscores_table_name, 'Game_ID')
+                        ]                        
 
-
-                        #DATA - APPEND TEAMS STATS TO DATABASE
-                        append_db_table_rows(
-                                 new_df=new_away_gamelogs,
-                                 table_name=away_gamelogs_table_name,
-                                 engine=engine,
-                                 key_column_name='Game_ID'
-                        )
-
-                        #DATA - APPEND TEAMS STATS TO DATABASE
-                        append_db_table_rows(
-                                 new_df=new_boxscores,
-                                 table_name=boxscores_table_name,
-                                 engine=engine,
-                                 key_column_name='Game_ID'
-                        )
+                        for df_to_write, table_name, key in teams_gamelogs_tables:
+                                append_db_table_rows(
+                                         new_df=df_to_write,
+                                         table_name=table_name,
+                                         engine=engine,
+                                         key_column_name=key
+                                )                        
 
                         #############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
@@ -555,7 +475,7 @@ def get_players_data_updated(
                         )  
 
                 ##################################################################################### 
-                #DATA - CALCULATE AWAY & HOME OFFENSIVE & DEFENSIVE GAMELOGS
+                #DATA - CALCULATE AWAY & HOME OFFENSIVE & DEFENSIVE GAMELOGS & EFFICIENCY
                 #####################################################################################
                 
                 #DATA - CALCULATION COLUMNS
@@ -634,7 +554,7 @@ def get_players_data_updated(
 
                 #DATA - CALCULATE HOME OFFENSIVE EFFICIENCY
                 avg_home_off = calculate_off_def(
-                        gamelog_df=away_gamelogs,
+                        gamelog_df=home_gamelogs,
                         merge_df=teams_ids,
                         bb_calc_cols=teams_gamelogs_calculation_columns
                 )
@@ -666,7 +586,8 @@ def get_players_data_updated(
 
                 home_def_df = home_def_df.rename(columns=teams_offensive_defensive_efficiency_dict)
 
-                home_def_df = calculate_off_def(
+                #RETURN - HOME DEFENSIVE EFFICIENCY
+                avg_home_def = calculate_off_def(
                         gamelog_df=home_def_df,
                         merge_df=teams_ids,
                         bb_calc_cols=teams_gamelogs_calculation_columns
@@ -675,98 +596,207 @@ def get_players_data_updated(
                 ##################################################################################### 
                 #DATA - WRITE TABLES TO DATABASE
                 ##################################################################################### 
-                
-                #DATA - WRITE AWAY OFFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=away_off_df,
-                        table_name=df_away_off_table_name,
-                        engine=engine,
-                        key_column_name='Game_ID'
-                )
 
-                #DATA - WRITE HOME OFFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=home_off_df,
-                        table_name=df_home_off_table_name,
-                        engine=engine,
-                        key_column_name='Game_ID'
-                )
+                home_away_off_def_tables = [
+                        (away_off_df, df_away_off_table_name, 'Game_ID'),
+                        (home_off_df, df_home_off_table_name, 'Game_ID'),
+                        (away_def_df, df_away_def_table_name, 'Game_ID'),
+                        (home_def_df, df_home_def_table_name, 'Game_ID'),
+                        (avg_away_def, avg_away_def_table_name, 'Team_ID'),
+                        (avg_home_def, avg_home_def_table_name, 'Team_ID'),
+                        (avg_away_off, avg_away_off_table_name, 'Team_ID'),
+                        (avg_home_off, avg_home_off_table_name, 'Team_ID')
+                ]
 
-                #DATA - WRITE AWAY DEFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=away_def_df,
-                        table_name=df_away_def_table_name,
-                        engine=engine,
-                        key_column_name='Game_ID'
-                )
-
-                #DATA - WRITE HOME DEFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=home_def_df,
-                        table_name=df_home_def_table_name,
-                        engine=engine,
-                        key_column_name='Game_ID'
-                )
-
-                #DATA - WRITE AVG AWAY DEFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=avg_away_def,
-                        table_name=avg_away_def_table_name,
-                        engine=engine,
-                        key_column_name='Team_ID'
-                )
-
-                #DATA - WRITE AVG HOME DEFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=avg_home_def,
-                        table_name=avg_home_def_table_name,
-                        engine=engine,
-                        key_column_name='Team_ID'
-                )
-
-                #DATA - WRITE AVG AWAY OFFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=avg_away_off,
-                        table_name=avg_away_off_table_name,
-                        engine=engine,
-                        key_column_name='Team_ID'
-                )
-
-                #DATA - WRITE AVG HOME OFFENSIVE TO DATABASE
-                replace_db_table(
-                        new_df=avg_home_off,
-                        table_name=avg_home_off_table_name,
-                        engine=engine,
-                        key_column_name='Team_ID'
-                )
-
-                #RETURN - GAMELOGS RESULTS
-                teams_gamelogs_empty = False
-                players_gamelogs_empty = False
+                for df_to_write, table_name, key in home_away_off_def_tables:
+                        replace_db_table(
+                                new_df=df_to_write,
+                                table_name=table_name,
+                                engine=engine,
+                                key_column_name=key
+                        )
         
-        except:
-                #RETURN - GAMELOGS
-                players_gamelogs_df = pd.DataFrame()
-                teams_gamelogs_df = pd.DataFrame()
+        else:
+                
+                #####################################################################################
+                #DATA - PULL DATABASE TABLES IF EXISTS
+                #####################################################################################
+                try:
+                
+                        ############################################################################
+                        #DATA - DEFINE PLAYERS GAMELOGSS
+                        ############################################################################
+                        
+                        #RETURN - PULL NEW PLAYERS GAMELOGS
+                        players_gamelogs_df = select_table(
+                                table_name=players_gamelogs_table_name,
+                                engine=engine
+                        )     
+        
+                        ############################################################################
+                        #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
+                        ############################################################################
+        
+                        #RETURN - PULL NEW TEAMS GAMELOGS
+                        teams_gamelogs_df = select_table(
+                                table_name=teams_gamelogs_table_name,
+                                engine=engine
+                        )    
+        
+                        #RETURN - PULL NEW HOME GAMELOGS
+                        home_gamelogs = select_table(
+                                table_name=home_gamelogs_table_name,
+                                engine=engine
+                        )  
+        
+                        #RETURN - PULL NEW AWAY GAMELOGS
+                        away_gamelogs = select_table(
+                                table_name=away_gamelogs_table_name,
+                                engine=engine
+                        )  
+        
+                        #RETURN - PULL NEW BOXSCORES
+                        boxscores = select_table(
+                                table_name=boxscores_table_name,
+                                engine=engine
+                        )  
+        
+                        ############################################################################
+                        #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
+                        ############################################################################
+               
+                        #RETURN - PULL AWAY OFFENSIVE GAMELOGS
+                        away_off_df = select_table(
+                                table_name=df_away_off_table_name,
+                                engine=engine
+                        )
+        
+                        #RETURN - PULL HOME OFFENSIVE GAMELOGS
+                        home_off_df = select_table(
+                                table_name=df_home_off_table_name,
+                                engine=engine
+                        )
+        
+                        #RETURN - PULL AWAY DEFENSIVE GAMELOGS
+                        away_def_df = select_table(
+                                table_name=df_away_def_table_name,
+                                engine=engine
+                        )
+        
+                        #RETURN - PULL HOME DEFENSIVE GAMELOGS
+                        home_def_df = select_table(
+                                table_name=df_home_def_table_name,
+                                engine=engine
+                        )
+        
+                        #RETURN - PULL AVG AWAY DEFENSIVE EFFICIENCY
+                        avg_away_def = select_table(
+                                table_name=avg_away_def_table_name,
+                                engine=engine
+                        )
+        
+                        #RETURN - PULL AVG HOME DEFENSIVE EFFICIENCY
+                        avg_home_def = select_table(
+                                table_name=avg_home_def_table_name,
+                                engine=engine
+                        )
+        
+                        #RETURN - PULL AVG AWAY OFFENSIVE EFFICIENCY
+                        avg_away_off = select_table(
+                                table_name=avg_away_off_table_name,
+                                engine=engine
+                        )
+        
+                        #RETURN - PULL AVG HOME OFFENSIVE EFFICIENCY
+                        avg_home_off = select_table(
+                                table_name=avg_home_off_table_name,
+                                engine=engine
+                        )
 
-                #RETURN - GAMELOGS RESULTS
-                teams_gamelogs_empty = True
-                players_gamelogs_empty = True
+                #####################################################################################
+                #RETURN - EMPTY DATAFRAMES IF NOT EXISTS
+                #####################################################################################
+                
+                except:
+                
+                        players_gamelogs_df = pd.DataFrame()
+                        teams_gamelogs_df = pd.DataFrame()
+                        home_gamelogs = pd.DataFrame()
+                        away_gamelogs = pd.DataFrame()
+                        boxscores = pd.DataFrame()
+                        away_off_df = pd.DataFrame()
+                        home_off_df = pd.DataFrame()
+                        away_def_df = pd.DataFrame()
+                        home_def_df = pd.DataFrame()
+                        avg_away_def = pd.DataFrame()
+                        avg_home_def = pd.DataFrame()
+                        avg_away_off = pd.DataFrame()
+                        avg_home_off = pd.DataFrame()
+        
+        ############################################################################################
+        #DATA - PLAYERS ROSTER
+        ############################################################################################            
 
+        #DATA - PULL TEAMS ROSTER
+        for team_id in teams_ids['Team_ID']:
+                
+                team_roster = get_team_roster(
+                        league_selection=league_selection,
+                        team_id=team_id,
+                        headers_list=headers_list
+                )
+
+                teams_rosters.append(team_roster)
+
+        #DATA - CHECK IF LIST IS NOT EMPTY
+        if teams_rosters:
+                
+                #DATA - COMBINE DATAFRAMES TOGETHER
+                teams_rosters_pre_merge = pd.concat(teams_rosters, ignore_index=True)
+                
+                #RETURN - ADD TEAM_NAME TO COLUMN
+                teams_rosters_df = teams_rosters_pre_merge.merge(
+                        teams_ids[['Team_ID', 'Abbreviation', 'Team_Name']],
+                        on='Team_ID',
+                        how='left'
+                )
+
+                #RETURN - PLAYERS LIST
+                players_list = teams_rosters_df['Player'].tolist()
+
+                #DATA - ONLY WRITE ROSTER IF CURRENT SEASON
+                if (
+                        (nba_season_year == season and league_selection == 'nba') or 
+                        (mbb_season_year == season and league_selection == 'mens-college-basketball')
+                ):
+        
+                        #DATA - WRITE TEAMS ROSTERS TO DATABASE
+                        replace_db_table(
+                                new_df=teams_rosters_df,
+                                table_name=players_roster_table_name,
+                                engine=engine,
+                                key_column_name='Player_ID'
+                        )                       
+        
+        else:
+                #RETURN - EMPTY TEAMS ROSTERS
+                teams_rosters = pd.DataFrame()
+
+                #RETURN - PLAYERS LIST
+                players_list = []
+        
         ############################################################################################ 
         #DATA - RESULTS DICTIONARY           
         ############################################################################################ 
         
         results_dict = {'players_gamelogs_df': players_gamelogs_df,
                         'players_list': players_list,
-                        'players_gamelogs_empty': players_gamelogs_empty,
                         'injury_df': injury_df,
 
                         'teams_df': teams_ids,
                         'teams_list': teams_list,
                         'teams_rosters_df': teams_rosters_df,
                         'teams_gamelogs_df': teams_gamelogs_df,
-                        'teams_gamelogs_empty': teams_gamelogs_empty,
                         'away_gamelogs': away_gamelogs,
                         'home_gamelogs': home_gamelogs,
                         'boxscores': boxscores,
