@@ -22,7 +22,7 @@ import zipfile
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA
-def get_players_data_updated(
+def get_basketball_data(
         league_selection: str,
         season: int,
         show_error=False,
