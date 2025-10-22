@@ -3,9 +3,34 @@
 ######################################################################################################
 
 league_selection_dict = {
-                        'NBA': 'nba',
-                        'NCAAB': 'mens-college-basketball'
-                        }
+        'NBA': 'nba',
+        'NCAAB': 'mens-college-basketball'
+}
+
+######################################################################################################
+# ODDS DICTIONARY & LEAGUE SELECTION
+######################################################################################################
+
+odds_dict = {
+        'PTS': 'player_points',
+        'AST': 'player_assists',
+        'TRB': 'player_rebounds',
+        'STL': 'player_steals',
+        'BLK': 'player_blocks',
+        '3PM': 'player_threes',
+        'TOV': 'player_turnovers',
+        'STL_BLK': 'player_blocks_steals',
+        'PTS_AST_TRB': 'player_points_rebounds_assists',
+        'PTS_AST': 'player_points_assists',
+        'AST_TRB': 'player_rebounds_assists',
+        'PTS_TRB': 'player_points_rebounds',
+        'Teams': 'h2h,spreads',
+}
+
+odds_league_selection_dict = {
+        'NBA': 'basketball_nba',
+        'NCAAB': 'basketball_ncaab',
+}
 
 ######################################################################################################
 # NBA/NCAAB TEAMS - RENAME DICT - ODDS/OLD NAME: DATABASE/NEW NAME
@@ -392,30 +417,6 @@ props = ['PTS',
          'AST_TRB',
          'PTS_TRB'
         ]
-
-######################################################################################################
-# ODDS DICTIONARY & LEAGUE SELECTION
-######################################################################################################
-
-odds_dict = {'PTS': 'player_points',
-             'AST': 'player_assists',
-             'TRB': 'player_rebounds',
-             'STL': 'player_steals',
-             'BLK': 'player_blocks',
-             '3PM': 'player_threes',
-             'TOV': 'player_turnovers',
-             'STL_BLK': 'player_blocks_steals',
-             'PTS_AST_TRB': 'player_points_rebounds_assists',
-             'PTS_AST': 'player_points_assists',
-             'AST_TRB': 'player_rebounds_assists',
-             'PTS_TRB': 'player_points_rebounds',
-             'Teams': 'h2h,spreads',
-            }
-
-odds_league_selection_dict = {
-                              'NBA': 'basketball_nba',
-                              'NCAAB': 'basketball_ncaab',
-                              }
 
 ######################################################################################################
 # BB - TEAMS - COLUMN HEADERS (SPORTSDATAVERSE)
