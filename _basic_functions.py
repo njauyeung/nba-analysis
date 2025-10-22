@@ -311,7 +311,8 @@ def get_basketball_data(
         teams_schedules_df = teams_schedules_df[
                 (teams_schedules_df['Game_Date'] < today_est - pd.Timedelta(days=1)) |
                 (
-                        teams_schedules_df['Game_Date'] == today_est - pd.Timedelta(days=1) &
+                        (teams_schedules_df['Game_Date'] == today_est - pd.Timedelta(days=1))
+                        &
                         teams_schedules_df['Game_Date'].apply(cutoff_time_game_date)
                 )
         ]
