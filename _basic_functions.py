@@ -100,7 +100,7 @@ def get_basketball_data(
         players_injuries_table_name = f'{league_selection}_injuries_{season}'
 
         #TEAMS - BASIC - TABLE NAMES
-        teams_ids_table_name = f'{league_selection}_teams_table_{season}'
+        teams_ids_table_name = f'{league_selection}_teams_{season}'
         teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
 
         #TEAMS - GAMELOGS - TABLE NAMES
@@ -168,7 +168,7 @@ def get_basketball_data(
                 msg='Data - Pulling Teams and Schedules...'
         )
         
-        if teams_schedules_table_name in db_existing_tables:
+        if teams_schedules_table_name not in db_existing_tables:
 
                 #DATA - INITIALIZE TEAMS SCHEDULES
                 teams_schedules = []
@@ -177,7 +177,7 @@ def get_basketball_data(
                 #DATA - CHECK 2 - TEAM IDS EXIST
                 ##############################################################################
                 
-                if teams_ids_table_name in db_existing_tables:
+                if teams_ids_table_name not in db_existing_tables:
                          
                         #DATA - PULL TEAM IDS FROM API
                         teams_ids = get_teams_ids(
