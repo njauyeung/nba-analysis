@@ -3625,7 +3625,7 @@ if option == 'Teams':
                                 
                                 teams_list = st.session_state.teams_data['teams_list']
                                 teams_df = st.session_state.teams_data['teams_df']
-                                gamelog = st.session_state.teams_data['gamelogs']
+                                gamelog = st.session_state.teams_data['teams_gamelogs_df']
                                 box_scores = st.session_state.teams_data['boxscores']
                                 avg_away_def = st.session_state.teams_data['avg_away_def']
                                 avg_home_def = st.session_state.teams_data['avg_home_def']
