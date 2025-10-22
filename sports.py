@@ -5126,7 +5126,7 @@ elif option == 'Players':
 
                         #RESET THE PROGRESS BAR
                         api_pull_progress_bar.empty()
-                        api_pull_progres_text.empty()
+                        api_pull_progress_text.empty()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
