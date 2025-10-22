@@ -860,7 +860,7 @@ def get_basketball_data(
                         progress_bar=progress_bar, 
                         progress_text=progress_text,
                         pct=updated_pct,
-                        msg=f'Data - Pulling Team {team} of {teams_to_pull} - (Team_ID: {team_id}...'
+                        msg=f'Data - Pulling Team {team} of {teams_rosters_to_pull} - (Team_ID: {team_id}...'
                 )        
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
