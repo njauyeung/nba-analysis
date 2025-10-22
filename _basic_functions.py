@@ -371,6 +371,9 @@ def get_basketball_data(
                 pct=0.85,
                 msg='Data - Combining Gamelogs and Calculating Efficiencies...'
         )
+
+        st.write(players_gamelogs)
+        st.write(teams_gamelogs)
         
         if len(players_gamelogs) > 0 or len(teams_gamelogs) > 0:
 
