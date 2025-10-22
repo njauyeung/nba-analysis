@@ -373,8 +373,8 @@ def get_basketball_data(
         )
         
         if (
-                (all(df.empty for df in players_gamelogs)) or 
-                (all(df.empty for df in teams_gamelogs))
+                (not all(df.empty for df in players_gamelogs)) and 
+                (not all(df.empty for df in teams_gamelogs))
         ):
 
                 ##################################################################################### 
