@@ -168,7 +168,7 @@ def get_basketball_data(
                 msg='Data - Pulling Teams and Schedules...'
         )
         
-        if teams_schedules_table_name not in db_existing_tables:
+        if teams_schedules_table_name in db_existing_tables:
 
                 #DATA - INITIALIZE TEAMS SCHEDULES
                 teams_schedules = []
