@@ -832,73 +832,70 @@ def get_basketball_data(
                 pct=0.90,
                 msg='Data - Pulling Teams Rosters...'
         )
-
-        #PROGRESS - TEAMS ROSTERS TO PULL
-        teams_rosters_to_pull = len(teams_ids)
-
-        #PROGRESS - DEFINE START AND END PERCENTAGES
-        teams_rosters_start_pct = 0.90
-        teams_rosters_end_pct = 0.95
         
-        #DATA - PULL TEAMS ROSTER
-        for team, team_id in enumerate(teams_ids['Team_ID'], start=1):
+        #DATA - ONLY WRITE ROSTER IF CURRENT SEASON
+        if (
+                (nba_season_year == season and league_selection == 'nba') or 
+                (mbb_season_year == season and league_selection == 'mens-college-basketball')
+        ):
+
+                #PROGRESS - TEAMS ROSTERS TO PULL
+                teams_rosters_to_pull = len(teams_ids)
+        
+                #PROGRESS - DEFINE START AND END PERCENTAGES
+                teams_rosters_start_pct = 0.90
+                teams_rosters_end_pct = 0.95
                 
-                team_roster = get_team_roster(
-                        league_selection=league_selection,
-                        team_id=team_id,
-                        headers_list=headers_list
-                )
-
-                teams_rosters.append(team_roster)
-
-                #PROGRESS - CALCULATE PROGRESS BETWEEN START AND END PERCENTAGES
-                updated_pct = (
-                        teams_rosters_start_pct + 
-                        (team / teams_rosters_to_pull) * 
-                        (teams_rosters_end_pct - teams_rosters_start_pct)
-                )
-
+                #DATA - PULL TEAMS ROSTER
+                for team, team_id in enumerate(teams_ids['Team_ID'], start=1):
+                        
+                        team_roster = get_team_roster(
+                                league_selection=league_selection,
+                                team_id=team_id,
+                                headers_list=headers_list
+                        )
+        
+                        teams_rosters.append(team_roster)
+        
+                        #PROGRESS - CALCULATE PROGRESS BETWEEN START AND END PERCENTAGES
+                        updated_pct = (
+                                teams_rosters_start_pct + 
+                                (team / teams_rosters_to_pull) * 
+                                (teams_rosters_end_pct - teams_rosters_start_pct)
+                        )
+        
+                        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
+                        update_progress(
+                                progress_bar=progress_bar, 
+                                progress_text=progress_text,
+                                pct=updated_pct,
+                                msg=f'Data - Pulling Team {team} of {teams_rosters_to_pull} - (Team_ID: {team_id})...'
+                        )        
+        
                 #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
                 update_progress(
                         progress_bar=progress_bar, 
                         progress_text=progress_text,
-                        pct=updated_pct,
-                        msg=f'Data - Pulling Team {team} of {teams_rosters_to_pull} - (Team_ID: {team_id}...'
-                )        
-
-        #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
-        update_progress(
-                progress_bar=progress_bar, 
-                progress_text=progress_text,
-                pct=1.00,
-                msg='Data - Appending Teams rosters...'
-        )
-
-        st.write(nba_season_year)
-        st.write(season)
-        
-        #DATA - CHECK IF LIST IS NOT EMPTY
-        if not all(df.empty for df in teams_rosters):
-                
-                #DATA - COMBINE DATAFRAMES TOGETHER
-                teams_rosters_pre_merge = pd.concat(teams_rosters, ignore_index=True)
-                
-                #RETURN - ADD TEAM_NAME TO COLUMN
-                teams_rosters_df = teams_rosters_pre_merge.merge(
-                        teams_ids[['Team_ID', 'Abbreviation', 'Team_Name']],
-                        on='Team_ID',
-                        how='left'
+                        pct=1.00,
+                        msg='Data - Appending Teams Rosters...'
                 )
-
-                #RETURN - PLAYERS LIST
-                players_list = teams_rosters_df['Player'].tolist()
-
-                #DATA - ONLY WRITE ROSTER IF CURRENT SEASON
-                if (
-                        (nba_season_year == season and league_selection == 'nba') or 
-                        (mbb_season_year == season and league_selection == 'mens-college-basketball')
-                ):
-
+                
+                #DATA - CHECK IF LIST IS NOT EMPTY
+                if not all(df.empty for df in teams_rosters):
+                        
+                        #DATA - COMBINE DATAFRAMES TOGETHER
+                        teams_rosters_pre_merge = pd.concat(teams_rosters, ignore_index=True)
+                        
+                        #RETURN - ADD TEAM_NAME TO COLUMN
+                        teams_rosters_df = teams_rosters_pre_merge.merge(
+                                teams_ids[['Team_ID', 'Abbreviation', 'Team_Name']],
+                                on='Team_ID',
+                                how='left'
+                        )
+        
+                        #RETURN - PLAYERS LIST
+                        players_list = teams_rosters_df['Player'].tolist()
+        
                         if teams_rosters_df is not None and not teams_rosters_df.empty:
                                 
                                 #DATA - WRITE TEAMS ROSTERS TO DATABASE
