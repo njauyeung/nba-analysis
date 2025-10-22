@@ -11,7 +11,6 @@ import plotly.express as px
 import plotly.graph_objects as go
 import random
 import requests
-#import sportsdataverse as sdv
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Engine
 import streamlit as st
