@@ -78,6 +78,7 @@ def get_players_data_updated(
         
         #DATA - CHECK IF TABLES EXIST IN DATABASE
         inspector = inspect(engine)
+        db_existing_tables = set(inspector.get_table_names())
 
         #PLAYERS - TABLE NAMES
         players_gamelogs_table_name = f'{league_selection}_players_stats_{season}'
@@ -137,7 +138,7 @@ def get_players_data_updated(
         #DATA - CHECK 1 - TEAMS SCHEDULE EXIST
         ######################################################################################
         
-        if teams_schedules_table_name not in inspector.get_table_names():
+        if teams_schedules_table_name not in db_existing_tables:
 
                 #DATA - INITIALIZE TEAMS SCHEDULES
                 teams_schedules = []
@@ -146,7 +147,7 @@ def get_players_data_updated(
                 #DATA - CHECK 2 - TEAM IDS EXIST
                 ##############################################################################
                 
-                if teams_ids_table_name not in inspector.get_table_names():
+                if teams_ids_table_name not in db_existing_tables:
                         
                         #DATA - PULL TEAM IDS FROM API
                         teams_ids = get_teams_ids(
@@ -203,13 +204,15 @@ def get_players_data_updated(
                         keep='first'
                 )
 
-                #DATA - WRITE TEAMS SCHEDULES TO DATABASE
-                replace_db_table(
-                        new_df=teams_schedules_df,
-                        table_name=teams_schedules_table_name,
-                        engine=engine,
-                        key_column_name='UID'
-                )
+                if teams_schedules_df is not None and not teams_schedules_df.empty:
+                        
+                        #DATA - WRITE TEAMS SCHEDULES TO DATABASE
+                        replace_db_table(
+                                new_df=teams_schedules_df,
+                                table_name=teams_schedules_table_name,
+                                engine=engine,
+                                key_column_name='UID'
+                        )
 
         else:
                 
@@ -230,8 +233,8 @@ def get_players_data_updated(
         ############################################################################################
         
         if (
-                (players_gamelogs_table_name not in inspector.get_table_names()) or
-                (teams_gamelogs_table_name not in inspector.get_table_names())
+                (players_gamelogs_table_name not in db_existing_tables) or
+                (teams_gamelogs_table_name not in db_existing_tables)
         ):
 
                 #DATA - DEFINE PLAYERS_GAMELOGS AS NONE
@@ -265,10 +268,10 @@ def get_players_data_updated(
         teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
 
         #DATA - UNIQUE DICT OF GAME_IDs WITH GAME DATES
-        unique_games_dict = {
-                row['Game_ID']: row['Game_Date']
-                for _, row in teams_schedules_df.drop_duplicates('Game_ID').iterrows()
-        }
+        unique_games_dict = dict(zip(
+                teams_schedules_df['Game_ID'],
+                teams_schedules_df['Game_Date']
+        ))
         
         ############################################################################################
         #DATA - GAMELOGS
@@ -322,7 +325,7 @@ def get_players_data_updated(
                 ##################################################################################### 
                 
                 #DATA - CONCATENATE NEW GAMELOGS TOGETHER IN DATAFRAME
-                new_teams_gamelogs_df = pd.concat(teams_gamelogs, ignore_intdex=True)
+                new_teams_gamelogs_df = pd.concat(teams_gamelogs, ignore_index=True)
                 
                 #DATA - ADD GAME_ID_TEAM_ID UNIQUE IDENTIFIERS
                 new_teams_gamelogs_df['Game_ID_Team_ID'] = (
@@ -359,15 +362,17 @@ def get_players_data_updated(
                 #DATA - WRITE PLAYERS STATS TO DATABASE IF NOT EXIST
                 ##################################################################################### 
                 
-                if players_gamelogs_table_name not in inspector.get_table_names():
+                if players_gamelogs_table_name not in db_existing_tables:
 
-                        #DATA - WRITE PLAYERS STATS TO DATABASE
-                        replace_db_table(
-                                new_df=new_players_gamelogs_df,
-                                table_name=players_gamelogs_table_name,
-                                engine=engine,
-                                key_column_name='Game_ID_Player_ID'
-                        )
+                        if new_players_gamelogs_df is not None and not new_players_gamelogs.empty:
+                        
+                                #DATA - WRITE PLAYERS STATS TO DATABASE
+                                replace_db_table(
+                                        new_df=new_players_gamelogs_df,
+                                        table_name=players_gamelogs_table_name,
+                                        engine=engine,
+                                        key_column_name='Game_ID_Player_ID'
+                                )
 
                         #############################################################################
                         #DATA - DEFINE PLAYERS GAMELOGSS
@@ -380,7 +385,7 @@ def get_players_data_updated(
 
                         #DATA - APPEND PLAYERS STATS TO DATABASE
                         append_db_table_rows(
-                                 new_df=players_gamelogs_df,
+                                 new_df=new_players_gamelogs_df,
                                  table_name=players_gamelogs_table_name,
                                  engine=engine,
                                  key_column_name='Game_ID_Player_ID'
@@ -400,7 +405,7 @@ def get_players_data_updated(
                 #DATA - WRITE TEAMS STATS TO DATABASE IF NOT EXIST
                 ##################################################################################### 
 
-                if teams_gamelogs_table_name not in inspector.get_table_names():                
+                if teams_gamelogs_table_name not in db_existing_tables:                
 
                         #DATA - WRITE NEW GAMELOGS AND BOXSCORES TABLES TO DATABASE
                         teams_gamelogs_tables = [
@@ -411,12 +416,15 @@ def get_players_data_updated(
                         ]
 
                         for df_to_write, table_name, key in teams_gamelogs_tables:
-                                replace_db_table(
-                                        new_df=df_to_write,
-                                        table_name=table_name,
-                                        engine=engine,
-                                        key_column_name=key
-                                )
+                                
+                                if df_to_write is not None and not df_to_write.empty:
+                                        
+                                        replace_db_table(
+                                                new_df=df_to_write,
+                                                table_name=table_name,
+                                                engine=engine,
+                                                key_column_name=key
+                                        )
 
                         #############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
@@ -457,19 +465,19 @@ def get_players_data_updated(
                         )    
 
                         #RETURN - PULL NEW HOME GAMELOGS
-                        teams_gamelogs_df = select_table(
+                        home_gamelogs = select_table(
                                 table_name=home_gamelogs_table_name,
                                 engine=engine
                         )  
 
                         #RETURN - PULL NEW AWAY GAMELOGS
-                        teams_gamelogs_df = select_table(
+                        away_gamelogs = select_table(
                                 table_name=away_gamelogs_table_name,
                                 engine=engine
                         )  
 
                         #RETURN - PULL NEW BOXSCORES
-                        teams_gamelogs_df = select_table(
+                        boxscores = select_table(
                                 table_name=boxscores_table_name,
                                 engine=engine
                         )  
@@ -609,12 +617,15 @@ def get_players_data_updated(
                 ]
 
                 for df_to_write, table_name, key in home_away_off_def_tables:
-                        replace_db_table(
-                                new_df=df_to_write,
-                                table_name=table_name,
-                                engine=engine,
-                                key_column_name=key
-                        )
+
+                        if df_to_write is not None and not df_to_write.empty:
+                                
+                                replace_db_table(
+                                        new_df=df_to_write,
+                                        table_name=table_name,
+                                        engine=engine,
+                                        key_column_name=key
+                                )
         
         else:
                 
@@ -717,7 +728,7 @@ def get_players_data_updated(
                 #RETURN - EMPTY DATAFRAMES IF NOT EXISTS
                 #####################################################################################
                 
-                except:
+                except Exception as e:
                 
                         players_gamelogs_df = pd.DataFrame()
                         teams_gamelogs_df = pd.DataFrame()
@@ -769,18 +780,20 @@ def get_players_data_updated(
                         (nba_season_year == season and league_selection == 'nba') or 
                         (mbb_season_year == season and league_selection == 'mens-college-basketball')
                 ):
-        
-                        #DATA - WRITE TEAMS ROSTERS TO DATABASE
-                        replace_db_table(
-                                new_df=teams_rosters_df,
-                                table_name=players_roster_table_name,
-                                engine=engine,
-                                key_column_name='Player_ID'
-                        )                       
+
+                        if teams_rosters_df is not None and not teams_rosters_df.empty:
+                                
+                                #DATA - WRITE TEAMS ROSTERS TO DATABASE
+                                replace_db_table(
+                                        new_df=teams_rosters_df,
+                                        table_name=players_roster_table_name,
+                                        engine=engine,
+                                        key_column_name='Player_ID'
+                                )                       
         
         else:
                 #RETURN - EMPTY TEAMS ROSTERS
-                teams_rosters = pd.DataFrame()
+                teams_rosters_df = pd.DataFrame()
 
                 #RETURN - PLAYERS LIST
                 players_list = []
