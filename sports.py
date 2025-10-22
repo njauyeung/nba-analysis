@@ -414,19 +414,35 @@ if option == 'Tests':
 
                                                 if unit_test == 'Unit Test - API - Get Players Data - Updated - NBA':
 
-                                                        results = get_players_data_updated(
+                                                        results = get_basketball_data(
                                                                 league_selection='nba',
                                                                 season=st.session_state.season,
                                                                 engine=engine,
-                                                                headers_list=headers_list
+                                                                headers_list=headers_list,
                                                                 progress_text=unit_test_progress_placeholder,
                                                                 progress_bar=unit_test_progress_bar
                                                         )
 
                                                         players_gamelogs_df = results['players_gamelogs_df']
-                                                        teams_gamelogs_df = results['teams_gamelogs_df']
-                                                        teams_rosters_df = results['teams_rosters_df']
+                                                        players_list = results['players_list']
                                                         injury_df = results['injury_df']
+
+                                                        teams_ids = results['teams_ids']
+                                                        teams_list = results['teams_list']
+                                                        teams_rosters_df = results['teams_rosters_df']
+                                                        teams_gamelogs_df = results['teams_gamelogs_df']
+                                                        away_gamelogs = results['away_gamelogs']
+                                                        home_gamelogs = results['home_gamelogs']
+                                                        boxscores = results['boxscores']
+
+                                                        avg_away_def = results['avg_away_def']
+                                                        avg_home_def = results['avg_home_def']
+                                                        avg_away_off = results['avg_away_off']
+                                                        avg_home_off = results['avg_home_off']
+                                                        away_off_df = results['df_away_off']
+                                                        home_off_df = results['df_home_off']
+                                                        away_def_df = results['df_away_def']
+                                                        home_def_df = results['df_home_def']
 
                                                         if (players_gamelogs_df.empty or
                                                             teams_gamelogs_df.empty or
@@ -449,8 +465,13 @@ if option == 'Tests':
 
                                                                         st.divider()
 
-                                                                        st.write('Teams Gamelogs')
-                                                                        st.write(teams_gamelogs_df)
+                                                                        st.write('Injuries')
+                                                                        st.write(injury_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Teams')
+                                                                        st.write(teams_ids)
 
                                                                         st.divider()
 
@@ -458,9 +479,64 @@ if option == 'Tests':
                                                                         st.write(teams_rosters_df)
 
                                                                         st.divider()
+                                                                        
+                                                                        st.write('Teams Gamelogs')
+                                                                        st.write(teams_gamelogs_df)
 
-                                                                        st.write('Injuries')
-                                                                        st.write(injury_df)
+                                                                        st.divider()
+
+                                                                        st.write('Away Gamelogs')
+                                                                        st.write(away_gamelogs)
+
+                                                                        st.divider()
+
+                                                                        st.write('Home Gamelogs')
+                                                                        st.write(home_gamelogs)
+
+                                                                        st.divider()
+
+                                                                        st.write('Boxscores')
+                                                                        st.write(boxscores)
+
+                                                                        st.divider()
+
+                                                                        st.write('Avg Away Defensive Efficiency')
+                                                                        st.write(avg_away_def)
+
+                                                                        st.divider()                                                                        
+
+                                                                        st.write('Avg Home Defensive Efficiency')
+                                                                        st.write(avg_home_def)
+
+                                                                        st.divider()
+
+                                                                        st.write('Avg Away Offensive Efficiency')
+                                                                        st.write(avg_away_off)
+
+                                                                        st.divider()
+
+                                                                        st.write('Avg Home Offensive Efficiency')
+                                                                        st.write(avg_home_off)
+
+                                                                        st.divider()
+
+                                                                        st.write('Away Offensive Gamelogs')
+                                                                        st.write(away_off_df)
+
+                                                                        st.divider()
+                                                                        
+                                                                        st.write('Home Offensive Gamelogs')
+                                                                        st.write(home_off_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Away Defensive Gamelogs')
+                                                                        st.write(away_def_df)
+
+                                                                        st.divider()
+
+                                                                        st.write('Home Defensive Gamelogs')
+                                                                        st.write(home_def_df)
                                          
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET ROSTER - NBA
