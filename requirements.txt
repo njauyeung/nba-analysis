@@ -6,7 +6,6 @@ psycopg2-binary
 pytz
 requests
 setuptools
-sportsdataverse
 sqlalchemy
 streamlit
 streamlit-option-menu
