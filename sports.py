@@ -5084,31 +5084,22 @@ elif option == 'Players':
                         st.session_state.players_db_pull_button_count = 0
 
                         with progress_col[0]:
-                                api_pull_progress_bar = st.progress(0, 'Pulling API Data')    
-                                
-                        #API - TEAMS DATA PULL
-                        bb_results = get_teams_data(league_selection=league_selection_dict[nba_ncaab], 
-                                                    bb_teams_drop_cols=bb_teams_drop_cols,
-                                                    bb_col_headers=bb_col_headers,
-                                                    bb_calc_cols=bb_calc_cols,
-                                                    season=season)   
+                                api_pull_progress_bar = st.progress(0) 
+                                api_pull_progress_text = st.empty()
 
-                        #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(1 / 10)
-
-                        #API - PLAYERS DATA PULL
-                        bb_players_results = get_players_data(league_selection=league_selection_dict[nba_ncaab], 
-                                                              player_drop_cols=player_drop_cols,
-                                                              player_col_headers=player_col_headers,
-                                                              season=season)                        
-
-                        #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(2 / 10)
+                        bb_results = get_basketball_data(
+                                league_selection=league_selection_dict[st.session_state.league],
+                                season=st.session_state.season,
+                                engine=engine,
+                                headers_list=headers_list,
+                                progress_text=api_pull_progress_text,
+                                progress_bar=api_pull_progress_bar
+                        )
                         
                         #TEAMS DATA 
                         teams_list = bb_results['teams_list']
                         teams_df = bb_results['teams_df']
-                        gamelog = bb_results['gamelogs']
+                        gamelog = bb_results['teams_gamelogs_df']
                         box_scores = bb_results['boxscores']
                         avg_away_def = bb_results['avg_away_def']
                         avg_home_def = bb_results['avg_home_def']
@@ -5122,118 +5113,20 @@ elif option == 'Players':
                         home_gamelogs = bb_results['home_gamelogs']
 
                         #PLAYERS DATA
-                        adjusted_players_stats = bb_players_results['players_stats']
-                        players_roster = bb_players_results['players_roster']
-                        players_list = bb_players_results['players_list']
-
-                        #NBA - SPECIFIC FILTERS
-                        if st.session_state.league == 'NBA':
-                                try:
-                                        #INJURIES DATA IF NBA SELECTION FOR LEAGUE SELECTION
-                                        injury_report = get_injury_data(headers_list=headers_list)
-                                except:
-                                        injury_report = pd.DataFrame()
-                                        st.info('Injury Report Unavailable')
-                                        pass
-
-                                #REMOVE ALL STAR GAMES / SHOWCASE GAMES                              
-                                players_stats = adjusted_players_stats[
-                                        adjusted_players_stats['Team_Name'].isin(nba_team_names)
-                                ]
-                                
-                        elif st.session_state.league == 'NCAAB':
-                                #INJURIES DATA
-                                injury_report = pd.DataFrame()
-
-                                #PLAYER STATS DATAFRAME 
-                                players_stats = adjusted_players_stats
-                                
-                        #UPDATE PROGRESS BAR
-                        api_pull_progress_bar.progress(3 / 10)
-                        
-                        try:
-                                #APPEND ROWS FROM API PULL TO DATABASE
-                                append_db_table_rows(new_df=teams_df, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_teams_table_{season}',
-                                                     key_column_name='Team_ID',
-                                                     engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(4 / 10)
-                                
-                                append_db_table_rows(new_df=gamelog, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_gamelog_{season}', 
-                                                     key_column_name='Game_ID',
-                                                     engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(5 / 10)
-                          
-                                append_db_table_rows(new_df=away_gamelogs, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_away_gamelogs_{season}', 
-                                                     key_column_name='Game_ID',                                                     
-                                                     engine=engine)
-                          
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(6 / 10)
-                          
-                                append_db_table_rows(new_df=home_gamelogs, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_home_gamelogs_{season}', 
-                                                     key_column_name='Game_ID',                                                     
-                                                     engine=engine)
-                          
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(7 / 10)
-                                
-                                append_db_table_rows(new_df=box_scores, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_boxscore_{season}', 
-                                                     key_column_name='Game_ID',
-                                                     engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(8 / 10)
-                                
-                                append_db_table_rows(new_df=players_stats, 
-                                                     table_name=f'{league_selection_dict[nba_ncaab]}_players_stats_{season}',
-                                                     key_column_name='Game_ID_Player_ID',
-                                                     engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(9 / 10)
-                                
-                                #REPLACE DATABASE TABLES FROM API PULL
-                                replacement_db_tables = {#TEAM STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_def_{season}': {'dataframe': avg_away_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_def_{season}': {'dataframe': avg_home_def, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_away_off_{season}': {'dataframe': avg_away_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_avg_home_off_{season}': {'dataframe': avg_home_off, 'key_column': 'Team_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_def_{season}': {'dataframe': df_home_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_def_{season}': {'dataframe': df_away_def, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_home_off_{season}': {'dataframe': df_home_off, 'key_column': 'Game_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_df_away_off_{season}': {'dataframe': df_away_off, 'key_column': 'Game_ID'}, 
-        
-                                                         #PLAYER STATISTICS
-                                                         f'{league_selection_dict[nba_ncaab]}_players_roster_{season}': {'dataframe': players_roster, 'key_column': 'Player_ID'},
-                                                         f'{league_selection_dict[nba_ncaab]}_injuries_{season}': {'dataframe': injury_report, 'key_column': 'Player_ID'},
-                                                         }
-                                
-                                replace_multiple_db_tables(table_dict=replacement_db_tables, 
-                                                           engine=engine)
-
-                                #UPDATE PROGRESS BAR
-                                api_pull_progress_bar.progress(10 / 10)
-                        
-                        except Exception as e:
-                                st.error(f'Error Executing Query: {e}')
+                        players_stats = bb_results['players_stats']
+                        players_roster = bb_results['players_roster']
+                        players_list = bb_results['players_list']
+                        injury_report = bb_results['injury_df']
                                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.teams_data = bb_results
-                        st.session_state.players_data = bb_players_results
+                        st.session_state.players_data = bb_results
                         st.session_state.injury_data = injury_report
                         st.session_state.players_api_pull_button_count = 0
 
                         #RESET THE PROGRESS BAR
                         api_pull_progress_bar.empty()
+                        api_pull_progres_text.empty()
                 
                 ######################################################################################################
                 #BUTTON #2 - SESSION STATE
@@ -5309,7 +5202,6 @@ elif option == 'Players':
                 try:
                         #API PULL - TEAMS & PLAYERS DATA
                         if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
-                           ('players_data' in st.session_state and st.session_state.players_data is not None) and
                            ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
                                 
                                 #ACCESS SESSION STATE - TEAMS DATA
@@ -5327,9 +5219,9 @@ elif option == 'Players':
                                 df_away_off = st.session_state.teams_data['df_away_off']
                                 
                                 #ACCESS SESSION STATE - PLAYERS DATA
-                                players_stats = st.session_state.players_data['players_stats']
-                                players_roster = st.session_state.players_data['players_roster']
-                                players_list = st.session_state.players_data['players_list']
+                                players_stats = st.session_state.teams_data['players_stats']
+                                players_roster = st.session_state.teams_data['players_roster']
+                                players_list = st.session_state.teams_data['players_list']
                 
                                 #ACCESS SESSION STATE - INJURY DATA
                                 injury_report = st.session_state.injury_data
@@ -5380,7 +5272,6 @@ elif option == 'Players':
                 ######################################################################################################
 
                 if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
-                   ('players_data' in st.session_state and st.session_state.players_data is not None) and
                    ('injury_data' in st.session_state and st.session_state.injury_data is not None)):
                         #BUTTON #3 - DATABASE/API - UPDATE BETS FROM API PULL
                         with button_col3:
@@ -5412,7 +5303,6 @@ elif option == 'Players':
                 ###################################################################################################### 
 
                 if (('teams_data' in st.session_state and st.session_state.teams_data is not None) and
-                   ('players_data' in st.session_state and st.session_state.players_data is not None) and
                    ('injury_data' in st.session_state and st.session_state.injury_data is not None)) or \
                    ('players_database_data' in st.session_state and st.session_state.players_database_data is not None):
                         with button_col4:
