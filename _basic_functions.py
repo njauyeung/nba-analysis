@@ -100,14 +100,14 @@ def get_basketball_data(
         players_injuries_table_name = f'{league_selection}_injuries_{season}'
 
         #TEAMS - BASIC - TABLE NAMES
-        teams_ids_table_name = f'{league_selection}_teams_{season}'
+        teams_ids_table_name = f'{league_selection}_teams_table_{season}'
         teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
 
         #TEAMS - GAMELOGS - TABLE NAMES
         teams_gamelogs_table_name = f'{league_selection}_gamelog_{season}'
         home_gamelogs_table_name = f'{league_selection}_home_gamelogs_{season}'
         away_gamelogs_table_name = f'{league_selection}_away_gamelogs_{season}'
-        boxscores_table_name = f'{league_selection}_boxscores_{season}'
+        boxscores_table_name = f'{league_selection}_boxscore_{season}'
 
         #TEAMS - HOME / AWAY - TABLE NAMES
         avg_away_def_table_name = f'{league_selection}_avg_away_def_{season}'
