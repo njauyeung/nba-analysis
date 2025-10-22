@@ -942,10 +942,10 @@ def get_basketball_data(
 
 #HELPER FUNCTION - UPDATES PROGRESS BAR
 def update_progress(
-        progress_bar=None,
-        progress_text=None,
-        pct: float,
-        msg: str
+        progress_bar = None,
+        progress_text = None,
+        pct: float = None,
+        msg: str = None
 ):
         '''
         Function - Updates Streamlit Progress Bar
