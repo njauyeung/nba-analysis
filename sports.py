@@ -5113,8 +5113,8 @@ elif option == 'Players':
                         home_gamelogs = bb_results['home_gamelogs']
 
                         #PLAYERS DATA
-                        players_stats = bb_results['players_stats']
-                        players_roster = bb_results['players_roster']
+                        players_stats = bb_results['players_gamelogs_df']
+                        players_roster = bb_results['teams_rosters_df']
                         players_list = bb_results['players_list']
                         injury_report = bb_results['injury_df']
                                         
