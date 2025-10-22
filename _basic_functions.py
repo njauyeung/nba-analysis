@@ -1,7 +1,7 @@
 #LIBRARIES
 from bs4 import BeautifulSoup
 import datetime as dt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 from headers import headers_list
 from io import BytesIO
 from names_props_list import *
@@ -15,6 +15,7 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Engine
 import streamlit as st
 import zipfile
+from zoneinfo import ZoneInfo
 
 ######################################################################################################
 # API - PLAYER / INJURY / TEAMS DATA
@@ -68,6 +69,7 @@ def get_basketball_data(
         
         #DATA - DEFINING TODAY
         today = dt.date.today()
+        today_est = datetime.now(ZoneInfo('America/New_York')).date()
 
         #DATA - GET SEASON YEARS
         nba_season_year = get_nba_season_year(
@@ -304,7 +306,15 @@ def get_basketball_data(
         teams_list = teams_ids['Team_Name'].tolist()
 
         #DATA - FILTER FOR ONLY GAME DATES THAT ARE < TODAY FOR PAST GAMES
-        teams_schedules_df = teams_schedules_df[teams_schedules_df['Game_Date'] < today]
+        #1. KEEP GAMES STRICTLY BEFORE YESTERDAY OR
+        #2. KEEP GAMES FROM YESTERDAY IF IT'S AFTER 6:00 AM EST TODAY
+        teams_schedules_df = teams_schedules_df[
+                (teams_schedules_df['Game_Date'] < today_est - pd.Timedelta(days=1)) |
+                (
+                        teams_schedules_df['Game_Date'] == today_est - pd.Timedelta(days=1) &
+                        teams_schedules_df['Game_Date'].apply(cutoff_time_game_date)
+                )
+        ]
 
         #DATA - UNIQUE DICT OF GAME_IDs WITH GAME DATES
         unique_games_dict = dict(zip(
@@ -944,6 +954,34 @@ def get_basketball_data(
                         }
 
         return results_dict 
+
+######################################################################################################
+
+#HELPER FUNCTION - CHECKS IF THE GAME_DATE SHOULD BE PULLED
+def cutoff_time_game_date(game_date):
+
+        '''
+        Function - Checks if a Game_Date Should be Pulled (6:00 AM EST for Late Games)
+
+        Parameters:
+        - game_date: Game Date Selected
+
+        Returns
+        - bool: Boolean criteria of True if Run Time is > 6:00 AM EST
+        '''
+
+        #DATA - GET THE CURRENT TIME IN US EST
+        est_now = datetime.now(ZoneInfo("America/New_York"))
+
+        #DATA - DEFINE THE CUTOFF TIME (6:00 AM)
+        cutoff_datetime = datetime.combine(
+                game_date + timedelta(days=1),        #NEXT DAY
+                time(6, 0, 0),                        #6:00AM
+                tzinfo=ZoneInfo("America/New_York")
+        )
+
+        #DATA - ONLY RUN IF THE CURRENT TIME IS >= 6:00 AM NEXT MORNING
+        return est_now >= cutoff_datetime
 
 ######################################################################################################
 
