@@ -1600,12 +1600,13 @@ def get_injury_data(
         #REPLACE DUPLICATE NAMES
         injury_df = injury_df.drop_duplicates(subset='Player', keep='first')
 
-        #REPLACE NAMES IN INJURY DATAFRAME TO MATCH SPORTSDATAVERSE API
+        #DROP PLAYERS WITH PLAYER_ID AS NONE
+        injury_df = injury_df.dropna(subset=['Player_ID']
+
+        #REPLACE NAMES IN INJURY DATAFRAME
         injury_df = replace_names(df=injury_df, 
                                   column_name='Player', 
                                   replace_dict=player_names_replacement_dict)
-
-        #REPLACE NAMES WITH THE INJURY DATAFRAME
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
         injury_df['Date'] = pd.to_datetime(injury_df['Date'], errors='coerce', utc=True)
