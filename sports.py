@@ -6005,7 +6005,8 @@ elif option == 'Players':
                                         continue
                      
                                 elif isinstance(e, TypeError):
-                                        error_logs.append(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}: {str(e)}')
+                                        tb = traceback.format_exc()
+                                        error_logs.append(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}:\n{tb}')
                                         continue
                         
                         #SHOW PROGRESS COMPLETED
