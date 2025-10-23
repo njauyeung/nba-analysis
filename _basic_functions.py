@@ -1601,7 +1601,7 @@ def get_injury_data(
         injury_df = injury_df.drop_duplicates(subset='Player', keep='first')
 
         #DROP PLAYERS WITH PLAYER_ID AS NONE
-        injury_df = injury_df.dropna(subset=['Player_ID']
+        injury_df = injury_df.dropna(subset=['Player_ID'])
 
         #REPLACE NAMES IN INJURY DATAFRAME
         injury_df = replace_names(df=injury_df, 
