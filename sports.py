@@ -6001,12 +6001,13 @@ elif option == 'Players':
                         except (TypeError, IndexError) as e:
                           
                                 if isinstance(e, IndexError):
+                                        tb = traceback.format_exc()
                                         error_logs.append(f'Name Error for {selected_player} - {away_team} @ {home_team} per Odds API - Update')
                                         continue
                      
                                 elif isinstance(e, TypeError):
                                         tb = traceback.format_exc()
-                                        error_logs.append(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}:\n{tb}')
+                                        error_logs.append(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}')
                                         continue
                         
                         #SHOW PROGRESS COMPLETED
