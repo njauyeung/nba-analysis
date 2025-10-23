@@ -4130,8 +4130,6 @@ if option == 'Teams':
                                         away_team_kelly = None
                                         optimal_home_kelly = None
                                         optimal_away_kelly = None
-
-                                st.write(home_expected_value) 
                 
                                 #SPREADS - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED                
                                 try:
