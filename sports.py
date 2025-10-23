@@ -1,5 +1,4 @@
 #LIBRARIES
-from bs4 import BeautifulSoup
 from  datetime import datetime, timedelta
 import datetime as dt
 import numpy as np
