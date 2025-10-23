@@ -1,5 +1,4 @@
 #LIBRARIES
-from bs4 import BeautifulSoup
 import datetime as dt
 from datetime import datetime, timedelta, time
 from headers import headers_list
