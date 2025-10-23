@@ -739,10 +739,53 @@ def scores_simulation(#UPLOAD FILES
         #LEAGUE AVERAGE - MEDIAN OF PER-POSSESSION STATISTICS
         ######################################################################################################
 
-        median_avg_home_off_df = calc_median_stats(df=avg_home_off, df_name='League Average Home Off', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
-        median_avg_home_def_df = calc_median_stats(df=avg_home_def, df_name='League Average Home Def', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
-        median_avg_away_off_df = calc_median_stats(df=avg_away_off, df_name='League Average Away Off', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
-        median_avg_away_def_df = calc_median_stats(df=avg_away_def, df_name='League Average Away Def', drop_cols=['Team_ID', 'Abbreviation', 'Team_Name'])
+        median_avg_home_off_df = calc_median_stats(
+                df=avg_home_off, 
+                df_name='League Average Home Off', 
+                drop_cols=[
+                        'Team_ID', 
+                        'Abbreviation', 
+                        'Team_Name',
+                        'Location',
+                        'Logo'
+                ]
+        )
+                              
+        median_avg_home_def_df = calc_median_stats(
+                df=avg_home_def, 
+                df_name='League Average Home Def', 
+                drop_cols=[
+                        'Team_ID', 
+                        'Abbreviation', 
+                        'Team_Name',
+                        'Location',
+                        'Logo'
+                ]
+        )
+                              
+        median_avg_away_off_df = calc_median_stats(
+                df=avg_away_off, 
+                df_name='League Average Away Off', 
+                drop_cols=[
+                        'Team_ID', 
+                        'Abbreviation', 
+                        'Team_Name',
+                        'Location',
+                        'Logo'
+                ]
+        )
+                              
+        median_avg_away_def_df = calc_median_stats(
+                df=avg_away_def, 
+                df_name='League Average Away Def', 
+                drop_cols=[
+                        'Team_ID', 
+                        'Abbreviation', 
+                        'Team_Name',
+                        'Location',
+                        'Logo'
+                ]
+        )
 
         median_avg_home_off_df['PTS/Poss'] = median_avg_home_off_df['PTS'] / median_avg_home_off_df['Possessions']
         median_avg_home_def_df['PTS/Poss'] = median_avg_home_def_df['PTS'] / median_avg_home_def_df['Possessions']
