@@ -6005,7 +6005,7 @@ elif option == 'Players':
                                         continue
                      
                                 elif isinstance(e, TypeError):
-                                        error_logs.append(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}')
+                                        error_logs.append(f'N/A Stats Error for {selected_player} - {away_team} @ {home_team}: {str(e)}')
                                         continue
                         
                         #SHOW PROGRESS COMPLETED
@@ -6364,6 +6364,7 @@ elif option == 'Players':
                         with st.expander('Error Logs'):
                                 for error in error_logs:
                                         st.warning(error)  
+                                        st.divider()
                                         
                         st.stop()
           
