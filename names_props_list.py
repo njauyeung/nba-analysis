@@ -329,7 +329,6 @@ relevant_stats = [
 nba_selected_players_columns = [
         'Game_Date', 
         'Team_Name', 
-        'Home_Away', 
         'MP', 
         'PTS', 
         'FG', 
@@ -350,16 +349,12 @@ nba_selected_players_columns = [
         'Starter', 
         'Ejected', 
         'Did_Not_Play', 
-        'Position',  
-        'Team_PTS', 
-        'Opp_Team_Name', 
-        'Opp_Team_PTS'
+        'Position'
 ]
 
 ncaab_selected_players_columns = [
         'Game_Date', 
         'Team_Name', 
-        'Home_Away', 
         'MP', 'PTS', 
         'FG', 
         'FGA',
@@ -378,10 +373,7 @@ ncaab_selected_players_columns = [
         'Starter', 
         'Ejected', 
         'Did_Not_Play', 
-        'Position',  
-        'Team_PTS', 
-        'Opp_Team_Name', 
-        'Opp_Team_PTS'
+        'Position'
 ]
 
 selected_team_columns = [
