@@ -93,30 +93,33 @@ def get_basketball_data(
         inspector = inspect(engine)
         db_existing_tables = set(inspector.get_table_names())
 
+        #DATA - DEFINING PREFIX BASED ON LEAGUE
+        prefix = league_selection if league_selection == 'nba' else 'mbb'
+        
         #PLAYERS - TABLE NAMES
-        players_gamelogs_table_name = f'{league_selection}_players_stats_{season}'
-        players_roster_table_name = f'{league_selection}_players_roster_{season}'
-        players_injuries_table_name = f'{league_selection}_injuries_{season}'
+        players_gamelogs_table_name = f'{prefix}_players_stats_{season}'
+        players_roster_table_name = f'{prefix}_players_roster_{season}'
+        players_injuries_table_name = f'{prefix}_injuries_{season}'
 
         #TEAMS - BASIC - TABLE NAMES
-        teams_ids_table_name = f'{league_selection}_teams_table_{season}'
-        teams_schedules_table_name = f'{league_selection}_teams_schedules_{season}'
+        teams_ids_table_name = f'{prefix}_teams_table_{season}'
+        teams_schedules_table_name = f'{prefix}_teams_schedules_{season}'
 
         #TEAMS - GAMELOGS - TABLE NAMES
-        teams_gamelogs_table_name = f'{league_selection}_gamelog_{season}'
-        home_gamelogs_table_name = f'{league_selection}_home_gamelogs_{season}'
-        away_gamelogs_table_name = f'{league_selection}_away_gamelogs_{season}'
-        boxscores_table_name = f'{league_selection}_boxscore_{season}'
+        teams_gamelogs_table_name = f'{prefix}_gamelog_{season}'
+        home_gamelogs_table_name = f'{prefix}_home_gamelogs_{season}'
+        away_gamelogs_table_name = f'{prefix}_away_gamelogs_{season}'
+        boxscores_table_name = f'{prefix}_boxscore_{season}'
 
         #TEAMS - HOME / AWAY - TABLE NAMES
-        avg_away_def_table_name = f'{league_selection}_avg_away_def_{season}'
-        avg_home_def_table_name = f'{league_selection}_avg_home_def_{season}'
-        avg_away_off_table_name = f'{league_selection}_avg_away_off_{season}'
-        avg_home_off_table_name = f'{league_selection}_avg_home_off_{season}'
-        df_home_def_table_name = f'{league_selection}_df_home_def_{season}'
-        df_away_def_table_name = f'{league_selection}_df_away_def_{season}'
-        df_home_off_table_name = f'{league_selection}_df_home_off_{season}'
-        df_away_off_table_name = f'{league_selection}_df_away_off_{season}'        
+        avg_away_def_table_name = f'{prefix}_avg_away_def_{season}'
+        avg_home_def_table_name = f'{prefix}_avg_home_def_{season}'
+        avg_away_off_table_name = f'{prefix}_avg_away_off_{season}'
+        avg_home_off_table_name = f'{prefix}_avg_home_off_{season}'
+        df_home_def_table_name = f'{prefix}_df_home_def_{season}'
+        df_away_def_table_name = f'{prefix}_df_away_def_{season}'
+        df_home_off_table_name = f'{prefix}_df_home_off_{season}'
+        df_away_off_table_name = f'{prefix}_df_away_off_{season}'        
 
         #DATA - INITIALIZE TEAMS ROSTERS LIST / PLAYERS GAMELOGS LIST / TEAMS GAMELOGS LIST
         teams_rosters = []
