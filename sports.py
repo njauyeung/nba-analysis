@@ -1554,6 +1554,8 @@ if option == 'Stats':
                         with st.expander('Full Year Roster'):
                                 player_image_col1, player_image_col2 = st.columns(2)
 
+
+                                selected_team_players_roster = selected_team_players_roster.drop_duplicates(subset='Player_ID')
                                 no_headshot = []
                                 
                                 for i, row in selected_team_players_roster.iterrows():
@@ -1570,6 +1572,7 @@ if option == 'Stats':
                                                 st.divider()
 
                                 if no_headshot:
+                                        st.write('**No Headshot**')
                                         st.write(f'**{row['Player']} ({row['Position']})**')
                                         st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
                                         st.divider()                                        
