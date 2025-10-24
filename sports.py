@@ -903,6 +903,7 @@ if option == 'Stats':
                 #TABLE PULL FUNCTION
                 nba_table_names = [#NBA - TEAMS TABLE NAMES
                                f'nba_teams_table_{st.session_state.season}',
+                               f'nba_teams_schedules_{st.session_state.season}',
                                f'nba_gamelog_{st.session_state.season}',
                                f'nba_boxscore_{st.session_state.season}',
                                f'nba_avg_away_def_{st.session_state.season}',
@@ -924,6 +925,7 @@ if option == 'Stats':
                 
                 mbb_table_names = [#NCAAB - TEAMS TABLE NAMES
                                f'mbb_teams_table_{st.session_state.season}',
+                               f'mbb_teams_schedules_{st.session_state.season}',
                                f'mbb_gamelog_{st.session_state.season}',
                                f'mbb_boxscore_{st.session_state.season}',
                                f'mbb_avg_away_def_{st.session_state.season}',
@@ -963,6 +965,7 @@ if option == 'Stats':
                 if st.session_state.league == 'NBA':
                         #TEAMS DATA
                         nba_teams_df = bb_results[f'nba_teams_table_{st.session_state.season}']
+                        nba_teams_schedules_df = bb_results[f'nba_teams_schedules_{st.session_state.season}']
                         nba_teams_list = nba_teams_df['Team_Name'].tolist()
                         
                         nba_gamelog = bb_results[f'nba_gamelog_{st.session_state.season}']
@@ -990,6 +993,7 @@ if option == 'Stats':
                 elif st.session_state.league == 'NCAAB':                
                         #TEAMS DATA
                         mbb_teams_df = bb_results[f'mbb_teams_table_{ncaab_season_year}']
+                        mbb_teams_schedules_df = bb_results[f'mbb_teams_schedules_{st.session_state.season}']
                         mbb_teams_list = mbb_teams_df['Team_Name'].tolist()
                         
                         mbb_gamelog = bb_results[f'mbb_gamelog_{st.session_state.season}']
@@ -1031,6 +1035,7 @@ if option == 'Stats':
                         #TRY/eXCEPT STATEMENT IN CASES WHERE DATA HAS NOT BEEN PULLED YET
                         try:
                                 nba_teams_df = st.session_state.players_database_data[f'nba_teams_table_{st.session_state.season}']
+                                nba_teams_schedules_df = st.session_state.players_database_data[f'nba_teams_schedules_{st.session_state.season}']
                                 nba_box_scores = st.session_state.players_database_data[f'nba_boxscore_{st.session_state.season}']
                                 nba_gamelog = st.session_state.players_database_data[f'nba_gamelog_{st.session_state.season}']
                                 nba_avg_away_def = st.session_state.players_database_data[f'nba_avg_away_def_{st.session_state.season}']
@@ -1064,6 +1069,7 @@ if option == 'Stats':
                         #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
                         try:
                                 mbb_teams_df = st.session_state.players_database_data[f'mbb_teams_table_{st.session_state.season}']
+                                mbb_teams_schedules_df = st.session_state.players_database_data[f'mbb_teams_schedules_{st.session_state.season}']
                                 mbb_box_scores = st.session_state.players_database_data[f'mbb_boxscore_{st.session_state.season}']
                                 mbb_gamelog = st.session_state.players_database_data[f'mbb_gamelog_{st.session_state.season}']
                                 mbb_avg_away_def = st.session_state.players_database_data[f'mbb_avg_away_def_{st.session_state.season}']
@@ -1842,6 +1848,9 @@ if option == 'Stats':
 
                                 with st.expander('Teams'):
                                         st.dataframe(nba_teams_df)
+
+                                with st.expander('Teams Schedules'):
+                                        st.dataframe(nba_teams_schedules_df)
                                 
                                 with st.expander('Team Gamelogs'):
                                         st.dataframe(nba_gamelog)
@@ -1914,6 +1923,9 @@ if option == 'Stats':
 
                                 with st.expander('Teams'):
                                         st.dataframe(mbb_teams_df)
+
+                                with st.expander('Teams Schedules'):
+                                        st.dataframe(mbb_teams_schedules_df)
                                 
                                 with st.expander('Team Gamelogs'):              
                                         st.dataframe(mbb_gamelog)
