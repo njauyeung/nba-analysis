@@ -272,7 +272,7 @@ with st.sidebar:
                 'person-fill',
                 'gear'
         ],
-        default_index=1)
+        default_index=0)
 
         st.session_state.league = st.selectbox('League Selection', options=list(league_selection_dict.keys()))
 
