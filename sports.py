@@ -257,20 +257,20 @@ if 'run_test_button' not in st.session_state:
 with st.sidebar:
         option = option_menu(menu_title = None,
         options = [
-                'Tests',
                 'Stats', 
                 'Backtest', 
                 'Results', 
                 'Teams', 
-                'Players'
+                'Players',
+                'Tests'
         ],
         icons = [
-                'gear',
                 'clipboard-data-fill', 
                 'terminal', 
                 'bar-chart-fill', 
                 'people-fill', 
-                'person-fill'
+                'person-fill',
+                'gear'
         ],
         default_index=1)
 
