@@ -6,7 +6,7 @@ import pandas as pd
 import pytz
 import streamlit as st
 from streamlit_option_menu import option_menu
-import time
+import time as t
 import traceback
  
 #FUNCTIONS & DICTIONARIES
@@ -2447,7 +2447,7 @@ if option == 'Backtest':
                         progress_placeholder = st.empty()
         
                 #RECORD START TIME
-                start_time = time.time()
+                start_time = t.time()
           
                 for i, (idx, row) in enumerate(model_tracker.iterrows()):
         
@@ -2970,7 +2970,7 @@ if option == 'Backtest':
                 progress_placeholder.empty()
         
                 #RECORD END TIME & CALCULATE TIME
-                end_time = time.time()
+                end_time = t.time()
                 total_time_seconds = end_time - start_time
                 minutes, seconds = divmod(total_time_seconds, 60)
 
