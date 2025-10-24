@@ -1553,18 +1553,26 @@ if option == 'Stats':
 
                         with st.expander('Full Year Roster'):
                                 player_image_col1, player_image_col2 = st.columns(2)
-                          
+
+                                no_headshot = []
+                                
                                 for i, row in selected_team_players_roster.iterrows():
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
                                         with col:
                                                 try:
                                                         st.image(row['Headshot'], width = 150)
-                                                except:
-                                                        st.write('No Headshot Available')
+                                                except Exception as e:
+                                                        no_headshot.append(row)
+                                                        continue #SKIP TO NEXT PLAYER
                                                         
                                                 st.write(f'**{row['Player']} ({row['Position']})**')
                                                 st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
                                                 st.divider()
+
+                                if no_headshot:
+                                        st.write(f'**{row['Player']} ({row['Position']})**')
+                                        st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+                                        st.divider()                                        
 
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
