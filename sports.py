@@ -1576,10 +1576,12 @@ if option == 'Stats':
                                 #PROCESS ROWS WITHOUT HEADSHOTS
                                 if no_headshot:
                                         for row in no_headshot:
-                                                st.write('**No Headshot**')
-                                                st.write(f'**{row['Player']} ({row['Position']})**')
-                                                st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
-                                                st.divider()                                        
+                                                col = player_image_col1 if i % 2 == 0 else player_image_col2
+                                                with col:
+                                                        st.write('**No Headshot**')
+                                                        st.write(f'**{row['Player']} ({row['Position']})**')
+                                                        st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+                                                        st.divider()                                        
 
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
