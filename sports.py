@@ -1563,7 +1563,7 @@ if option == 'Stats':
                                                         st.write('No Headshot Available')
                                                         
                                                 st.write(f'**{row['Player']} ({row['Position']})**')
-                                                st.write(f'**{row['Age']} | {row['Weight_Pounds']}')
+                                                st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
                                                 st.divider()
 
                         with st.expander('Player Gamelogs'):
