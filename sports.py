@@ -1551,7 +1551,10 @@ if option == 'Stats':
                                 for i, (player, details) in enumerate(roster_items):
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
                                         with col:
-                                                st.image(details['Headshot'], width = 150)
+                                                try:
+                                                        st.image(details['Headshot'], width = 150)
+                                                except:
+                                                        st.write('No Headshot Available')
                                                 st.write(f'**{player} ({details['Position']})**')
                                                 st.divider()
 
