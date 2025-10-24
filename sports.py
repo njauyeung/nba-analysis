@@ -1560,17 +1560,18 @@ if option == 'Stats':
 
                                 #PROCESS ROWS WITH HEADSHOTS
                                 for i, row in selected_team_players_roster.iterrows():
-                                        col = player_image_col1 if i % 2 == 0 else player_image_col2
-                                        with col:
-                                                try:
+                                        if row['Headshot'] is None:
+                                                no_headshot.append(row)
+                                                continue #SKIP TO NEXT PLAYER
+
+                                        else:
+                                                col = player_image_col1 if i % 2 == 0 else player_image_col2
+                                                with col:
                                                         st.image(row['Headshot'], width = 150)
-                                                except Exception as e:
-                                                        no_headshot.append(row)
-                                                        continue #SKIP TO NEXT PLAYER
-                                                        
-                                                st.write(f'**{row['Player']} ({row['Position']})**')
-                                                st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
-                                                st.divider()
+        
+                                                        st.write(f'**{row['Player']} ({row['Position']})**')
+                                                        st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+                                                        st.divider()
 
                                 #PROCESS ROWS WITHOUT HEADSHOTS
                                 if no_headshot:
