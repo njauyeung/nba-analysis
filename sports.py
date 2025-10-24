@@ -2316,7 +2316,10 @@ if option == 'Backtest':
                                 mbb_players_stats = bb_results[f'mbb_players_stats_{st.session_state.season}']
                                 mbb_players_roster = bb_results[f'mbb_players_roster_{st.session_state.season}']  
                                 mbb_players_list = mbb_players_roster['Player'].tolist()
-                
+
+                        #MODEL TRACKER - FILTER FOR LEAGUE SPECIFIC STATS
+                        model_tracker = model_tracker[model_tracker['League'] == st.session_state.league]
+                        
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.players_database_data = bb_results
                         st.session_state.backtest_model_tracker = model_tracker
