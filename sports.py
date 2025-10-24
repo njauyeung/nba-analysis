@@ -1441,9 +1441,16 @@ if option == 'Stats':
                                 selected_team_players_gamelogs_raw = mbb_players_stats[mbb_players_stats['Team_Name'] == selected_team]
 
                         #SELECTED TEAM ROSTER
-                        selected_team_roster_dict = {row['Player']: {'Headshot': row['Headshot'], 'Position': row['Position']}
-                                                     for _, row in selected_team_players_gamelogs_raw[['Player', 'Headshot', 'Position']].drop_duplicates().iterrows()
-                                                    }
+                        selected_team_players_roster = nba_players_roster[
+                                nba_players_roster['Team_Name'] == selected_team][[
+                                        'Player_ID', 
+                                        'Player', 
+                                        'Position', 
+                                        'Headshot', 
+                                        'Age',
+                                        'Weight_Pounds'
+                                ]
+                        ]
                         
                         #RENAME DICTIONARY AND GAMELOGS
                         swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
@@ -1546,16 +1553,17 @@ if option == 'Stats':
 
                         with st.expander('Full Year Roster'):
                                 player_image_col1, player_image_col2 = st.columns(2)
-                                roster_items = list(selected_team_roster_dict.items())
                           
-                                for i, (player, details) in enumerate(roster_items):
+                                for i, row in selected_team_players_roster.iterrows():
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
                                         with col:
                                                 try:
-                                                        st.image(details['Headshot'], width = 150)
+                                                        st.image(row['Headshot'], width = 150)
                                                 except:
                                                         st.write('No Headshot Available')
-                                                st.write(f'**{player} ({details['Position']})**')
+                                                        
+                                                st.write(f'**{row['Player']} ({row['Position']})**')
+                                                st.write(f'**{row['Age']} | {row['Weight_Pounds']}
                                                 st.divider()
 
                         with st.expander('Player Gamelogs'):
