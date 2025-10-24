@@ -2714,7 +2714,7 @@ def calc_median_stats(df: pd.DataFrame,
                       df_name: str, 
                       drop_cols: list):       
                         
-        df_adj = df.drop(columns=drop_cols).median()
+        df_adj = df.drop(columns=drop_cols, errors='ignore').median()
         df_adj_dict = df_adj.to_dict()
         df_adj_dict['Team_Name'] = df_name
         new_df = pd.DataFrame([df_adj_dict])
