@@ -1551,13 +1551,14 @@ if option == 'Stats':
                   
                         st.divider()
 
-                        with st.expander('Full Year Roster'):
+                        with st.expander('Team Roster'):
                                 player_image_col1, player_image_col2 = st.columns(2)
 
-
+                                #DROP DUPLICATES
                                 selected_team_players_roster = selected_team_players_roster.drop_duplicates(subset='Player_ID')
                                 no_headshot = []
-                                
+
+                                #PROCESS ROWS WITH HEADSHOTS
                                 for i, row in selected_team_players_roster.iterrows():
                                         col = player_image_col1 if i % 2 == 0 else player_image_col2
                                         with col:
@@ -1571,11 +1572,13 @@ if option == 'Stats':
                                                 st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
                                                 st.divider()
 
+                                #PROCESS ROWS WITHOUT HEADSHOTS
                                 if no_headshot:
-                                        st.write('**No Headshot**')
-                                        st.write(f'**{row['Player']} ({row['Position']})**')
-                                        st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
-                                        st.divider()                                        
+                                        for row in no_headshot:
+                                                st.write('**No Headshot**')
+                                                st.write(f'**{row['Player']} ({row['Position']})**')
+                                                st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+                                                st.divider()                                        
 
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
