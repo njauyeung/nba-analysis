@@ -868,6 +868,7 @@ def get_basketball_data(
                         team_roster = get_team_roster(
                                 league_selection=league_selection,
                                 team_id=team_id,
+                                season=season,
                                 headers_list=headers_list
                         )
         
@@ -1280,6 +1281,7 @@ def get_gamelogs(
 def get_team_roster(
         league_selection: str,
         team_id: int,
+        season: int,
         limit=400,
         show_error=False,
         headers_list: list = None
@@ -1291,6 +1293,7 @@ def get_team_roster(
         Parameters
         - league_selection: League Selection
         - team_id: Team ID
+        - season: Season Year for Player Salary Information
         - limit: Amount of Entries to Pull - Default is 400
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
@@ -1330,7 +1333,12 @@ def get_team_roster(
                         'Height_Inches': player.get('height'),
                         'Headshot': player.get('headshot', {}).get('href'),
                         'Age': player.get('age'),
-                        'Position': player.get('position', {}).get('abbreviation')
+                        'Position': player.get('position', {}).get('abbreviation'),
+                        'Salary': next(
+                                (contract['salary'] for contract in player.get('contracts', [])
+                                 if contract.get('season', {}).get('year') == season),
+                                None
+                        )
                 }                
 
                 roster_list.append(roster_player)
