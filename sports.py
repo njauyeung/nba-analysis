@@ -1590,6 +1590,15 @@ if option == 'Stats':
                                                         st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
                                                         st.divider()                                        
 
+                        if st.session_state.league == 'NBA': 
+                                with st.expander('Salaries'):
+                                        salaries_bar_chart = stacked_bar_chart_visualization(
+                                                df=selected_team_players_roster,
+                                                x_col='Player',
+                                                y_col='Salary',
+                                                title=f'{selected_team} Salaries'
+                                        )
+                        
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
                   
