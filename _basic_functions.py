@@ -2499,11 +2499,35 @@ def stacked_bar_chart_visualization(
         name_col,
         value_col,
         x_label,
+        sort_df=False,
+        data_label=False,
         title=None
 ):
 
+        '''
+        Function - Creates a Single Stacked Bar Chart
+
+        Parameters
+        - df: pd.DataFrame Containing the Data
+        - name_col: Column w/ Names
+        - value_col: Column w/ Values
+        - x_label: Label for Single Bar
+        - sort_df: Sort the df from Largest to Smallest
+        - data_label: Add a Data Label at the Top of the Bar w/ Totals
+        - title: Chart Title
+
+        Returns
+        - fig: plotly go.Figure() of Bars
+        '''
+
+        #INITIALIZE THE FIGURE
         fig = go.Figure()
 
+        #SORT THE DATAFRAME
+        if sort_df:
+                df = df.sort_values(by=value_col, ascending=False)
+
+        #PLOT THE DATAFRAME ON FIGURE
         for _, row in df.iterrows():
                 fig.add_trace(go.Bar(
                         x=[x_label],
@@ -2511,10 +2535,24 @@ def stacked_bar_chart_visualization(
                         name=row[name_col]
                 ))
 
+        #ADD A DATA LABEL AT THE TOP WITH TOTAL
+        if data_label:
+                total_value = df[value_col].sum()
+                
+                fig.add_trace(go.Scatter(
+                        x=[x_label],
+                        y=[total_value],
+                        text=[f'Total: {total_value:,.0f}'],
+                        mode'text',
+                        showlegend=False,
+                        textposition='top center'
+                ))
+
+        #UPDATE LAYOUT OF FIGURE
         fig.update_layout(
                 barmode='stack',
                 title=title,
-                xaxis_title=x_label,
+                xaxis_title='',
                 yaxis_title=value_col
         )                
 
