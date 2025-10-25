@@ -1384,7 +1384,7 @@ def get_teams_schedule(
         
         r = requests.get(url)
         data = r.json()
-
+        
         #DATA - IMPLEMENT URL CODE
         if r.status_code != 200:
                 if show_error:
@@ -1403,7 +1403,11 @@ def get_teams_schedule(
                 #DATA - GAME DATE
                 game_date = game.get('date')
                 if game_date:
-                        game_date = datetime.fromisoformat(game_date.replace('Z', '+00:00')).date()
+                        #DATA - PARSE STRING AS UTC DATETIME
+                        game_date = datetime.fromisoformat(game_date.replace('Z', '+00:00'))
+
+                        #DATA - CONVERT TO EST
+                        game_date = game_date.astimezone(ZoneInfo('America/New_York')).date()
 
                 #DATA - SEASON TYPE INFO
                 season_type = game.get('seasonType', {}).get('name')
