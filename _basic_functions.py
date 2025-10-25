@@ -2423,7 +2423,6 @@ def update_bets_results(engine: Engine,
 ######################################################################################################
 ######################################################################################################
 
-@st.cache_data
 def line_chart_visualization(df: pd.DataFrame,
                              date_column: str,
                              value_column: str,
@@ -2448,7 +2447,6 @@ def line_chart_visualization(df: pd.DataFrame,
 ######################################################################################################
 
 #BAR CHART VISUALIZATION
-@st.cache_data
 def bar_chart_visualization(df: pd.DataFrame,
                             x_column: str,
                             y_column: str,
@@ -2469,7 +2467,6 @@ def bar_chart_visualization(df: pd.DataFrame,
 ######################################################################################################
 
 #PIE CHART VISUALIZATION - BINARY COUNT
-@st.cache_data
 def pie_chart_visualization(df: pd.DataFrame,
                             win_column: str,
                             loss_column: str,
@@ -2491,6 +2488,34 @@ def pie_chart_visualization(df: pd.DataFrame,
                      values='Count',
                      names='Outcome',
                      title=chart_title)
+
+        return fig
+
+######################################################################################################
+
+#STACKED BAR CHART VISUALIZATION
+def stacked_bar_chart_visualization(
+        df: pd.DataFrame,
+        x_col,
+        y_col,
+        title=None
+):
+        fig = go.Figure()
+
+        for col in y_cols:
+                fig.add_track(go.Bar(
+                        x=df[x_col],
+                        y=df[y_col],
+                        y=df[col],
+                        name=col
+                ))
+
+        fig.update_layout(
+                barmode='stack',
+                title=title,
+                xaxis_title=x_col,
+                yaxis_title=y_col,
+        )
 
         return fig
 
