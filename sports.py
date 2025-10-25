@@ -2558,7 +2558,7 @@ if option == 'Backtest':
                                                 model_tracker.at[idx, 'New_Optimal_Bet_Size'] = None
                                                 
                                                 #SUCCESS - SHOW PROGRESS BAR COMPLETED
-                                                ev_progress_bar.progress((idx + 1) / len(model_tracker))
+                                                ev_progress_bar.progress(max((idx + 1) / len(model_tracker), 1))
                                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                                         
                                                 continue
