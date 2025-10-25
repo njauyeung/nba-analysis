@@ -605,7 +605,7 @@ if option == 'Tests':
                                                         teams_schedule = get_teams_schedule(
                                                                 league_selection=league_selection_dict[st.session_state.league],
                                                                 season=st.session_state.season,
-                                                                team_id=2,
+                                                                team_id=13,
                                                                 headers_list=headers_list
                                                         )
 
