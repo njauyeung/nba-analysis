@@ -418,16 +418,6 @@ if option == 'Tests':
                                                         home_gamelogs = results['home_gamelogs']
                                                         boxscores = results['boxscores']
 
-                                                        teams_schedules_df['UID'] = teams_schedules_df['Game_ID'].astype(str) + '_' + teams_schedules_df['Abbreviation'].astype(str)
-                                                        
-                                                        #DATA - WRITE TEAMS TO DATABASE
-                                                        replace_db_table(
-                                                                new_df=teams_schedules_df,
-                                                                table_name='nba_teams_schedules_2026',
-                                                                engine=engine,
-                                                                key_column_name='UID'
-                                                        )
-
                                                         avg_away_def = results['avg_away_def']
                                                         avg_home_def = results['avg_home_def']
                                                         avg_away_off = results['avg_away_off']
