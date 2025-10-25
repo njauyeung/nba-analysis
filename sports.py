@@ -535,6 +535,7 @@ if option == 'Tests':
                                                         roster = get_team_roster(
                                                                 league_selection='nba',
                                                                 team_id=2,
+                                                                season=2026,
                                                                 headers_list=headers_list
                                                         )
 
