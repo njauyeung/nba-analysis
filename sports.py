@@ -365,7 +365,7 @@ if option == 'Tests':
                                                 if unit_test == 'Unit Test - Database - Table Pull':
                                                         
                                                         #TEST TABLE - LIST
-                                                        unit_test_table_names = [f'nba_teams_table_{st.session_state.season}']
+                                                        unit_test_table_names = [f'nba_teams_schedule_{st.session_state.season}']
                         
                                                         #TEST TABLE - PULL DATA
                                                         unit_test_table_results = get_db_table(
