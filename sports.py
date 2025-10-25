@@ -1595,9 +1595,9 @@ if option == 'Stats':
                                 with st.expander('Salaries'):
                                         salaries_bar_chart = stacked_bar_chart_visualization(
                                                 df=selected_team_players_roster,
-                                                x_col='Player',
-                                                y_col='Salary',
-                                                stack_col='Player',
+                                                name_col='Player',
+                                                value_col='Salary',
+                                                x_label='Player',
                                                 title=f'{selected_team} Salaries'
                                         )
 
