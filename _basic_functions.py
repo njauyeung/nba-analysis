@@ -2500,21 +2500,21 @@ def stacked_bar_chart_visualization(
         y_col,
         title=None
 ):
-        fig = go.Figure()
 
-        for col in y_col:
-                fig.add_trace(go.Bar(
-                        x=df[x_col],
-                        y=df[col],
-                        name=col
-                ))
+        fig = px.bar(
+                df,
+                x=x_col,
+                y=y_col,
+                color=stack_col,
+                title=title
+        )
 
         fig.update_layout(
                 barmode='stack',
                 title=title,
                 xaxis_title=x_col,
-                yaxis_title=y_col,
-        )
+                yaxis_title=y_col
+        )                
 
         return fig
 
