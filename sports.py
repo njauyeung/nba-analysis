@@ -1597,6 +1597,7 @@ if option == 'Stats':
                                                 df=selected_team_players_roster,
                                                 x_col='Player',
                                                 y_col='Salary',
+                                                stack_col='Player',
                                                 title=f'{selected_team} Salaries'
                                         )
 
