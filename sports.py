@@ -1455,7 +1455,8 @@ if option == 'Stats':
                                         'Position', 
                                         'Headshot', 
                                         'Age',
-                                        'Weight_Pounds'
+                                        'Weight_Pounds',
+                                        'Salary'
                                 ]
                         ]
                         
