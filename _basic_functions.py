@@ -2505,7 +2505,6 @@ def stacked_bar_chart_visualization(
         for col in y_cols:
                 fig.add_track(go.Bar(
                         x=df[x_col],
-                        y=df[y_col],
                         y=df[col],
                         name=col
                 ))
