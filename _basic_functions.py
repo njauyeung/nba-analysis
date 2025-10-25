@@ -2525,7 +2525,7 @@ def stacked_bar_chart_visualization(
 
         #SORT THE DATAFRAME
         if sort_df:
-                df = df.sort_values(by=value_col, ascending=False)
+                df = df.sort_values(by=value_col, ascending=True)
 
         #PLOT THE DATAFRAME ON FIGURE
         for _, row in df.iterrows():
