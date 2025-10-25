@@ -2496,25 +2496,26 @@ def pie_chart_visualization(df: pd.DataFrame,
 #STACKED BAR CHART VISUALIZATION
 def stacked_bar_chart_visualization(
         df: pd.DataFrame,
-        x_col,
-        y_col,
-        stack_col,
+        name_col,
+        value_col,
+        x_label,
         title=None
 ):
 
-        fig = px.bar(
-                df,
-                x=x_col,
-                y=y_col,
-                color=stack_col,
-                title=title
-        )
+        fig = go.Figure()
+
+        for _, row in df.iterrows():
+                fig.add_trace(go.Bar(
+                        x=[x_label],
+                        y=[row[value_col]],
+                        name=row[name_col]
+                ))
 
         fig.update_layout(
                 barmode='stack',
                 title=title,
-                xaxis_title=x_col,
-                yaxis_title=y_col
+                xaxis_title=x_label,
+                yaxis_title=value_col
         )                
 
         return fig
