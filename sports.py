@@ -1595,7 +1595,7 @@ if option == 'Stats':
                                         salaries_bar_chart = stacked_bar_chart_visualization(
                                                 df=selected_team_players_roster,
                                                 x_col='Player',
-                                                y_col='Salary',
+                                                y_col=['Salary'],
                                                 title=f'{selected_team} Salaries'
                                         )
                         
