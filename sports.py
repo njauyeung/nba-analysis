@@ -2242,6 +2242,7 @@ if option == 'Backtest':
 
                         #MODEL TRACKER QUERY
                         model_tracker = select_table(table_name='model_tracker', engine=engine)
+                        model_tracker['Bet_Date'] = pd.to_datetime(model_tracker['Bet_Date'])
                         
                         #UPDATE PROGRESS BAR
                         db_pull_progress_bar.progress(1 / 2)
