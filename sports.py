@@ -1598,6 +1598,8 @@ if option == 'Stats':
                                                 name_col='Player',
                                                 value_col='Salary',
                                                 x_label='Player',
+                                                sort_df=True,
+                                                data_label=True,
                                                 title=f'{selected_team} Salaries'
                                         )
 
