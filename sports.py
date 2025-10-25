@@ -2329,7 +2329,10 @@ if option == 'Backtest':
                                 nba_players_stats = bb_results[f'nba_players_stats_{st.session_state.season}']
                                 nba_players_roster = bb_results[f'nba_players_roster_{st.session_state.season}']  
                                 nba_players_list = nba_players_roster['Player'].tolist()
-
+                                
+                                #MODEL TRACKER - ADD THE SEASON DATE
+                                model_tracker['Season'] = model_tracker['Bet_Date'].apply(get_nba_season)
+                        
                         ###########################################################################################
                         #NCAAB DATA
                         ###########################################################################################
@@ -2357,8 +2360,13 @@ if option == 'Backtest':
                                 mbb_players_roster = bb_results[f'mbb_players_roster_{st.session_state.season}']  
                                 mbb_players_list = mbb_players_roster['Player'].tolist()
 
+                                #MODEL TRACKER - ADD THE SEASON DATE
+                                model_tracker['Season'] = model_tracker['Bet_Date'].apply(get_ncaab_season)
+                        
                         #MODEL TRACKER - FILTER FOR LEAGUE SPECIFIC STATS
                         model_tracker = model_tracker[model_tracker['League'] == st.session_state.league]
+
+                        st.dataframe(model_tracker)
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.players_database_data = bb_results
