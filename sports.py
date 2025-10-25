@@ -2521,8 +2521,7 @@ if option == 'Backtest':
                         
                                 odds = row['Odds_Type']
                                 bet_line = row['Odds']
-                                game_date_str = row['Bet_Date']
-                                game_date = datetime.strptime(game_date_str,'%Y-%m-%d').date()
+                                game_date = game_date.date()
                                 game_date_year = game_date.year
                           
                                 ##############################################################################################################
