@@ -1599,6 +1599,8 @@ if option == 'Stats':
                                                 y_col='Salary',
                                                 title=f'{selected_team} Salaries'
                                         )
+
+                                        st.write(salaries_bar_chart)
                         
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
