@@ -2498,6 +2498,7 @@ def stacked_bar_chart_visualization(
         df: pd.DataFrame,
         x_col,
         y_col,
+        stack_col,
         title=None
 ):
 
@@ -2505,6 +2506,7 @@ def stacked_bar_chart_visualization(
                 df,
                 x=x_col,
                 y=y_col,
+                color=stack_col,
                 title=title
         )
 
