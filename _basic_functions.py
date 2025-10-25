@@ -2543,7 +2543,7 @@ def stacked_bar_chart_visualization(
                         x=[x_label],
                         y=[total_value],
                         text=[f'Total: {total_value:,.0f}'],
-                        mode'text',
+                        mode='text',
                         showlegend=False,
                         textposition='top center'
                 ))
