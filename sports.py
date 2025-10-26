@@ -1468,7 +1468,7 @@ if option == 'Stats':
                                 ].max()
                                 
                                 selected_team_players_roster = selected_team_players_gamelogs_raw[
-                                        (selected_team_players_gamelogs_raw['Team_Name'] == selected_team) and
+                                        (selected_team_players_gamelogs_raw['Team_Name'] == selected_team) &
                                         (selected_team_players_gamelogs_raw['Game_Date'] == last_game_date)][[
                                                 'Player_ID', 
                                                 'Player', 
