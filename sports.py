@@ -1621,18 +1621,23 @@ if option == 'Stats':
                                                         st.divider()                                        
 
                         if st.session_state.league == 'NBA': 
-                                with st.expander('Salaries'):
-                                        salaries_bar_chart = stacked_bar_chart_visualization(
-                                                df=selected_team_players_roster,
-                                                name_col='Player',
-                                                value_col='Salary',
-                                                x_label='Player',
-                                                sort_df=True,
-                                                data_label=True,
-                                                title=f'{selected_team} Salaries'
-                                        )
 
-                                        st.write(salaries_bar_chart)
+                                try:
+                                        with st.expander('Salaries'):
+                                                salaries_bar_chart = stacked_bar_chart_visualization(
+                                                        df=selected_team_players_roster,
+                                                        name_col='Player',
+                                                        value_col='Salary',
+                                                        x_label='Player',
+                                                        sort_df=True,
+                                                        data_label=True,
+                                                        title=f'{selected_team} Salaries'
+                                                )
+        
+                                                st.write(salaries_bar_chart)
+                                                
+                                except KeyError as e:
+                                        pass
                         
                         with st.expander('Player Gamelogs'):
                                 st.dataframe(selected_team_players_gamelogs_raw)
