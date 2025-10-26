@@ -1430,7 +1430,7 @@ if option == 'Stats':
                                 
                 elif stat_options == 'Team':
                         if st.session_state.league == 'NBA': 
-                                nba_team_list = nba_gamelog['Team_Name'].unique().tolist()
+                                nba_team_list = nba_teams_df['Team_Name'].tolist()
                                 selected_team = st.selectbox('Team', nba_team_list)
                                 selected_team_gamelogs_away_raw = nba_gamelog[nba_gamelog['Team_Name'] == selected_team]
                                 selected_team_gamelogs_home_raw = nba_gamelog[nba_gamelog['Opp_Team_Name'] == selected_team]  
@@ -1439,7 +1439,7 @@ if option == 'Stats':
                                 selected_team_players_gamelogs_raw = nba_players_stats[nba_players_stats['Team_Name'] == selected_team]
 
                         elif st.session_state.league == 'NCAAB':
-                                ncaab_team_list = mbb_gamelog['Team_Name'].unique().tolist()
+                                ncaab_team_list = mbb_teams_df['Team_Name'].tolist()
                                 selected_team = st.selectbox('Team', ncaab_team_list)
                                 selected_team_gamelogs_away_raw = mbb_gamelog[mbb_gamelog['Team_Name'] == selected_team]   
                                 selected_team_gamelogs_home_raw = mbb_gamelog[mbb_gamelog['Opp_Team_Name'] == selected_team]
