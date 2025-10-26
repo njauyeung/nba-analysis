@@ -1464,7 +1464,7 @@ if option == 'Stats':
                         #SELECTED TEAM ROSTER - IF THERE ARE ISSUES WITH PULLING THE ROSTER
                         except KeyError as e:
                                 last_game_date = selected_team_players_gamelogs_raw.loc[
-                                        selected_team_players_gamelogs_raw['Team_Name'] == selected_taeam, 'Game_Date'
+                                        selected_team_players_gamelogs_raw['Team_Name'] == selected_team, 'Game_Date'
                                 ].max()
                                 
                                 selected_team_players_roster = selected_team_players_gamelogs_raw[
@@ -1611,7 +1611,13 @@ if option == 'Stats':
                                                 with col:
                                                         st.write('**No Headshot**')
                                                         st.write(f'**{row['Player']} ({row['Position']})**')
-                                                        st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+
+                                                        try:
+                                                                st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+
+                                                        except KeyError as e:
+                                                                pass
+                                                                
                                                         st.divider()                                        
 
                         if st.session_state.league == 'NBA': 
