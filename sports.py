@@ -1448,17 +1448,34 @@ if option == 'Stats':
                                 selected_team_players_gamelogs_raw = mbb_players_stats[mbb_players_stats['Team_Name'] == selected_team]
 
                         #SELECTED TEAM ROSTER
-                        selected_team_players_roster = nba_players_roster[
-                                nba_players_roster['Team_Name'] == selected_team][[
-                                        'Player_ID', 
-                                        'Player', 
-                                        'Position', 
-                                        'Headshot', 
-                                        'Age',
-                                        'Weight_Pounds',
-                                        'Salary'
+                        try:
+                                selected_team_players_roster = nba_players_roster[
+                                        nba_players_roster['Team_Name'] == selected_team][[
+                                                'Player_ID', 
+                                                'Player', 
+                                                'Position', 
+                                                'Headshot', 
+                                                'Age',
+                                                'Weight_Pounds',
+                                                'Salary'
+                                        ]
                                 ]
-                        ]
+
+                        #SELECTED TEAM ROSTER - IF THERE ARE ISSUES WITH PULLING THE ROSTER
+                        except KeyError as e:
+                                last_game_date = selected_team_players_gamelogs_raw.loc[
+                                        selected_team_players_gamelogs_raw['Team_Name'] == selected_taeam, 'Game_Date'
+                                ].max()
+                                
+                                selected_team_players_roster = selected_team_players_gamelogs_raw[
+                                        (selected_team_players_gamelogs_raw['Team_Name'] == selected_team) and
+                                        (selected_team_players_gamelogs_raw['Game_Date'] == last_game_date)][[
+                                                'Player_ID', 
+                                                'Player', 
+                                                'Position', 
+                                                'Headshot'
+                                        ]
+                                ]
                         
                         #RENAME DICTIONARY AND GAMELOGS
                         swap_dict_temp = {k: f'temp_{v}' for k, v in team_gamelogs_rename_dict.items()}
@@ -1578,7 +1595,13 @@ if option == 'Stats':
                                                         st.image(row['Headshot'], width = 150)
         
                                                         st.write(f'**{row['Player']} ({row['Position']})**')
-                                                        st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+
+                                                        try:
+                                                                st.write(f'**Age: {row['Age']} | Weight {row['Weight_Pounds']}**')
+
+                                                        except KeyError as e:
+                                                                pass
+                                                                
                                                         st.divider()
 
                                 #PROCESS ROWS WITHOUT HEADSHOTS
