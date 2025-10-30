@@ -5981,6 +5981,7 @@ elif option == 'Players':
                                   
                                         #TRADED PLAYER ERROR
                                         error_logs.append(f'{selected_player} Recently Traded or Injured/DTD - {away_team} @ {home_team}')
+                                        st.write(e)
                                                 
                                         #SHOW PROGRESS COMPLETED
                                         player_prop_progress_bar.progress((idx + 1) / len(player_prop_calculation_odds_list))
