@@ -121,7 +121,7 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #FATIGUE FACTOR - CALCULATION
         ######################################################################################################
 
-        selected_player_stats_df['Game_Date'] = pd.to_datetime(selected_player_stats_df['Game_Date'], format='%d/%m/%y')
+        selected_player_stats_df['Game_Date'] = pd.to_datetime(selected_player_stats_df['Game_Date'], format='%y/%m/%d')
         selected_player_stats_df = calculate_game_density_factor(selected_player_stats_df)                            
         latest_game_density_factor = selected_player_stats_df['Game_Density_Factor'].iloc[-1]
 
