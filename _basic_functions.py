@@ -346,8 +346,6 @@ def get_basketball_data(
         
         #DATA - PULL GAMELOGS FOR EACH GAME_ID DEFINED AND FILTERED TEAMS SCHEDULES
         for game, (game_id, game_date) in enumerate(unique_games_dict.items(), start=1):
-
-                st.write(game_id)
                 
                 #DATA - PULL GAMELOGS
                 results = get_gamelogs(
@@ -478,6 +476,8 @@ def get_basketball_data(
 
                 else:
 
+                        st.dataframe(new_players_gamelogs_df)
+                        
                         #DATA - APPEND PLAYERS STATS TO DATABASE
                         append_db_table_rows(
                                  new_df=new_players_gamelogs_df,
