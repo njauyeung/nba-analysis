@@ -475,8 +475,6 @@ def get_basketball_data(
                         players_gamelogs_df = new_players_gamelogs_df
 
                 else:
-
-                        st.dataframe(new_players_gamelogs_df)
                         
                         #DATA - APPEND PLAYERS STATS TO DATABASE
                         append_db_table_rows(
@@ -494,7 +492,9 @@ def get_basketball_data(
                         players_gamelogs_df = select_table(
                                 table_name=players_gamelogs_table_name,
                                 engine=engine
-                        )       
+                        )      
+
+                        st.dataframe(players_gamelogs_df)
 
                 ##################################################################################### 
                 #DATA - WRITE TEAMS STATS TO DATABASE IF NOT EXIST
