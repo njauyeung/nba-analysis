@@ -494,8 +494,6 @@ def get_basketball_data(
                                 engine=engine
                         )      
 
-                        st.dataframe(players_gamelogs_df)
-
                 ##################################################################################### 
                 #DATA - WRITE TEAMS STATS TO DATABASE IF NOT EXIST
                 ##################################################################################### 
@@ -1914,39 +1912,41 @@ def append_db_table_rows(new_df: pd.DataFrame,
         try:
                 #CHECK IF TABLE EXISTS
                 inspector = inspect(engine)
-                if inspector.has_table(table_name):
-                        #TABLE EXISTS - FETCH EXISTING DATA
-                        db_df = pd.read_sql_table(table_name, con=engine)
 
-                        #CHECK IF THE ID COLUMN EXISTS/IS CORRECT
-                        pk_columns = inspector.get_pk_constraint(table_name)['constrained_columns']
-
-                        if not pk_columns or key_column_name not in pk_columns:
-                                #SET THE ID COLuMN IF NO KEY COLUMN
+                with engine.begin() as conn:
+                        if inspector.has_table(table_name):
+                                #TABLE EXISTS - FETCH EXISTING DATA
+                                db_df = pd.read_sql_table(table_name, con=conn)
+        
+                                #CHECK IF THE ID COLUMN EXISTS/IS CORRECT
+                                pk_columns = inspector.get_pk_constraint(table_name)['constrained_columns']
+        
+                                if not pk_columns or key_column_name not in pk_columns:
+                                        #SET THE ID COLuMN IF NO KEY COLUMN
+                                        set_id_column_table(table_name=table_name,
+                                                            key_column_name=key_column_name,
+                                                            engine=engine)
+                          
+                                #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
+                                new_rows_df = new_df[~new_df[key_column_name].isin(db_df[key_column_name])]
+        
+                                #APPEND NEW ROWS TO THE TABLE
+                                if not new_rows_df.empty:
+                                        new_rows_df.to_sql(table_name, con=conn, if_exists='append', index=False)
+                                        return True, len(new_rows_df), new_rows_df
+                                else:
+                                        return True, 0, pd.DataFrame()
+                          
+                        else:
+                                #TABLE DOES NOT EXIST - CREATE NEW TABLE
+                                new_df.to_sql(table_name, con=conn, if_exists='fail', index=False)
+        
+                                #SET THE ID COLUMN
                                 set_id_column_table(table_name=table_name,
                                                     key_column_name=key_column_name,
                                                     engine=engine)
-                  
-                        #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
-                        new_rows_df = new_df[~new_df[key_column_name].isin(db_df[key_column_name])]
-
-                        #APPEND NEW ROWS TO THE TABLE
-                        if not new_rows_df.empty:
-                                new_rows_df.to_sql(table_name, con=engine, if_exists='append', index=False)
-                                return True, len(new_rows_df), new_rows_df
-                        else:
-                                return True, 0, pd.DataFrame()
-                  
-                else:
-                        #TABLE DOES NOT EXIST - CREATE NEW TABLE
-                        new_df.to_sql(table_name, con=engine, if_exists='fail', index=False)
-
-                        #SET THE ID COLUMN
-                        set_id_column_table(table_name=table_name,
-                                            key_column_name=key_column_name,
-                                            engine=engine)
-                        
-                        return True, len(new_df), new_df
+                                
+                                return True, len(new_df), new_df
                   
         except Exception as e:
                 return False, 0, pd.DataFrame()
