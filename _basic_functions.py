@@ -484,6 +484,9 @@ def get_basketball_data(
                                  key_column_name='Game_ID_Player_ID'
                         )
 
+                        #ALLOW FOR APPEND FUNCTION TO WORK
+                        time.sleep(2)
+                        
                         #############################################################################
                         #DATA - DEFINE PLAYERS GAMELOGSS
                         #############################################################################
@@ -540,6 +543,7 @@ def get_basketball_data(
                         ]                        
 
                         for df_to_write, table_name, key in teams_gamelogs_tables:
+                         
                                 append_db_table_rows(
                                          new_df=df_to_write,
                                          table_name=table_name,
@@ -547,6 +551,9 @@ def get_basketball_data(
                                          key_column_name=key
                                 )                        
 
+                                #ALLOW FOR APPEND FUNCTION TO WORK
+                                time.sleep(0.5)
+                        
                         #############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
                         #############################################################################
