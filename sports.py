@@ -5362,6 +5362,9 @@ elif option == 'Players':
                         else:
                                 st.warning('Pull Data')
                                 st.stop()
+
+                        #PLAYER STATS - DISPLAY DATAFRAME
+                        player_stats_results = players_stats.copy()
                                 
                 except KeyError:
                         st.warning('Pull Data')
@@ -6681,7 +6684,7 @@ elif option == 'Players':
                                 st.dataframe(away_injury_report)
                 
                 with st.expander('Player Table'):
-                        st.dataframe(player_stats)
+                        st.dataframe(player_stats_results[player_stats_results['Player'] == selected_player)
                         
                 with st.expander('Simulation'):
                         final_adj_stats_df = pd.DataFrame(final_game_simulation_array, columns=[f'{player_prop} Adj', 'Min', f'{player_prop}/Min', 'Home Pts', 'Away Pts'])
