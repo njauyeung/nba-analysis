@@ -5464,7 +5464,17 @@ elif option == 'Players':
 
                         #INITIALIZING PLAYER PROP ODDS DATAFRAME AND LIST OF DICTIONARIES AND REPLACE THE NAMES OF THE HOME TEAM, AWAY TEAM AND PLAYERS
                         extracted_odds_df = extracted_odds['odds_df_updated']
-                        extracted_odds_df['selected_player'] = extracted_odds_df['selected_player'].replace(player_names_replacement_dict)
+
+                        try:
+                                extracted_odds_df['selected_player'] = extracted_odds_df['selected_player'].replace(player_names_replacement_dict)
+
+                        except KeyError as e:
+                                with st.expander('Error Log'):
+                                        st.info('KeyError - DataFrame Issue')
+                                        st.dataframe(extracted_odds_df)
+                                
+                                st.stop()
+                                
                         extracted_odds_df['home_team'] = extracted_odds_df['home_team'].replace(teams_names_replacement_dict)
                         extracted_odds_df['away_team'] = extracted_odds_df['away_team'].replace(teams_names_replacement_dict)
 
