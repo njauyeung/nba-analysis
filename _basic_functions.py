@@ -1204,7 +1204,7 @@ def get_gamelogs(
                 #DATA - INITIALIZE PLAYER STATS DICTIONARY
                 for stat_group in p.get('statistics', []):
                         stat_keys = stat_group.get('keys', [])
-
+                        
                         for player in stat_group.get('athletes', []):
                         
                                 #DATA - PLAYER INFO
@@ -1233,6 +1233,7 @@ def get_gamelogs(
                                 stats_dict = dict(zip(stat_keys, stats))
                                 stats_dict_mapped = {
                                         player_stats_columns.get(k, k): v for k, v in stats_dict.items()
+                                        if k in player_stats_columns
                                 }
                                 
                                 for col_name, display_value in stats_dict_mapped.items():
