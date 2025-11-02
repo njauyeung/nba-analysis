@@ -1100,11 +1100,8 @@ def get_gamelogs(
                 #DATA - TEAMS STATS COLUMNS
                 team_stats_columns = {
                         'fieldGoalsMade-fieldGoalsAttempted': 'FGM_FGA',
-                        'fieldGoalPct': 'FG%',
                         'threePointFieldGoalsMade-threePointFieldGoalsAttempted': '3PM_3PA',
-                        'threePointFieldGoalPct': '3P%',
                         'freeThrowsMade-freeThrowsAttempted': 'FTM_FTA',
-                        'freeThrowPct': 'FT%',
                         'totalRebounds': 'TRB',
                         'offensiveRebounds': 'ORB',
                         'defensiveRebounds': 'DRB',
