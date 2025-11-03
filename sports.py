@@ -602,16 +602,32 @@ if option == 'Tests':
 
                                                 if unit_test == 'Unit Test - API - Get Teams Schedule':
 
-                                                        #TEST API - GET NBA DATA
-                                                        teams_schedule = get_teams_schedule(
+                                                        #TEST API - GET TEAMS IDS
+                                                        teams_ids = get_teams_ids(
                                                                 league_selection=league_selection_dict[st.session_state.league],
-                                                                season=st.session_state.season,
-                                                                team_id=10,
                                                                 headers_list=headers_list
                                                         )
 
+                                                        teams_ids_list = teams_id['Team_ID'].tolist()
+
+                                                        teams_schedule_consolidated = []
+                                                        
+                                                        for team in teams_ids_list:
+                                                                
+                                                                #TEST API - GET TEAMS SCHEDULE
+                                                                teams_schedule = get_teams_schedule(
+                                                                        league_selection=league_selection_dict[st.session_state.league],
+                                                                        season=st.session_state.season,
+                                                                        team_id=team,
+                                                                        headers_list=headers_list
+                                                                )
+
+                                                                teams_schedule_consolidated.append(teams_schedule)
+
+                                                        teams_schedule_df = pd.concat(teams_schedule_consolidated, ignore_index=True)
+
                                                         #TEST API - CHECK IF DATAFRAME IS EMPTY
-                                                        if teams_schedule.empty:
+                                                        if teams_schedule_df.empty:
                                                                 with unit_test_placeholder_results[unit_test]:
                                                                         #ERROR MESSAGE - IF DATAFRAME IS EMPTY
                                                                         st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
@@ -624,7 +640,7 @@ if option == 'Tests':
                                                         with unit_test_placeholder_data[unit_test]:                                                                                
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
-                                                                        st.write(teams_schedule)                                        
+                                                                        st.write(teams_schedule_df)                                        
 
                                          
                                                 ##############################################################################################
