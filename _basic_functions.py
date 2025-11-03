@@ -1063,6 +1063,7 @@ def get_gamelogs(
 
         if game_date_str:
                 game_date = datetime.fromisoformat(game_date_str.replace('Z', '+00:00'))
+                game_date = game_date.astimezone(ZoneInfo("America/New_York"))
                 game_date = game_date.strftime('%Y-%m-%d')
         else:
                 game_date = None
