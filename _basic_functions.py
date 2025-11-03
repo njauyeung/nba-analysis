@@ -254,14 +254,14 @@ def get_basketball_data(
                         engine=engine
                 )                
 
-                #RETURN - TEAMS SCHEDULES FOR RETURN CALL
-                teams_schedules_pulled = teams_schedules_df
-
                 #DATA - PULL TEAMS FROM DATABASE
                 teams_ids = select_table(
                         table_name=teams_ids_table_name,
                         engine=engine
                 )
+
+        #RETURN - TEAMS SCHEDULES FOR RETURN CALL
+        teams_schedules_pulled = teams_schedules_df
         
         ############################################################################################
         #DATA - CHECK 3 - GAMELOGS EXIST
