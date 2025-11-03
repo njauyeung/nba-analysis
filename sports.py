@@ -608,7 +608,7 @@ if option == 'Tests':
                                                                 headers_list=headers_list
                                                         )
 
-                                                        teams_ids_list = teams_id['Team_ID'].tolist()
+                                                        teams_ids_list = teams_ids['Team_ID'].tolist()
 
                                                         teams_schedule_consolidated = []
                                                         
