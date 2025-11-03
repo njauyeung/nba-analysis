@@ -56,6 +56,14 @@ backtest_disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
+
+table_list = [
+       'nba_teams_schedules_2026'
+]
+
+for table_name in table_list:
+        drop_table(engine=engine, table_name=table_name)
+
 ######################################################################################################################
 ######################################################################################################################
 #SESSION STATES
