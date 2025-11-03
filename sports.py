@@ -609,7 +609,6 @@ if option == 'Tests':
                                                         )
 
                                                         teams_ids_list = teams_ids['Team_ID'].tolist()
-
                                                         teams_schedule_consolidated = []
                                                         
                                                         for team in teams_ids_list:
@@ -624,7 +623,13 @@ if option == 'Tests':
 
                                                                 teams_schedule_consolidated.append(teams_schedule)
 
+                                                        #TEST API - CONCATENATE DATA AND DROP DUPLICATES
                                                         teams_schedule_df = pd.concat(teams_schedule_consolidated, ignore_index=True)
+                                                        
+                                                        teams_schedule_df = teams_schedule_df.drop_duplicates(
+                                                                subset=['Game_ID', 'Team_ID'],
+                                                                keep='first'
+                                                        )
 
                                                         #TEST API - CHECK IF DATAFRAME IS EMPTY
                                                         if teams_schedule_df.empty:
