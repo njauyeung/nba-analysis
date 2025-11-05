@@ -56,31 +56,6 @@ backtest_disclaimer = '''
 #INITIATE ENGINE & STORE IN CACHE_RESOURCE
 engine = get_engine(db_url=db_url)
 
-#CODE TO DELETE TABLES FROM DATABASE
-table_list = [
-       'nba_teams_schedules_2026'
-       'nba_teams_table_2026',
-       'nba_gamelog_2026',
-       'nba_boxscore_2026',
-       'nba_avg_away_def_2026',
-       'nba_avg_home_def_2026',
-       'nba_avg_away_off_2026',
-       'nba_avg_home_off_2026',
-       'nba_df_home_def_2026',
-       'nba_df_away_def_2026',
-       'nba_df_home_off_2026',
-       'nba_df_away_off_2026',
-       'nba_home_gamelogs_2026',
-       'nba_away_gamelogs_2026',
-       
-       f'nba_players_stats_2026',
-       f'nba_players_roster_2026',
-       f'nba_injuries_2026'
-]
-
-for table_name in table_list:
-        drop_table(engine=engine, table_name=table_name)
-
 ######################################################################################################################
 ######################################################################################################################
 #SESSION STATES
