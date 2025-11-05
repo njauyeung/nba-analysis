@@ -2447,8 +2447,6 @@ if option == 'Backtest':
                         
                         #MODEL TRACKER - FILTER FOR LEAGUE SPECIFIC STATS
                         model_tracker = model_tracker[model_tracker['League'] == st.session_state.league]
-
-                        st.dataframe(model_tracker)
                         
                         #RESET SESSION STATE FOR SUBSEQUENT RUNS & DEFINE VARIABLES
                         st.session_state.players_database_data = bb_results
@@ -2549,36 +2547,26 @@ if option == 'Backtest':
                 ######################################################################################################################
                  
                 if st.session_state.league == 'NBA':
-                        #RENAME COLUMNS
+                        #INJURY REPORT
                         nba_injury_report = nba_players_stats[nba_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
                         nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
+
+                        #MODEL TRACKER SEASON YEAR
+                        model_tracker = model_tracker[model_tracker['Season'] == nba_season_year]
                         
                 elif st.session_state.league == 'NCAAB':
-                        #OBTAIN DATA
+                        #INJURY REPORT
                         mbb_injury_report = mbb_players_stats[mbb_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
                         mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
+
+                        #MODEL TRACKER SEASON YEAR
+                        model_tracker = model_tracker[model_tracker['Season'] == ncaab_season_year]
                         
                 ######################################################################################################################
                 #ITERATION TO RECALCULATE THE EXPECTED VALUE OF THE RESULTS  
                 ######################################################################################################################
 
                 try:
-                        #LOGS & PRE-DEFINED VARIABLES
-                        model_tracker['Season_Year'] = model_tracker['Bet_Date'].apply(
-                                lambda x: get_nba_season_year(
-                                        current_date=pd.to_datetime(x),
-                                        current_year=pd.to_datetime(x).year
-                                )
-                        )
-
-                        st.write(model_tracker)
-                        
-                        if st.session_state.league == 'NBA':
-                                model_tracker = model_tracker[model_tracker['Season_Year'] == nba_season_year]
-
-                        elif st.session_state.league == 'NCAAB':
-                                model_tracker = model_tracker[model_tracker['Season_Year'] == ncaab_season_year]                                
-
                         st.write(model_tracker)
                         
                         model_tracker = model_tracker.dropna(subset=['Result'])
