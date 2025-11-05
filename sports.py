@@ -3218,6 +3218,13 @@ if option == 'Backtest':
                         results_df = final_model_tracker.set_index('Bet_Date')
                         st.dataframe(results_df)
 
+                        results_csv = results_df.to_csv(index=False)
+                        st.download_button(
+                                label='Download CSV',
+                                data=results_csv,
+                                file_name='backtest_results.csv'
+                        )
+
                 ######################################################################################################################
                 #GRAPHING - PROFIT/LOSS LINE GRAPH
                 ######################################################################################################################
