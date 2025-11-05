@@ -2666,6 +2666,10 @@ if option == 'Backtest':
                                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                                                 
                                                 continue
+
+                                #DATE TYPES - ENSURING COMPATABILITY OF DATES
+                                gamelog['Game_Date'] = pd.to_datetime(gamelog['Game_Date']).dt.date
+                                injury_report['Date'] = pd.to_datetime(injury_report['Date']).dt.date
                                 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
