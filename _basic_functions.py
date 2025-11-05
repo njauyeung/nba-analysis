@@ -1057,6 +1057,7 @@ def get_gamelogs(
 
         #DATA - DEFINE SECTION
         gamelog = data['boxscore']
+        teams_data = gamelog.get('teams', [])
 
         #DATA - DEFINE GAME DATE & FORMAT IN YYYY-MM-DD
         game_date_str = data.get('header', {}).get('competitions', [])[0].get('date')
@@ -1181,8 +1182,15 @@ def get_gamelogs(
 
                 #DATA - TEAM INFO
                 team_info = p.get('team', {})
+                team_id = team_info.get('id')
                 team_name = team_info.get('displayName')
                 team_abbr = team_info.get('abbreviation')
+
+                #DATA - TEAM HOME OR AWAY
+                for t in teams_data:
+                        teams_data_team = t.get('team', {})
+                        if teams_data_team.get('id') == team_id:
+                                home_away = t.get('homeAway')
 
                 #DATA - PLAYERS STATS COLUMNS
                 player_stats_columns = {
@@ -1217,8 +1225,10 @@ def get_gamelogs(
                                         'Game_Date': game_date,
                                         'Player_ID': player_info.get('id'),
                                         'Player': player_info.get('displayName'),
+                                        'Team_ID': team_id,
                                         'Team_Name': team_name,
                                         'Abbreviation': team_abbr,
+                                        'Home_Away': home_away,
                                         'Starter': player.get('starter'),
                                         'Did_Not_Play': player.get('didNotPlay'),
                                         'Ejected': player.get('ejected'),
