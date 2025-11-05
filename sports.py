@@ -2496,6 +2496,15 @@ if option == 'Backtest':
                                 nba_players_stats['Game_Date'] = pd.to_datetime(nba_players_stats['Game_Date'])
                                 nba_players_stats['Game_Date'] = nba_players_stats['Game_Date'].dt.date
 
+                                #DATE TYPES - ENSURING COMPATABILITY OF DATES
+                                nba_gamelog['Game_Date'] = pd.to_datetime(nba_gamelog['Game_Date']).dt.date
+                                nba_home_gamelogs['Game_Date'] = pd.datetime(nba_home_gamelogs['Game_Date']).dt.date
+                                nba_away_gamelogs['Game_Date'] = pd.datetime(nba_away_gamelogs['Game_Date']).dt.date
+                                nba_df_home_def['Game_Date'] = pd.datetime(nba_df_home_def['Game_Date']).dt.date
+                                nba_df_away_def['Game_Date'] = pd.datetime(nba_df_away_def['Game_Date']).dt.date
+                                nba_df_home_off['Game_Date'] = pd.datetime(nba_df_home_off['Game_Date']).dt.date
+                                nba_df_away_off['Game_Date'] = pd.datetime(nba_df_away_off['Game_Date']).dt.date
+                            
                         ###########################################################################################
                         #NCAAB DATA - ACCESS SESSION STATE
                         ###########################################################################################
@@ -2526,7 +2535,16 @@ if option == 'Backtest':
                                 mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{st.session_state.season}']
                                 mbb_players_stats['Game_Date'] = pd.to_datetime(mbb_players_stats['Game_Date'])
                                 mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
-                        
+
+                                #DATE TYPES - ENSURING COMPATABILITY OF DATES
+                                mbb_gamelog['Game_Date'] = pd.to_datetime(mbb_gamelog['Game_Date']).dt.date
+                                mbb_home_gamelogs['Game_Date'] = pd.datetime(mbb_home_gamelogs['Game_Date']).dt.date
+                                mbb_away_gamelogs['Game_Date'] = pd.datetime(mbb_away_gamelogs['Game_Date']).dt.date
+                                mbb_df_home_def['Game_Date'] = pd.datetime(mbb_df_home_def['Game_Date']).dt.date
+                                mbb_df_away_def['Game_Date'] = pd.datetime(mbb_df_away_def['Game_Date']).dt.date
+                                mbb_df_home_off['Game_Date'] = pd.datetime(mbb_df_home_off['Game_Date']).dt.date
+                                mbb_df_away_off['Game_Date'] = pd.datetime(mbb_df_away_off['Game_Date']).dt.date
+                                
                         #BACKTESTING MODEL TRACKER
                         model_tracker = st.session_state.backtest_model_tracker
                 
@@ -2550,6 +2568,7 @@ if option == 'Backtest':
                         #INJURY REPORT
                         nba_injury_report = nba_players_stats[nba_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
                         nba_injury_report = nba_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})
+                        nba_injury_report['Date'] = pd.to_datetime(nba_injury_report['Date']).dt.date                        
 
                         #MODEL TRACKER SEASON YEAR
                         model_tracker = model_tracker[model_tracker['Season'] == nba_season_year]
@@ -2558,6 +2577,7 @@ if option == 'Backtest':
                         #INJURY REPORT
                         mbb_injury_report = mbb_players_stats[mbb_players_stats['Did_Not_Play'] == True][['Player', 'Team_Name', 'Game_Date', 'Did_Not_Play']]
                         mbb_injury_report = mbb_injury_report.rename(columns={'Team_Name': 'Team', 'Game_Date': 'Date'})  
+                        mbb_injury_report['Date'] = pd.to_datetime(mbb_injury_report['Date']).dt.date   
 
                         #MODEL TRACKER SEASON YEAR
                         model_tracker = model_tracker[model_tracker['Season'] == ncaab_season_year]
@@ -2666,10 +2686,6 @@ if option == 'Backtest':
                                                 progress_placeholder.write(f'{idx + 1} of {len(model_tracker)}')
                                                 
                                                 continue
-
-                                #DATE TYPES - ENSURING COMPATABILITY OF DATES
-                                gamelog['Game_Date'] = pd.to_datetime(gamelog['Game_Date']).dt.date
-                                injury_report['Date'] = pd.to_datetime(injury_report['Date']).dt.date
                                 
                                 #INJURY REPORT - SUBSET OF INJURIES ON GAME DATE
                                 injury_report = injury_report[injury_report['Date'] == game_date]
