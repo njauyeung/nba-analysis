@@ -2564,6 +2564,23 @@ if option == 'Backtest':
 
                 try:
                         #LOGS & PRE-DEFINED VARIABLES
+                        model_tracker['Season_Year'] = model_tracker['Bet_Date'].apply(
+                                lambda x: get_nba_season_year(
+                                        current_date=pd.to_datetime(x),
+                                        current_year=pd.to_datetime(x).year
+                                )
+                        )
+
+                        st.write(model_tracker)
+                        
+                        if st.session_state.league == 'NBA':
+                                model_tracker = model_tracker[model_tracker['Season_Year'] == nba_season_year]
+
+                        elif st.session_state.league == 'NCAAB':
+                                model_tracker = model_tracker[model_tracker['Season_Year'] == ncaab_season_year]                                
+
+                        st.write(model_tracker)
+                        
                         model_tracker = model_tracker.dropna(subset=['Result'])
                         model_tracker[['New_Expected_Value', 'New_Kelly_Criterion', 'New_Optimal_Bet_Size']] = None
 
