@@ -443,9 +443,11 @@ def get_basketball_data(
                 new_boxscores = new_teams_gamelogs_df[[
                         'Game_ID',                #GAME_ID
                         'Game_Date',              #GAME_DATE
+                        'Team_ID',                #TEAM_ID
                         'Team_Name',              #TEAM_NAME
                         'Home_Away',              #HOME_AWAY
                         'PTS',                    #PTS
+                        'Opp_Team_ID',            #OPP_TEAM_ID
                         'Opp_Team_Name',          #OPP_TEAM_NAME
                         'Opp_Home_Away',          #OPP_HOME_AWAY
                         'Opp_PTS'                 #OPP_PTS
@@ -1192,6 +1194,13 @@ def get_gamelogs(
                         if teams_data_team.get('id') == team_id:
                                 home_away = t.get('homeAway')
 
+                        #DATA - OPP TEAM DATA
+                        else:
+                                opp_team_id = teams_data_team.get('id')
+                                opp_team_name = teams_data_team.get('displayName')
+                                opp_team_abbr = teams_data_team.get('abbreviation')
+                                opp_home_away = t.get('homeAway')
+
                 #DATA - PLAYERS STATS COLUMNS
                 player_stats_columns = {
                         'minutes': 'MP',
@@ -1229,6 +1238,10 @@ def get_gamelogs(
                                         'Team_Name': team_name,
                                         'Abbreviation': team_abbr,
                                         'Home_Away': home_away,
+                                        'Opp_Team_ID': opp_team_id,
+                                        'Opp_Team_Name': opp_team_name,
+                                        'Opp_Abbreviation': opp_team_abbr,
+                                        'Opp_Home_Away': opp_home_away,
                                         'Starter': player.get('starter'),
                                         'Did_Not_Play': player.get('didNotPlay'),
                                         'Ejected': player.get('ejected'),
