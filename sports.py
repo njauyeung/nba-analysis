@@ -3209,8 +3209,8 @@ if option == 'Backtest':
                         new_loss_count = (final_model_tracker['New_Result'] == 'LOST').sum()
                         new_win_per = round(new_win_count/(new_win_count + new_loss_count), 4) * 100
                         
-                        st.markdown(f'**Original Win/Loss**: {original_win_per}%')
-                        st.markdown(f'**New Win/Loss**: {new_win_per}%')
+                        st.markdown(f'**Original Win/Loss**: {round(original_win_per, 2)}%')
+                        st.markdown(f'**New Win/Loss**: {round(new_win_per, 2)}%')
                         
                         st.divider()
                         
