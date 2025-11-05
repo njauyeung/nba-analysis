@@ -2498,12 +2498,12 @@ if option == 'Backtest':
 
                                 #DATE TYPES - ENSURING COMPATABILITY OF DATES
                                 nba_gamelog['Game_Date'] = pd.to_datetime(nba_gamelog['Game_Date']).dt.date
-                                nba_home_gamelogs['Game_Date'] = pd.datetime(nba_home_gamelogs['Game_Date']).dt.date
-                                nba_away_gamelogs['Game_Date'] = pd.datetime(nba_away_gamelogs['Game_Date']).dt.date
-                                nba_df_home_def['Game_Date'] = pd.datetime(nba_df_home_def['Game_Date']).dt.date
-                                nba_df_away_def['Game_Date'] = pd.datetime(nba_df_away_def['Game_Date']).dt.date
-                                nba_df_home_off['Game_Date'] = pd.datetime(nba_df_home_off['Game_Date']).dt.date
-                                nba_df_away_off['Game_Date'] = pd.datetime(nba_df_away_off['Game_Date']).dt.date
+                                nba_home_gamelogs['Game_Date'] = pd.to_datetime(nba_home_gamelogs['Game_Date']).dt.date
+                                nba_away_gamelogs['Game_Date'] = pd.to_datetime(nba_away_gamelogs['Game_Date']).dt.date
+                                nba_df_home_def['Game_Date'] = pd.to_datetime(nba_df_home_def['Game_Date']).dt.date
+                                nba_df_away_def['Game_Date'] = pd.to_datetime(nba_df_away_def['Game_Date']).dt.date
+                                nba_df_home_off['Game_Date'] = pd.to_datetime(nba_df_home_off['Game_Date']).dt.date
+                                nba_df_away_off['Game_Date'] = pd.to_datetime(nba_df_away_off['Game_Date']).dt.date
                             
                         ###########################################################################################
                         #NCAAB DATA - ACCESS SESSION STATE
@@ -2538,12 +2538,12 @@ if option == 'Backtest':
 
                                 #DATE TYPES - ENSURING COMPATABILITY OF DATES
                                 mbb_gamelog['Game_Date'] = pd.to_datetime(mbb_gamelog['Game_Date']).dt.date
-                                mbb_home_gamelogs['Game_Date'] = pd.datetime(mbb_home_gamelogs['Game_Date']).dt.date
-                                mbb_away_gamelogs['Game_Date'] = pd.datetime(mbb_away_gamelogs['Game_Date']).dt.date
-                                mbb_df_home_def['Game_Date'] = pd.datetime(mbb_df_home_def['Game_Date']).dt.date
-                                mbb_df_away_def['Game_Date'] = pd.datetime(mbb_df_away_def['Game_Date']).dt.date
-                                mbb_df_home_off['Game_Date'] = pd.datetime(mbb_df_home_off['Game_Date']).dt.date
-                                mbb_df_away_off['Game_Date'] = pd.datetime(mbb_df_away_off['Game_Date']).dt.date
+                                mbb_home_gamelogs['Game_Date'] = pd.to_datetime(mbb_home_gamelogs['Game_Date']).dt.date
+                                mbb_away_gamelogs['Game_Date'] = pd.to_datetime(mbb_away_gamelogs['Game_Date']).dt.date
+                                mbb_df_home_def['Game_Date'] = pd.to_datetime(mbb_df_home_def['Game_Date']).dt.date
+                                mbb_df_away_def['Game_Date'] = pd.to_datetime(mbb_df_away_def['Game_Date']).dt.date
+                                mbb_df_home_off['Game_Date'] = pd.to_datetime(mbb_df_home_off['Game_Date']).dt.date
+                                mbb_df_away_off['Game_Date'] = pd.to_datetime(mbb_df_away_off['Game_Date']).dt.date
                                 
                         #BACKTESTING MODEL TRACKER
                         model_tracker = st.session_state.backtest_model_tracker
