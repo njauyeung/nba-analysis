@@ -1922,9 +1922,45 @@ if option == 'Stats':
 
                                 with st.expander('Teams Schedules'):
                                         st.dataframe(nba_teams_schedules_df)
+ 
+                                        home_teams_schedules = nba_teams_schedules_df[
+                                                nba_teams_schedules_df['Home_Away'] == 'home'][[
+                                                        'Game_ID', 'Game_Date', 'Team_Name', 'Logo'
+                                                ]].rename(columns={
+                                                        'Team_Name': 'Home_Team',
+                                                        'Logo': 'Home_Logo'
+                                                })
 
+                                        away_teams_schedules = nba_teams_schedules_df[
+                                                nba_teams_schedules_df['Home_Away'] == 'away'[[
+                                                        'Game_ID', 'Game_Date', 'Team_Name', 'Logo'
+                                                ]].rename(columns={
+                                                        'Team_Name': 'Away_Team',
+                                                        'Logo': 'Away_Logo'
+                                                })
+
+                                        merged_teams_schedules_df = pd.merge(
+                                                home_teams_schedules,
+                                                away_teams_schedules,
+                                                on='Game_ID',
+                                                how='inner'
+                                        )
+
+                                        merged_teams_schedules_df = merged_teams_schedules_df.sort_values(by='Game_Date', ascending=True)
                                         
-                           
+                                        game_date_col, home_teams_col, away_teams_col = st.columns(3)
+                                        
+                                        for _, row in merged_teams_schedules_df.iterrows:
+                                                with game_date_col:
+                                                        st.write(f'**{row['Game_Date']}**')
+
+                                                with home_teams_col:
+                                                        st.image(row['Home_Logo'], width=30)
+                                                        st.write(f'**{row['Home_Team']}**')
+
+                                                with away_teams_col:
+                                                        st.image(row['Away_Logo'], width=30)
+                                                        st.write(f'**{row['Away_Team']}**')                           
                                 
                                 with st.expander('Team Gamelogs'):
                                         st.dataframe(nba_gamelog)
