@@ -1519,7 +1519,7 @@ if option == 'Stats':
 
                         if selected_team_image:
                                 with team_col1:
-                                        st.image(selected_team_image, width=200)
+                                        st.image(selected_team_image, width=100)
                         else:
                                 pass   
 
@@ -1909,6 +1909,12 @@ if option == 'Stats':
                 #DISPLAY STATISTICS
                 elif stat_options == 'Stats':
 
+                        #W/L RATIO
+                        nba_box_scores['W/L'] = nba_box_scores.apply(lambda row: 'W' if row['PTS'] > row['Opp_PTS'] else 'L', axis=1)
+                        team_wins = (nba_box_scores['W/L'] == 'W').sum()
+                        team_losses = (nba_box_scores['W/L'] == 'L').sum()
+                        win_loss_value = f'{team_wins} - {team_losses}'
+                        
                         if st.session_state.league == 'NBA':                         
                          
                                 ###########################################################################################
