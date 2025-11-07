@@ -1908,12 +1908,6 @@ if option == 'Stats':
                                 
                 #DISPLAY STATISTICS
                 elif stat_options == 'Stats':
-
-                        #W/L RATIO
-                        nba_box_scores['W/L'] = nba_box_scores.apply(lambda row: 'W' if row['PTS'] > row['Opp_PTS'] else 'L', axis=1)
-                        team_wins = (nba_box_scores['W/L'] == 'W').sum()
-                        team_losses = (nba_box_scores['W/L'] == 'L').sum()
-                        win_loss_value = f'{team_wins} - {team_losses}'
                         
                         if st.session_state.league == 'NBA':                         
                          
@@ -1952,7 +1946,72 @@ if option == 'Stats':
 
                                 with st.expander('Away Gamelogs'):
                                         st.dataframe(nba_away_gamelogs)
-                
+
+                                with st.expander('Team Records'):
+                                        east_record, west_record = st.columns(2)
+                                        
+                                        nba_box_scores['W/L'] = nba_box_scores.apply(
+                                                lambda row: 'W' if row['PTS'] > row['Opp_PTS'] else 'L', 
+                                                axis=1
+                                        )
+
+                                        teams_records = []
+                                        
+                                        for team in nba_teams_df['Team_Name']:
+                                                #TEAM WINS
+                                                team_wins = nba_box_scores[
+                                                        (nba_box_scores['W/L'] == 'W') &
+                                                        (nba_box_scores['Team_Name'] == team)
+                                                ].shape[0]
+
+                                                #TEAM LOSSES
+                                                team_losses = nba_box_scores[
+                                                        (nba_box_scores['W/L'] == 'L') &
+                                                        (nba_box_scores['Team_Name'] == team)
+                                                ].shape[0]
+
+                                                #TEAM LOGO
+                                                team_logo = nba_teams_df.loc[
+                                                        nba_teams_df['Team_Name'] == team, 'Logo'
+                                                ].iloc[0] if 'Logo' in nba_teams_df.columns else None
+
+                                                #TEAM RECORDS APPEND
+                                                teams_records.append({
+                                                        'Team_Name': team,
+                                                        'Record': f'{team_wins} - {team_losses}',
+                                                        'Wins': team_wins,
+                                                        'Losses': team_losses,
+                                                        'Logo': team_logo
+                                                })
+
+                                        teams_record_df = pd.DataFrame(teams_records)
+
+                                        #SEPARATE INTO CONFERENCES
+                                        nba_eastern_record = teams_record_df[teams_record_df['Team_Name'].isin(nba_eastern_conference)]
+                                        nba_western_record = teams_record_df[teams_record_df['Team_Name'].isin(nba_western_conference)]
+
+                                        #SORT VALUES BY MOST WINS
+                                        nba_eastern_record = nba_eastern_record.sort_values(by='Wins', ascending=False)
+                                        nba_western_record = nba_western_record.sort_values(by='Wins', ascending=False)
+                                        
+                                        with east_record:
+                                                st.write(f'**East**')
+                                                
+                                                for _, row in nba_eastern_record.iterrows():
+                                                        st.image(row['Logo'], width=50)
+                                                        st.write(f"**{row['Team_Name']}**")
+                                                        st.write(f"**{row['Record']}**")
+                                                        st.divider()
+
+                                        with west_record:
+                                                st.write(f'**West**')
+
+                                                for _, row in nba_western_record.iterrows():
+                                                        st.image(row['Logo'], width=50)
+                                                        st.write(f"**{row['Team_Name']}**")
+                                                        st.write(f"**{row['Record']}**")
+                                                        st.divider()        
+                                
                                 st.divider()
 
                                 ###########################################################################################
