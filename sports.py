@@ -1951,7 +1951,7 @@ if option == 'Stats':
                                         st.dataframe(nba_away_gamelogs)
 
                                 with st.expander('Team Records'):
-                                        east_logo, east_record, west_logo, west_record = st.columns(4)
+                                        east_record, west_record = st.columns(2)
                                         teams_records = []
                                         
                                         for team in nba_teams_df['Team_Name']:
@@ -1994,18 +1994,15 @@ if option == 'Stats':
                                         #SORT VALUES BY MOST WINS
                                         nba_eastern_record = nba_eastern_record.sort_values(by='Wins', ascending=False)
                                         nba_western_record = nba_western_record.sort_values(by='Wins', ascending=False)
-                                        
-                                        st.subheader(f'**East**')
-                                        st.divider()
-                                                
-                                        for rank, (_, row) in enumerate(nba_eastern_record.iterrows(), start=1):
-                                                with east_logo:
-                                                        st.image(row['Logo'], width=30)
 
-                                                with east_record:
-                                                        st.write(f"**{rank}. {row['Record']} | {row['Team_Name']}**")
-                                                
+                                        with east_record:
+                                                st.subheader(f'**East**')
                                                 st.divider()
+                                                        
+                                                for rank, (_, row) in enumerate(nba_eastern_record.iterrows(), start=1):
+                                                        st.image(row['Logo'], width=30)
+                                                        st.write(f"**{rank}. [{row['Record']}] | {row['Team_Name']}**")
+                                                        st.divider()
 
                                         with west_record:
                                                 st.subheader(f'**West**')
@@ -2013,7 +2010,7 @@ if option == 'Stats':
 
                                                 for rank, (_, row) in enumerate(nba_western_record.iterrows(), start=1):
                                                         st.image(row['Logo'], width=30)
-                                                        st.write(f"**{rank}. {row['Team_Name']} | {row['Record']}**")
+                                                        st.write(f"**{rank}. [{row['Record']}] | {row['Team_Name']}**")
                                                         st.divider()       
                                 
                                 st.divider()
