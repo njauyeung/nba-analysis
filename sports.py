@@ -1948,9 +1948,9 @@ if option == 'Stats':
 
                                         merged_teams_schedules_df = merged_teams_schedules_df.sort_values(by='Game_Date', ascending=True)
                                         
-                                        for _, row in merged_teams_schedules_df.iterrows():
-                                                st.write(f'**{row['Game_ID']} - {row['Game_Date']} | {row['Away_Team']} @ {row['Home_Team']}**')
-                                                st.divider()
+                                        #for _, row in merged_teams_schedules_df.iterrows():
+                                        #        st.write(f'**{row['Game_ID']} - {row['Game_Date']} | {row['Away_Team']} @ {row['Home_Team']}**')
+                                        #        st.divider()
                                 
                                 with st.expander('Team Gamelogs'):
                                         st.dataframe(nba_gamelog)
