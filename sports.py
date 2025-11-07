@@ -1966,7 +1966,7 @@ if option == 'Stats':
                                                 
                                                 #TEAM WINS & LOSSES
                                                 team_wins = team_gamelog[team_gamelog['W/L'] == 'W'].shape[0]
-                                                team_losses = nba_box_scores[nba_box_scores['W/L'] == 'L'].shape[0]
+                                                team_losses = team_gamelog[team_gamelog['W/L'] == 'L'].shape[0]
 
                                                 #TEAM LOGO
                                                 team_logo = nba_teams_df.loc[
