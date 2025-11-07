@@ -1996,21 +1996,23 @@ if option == 'Stats':
                                         
                                         with east_record:
                                                 st.write(f'**East**')
+                                                st.divider()
                                                 
-                                                for _, row in nba_eastern_record.iterrows():
+                                                for rank, (_, row) in enumerate(nba_eastern_record.iterrows(), start=1):
                                                         st.image(row['Logo'], width=50)
-                                                        st.write(f"**{row['Team_Name']}**")
+                                                        st.write(f"**{rank}. {row['Team_Name']}**")
                                                         st.write(f"**{row['Record']}**")
                                                         st.divider()
 
                                         with west_record:
                                                 st.write(f'**West**')
+                                                st.divider()
 
-                                                for _, row in nba_western_record.iterrows():
+                                                for rank, (_, row) in enumerate(nba_western_record.iterrows(), start=1):
                                                         st.image(row['Logo'], width=50)
-                                                        st.write(f"**{row['Team_Name']}**")
+                                                        st.write(f"**{rank}. {row['Team_Name']}**")
                                                         st.write(f"**{row['Record']}**")
-                                                        st.divider()        
+                                                        st.divider()       
                                 
                                 st.divider()
 
