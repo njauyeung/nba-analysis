@@ -293,6 +293,46 @@ nba_team_names = [
 ]
 
 ######################################################################################################
+# NBA TEAM NAMES - FOR CONFERENCES
+######################################################################################################
+
+nba_eastern_conference = [
+        "Atlanta Hawks",
+        "Miami Heat",
+        "Charlotte Hornets",
+        "New York Knicks",
+        "Toronto Raptors",
+        "Philadelphia 76ers",
+        "Detroit Pistons",
+        "Washington Wizards",
+        "Chicago Bulls",
+        "Brooklyn Nets",
+        "Cleveland Cavaliers",
+        "Boston Celtics",
+        "Indiana Pacers",
+        "Milwaukee Bucks",
+        "Orlando Magic"
+]
+
+nba_western_conference = [
+        "Phoenix Suns",
+        "Dallas Mavericks",
+        "Minnesota Timberwolves",
+        "Los Angeles Lakers",
+        "LA Clippers",
+        "Denver Nuggets",
+        "Memphis Grizzlies",
+        "New Orleans Pelicans",
+        "Oklahoma City Thunder",
+        "Utah Jazz",
+        "Portland Trail Blazers",
+        "Golden State Warriors",
+        "Sacramento Kings",
+        "Houston Rockets",
+        "San Antonio Spurs"
+]
+
+######################################################################################################
 # GAMELOGS - SWAPPING OPP_ AND TEAM COLUMNS
 ######################################################################################################
 
