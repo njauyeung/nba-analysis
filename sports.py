@@ -1921,6 +1921,8 @@ if option == 'Stats':
                                         st.dataframe(nba_teams_df)
 
                                 with st.expander('Teams Schedules'):
+                                        st.dataframe(nba_teams_schedules_df)
+                                        
                                         home_teams_schedules = nba_teams_schedules_df[
                                                 nba_teams_schedules_df['Home_Away'] == 'home'][[
                                                         'Game_ID', 'Game_Date', 'Team_Name', 'Logo'
