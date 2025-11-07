@@ -1949,15 +1949,21 @@ if option == 'Stats':
 
                                 with st.expander('Team Records'):
                                         east_record, west_record = st.columns(2)
-                                        
-                                        nba_box_scores['W/L'] = nba_box_scores.apply(
-                                                lambda row: 'W' if row['PTS'] > row['Opp_PTS'] else 'L', 
-                                                axis=1
-                                        )
-
                                         teams_records = []
                                         
                                         for team in nba_teams_df['Team_Name']:
+                                                #TEAM FILTERING
+                                                team_gamelog = nba_gamelog[
+                                                        (nba_gamelog['Team_Name'] == team) | (nba_gamelog['Opp_Team_Name'] == team)
+                                                ].copy()
+                                                
+                                                team_gamelog['W/L'] = np.where(
+                                                        ((team_gamelog['Team_Name'] == team) & (team_gamelog['PTS'] > team_gamelog['Opp_PTS'])) |
+                                                        ((team_gamelog['Opp_Team_Name'] == team) & (team_gamelog['Opp_PTS'] > team_gamelog['PTS'])),
+                                                        'W', 
+                                                        'L'
+                                                )
+                                                
                                                 #TEAM WINS
                                                 team_wins = nba_box_scores[
                                                         (nba_box_scores['W/L'] == 'W') &
