@@ -1942,7 +1942,7 @@ if option == 'Stats':
                                         merged_teams_schedules_df = pd.merge(
                                                 home_teams_schedules,
                                                 away_teams_schedules,
-                                                on='Game_ID',
+                                                on=['Game_ID', 'Game_Date'],
                                                 how='inner'
                                         )
 
