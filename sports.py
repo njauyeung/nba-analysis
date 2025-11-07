@@ -1922,6 +1922,9 @@ if option == 'Stats':
 
                                 with st.expander('Teams Schedules'):
                                         st.dataframe(nba_teams_schedules_df)
+
+                                        
+                           
                                 
                                 with st.expander('Team Gamelogs'):
                                         st.dataframe(nba_gamelog)
@@ -1948,7 +1951,7 @@ if option == 'Stats':
                                         st.dataframe(nba_away_gamelogs)
 
                                 with st.expander('Team Records'):
-                                        east_record, west_record = st.columns(2)
+                                        east_logo, east_record, west_logo, west_record = st.columns(4)
                                         teams_records = []
                                         
                                         for team in nba_teams_df['Team_Name']:
@@ -1996,10 +1999,14 @@ if option == 'Stats':
                                                 st.subheader(f'**East**')
                                                 st.divider()
                                                 
-                                                for rank, (_, row) in enumerate(nba_eastern_record.iterrows(), start=1):
+                                        for rank, (_, row) in enumerate(nba_eastern_record.iterrows(), start=1):
+                                                with east_logo:
                                                         st.image(row['Logo'], width=30)
+
+                                                with east_record:
                                                         st.write(f"**{rank}. {row['Team_Name']} | {row['Record']}**")
-                                                        st.divider()
+                                                
+                                                st.divider()
 
                                         with west_record:
                                                 st.subheader(f'**West**')
