@@ -1932,7 +1932,7 @@ if option == 'Stats':
                                                 })
 
                                         away_teams_schedules = nba_teams_schedules_df[
-                                                nba_teams_schedules_df['Home_Away'] == 'away'[[
+                                                nba_teams_schedules_df['Home_Away'] == 'away'][[
                                                         'Game_ID', 'Game_Date', 'Team_Name', 'Logo'
                                                 ]].rename(columns={
                                                         'Team_Name': 'Away_Team',
