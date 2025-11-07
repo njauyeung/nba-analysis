@@ -1993,7 +1993,7 @@ if option == 'Stats':
                                         nba_western_record = nba_western_record.sort_values(by='Wins', ascending=False)
                                         
                                         with east_record:
-                                                st.write(f'**East**')
+                                                st.subheader(f'**East**')
                                                 st.divider()
                                                 
                                                 for rank, (_, row) in enumerate(nba_eastern_record.iterrows(), start=1):
@@ -2002,7 +2002,7 @@ if option == 'Stats':
                                                         st.divider()
 
                                         with west_record:
-                                                st.write(f'**West**')
+                                                st.subheader(f'**West**')
                                                 st.divider()
 
                                                 for rank, (_, row) in enumerate(nba_western_record.iterrows(), start=1):
