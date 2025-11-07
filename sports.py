@@ -1921,8 +1921,6 @@ if option == 'Stats':
                                         st.dataframe(nba_teams_df)
 
                                 with st.expander('Teams Schedules'):
-                                        st.dataframe(nba_teams_schedules_df)
- 
                                         home_teams_schedules = nba_teams_schedules_df[
                                                 nba_teams_schedules_df['Home_Away'] == 'home'][[
                                                         'Game_ID', 'Game_Date', 'Team_Name', 'Logo'
@@ -1948,19 +1946,9 @@ if option == 'Stats':
 
                                         merged_teams_schedules_df = merged_teams_schedules_df.sort_values(by='Game_Date', ascending=True)
                                         
-                                        game_date_col, home_teams_col, away_teams_col = st.columns(3)
-                                        
                                         for _, row in merged_teams_schedules_df.iterrows():
-                                                with game_date_col:
-                                                        st.write(f'**{row['Game_Date']}**')
-
-                                                with home_teams_col:
-                                                        st.image(row['Home_Logo'], width=30)
-                                                        st.write(f'**{row['Home_Team']}**')
-
-                                                with away_teams_col:
-                                                        st.image(row['Away_Logo'], width=30)
-                                                        st.write(f'**{row['Away_Team']}**')                           
+                                                st.write(f'**{row['Game_ID']} - {row['Game_Date']} | {row['Away_Team']} @ {row['Home_Team']}**')
+                                                st.divider()
                                 
                                 with st.expander('Team Gamelogs'):
                                         st.dataframe(nba_gamelog)
