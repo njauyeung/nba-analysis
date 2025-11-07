@@ -1950,7 +1950,7 @@ if option == 'Stats':
                                         
                                         game_date_col, home_teams_col, away_teams_col = st.columns(3)
                                         
-                                        for _, row in merged_teams_schedules_df.iterrows:
+                                        for _, row in merged_teams_schedules_df.iterrows():
                                                 with game_date_col:
                                                         st.write(f'**{row['Game_Date']}**')
 
