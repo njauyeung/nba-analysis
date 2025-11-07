@@ -1995,16 +1995,15 @@ if option == 'Stats':
                                         nba_eastern_record = nba_eastern_record.sort_values(by='Wins', ascending=False)
                                         nba_western_record = nba_western_record.sort_values(by='Wins', ascending=False)
                                         
-                                        with east_record:
-                                                st.subheader(f'**East**')
-                                                st.divider()
+                                        st.subheader(f'**East**')
+                                        st.divider()
                                                 
                                         for rank, (_, row) in enumerate(nba_eastern_record.iterrows(), start=1):
                                                 with east_logo:
                                                         st.image(row['Logo'], width=30)
 
                                                 with east_record:
-                                                        st.write(f"**{rank}. {row['Team_Name']} | {row['Record']}**")
+                                                        st.write(f"**{rank}. {row['Record']} | {row['Team_Name']}**")
                                                 
                                                 st.divider()
 
