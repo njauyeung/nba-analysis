@@ -1096,7 +1096,8 @@ def get_play_by_play(
                         'Scoring_Play': scoring_play,
                         'Shooting_Play': shooting_play,
                         'Score_Value': score_value,
-                        'Points_Attempted': points_attempted
+                        'Points_Attempted': points_attempted,
+                        'Player_IDs': player_ids
                 }
 
                 plays_list.append(plays_dict)
