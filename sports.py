@@ -306,10 +306,10 @@ if option == 'Tests':
         with st.expander('Select Unit Tests'):            
                 
                 unit_test_list = [
-                        'Unit Test - Database - Table Pull',
                         'Unit Test - API - Get Basketball Data',
                         'Unit Test - API - Get Roster - NBA',
                         'Unit Test - API - Get Gamelogs - NBA',
+                        'Unit Test - API - Get Play by Play',
                         'Unit Test - API - Get Teams Schedule',
                         'Unit Test - API - Get Teams ID',
                         'Unit Test - API - Get Injury Data - NBA',
@@ -318,6 +318,7 @@ if option == 'Tests':
                         'Unit Test - API - Get Teams Odds',
                         'Unit Test - Calculation - Get NBA Season Year',
                         'Unit Test - Calculation - Get NCAAB Season Year',
+                        'Unit Test - Database - Table Pull'
                 ]
 
                 #UNIT TEST - PLACEHOLDER FOR RESULTS AND DATA FOR REFERENCE
@@ -358,40 +359,9 @@ if option == 'Tests':
                                 if unit_test_selections[unit_test] == True:
                                         
                                         try:                        
-                                                ##############################################################################################
-                                                #1. UNIT TESTS - DATA PULLS
-                                                ##############################################################################################
-                                                
-                                                if unit_test == 'Unit Test - Database - Table Pull':
-                                                        
-                                                        #TEST TABLE - LIST
-                                                        unit_test_table_names = [f'nba_teams_schedule_{st.session_state.season}']
-                        
-                                                        #TEST TABLE - PULL DATA
-                                                        unit_test_table_results = get_db_table(
-                                                                table_names=unit_test_table_names,
-                                                                engine=engine,
-                                                                show_error=False
-                                                        ) 
-                                                                
-                                                        #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
-                                                        if unit_test_table_results[unit_test_table_names[0]].empty:
-                                                                with unit_test_placeholder_results[unit_test]:      
-                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
-                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
-                        
-                                                        else:
-                                                                with unit_test_placeholder_results[unit_test]:      
-                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
-                                                                        st.success(f'{unit_test} - Run Successful') 
-
-                                                        with unit_test_placeholder_data[unit_test]:
-                                                                #TEST - WRITE RESULTS
-                                                                with st.expander(unit_test):
-                                                                        st.write(unit_test_table_results)
 
                                                 ##############################################################################################
-                                                #2. UNIT TESTS - API - GET PLAYERS DATA - NBA
+                                                #1. UNIT TESTS - API - GET PLAYERS DATA - NBA
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Basketball Data':
@@ -527,7 +497,7 @@ if option == 'Tests':
                                                                         st.write(home_def_df)
                                          
                                                 ##############################################################################################
-                                                #3. UNIT TESTS - API - GET ROSTER - NBA
+                                                #2. UNIT TESTS - API - GET ROSTER - NBA
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Roster - NBA':
@@ -555,7 +525,7 @@ if option == 'Tests':
                                                                         st.write(roster)
                                                 
                                                 ##############################################################################################
-                                                #2. UNIT TESTS - API - GET GAMELOGS - NBA
+                                                #3. UNIT TESTS - API - GET GAMELOGS - NBA
                                                 ##############################################################################################
 
                                                 if unit_test == 'Unit Test - API - Get Gamelogs - NBA':
@@ -595,7 +565,37 @@ if option == 'Tests':
 
                                                                         st.write('Players DataFrame')
                                                                         st.write(players_df)
-                                         
+
+                                                ##############################################################################################
+                                                #3. UNIT TESTS - API - GET GAMELOGS - NBA
+                                                ##############################################################################################
+
+                                                if unit_test == 'Unit Test - API - Get Play by Play':
+
+                                                        play_by_play = get_play_by_play(
+                                                                league_selection='nba',
+                                                                event_id=401705225,
+                                                                headers_list=headers_list 
+                                                        )
+
+                                                        plays_df = play_by_play['plays_df']
+
+                                                        #TEST API - CHECK IF DATAFRAME IS EMPTY
+                                                        if plays_df.empty:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')   
+                                                                        
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful')     
+                                                                        
+                                                        with unit_test_placeholder_data[unit_test]:                                                                                
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(plays_df)      
+                                                
                                                 ##############################################################################################
                                                 #2. UNIT TESTS - API - GET TEAMS SCHEDULES - NBA
                                                 ##############################################################################################
@@ -870,8 +870,40 @@ if option == 'Tests':
                                                         with unit_test_placeholder_data[unit_test]:                                                                        
                                                                 #TEST - WRITE RESULTS
                                                                 with st.expander(unit_test):
-                                                                        st.write(ncaab_season_year)                                   
-        
+                                                                        st.write(ncaab_season_year)     
+                                                                        
+                                                ##############################################################################################
+                                                #1. UNIT TESTS - DATA PULLS
+                                                ##############################################################################################
+                                                
+                                                if unit_test == 'Unit Test - Database - Table Pull':
+                                                        
+                                                        #TEST TABLE - LIST
+                                                        unit_test_table_names = [f'nba_teams_schedule_{st.session_state.season}']
+                        
+                                                        #TEST TABLE - PULL DATA
+                                                        unit_test_table_results = get_db_table(
+                                                                table_names=unit_test_table_names,
+                                                                engine=engine,
+                                                                show_error=False
+                                                        ) 
+                                                                
+                                                        #TEST TABLE - CHECK IF DATAFRAME IS EMPTY
+                                                        if unit_test_table_results[unit_test_table_names[0]].empty:
+                                                                with unit_test_placeholder_results[unit_test]:      
+                                                                        #ERROR MESSAGE - IF DATAFRAME IS EMPTY
+                                                                        st.warning(f'{unit_test} - Run Unsuccessful - Empty DataFrame')
+                        
+                                                        else:
+                                                                with unit_test_placeholder_results[unit_test]:      
+                                                                        #SUCCESS MESSAGE - IF DATAFRAME RETURNS DATA
+                                                                        st.success(f'{unit_test} - Run Successful') 
+
+                                                        with unit_test_placeholder_data[unit_test]:
+                                                                #TEST - WRITE RESULTS
+                                                                with st.expander(unit_test):
+                                                                        st.write(unit_test_table_results)   
+                                                                        
                                         ##############################################################################################
                                         #UNIT TESTS - UPDATING PROGRESS COLUMNS
                                         ##############################################################################################
