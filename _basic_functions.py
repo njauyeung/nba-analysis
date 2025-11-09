@@ -1083,6 +1083,7 @@ def get_play_by_play(
                 )
                         
                 plays_dict = {
+                        'Game_ID': event_id,
                         'Unique_Play_ID': unique_play_id,
                         'Unique_Play_Text': unique_play_text,
                         'Play_Type_ID': play_type_id,
