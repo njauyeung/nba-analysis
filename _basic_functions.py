@@ -1016,7 +1016,100 @@ def update_progress(
 
 ######################################################################################################
 
-#HELPER FUNCTION - GET TEAMS SCHEDULES
+#HELPER FUNCTION - GET PLAY BY PLAY DATA
+def get_play_by_play(
+        league_selection: str,
+        event_id: int,
+        limit=200,
+        show_error=False,
+        headers_list: list = None
+):
+
+        '''
+        Function - Pulls the Play by Play of an Event from a League
+
+        Parameters
+        - league_selection: League Selection
+        - event_id: Event ID for a Specific Game
+        - limit: Amount of Entries to Pull - Default is 200
+        - show_error: Display Error - Default is True
+        - headers_list: List of Headers for Web Browser Simulation
+
+        Returns
+        - plays_df: returns pd.DataFrame of Plays
+        - plays_list: returns list of Plays
+        '''       
+
+        #DATA - SELECT RANDOM HEADER
+        headers = random.choice(headers_list)
+        
+        #DATA - API URL
+        url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
+               f'{league_selection}/summary?'
+               f'event={event_id}/'
+        )
+        
+        r = requests.get(url)
+        data = r.json()
+
+        #DATA - IMPLEMENT URL CODE
+        if r.status_code != 200:
+                if show_error:
+                        st.info(f'API Returned Status {r.status_code}')        
+
+        #DATA - DEFINE SECTION
+        plays_data = data.get('plays', [])
+        plays_list = []
+
+        for play in plays_data:
+                unique_play_id = play.get('id')
+                unique_play_text = play.get('text')
+                play_type_id = play.get('type', {}).get('id')
+                play_type = play.get('type', {}).get('text')
+                home_score = play.get('homeScore')
+                away_score = play.get('awayScore')
+                period_number = play.get('period', {}).get('number')
+                period_text = play.get('period', {}).get('displayValue')
+                clock = play.get('clock', {}).get('displayValue')
+                scoring_play = play.get('scoringPlay')
+                shooting_play = play.get('shootingPlay')
+                score_value = play.get('scoreValue')
+                points_attempted = play.get('pointsAttempted')
+
+                player_ids = '_'.join(
+                        [p.get('athlete', {}).get('id', '') 
+                         for p in play.get('participants', []) 
+                         if p.get('athlete', {}).get('id')]
+                )
+                        
+                plays_dict = {
+                        'Unique_Play_ID': unique_play_id,
+                        'Unique_Play_Text': unique_play_text,
+                        'Play_Type_ID': play_type_id,
+                        'Play_Type': play_type,
+                        'Home_Score': home_score,
+                        'Away_Score': away_score,
+                        'Period_Number': period_number,
+                        'Period_Text': period_text,
+                        'Clock': clock,
+                        'Scoring_Play': scoring_play,
+                        'Shooting_Play': shooting_play,
+                        'Score_Value': score_value,
+                        'Points_Attempted': points_attempted
+                }
+
+                plays_list.append(plays_dict)
+
+        plays_df = pd.DataFrame(plays_list)
+        
+        return {
+                'plays_df': plays_df,
+                'plays_list': plays_list
+        }
+
+######################################################################################################
+
+#HELPER FUNCTION - GET GAMELOGS
 def get_gamelogs(
         league_selection: str,
         event_id: int,
