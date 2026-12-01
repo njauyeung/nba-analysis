@@ -94,10 +94,31 @@ class DataManager:
                 if self.local_duckdb_path:
                         self._con = duckdb.connect(self.local_duckdb_path)
                         return
+                self._probe_motherduck()
                 con = duckdb.connect(f'md:?motherduck_token={self.token}')
                 con.execute(f'CREATE DATABASE IF NOT EXISTS "{self.database}"')
                 con.execute(f'USE "{self.database}"')
                 self._con = con
+
+        def _probe_motherduck(self, timeout: int = 90):
+                '''
+                Tests the MotherDuck connection in a separate process first. If the extension
+                crashes or hangs there, the app reports the error instead of taking the server down.
+                '''
+                import subprocess
+                import sys
+                probe = ("import duckdb, sys\n"
+                         "con = duckdb.connect('md:')\n"
+                         "print('duckdb', duckdb.__version__, 'motherduck ok', con.execute('SELECT 1').fetchone())\n")
+                env = dict(os.environ, motherduck_token=self.token)
+                try:
+                        result = subprocess.run([sys.executable, '-c', probe], env=env, capture_output=True,
+                                                text=True, timeout=timeout)
+                except subprocess.TimeoutExpired:
+                        raise RuntimeError(f'MotherDuck connection test timed out after {timeout}s.')
+                if result.returncode != 0:
+                        detail = (result.stderr or result.stdout or '').strip()[-1500:]
+                        raise RuntimeError(f'MotherDuck connection test failed (exit code {result.returncode}):\n{detail}')
 
         def _cursor(self):
                 '''Each operation gets its own cursor so Streamlit sessions don't share one.'''
@@ -449,7 +470,11 @@ class DataManager:
 @st.cache_resource
 def get_data_manager() -> DataManager:
         '''Returns a cached DataManager instance (MotherDuck if a token is set, otherwise local CSV).'''
-        dm = DataManager()
+        try:
+                dm = DataManager()
+        except Exception as e:
+                st.error(f'Could not connect to the database.\n\n```\n{e}\n```')
+                st.stop()
         # A deployed app has no local data/ folder: without a token it would silently show empty tables
         nba_dir = os.path.join(dm.data_dir, 'nba')
         if dm.backend == 'csv' and not os.listdir(nba_dir) and not os.path.exists(dm.tracker_path):
