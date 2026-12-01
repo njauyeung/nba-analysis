@@ -1,9 +1,10 @@
 '''
 One-time migration: loads every local CSV in data/ (and the model tracker) into MotherDuck.
 
-Usage (from the project folder that contains your data/ folder):
-    export MOTHERDUCK_TOKEN="<your token>"        # macOS / Linux
+Usage (from the project folder that contains data/ and .streamlit/secrets.toml):
     python migrate_to_motherduck.py               # optional: --data-dir "/path/to/data"
+
+The token is read from .streamlit/secrets.toml ([motherduck] token) or the MOTHERDUCK_TOKEN env var.
 
 It never deletes or edits the CSVs. Re-running it overwrites the MotherDuck tables with the CSVs.
 '''
@@ -13,23 +14,23 @@ import sys
 
 import pandas as pd
 
-from data_manager import DataManager
+from data_manager import DataManager, _get_setting
 
 
 def main():
         parser = argparse.ArgumentParser()
         parser.add_argument('--data-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data'))
-        parser.add_argument('--database', default=os.getenv('MOTHERDUCK_DATABASE', 'sports_betting'))
+        parser.add_argument('--database', default=None)
         args = parser.parse_args()
 
-        token = os.getenv('MOTHERDUCK_TOKEN', '')
+        token = _get_setting('MOTHERDUCK_TOKEN')
         if not token and not os.getenv('DUCKDB_PATH'):
-                sys.exit('Set MOTHERDUCK_TOKEN first (see the docstring at the top of this file).')
+                sys.exit('No MotherDuck token found. Add it to .streamlit/secrets.toml under [motherduck].')
         if not os.path.isdir(args.data_dir):
                 sys.exit(f'No data folder at {args.data_dir}. Pass --data-dir.')
 
         dm = DataManager(token=token, database=args.database)
-        print(f'Backend: {dm.backend} | database: {args.database}\n')
+        print(f'Backend: {dm.backend} | database: {dm.database}\n')
 
         csv_files = []
         for root, _, files in os.walk(args.data_dir):

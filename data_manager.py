@@ -19,8 +19,14 @@ import streamlit as st
 
 
 def _get_setting(name: str, default: str = '') -> str:
-        '''Reads a setting from st.secrets first, then environment variables.'''
+        '''
+        Reads a setting from st.secrets ([motherduck] section, e.g. MOTHERDUCK_TOKEN -> token,
+        or a flat key), then environment variables.
+        '''
         try:
+                short = name.lower().replace('motherduck_', '')
+                if 'motherduck' in st.secrets and short in st.secrets['motherduck']:
+                        return str(st.secrets['motherduck'][short])
                 if name in st.secrets:
                         return str(st.secrets[name])
         except Exception:
