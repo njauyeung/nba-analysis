@@ -1,4 +1,4 @@
-duckdb
+duckdb==1.5.6  # MotherDuck does not support DuckDB 2.x yet
 numpy
 pandas
 plotly
