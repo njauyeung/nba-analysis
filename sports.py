@@ -45,7 +45,7 @@ from _basic_functions import *
 from headers import headers_list
 from _model_functions import *
 from creds import *
-from data_manager import DataManager, get_data_manager
+from data_manager import DataManager, get_data_manager, data_source_label
 from levers import *
 from names_props_list import *
 
@@ -96,6 +96,7 @@ backtest_disclaimer = '''
 
 #INITIATE DATA MANAGER FOR LOCAL CSV STORAGE
 data_manager = get_data_manager()
+st.sidebar.caption(data_source_label(data_manager))
 
 ######################################################################################################################
 ######################################################################################################################

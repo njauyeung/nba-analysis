@@ -449,4 +449,20 @@ class DataManager:
 @st.cache_resource
 def get_data_manager() -> DataManager:
         '''Returns a cached DataManager instance (MotherDuck if a token is set, otherwise local CSV).'''
-        return DataManager()
+        dm = DataManager()
+        # A deployed app has no local data/ folder: without a token it would silently show empty tables
+        nba_dir = os.path.join(dm.data_dir, 'nba')
+        if dm.backend == 'csv' and not os.listdir(nba_dir) and not os.path.exists(dm.tracker_path):
+                st.error('No MotherDuck token found. Add a [motherduck] section with token = "..." '
+                         "to the app's Secrets, then reboot the app.")
+                st.stop()
+        return dm
+
+
+def data_source_label(dm: DataManager) -> str:
+        '''Short label for the sidebar showing where data is read from.'''
+        if dm.backend == 'duckdb':
+                if dm.local_duckdb_path:
+                        return f'Data: local DuckDB ({dm.local_duckdb_path})'
+                return f'Data: MotherDuck ({dm.database})'
+        return 'Data: local CSV files'
