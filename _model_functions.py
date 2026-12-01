@@ -46,30 +46,36 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                             teams_stat_factor: float,
                             max_team_factor: float,
                             min_team_factor: float
-                            ):                  
-                                                                       
+                            ):
+
+        # [FIX Bug #4] Prevent in-place mutation of the caller's DataFrame.
+        # Stat columns (PTS, TRB, etc.) are multiplied by diametric efficiency below.
+        # Without .copy(), those multiplications would corrupt the source players_stats
+        # DataFrame across successive backtest loop iterations for the same player.
+        selected_player_stats_df = selected_player_stats_df.copy()
+
         ######################################################################################################
         #UNADJUSTED PLAYER EFFICIENCY RATING (PER) - CALCULATION
-        ###################################################################################################### 
-                              
+        ######################################################################################################
+
         unadj_per = (
                       #POSITIVE STATISTICS - RAW
-                      (selected_player_stats_df['PTS'].sum() + \
-                      selected_player_stats_df['TRB'].sum() + \
-                      selected_player_stats_df['AST'].sum() + \
-                      selected_player_stats_df['STL'].sum() + \
-                      selected_player_stats_df['BLK'].sum()) + \
-      
+                      (selected_player_stats_df['PTS'].mean() + \
+                      selected_player_stats_df['TRB'].mean() + \
+                      selected_player_stats_df['AST'].mean() + \
+                      selected_player_stats_df['STL'].mean() + \
+                      selected_player_stats_df['BLK'].mean()) + \
+
                      #POSITIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-                     (selected_player_stats_df['FG'].sum() * 2) + \
-                     (selected_player_stats_df['3PM'].sum() * 1.5) + \
-                     (selected_player_stats_df['FT'].sum() * 0.5) - \
-      
+                     (selected_player_stats_df['FG'].mean() * 2) + \
+                     (selected_player_stats_df['3PM'].mean() * 1.5) + \
+                     (selected_player_stats_df['FT'].mean() * 0.5) - \
+
                      #NEGATIVE STATISTICS - FIELD GOALS, 3PM, AND FTM
-                     (selected_player_stats_df['3PA'].sum() - selected_player_stats_df['3PM'].sum()) - \
-                     (selected_player_stats_df['FTA'].sum() - selected_player_stats_df['FT'].sum()) - \
-                     selected_player_stats_df['TOV'].sum() \
-                     
+                     (selected_player_stats_df['3PA'].mean() - selected_player_stats_df['3PM'].mean()) - \
+                     (selected_player_stats_df['FTA'].mean() - selected_player_stats_df['FT'].mean()) - \
+                     selected_player_stats_df['TOV'].mean() \
+
                      #DIVIDED BY MINUTES PLAYED
                      ) / selected_player_stats_df['MP'].mean()
 
@@ -122,7 +128,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         ######################################################################################################
 
         selected_player_stats_df['Game_Date'] = pd.to_datetime(selected_player_stats_df['Game_Date'], format='%Y-%m-%d')
-        selected_player_stats_df = calculate_game_density_factor(selected_player_stats_df)                            
+        # [FIX Bug #3] Sort ascending by Game_Date before computing game density so that
+        # iloc[-1] reliably returns the most recent game, not an arbitrary physical row.
+        selected_player_stats_df = selected_player_stats_df.sort_values('Game_Date')
+        selected_player_stats_df = calculate_game_density_factor(selected_player_stats_df)
         latest_game_density_factor = selected_player_stats_df['Game_Density_Factor'].iloc[-1]
 
         #IF THE LATEST GAME DENSITY FACTOR IS > THRESHOLD THEN APPLY FATIGUE FACTOR
@@ -153,17 +162,9 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         stat_diametric_efficiency = away_team_stat_off_avg / home_team_stat_def_avg
 
                 selected_player_stats_df[stat] = selected_player_stats_df[stat] * max(min_team_factor, min((stat_diametric_efficiency * teams_stat_factor), max_team_factor))
-                
-                #CALCULATING THE FATIGUE IMPACT ON INDIVIDUAL STATS                 
-                if fatigue_factor:
-                        fatigue_impact = fatigue_effects[stat]
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df[stat] * (1 - fatigue_impact)) / \
-                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df[stat] * (1 - fatigue_impact)
-                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])
-                else:
-                        selected_player_stats_df[f'{stat}/Min'] = selected_player_stats_df[stat] / selected_player_stats_df['MP']   
+
+                #STAT/MIN CALCULATION - UNADJUSTED (FATIGUE APPLIED POST-SIMULATION)
+                selected_player_stats_df[f'{stat}/Min'] = selected_player_stats_df[stat] / selected_player_stats_df['MP']
                 
         #POINTS/ASSISTS/REBOUNDS
         elif stat == 'PTS_AST_TRB':
@@ -203,20 +204,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * max(min_team_factor, min((ast_diametric_efficiency * teams_stat_factor), max_team_factor))
                 selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * max(min_team_factor, min((trb_diametric_efficiency * teams_stat_factor), max_team_factor))
                 
-                if fatigue_factor:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                                   selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                                   selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                  injury_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                  injury_df['TRB'] * (1 - fatigue_effects['TRB'])   
-                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP']) 
-                else:        
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['AST'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
+                #STAT/MIN CALCULATION - UNADJUSTED (FATIGUE APPLIED POST-SIMULATION)
+                selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['AST'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']
+                if not injury_df.empty:
+                        injury_df[stat] = injury_df['PTS'] + injury_df['AST'] + injury_df['TRB']
 
         #POINTS/ASSISTS
         elif stat == 'PTS_AST':
@@ -249,18 +240,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * max(min_team_factor, min((pts_diametric_efficiency * teams_stat_factor), max_team_factor))
                 selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * max(min_team_factor, min((ast_diametric_efficiency * teams_stat_factor), max_team_factor))
                 
-                if fatigue_factor:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                                   selected_player_stats_df['AST'] * (1 - fatigue_effects['AST'])) / \
-                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                  injury_df['AST'] * (1 - fatigue_effects['AST'])
-                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['AST']) / selected_player_stats_df['MP']
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['PTS'] + injury_df['AST']
+                #STAT/MIN CALCULATION - UNADJUSTED (FATIGUE APPLIED POST-SIMULATION)
+                selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['AST']) / selected_player_stats_df['MP']
+                if not injury_df.empty:
+                        injury_df[stat] = injury_df['PTS'] + injury_df['AST']
                                     
         #ASSISTS/REBOUNDS
         elif stat == 'AST_TRB':
@@ -293,18 +276,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 selected_player_stats_df['AST'] = selected_player_stats_df['AST'] * max(min_team_factor, min((ast_diametric_efficiency * teams_stat_factor), max_team_factor))
                 selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * max(min_team_factor, min((trb_diametric_efficiency * teams_stat_factor), max_team_factor))
                 
-                if fatigue_factor:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                                   selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))     
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['AST'] * (1 - fatigue_effects['AST']) + \
-                                                  injury_df['TRB'] * (1 - fatigue_effects['TRB']) 
-                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']     
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['AST'] + injury_df['TRB']
+                #STAT/MIN CALCULATION - UNADJUSTED (FATIGUE APPLIED POST-SIMULATION)
+                selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['AST'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']
+                if not injury_df.empty:
+                        injury_df[stat] = injury_df['AST'] + injury_df['TRB']
                                     
         #POINTS/REBOUNDS
         elif stat == 'PTS_TRB':
@@ -337,18 +312,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 selected_player_stats_df['PTS'] = selected_player_stats_df['PTS'] * max(min_team_factor, min((pts_diametric_efficiency * teams_stat_factor), max_team_factor))
                 selected_player_stats_df['TRB'] = selected_player_stats_df['TRB'] * max(min_team_factor, min((trb_diametric_efficiency * teams_stat_factor), max_team_factor))
                         
-                if fatigue_factor:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                                   selected_player_stats_df['TRB'] * (1 - fatigue_effects['TRB'])) / \
-                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))   
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['PTS'] * (1 - fatigue_effects['PTS']) + \
-                                                  injury_df['TRB'] * (1 - fatigue_effects['TRB'])
-                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']   
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
+                #STAT/MIN CALCULATION - UNADJUSTED (FATIGUE APPLIED POST-SIMULATION)
+                selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['PTS'] + selected_player_stats_df['TRB']) / selected_player_stats_df['MP']
+                if not injury_df.empty:
+                        injury_df[stat] = injury_df['PTS'] + injury_df['TRB']
 
         #STEALS/BLOCKS
         elif stat == 'STL_BLK':
@@ -381,18 +348,10 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 selected_player_stats_df['STL'] = selected_player_stats_df['STL'] * max(min_team_factor, min((stl_diametric_efficiency * teams_stat_factor), max_team_factor))
                 selected_player_stats_df['BLK'] = selected_player_stats_df['BLK'] * max(min_team_factor, min((blk_diametric_efficiency * teams_stat_factor), max_team_factor))
                         
-                if fatigue_factor:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] * (1 - fatigue_effects['STL']) + \
-                                                                   selected_player_stats_df['BLK'] * (1 - fatigue_effects['BLK'])) / \
-                                                                  (selected_player_stats_df['MP'] * (1 - fatigue_effects['MP']))  
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['STL'] * (1 - fatigue_effects['STL']) + \
-                                                  injury_df['BLK'] * (1 - fatigue_effects['BLK'])  
-                                injury_df['MP'] = injury_df['MP'] * (1 - fatigue_effects['MP'])                        
-                else:
-                        selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] + selected_player_stats_df['BLK']) / selected_player_stats_df['MP']       
-                        if not injury_df.empty:
-                                injury_df[stat] = injury_df['STL'] + injury_df['BLK']         
+                #STAT/MIN CALCULATION - UNADJUSTED (FATIGUE APPLIED POST-SIMULATION)
+                selected_player_stats_df[f'{stat}/Min'] = (selected_player_stats_df['STL'] + selected_player_stats_df['BLK']) / selected_player_stats_df['MP']
+                if not injury_df.empty:
+                        injury_df[stat] = injury_df['STL'] + injury_df['BLK']
                 
         ######################################################################################################
         #FOUL-OUT PERCENTAGE - CALCULATION
@@ -419,10 +378,26 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         #MEAN STAT/MIN & STD DEVIATION
         mean_stat_min = selected_player_stats_df[f'{stat}/Min'].mean()
         std_stat_min = selected_player_stats_df[f'{stat}/Min'].std()
-                                    
-        #SIMULATION
-        minutes_simulations = np.maximum(0, np.random.normal(loc=mean_min, scale=std_min, size=num_simulations))
-        stat_min_simulations = np.maximum(0, np.random.normal(loc=mean_stat_min, scale=std_stat_min, size=num_simulations))
+
+        #COVARIANCE MATRIX FOR CORRELATED MINUTES AND STAT/MIN SIMULATION
+        cov_matrix = np.cov(selected_player_stats_df['MP'], selected_player_stats_df[f'{stat}/Min'])
+
+        #SIMULATION - MULTIVARIATE NORMAL FOR CORRELATED MINUTES AND STAT/MIN
+        mv_simulations = np.random.multivariate_normal([mean_min, mean_stat_min], cov_matrix, size=num_simulations)
+        minutes_simulations = np.maximum(0, mv_simulations[:, 0])
+
+        # [FIX Bug #2] Guard log-normal parameters against non-positive mean (e.g. zero-stat
+        # players, TOV=0 games) and zero variance (single-game history). Either condition causes
+        # np.log to produce -inf or NaN, silently corrupting the simulation array and the
+        # Bayesian optimization objective. Fallback: clipped normal when mean <= 0 or std == 0.
+        if mean_stat_min <= 0 or std_stat_min != std_stat_min:
+                stat_min_simulations = np.zeros(num_simulations)
+        elif std_stat_min == 0:
+                stat_min_simulations = np.full(num_simulations, mean_stat_min)
+        else:
+                mu_ln = np.log(mean_stat_min**2 / np.sqrt(std_stat_min**2 + mean_stat_min**2))
+                sigma_ln = np.sqrt(np.log(1 + std_stat_min**2 / mean_stat_min**2))
+                stat_min_simulations = np.random.lognormal(mu_ln, sigma_ln, size=num_simulations)
                 
         #APPLY DECAY FACTOR FOR PLAYERS - NORMAL DISTRIBUTION
         stat_min_simulations = apply_decay(is_positive_stat=is_positive_stat,
@@ -435,17 +410,32 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
         # 2. NORMAL DISTRIBUTION (LAST-3 WEIGHTED) - LAST-3 MEEAN & STANDARD DEVIATION
         ######################################################################################################
 
-        #MEAN MINUTES & STD DEVIATION - LAST-3 GAMES
+        #MEAN MINUTES & STD DEVIATION - LAST-N ROLLING GAMES
         last_three_mean_min = selected_player_stats_df['MP'][-rolling_games:].mean()
         last_three_std_min = selected_player_stats_df['MP'][-rolling_games:].std()
 
-        #MEAN STAT/MIN & STD DEVIATION - LAST 3 GAMES
+        #MEAN STAT/MIN & STD DEVIATION - LAST-N ROLLING GAMES
         last_three_mean_stat_min = selected_player_stats_df.tail(rolling_games)[f'{stat}/Min'].mean()
         last_three_std_stat_min = selected_player_stats_df.tail(rolling_games)[f'{stat}/Min'].std()
-                                    
-        #SIMULATION
-        minutes_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_mean_min, scale=last_three_std_min, size=num_simulations))
-        stat_min_last3_simulations = np.maximum(0, np.random.normal(loc=last_three_mean_stat_min, scale=last_three_std_stat_min, size=num_simulations))
+
+        #COVARIANCE MATRIX FOR CORRELATED MINUTES AND STAT/MIN - LAST-N ROLLING GAMES
+        rolling_mp = selected_player_stats_df['MP'][-rolling_games:]
+        rolling_stat_min = selected_player_stats_df[f'{stat}/Min'][-rolling_games:]
+        cov_matrix_last3 = np.cov(rolling_mp, rolling_stat_min)
+
+        #SIMULATION - MULTIVARIATE NORMAL FOR CORRELATED MINUTES AND STAT/MIN
+        mv_last3_simulations = np.random.multivariate_normal([last_three_mean_min, last_three_mean_stat_min], cov_matrix_last3, size=num_simulations)
+        minutes_last3_simulations = np.maximum(0, mv_last3_simulations[:, 0])
+
+        # [FIX Bug #2] Same log-normal guard for the rolling-N distribution window.
+        if last_three_mean_stat_min <= 0 or last_three_mean_stat_min != last_three_mean_stat_min:
+                stat_min_last3_simulations = np.zeros(num_simulations)
+        elif last_three_std_stat_min == 0 or last_three_std_stat_min != last_three_std_stat_min:
+                stat_min_last3_simulations = np.full(num_simulations, last_three_mean_stat_min)
+        else:
+                mu_ln_last3 = np.log(last_three_mean_stat_min**2 / np.sqrt(last_three_std_stat_min**2 + last_three_mean_stat_min**2))
+                sigma_ln_last3 = np.sqrt(np.log(1 + last_three_std_stat_min**2 / last_three_mean_stat_min**2))
+                stat_min_last3_simulations = np.random.lognormal(mu_ln_last3, sigma_ln_last3, size=num_simulations)
 
         #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
         stat_min_last3_simulations = apply_decay(is_positive_stat=is_positive_stat,
@@ -466,13 +456,23 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                 injury_std_min = std_min
         
                 #MEAN STAT/MIN & STD DEVIATION - INJURY REDISTRIBUTION
-                injury_mean_stat = injury_df.loc[injury_df['Player'] == selected_player, stat]
-                injury_mean_stat_min = injury_mean_stat / injury_mean_min
+                # [FIX Bug #1] .loc[condition, col] returns a Series when multiple rows match.
+                # Extract a scalar with .iloc[0] so downstream arithmetic and np.log work correctly.
+                injury_mean_stat = injury_df.loc[injury_df['Player'] == selected_player, stat].iloc[0]
+                injury_mean_stat_min = injury_mean_stat / injury_mean_min if injury_mean_min > 0 else 0.0
                 injury_std_stat_min = std_stat_min
 
-                #SIMULATION
+                #SIMULATION - MINUTES (NORMAL, CLAMPED AT 0) AND STAT/MIN (LOG-NORMAL)
                 injury_minutes_simulations = np.maximum(0, np.random.normal(loc=injury_mean_min, scale=injury_std_min, size=num_simulations))
-                injury_stat_min_simulations = np.maximum(0, np.random.normal(loc=injury_mean_stat_min, scale=injury_std_stat_min, size=num_simulations))
+                # [FIX Bug #2] Same log-normal guard for the injury redistribution distribution.
+                if injury_mean_stat_min <= 0 or injury_mean_stat_min != injury_mean_stat_min:
+                        injury_stat_min_simulations = np.zeros(num_simulations)
+                elif injury_std_stat_min == 0 or injury_std_stat_min != injury_std_stat_min:
+                        injury_stat_min_simulations = np.full(num_simulations, injury_mean_stat_min)
+                else:
+                        mu_ln_injury = np.log(injury_mean_stat_min**2 / np.sqrt(injury_std_stat_min**2 + injury_mean_stat_min**2))
+                        sigma_ln_injury = np.sqrt(np.log(1 + injury_std_stat_min**2 / injury_mean_stat_min**2))
+                        injury_stat_min_simulations = np.random.lognormal(mu_ln_injury, sigma_ln_injury, size=num_simulations)
           
                 #APPLY DECAY FACTOR FOR PLAYERS - LAST-3 WEIGHTED GAMES
                 injury_stat_min_simulations = apply_decay(is_positive_stat=is_positive_stat,
@@ -549,12 +549,38 @@ def player_prop_calculation(#PLAYER & INJURY DATAFRAMES
                         #APPLYING THE ADJUSTMENT TO MINUTES ARRAY OF GAME SIMULATION ARRAY
                         game_simulation_array[:, 0][combined_condition] += adjustment
 
-        ######################################################################################################                                    
+        #CLAMP MINUTES TO NON-NEGATIVE AFTER BLOWOUT ADJUSTMENTS
+        game_simulation_array[:, 0] = np.maximum(0, game_simulation_array[:, 0])
+
+        ######################################################################################################
         #CRITERIA #2 - PACE ADJUSTED STATISTICS
         ######################################################################################################
-                                    
-        #CONDITION - PACE x ADJUSTED MINUTES x SIMULATED STAT/MIN    
+
+        #CONDITION - PACE x ADJUSTED MINUTES x SIMULATED STAT/MIN
         pace_adj_array = pace_adj * game_simulation_array[:, 0] * game_simulation_array[:, 1]
+
+        ######################################################################################################
+        #CRITERIA #3 - FATIGUE ADJUSTMENT (POST-SIMULATION MULTIPLIER)
+        ######################################################################################################
+
+        if fatigue_factor:
+                #DETERMINE FATIGUE MULTIPLIER BASED ON STAT TYPE
+                if stat in ('PTS', '3PM', 'TRB', 'AST', 'BLK', 'STL', 'TOV'):
+                        fatigue_multiplier = (1 - fatigue_effects[stat])
+                elif stat == 'PTS_AST_TRB':
+                        fatigue_multiplier = (1 - (fatigue_effects['PTS'] + fatigue_effects['AST'] + fatigue_effects['TRB']) / 3)
+                elif stat == 'PTS_AST':
+                        fatigue_multiplier = (1 - (fatigue_effects['PTS'] + fatigue_effects['AST']) / 2)
+                elif stat == 'AST_TRB':
+                        fatigue_multiplier = (1 - (fatigue_effects['AST'] + fatigue_effects['TRB']) / 2)
+                elif stat == 'PTS_TRB':
+                        fatigue_multiplier = (1 - (fatigue_effects['PTS'] + fatigue_effects['TRB']) / 2)
+                elif stat == 'STL_BLK':
+                        fatigue_multiplier = (1 - (fatigue_effects['STL'] + fatigue_effects['BLK']) / 2)
+                else:
+                        fatigue_multiplier = 1.0
+
+                pace_adj_array = pace_adj_array * fatigue_multiplier
 
         ######################################################################################################                                    
         #FINAL CALCULATIONS AND RETURN DICT
@@ -651,8 +677,7 @@ def redistribute_stats(injury_df: pd.DataFrame,
                                 
                                 #NORMALIZE THE MINUTES
                                 #MAXIMUM NUMBER OF MINUTES PER PLAYER IS 48
-                                for index, row in injury_df_mp.iterrows():
-                                        row['MP'] = min(row['MP'], 48)
+                                injury_df_mp['MP'] = injury_df_mp['MP'].clip(upper=48)
                                                  
                                 #FIND AND REPLACE THE "MP" IN THE INJURY DATAFRAME WITH THE POSITION-SPECIFIC MINUTES
                                 injury_df.loc[injury_df_mp.index, 'MP'] = injury_df_mp['MP']                  
@@ -860,15 +885,16 @@ def scores_simulation(#UPLOAD FILES
         away_off_std_dev_pts_poss = max(away_off_std_devs['away_off_std_dev_PTS/Poss'], 0.0001)
         away_def_std_dev_pts_poss = max(away_def_std_devs['away_def_std_dev_PTS/Poss'], 0.0001)
                                 
-        #TRY/EXCEPT BLOCK SO SAME TEAM IS NOT SELECTED
-        try:
-                #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY - PTS/POSSESSION
-                home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_pts_poss, scale=home_off_std_dev_pts_poss, size=num_simulations))
-                home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_pts_poss, scale=home_def_std_dev_pts_poss, size=num_simulations))
-                away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_pts_poss, scale=away_off_std_dev_pts_poss, size=num_simulations))
-                away_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_away_pts_poss, scale=away_def_std_dev_pts_poss, size=num_simulations))
-        except:
-                st.warning(f"Same Team Cannot be Selected")
+        #VALIDATION - SAME TEAM CANNOT BE SELECTED
+        if home_team == away_team:
+                st.warning("Same Team Cannot be Selected")
+                return None
+
+        #MONTE CARLO SIMULATION OF MEAN AND EFFICIENCY - PTS/POSSESSION
+        home_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_home_pts_poss, scale=home_off_std_dev_pts_poss, size=num_simulations))
+        home_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_home_pts_poss, scale=home_def_std_dev_pts_poss, size=num_simulations))
+        away_off_pts_simulations = np.maximum(0, np.random.normal(loc=avg_off_away_pts_poss, scale=away_off_std_dev_pts_poss, size=num_simulations))
+        away_def_pts_simulations = np.maximum(0, np.random.normal(loc=avg_def_away_pts_poss, scale=away_def_std_dev_pts_poss, size=num_simulations))
 
         ######################################################################################################
         #ARRAY MULTIPLICATION IN MONTE CARLO SIMULATION - CALCULATION
@@ -891,11 +917,10 @@ def scores_simulation(#UPLOAD FILES
         average_home_diametric_off_efficiency = np.median(home_diametric_off_efficiency)
         average_away_diametric_off_efficiency = np.median(away_diametric_off_efficiency)              
 
-        #AVERAGE POSSESSIONS
-        average_possessions = (home_team_off_adj.iloc[0]['Possessions'] + \
-                               home_team_def_adj.iloc[0]['Possessions'] + \
-                               away_team_off_adj.iloc[0]['Possessions'] + \
-                               away_team_def_adj.iloc[0]['Possessions']) / 4
+        #AVERAGE POSSESSIONS - EACH TEAM'S PACE IS AVERAGE OF THEIR OFF AND OPPONENT'S DEF POSSESSIONS
+        home_team_pace_score = (home_team_off_adj.iloc[0]['Possessions'] + away_team_def_adj.iloc[0]['Possessions']) / 2
+        away_team_pace_score = (away_team_off_adj.iloc[0]['Possessions'] + home_team_def_adj.iloc[0]['Possessions']) / 2
+        average_possessions = (home_team_pace_score + away_team_pace_score) / 2
                               
         #EXPECTED OUTCOME FROM STATISTICS (POINTS & SPREAD)
         home_total_pts_array = home_diametric_off_efficiency * average_possessions

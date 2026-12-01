@@ -1,0 +1,18 @@
+# Secrets - keep out of git. Streamlit Cloud reads them from the app's Secrets panel.
+.env
+.streamlit/secrets.toml
+.claude/settings.local.json
+
+# Local data (lives in MotherDuck)
+data/
+*.duckdb
+*.duckdb.wal
+Legacy/
+Model Tracker/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

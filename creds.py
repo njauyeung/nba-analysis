@@ -1,54 +1,31 @@
-import streamlit as st
+import os
+from dotenv import load_dotenv
 
 ######################################################################################################
-# SUPABASE - SQL CONNECTION STRING
+# LOAD SETTINGS
+# - Streamlit Cloud: values come from the app's Secrets panel (st.secrets)
+# - Local:           values come from .env (or .streamlit/secrets.toml)
 ######################################################################################################
 
-#BUILDING DATABASE
-db_username = st.secrets['database']['db_username']
-db_password = st.secrets['database']['db_password']
-db_host = st.secrets['database']['db_host']
-db_port = st.secrets['database']['db_port']
-db_name = st.secrets['database']['db_name']
+load_dotenv()
 
-#DATABASE STRING
-db_url = f'postgresql+psycopg2://{db_username}:{db_password}@{db_host}:{db_port}/{db_name}?sslmode=require'
+
+def get_secret(name: str, default: str = '') -> str:
+        '''Returns a secret from st.secrets if available, otherwise from environment variables.'''
+        try:
+                import streamlit as st
+                if name in st.secrets:
+                        return str(st.secrets[name])
+        except Exception:
+                pass
+        return os.getenv(name, default)
+
 
 ######################################################################################################
-# THE ODDS API - API KEY
+# THE ODDS API - API KEYS
 ######################################################################################################
 
-odds_api_key_1 = st.secrets['odds_api']['odds_api_key_1']
-odds_api_key_2 = st.secrets['odds_api']['odds_api_key_2']
-odds_api_key_3 = st.secrets['odds_api']['odds_api_key_3']
-odds_api_key_4 = st.secrets['odds_api']['odds_api_key_4']
-odds_api_key_5 = st.secrets['odds_api']['odds_api_key_5']
-odds_api_key_6 = st.secrets['odds_api']['odds_api_key_6']
-odds_api_key_7 = st.secrets['odds_api']['odds_api_key_7']
-odds_api_key_8 = st.secrets['odds_api']['odds_api_key_8']
-odds_api_key_9 = st.secrets['odds_api']['odds_api_key_9']
-odds_api_key_10 = st.secrets['odds_api']['odds_api_key_10']
-odds_api_key_11 = st.secrets['odds_api']['odds_api_key_11']
-odds_api_key_12 = st.secrets['odds_api']['odds_api_key_12']
-odds_api_key_13 = st.secrets['odds_api']['odds_api_key_13']
-odds_api_key_14 = st.secrets['odds_api']['odds_api_key_14']
-odds_api_key_15 = st.secrets['odds_api']['odds_api_key_15']
-
-#API KEY
 odds_api_key_dict = {
-                     'odds_api_key_1': odds_api_key_1,
-                     'odds_api_key_2': odds_api_key_2,
-                     'odds_api_key_3': odds_api_key_3,
-                     'odds_api_key_4': odds_api_key_4,
-                     'odds_api_key_5': odds_api_key_5,
-                     'odds_api_key_6': odds_api_key_6,
-                     'odds_api_key_7': odds_api_key_7,
-                     'odds_api_key_8': odds_api_key_8,
-                     'odds_api_key_9': odds_api_key_9,
-                     'odds_api_key_10': odds_api_key_10,
-                     'odds_api_key_11': odds_api_key_11,
-                     'odds_api_key_12': odds_api_key_12,
-                     'odds_api_key_13': odds_api_key_13,
-                     'odds_api_key_14': odds_api_key_14,
-                     'odds_api_key_15': odds_api_key_15,
+                     f'odds_api_key_{i}': get_secret(f'ODDS_API_KEY_{i}', '')
+                     for i in range(1, 16)
                      }

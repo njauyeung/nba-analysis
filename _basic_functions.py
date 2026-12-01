@@ -10,8 +10,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import random
 import requests
-from sqlalchemy import create_engine, inspect, text
-from sqlalchemy.engine import Engine
+from data_manager import DataManager
 import streamlit as st
 import zipfile
 from zoneinfo import ZoneInfo
@@ -25,7 +24,7 @@ def get_basketball_data(
         league_selection: str,
         season: int,
         show_error=False,
-        engine: Engine = None,
+        data_manager: DataManager = None,
         headers_list: list = None,
         progress_text = None,
         progress_bar = None
@@ -36,7 +35,7 @@ def get_basketball_data(
         Parameters
         - league_selection: League Selection
         - season: Season Selection
-        - engine: Database Engine Object for Inspection
+        - data_manager: DataManager Object for Local Data Operations
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
         - progress_text: Streamlit Progress Text Container to Identify Progress
@@ -47,7 +46,7 @@ def get_basketball_data(
         - players_list: list of Players in League for Season
         - injury_df: pd.DataFrame of Injuries
 
-        - teams_df: pd.DataFrame of Teams in League for Season       
+        - teams_df: pd.DataFrame of Teams in League for Season
         - teams_list: list of Teams in League for Season
         - teams_rosters_df: pd.DataFrame of Teams Roster
         - teams_schedules_df: pd.DataFrame of Teams Schedules in League for Season
@@ -65,7 +64,7 @@ def get_basketball_data(
         - df_away_def: pd.DataFrame of Away Defensive Stats
         - df_home_def: pd.DataFrame of Home Defensive Stats
         '''
-        
+
         #DATA - DEFINING TODAY
         today = dt.date.today()
         today_est = datetime.now(ZoneInfo('America/New_York')).date()
@@ -79,23 +78,22 @@ def get_basketball_data(
         mbb_season_year = get_ncaab_season_year(
                 current_date=today,
                 current_year=today.year
-        )                
+        )
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
         update_progress(
-                progress_bar=progress_bar, 
+                progress_bar=progress_bar,
                 progress_text=progress_text,
                 pct=0.05,
-                msg='Data - Inspecting Database Tables...'
+                msg='Data - Inspecting Local Data...'
         )
-        
+
         #DATA - CHECK IF TABLES EXIST IN DATABASE
-        inspector = inspect(engine)
-        db_existing_tables = set(inspector.get_table_names())
+        db_existing_tables = data_manager.get_existing_tables()
 
         #DATA - DEFINING PREFIX BASED ON LEAGUE
         prefix = league_selection if league_selection == 'nba' else 'mbb'
-        
+
         #PLAYERS - TABLE NAMES
         players_gamelogs_table_name = f'{prefix}_players_stats_{season}'
         players_roster_table_name = f'{prefix}_players_roster_{season}'
@@ -119,7 +117,7 @@ def get_basketball_data(
         df_home_def_table_name = f'{prefix}_df_home_def_{season}'
         df_away_def_table_name = f'{prefix}_df_away_def_{season}'
         df_home_off_table_name = f'{prefix}_df_home_off_{season}'
-        df_away_off_table_name = f'{prefix}_df_away_off_{season}'        
+        df_away_off_table_name = f'{prefix}_df_away_off_{season}'
 
         #DATA - INITIALIZE TEAMS ROSTERS LIST / PLAYERS GAMELOGS LIST / TEAMS GAMELOGS LIST
         teams_rosters = []
@@ -128,59 +126,58 @@ def get_basketball_data(
 
         ############################################################################################
         #DATA - PLAYERS INJURIES
-        ############################################################################################        
+        ############################################################################################
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
         update_progress(
-                progress_bar=progress_bar, 
+                progress_bar=progress_bar,
                 progress_text=progress_text,
                 pct=0.10,
                 msg='Data - Pulling Injuries Data...'
         )
-        
+
         #DATA - ONLY PULL INJURIES DATA FOR NBA
         if (nba_season_year == season and
             league_selection == 'nba'
         ):
-        
+
                 #RETURN - PULL INJURIES
                 injury_df = get_injury_data(headers_list=headers_list)
 
                 #DATA - WRITE INJURIES TO DATABASE
-                replace_db_table(
+                data_manager.replace_table(
                         new_df=injury_df,
                         table_name=players_injuries_table_name,
-                        engine=engine,
                         key_column_name='Player_ID'
                 )
 
         else:
                 #RETURN - EMPTY INJURIES DATAFRAME FROM API
                 injury_df = pd.DataFrame()
-        
+
         ######################################################################################
         #DATA - CHECK 1 - TEAMS SCHEDULE EXIST
         ######################################################################################
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
         update_progress(
-                progress_bar=progress_bar, 
+                progress_bar=progress_bar,
                 progress_text=progress_text,
                 pct=0.15,
                 msg='Data - Pulling Teams and Schedules...'
         )
-        
+
         if teams_schedules_table_name not in db_existing_tables:
 
                 #DATA - INITIALIZE TEAMS SCHEDULES
                 teams_schedules = []
-                
+
                 ##############################################################################
                 #DATA - CHECK 2 - TEAM IDS EXIST
                 ##############################################################################
-                
+
                 if teams_ids_table_name not in db_existing_tables:
-                         
+
                         #DATA - PULL TEAM IDS FROM API
                         teams_ids = get_teams_ids(
                                 league_selection=league_selection,
@@ -188,25 +185,23 @@ def get_basketball_data(
                         )
 
                         #DATA - WRITE TEAMS TO DATABASE
-                        replace_db_table(
+                        data_manager.replace_table(
                                 new_df=teams_ids,
                                 table_name=teams_ids_table_name,
-                                engine=engine,
                                 key_column_name='Team_ID'
                         )
 
                 else:
-                        
+
                         #DATA - PULL TEAM IDS FROM DATABASE
-                        teams_ids = select_table(
-                                table_name=teams_ids_table_name,
-                                engine=engine
+                        teams_ids = data_manager.select_table(
+                                table_name=teams_ids_table_name
                         )
 
                 ##############################################################################
                 #DATA - PULL THE TEAM SCHEDULES FOR EACH TEAM
                 ##############################################################################
-                
+
                 for team_id in teams_ids['Team_ID']:
 
                         #DATA - PULL TEAM SCHEDULE
@@ -225,11 +220,11 @@ def get_basketball_data(
 
                 #DATA - ADD UID
                 teams_schedules_df['UID'] = (
-                        teams_schedules_df['Game_ID'].astype(str) + 
-                        '_' + 
+                        teams_schedules_df['Game_ID'].astype(str) +
+                        '_' +
                         teams_schedules_df['Abbreviation'].astype(str)
                 )
-                
+
                 #DATA - DROP DUPLICATE GAMES
                 teams_schedules_df = teams_schedules_df.drop_duplicates(
                         subset=['UID'],
@@ -237,44 +232,41 @@ def get_basketball_data(
                 )
 
                 if teams_schedules_df is not None and not teams_schedules_df.empty:
-                        
+
                         #DATA - WRITE TEAMS SCHEDULES TO DATABASE
-                        replace_db_table(
+                        data_manager.replace_table(
                                 new_df=teams_schedules_df,
                                 table_name=teams_schedules_table_name,
-                                engine=engine,
                                 key_column_name='UID'
                         )
 
         else:
-                
+
                 #DATA - PULL TEAMS SCHEDULE FROM DATABASE
-                teams_schedules_df = select_table(
-                        table_name=teams_schedules_table_name,
-                        engine=engine
-                )                
+                teams_schedules_df = data_manager.select_table(
+                        table_name=teams_schedules_table_name
+                )
 
                 #DATA - PULL TEAMS FROM DATABASE
-                teams_ids = select_table(
-                        table_name=teams_ids_table_name,
-                        engine=engine
+                teams_ids = data_manager.select_table(
+                        table_name=teams_ids_table_name
                 )
 
         #RETURN - TEAMS SCHEDULES FOR RETURN CALL
         teams_schedules_pulled = teams_schedules_df
-        
+
         ############################################################################################
         #DATA - CHECK 3 - GAMELOGS EXIST
         ############################################################################################
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
         update_progress(
-                progress_bar=progress_bar, 
+                progress_bar=progress_bar,
                 progress_text=progress_text,
                 pct=0.20,
                 msg='Data - Filtering Teams Schedules...'
         )
-        
+
         if (
                 (players_gamelogs_table_name not in db_existing_tables) or
                 (teams_gamelogs_table_name not in db_existing_tables)
@@ -283,33 +275,33 @@ def get_basketball_data(
                 #DATA - DEFINE PLAYERS_GAMELOGS AS NONE
                 players_gamelogs_df = None
                 teams_gamelogs_df = None
-                
+
                 #DATA - DEFINE TEAMS SCHEDULES TO PULL
                 teams_schedules_df = teams_schedules_df
-                
+
         else:
                 #DATA - PULL PLAYERS_GAMELOGS FROM DATABASE
-                players_gamelogs_df = select_table(
-                        table_name=players_gamelogs_table_name,
-                        engine=engine
-                )                      
+                players_gamelogs_df = data_manager.select_table(
+                        table_name=players_gamelogs_table_name
+                )
 
                 #DATA - DEFINE TEAMS SCHEDULES TO PULL
                 #DATA - REMAINING TEAMS SCHEDULES NOT IN PLAYERS_GAMELOGS
                 teams_schedules_df = teams_schedules_df[
                         ~teams_schedules_df['Game_ID'].isin(players_gamelogs_df['Game_ID'])
                 ]
-        
+
         ############################################################################################
         #DATA - TEAMS SCHEDULES
         ############################################################################################
-        
+
         #RETURN - CREATE TEAMS LIST
         teams_list = teams_ids['Team_Name'].tolist()
 
         #DATA - FILTER FOR ONLY GAME DATES THAT ARE < TODAY FOR PAST GAMES
         #1. KEEP GAMES STRICTLY BEFORE YESTERDAY OR
         #2. KEEP GAMES FROM YESTERDAY IF IT'S AFTER 6:00 AM EST TODAY
+        teams_schedules_df['Game_Date'] = pd.to_datetime(teams_schedules_df['Game_Date']).dt.date
         teams_schedules_df = teams_schedules_df[
                 (teams_schedules_df['Game_Date'] < today_est - pd.Timedelta(days=1)) |
                 (
@@ -324,14 +316,14 @@ def get_basketball_data(
                 teams_schedules_df['Game_ID'],
                 teams_schedules_df['Game_Date']
         ))
-        
+
         ############################################################################################
         #DATA - GAMELOGS
-        ############################################################################################        
+        ############################################################################################
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
         update_progress(
-                progress_bar=progress_bar, 
+                progress_bar=progress_bar,
                 progress_text=progress_text,
                 pct=0.25,
                 msg='Data - Pulling Gamelogs...'
@@ -343,10 +335,10 @@ def get_basketball_data(
         #PROGRESS - DEFINE START AND END PERCENTAGES
         games_start_pct = 0.25
         games_end_pct = 0.80
-        
+
         #DATA - PULL GAMELOGS FOR EACH GAME_ID DEFINED AND FILTERED TEAMS SCHEDULES
         for game, (game_id, game_date) in enumerate(unique_games_dict.items(), start=1):
-                
+
                 #DATA - PULL GAMELOGS
                 results = get_gamelogs(
                         league_selection=league_selection,
@@ -363,42 +355,42 @@ def get_basketball_data(
 
                 #PROGRESS - CALCULATE PROGRESS BETWEEN START AND END PERCENTAGES
                 updated_pct = (
-                        games_start_pct + 
-                        (game / games_to_pull) * 
+                        games_start_pct +
+                        (game / games_to_pull) *
                         (games_end_pct - games_start_pct)
                 )
 
                 #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
                 update_progress(
-                        progress_bar=progress_bar, 
+                        progress_bar=progress_bar,
                         progress_text=progress_text,
                         pct=updated_pct,
                         msg=f'Data - Pulling Game {game} of {games_to_pull} - (Game_ID: {game_id})...'
                 )
 
-        ############################################################################################ 
+        ############################################################################################
         #DATA - COBMINE NEW GAMELOGS ROWS
-        ############################################################################################ 
+        ############################################################################################
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
         update_progress(
-                progress_bar=progress_bar, 
+                progress_bar=progress_bar,
                 progress_text=progress_text,
                 pct=0.85,
                 msg='Data - Combining Gamelogs and Calculating Efficiencies...'
         )
-        
+
         if (
-                (not all(df.empty for df in players_gamelogs)) and 
+                (not all(df.empty for df in players_gamelogs)) and
                 (not all(df.empty for df in teams_gamelogs))
         ):
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - PLAYERS GAMELOGS
-                ##################################################################################### 
+                #####################################################################################
 
                 #DATA - CONCATENATE NEW GAMELOGS TOGETHER IN DATAFRAME
-                new_players_gamelogs_df = pd.concat(players_gamelogs, ignore_index=True)    
+                new_players_gamelogs_df = pd.concat(players_gamelogs, ignore_index=True)
 
                 #DATA - ADD GAME_ID_PLAYER_ID UNIQUE IDENTIFIERS
                 new_players_gamelogs_df['Game_ID_Player_ID'] = (
@@ -413,13 +405,13 @@ def get_basketball_data(
                         keep='first'
                 )
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - TEAMS GAMELOGS
-                ##################################################################################### 
-                
+                #####################################################################################
+
                 #DATA - CONCATENATE NEW GAMELOGS TOGETHER IN DATAFRAME
                 new_teams_gamelogs_df = pd.concat(teams_gamelogs, ignore_index=True)
-                
+
                 #DATA - ADD GAME_ID_TEAM_ID UNIQUE IDENTIFIERS
                 new_teams_gamelogs_df['Game_ID_Team_ID'] = (
                         new_teams_gamelogs_df['Game_ID'].astype(str) +
@@ -451,56 +443,53 @@ def get_basketball_data(
                         'Opp_Team_Name',          #OPP_TEAM_NAME
                         'Opp_Home_Away',          #OPP_HOME_AWAY
                         'Opp_PTS'                 #OPP_PTS
-                ]].copy()                
+                ]].copy()
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - WRITE PLAYERS STATS TO DATABASE IF NOT EXIST
-                ##################################################################################### 
-                
+                #####################################################################################
+
                 if players_gamelogs_table_name not in db_existing_tables:
 
                         if new_players_gamelogs_df is not None and not new_players_gamelogs_df.empty:
-                        
+
                                 #DATA - WRITE PLAYERS STATS TO DATABASE
-                                replace_db_table(
+                                data_manager.replace_table(
                                         new_df=new_players_gamelogs_df,
                                         table_name=players_gamelogs_table_name,
-                                        engine=engine,
                                         key_column_name='Game_ID_Player_ID'
                                 )
 
                         #############################################################################
                         #DATA - DEFINE PLAYERS GAMELOGSS
                         #############################################################################
-                        
+
                         #RETURN - PLAYERS GAMELOGS
                         players_gamelogs_df = new_players_gamelogs_df
 
                 else:
-                        
+
                         #DATA - APPEND PLAYERS STATS TO DATABASE
-                        append_db_table_rows(
+                        data_manager.append_table_rows(
                                  new_df=new_players_gamelogs_df,
                                  table_name=players_gamelogs_table_name,
-                                 engine=engine,
                                  key_column_name='Game_ID_Player_ID'
                         )
-                        
+
                         #############################################################################
                         #DATA - DEFINE PLAYERS GAMELOGSS
                         #############################################################################
-                        
+
                         #RETURN - PULL NEW PLAYERS GAMELOGS
-                        players_gamelogs_df = select_table(
-                                table_name=players_gamelogs_table_name,
-                                engine=engine
-                        )      
+                        players_gamelogs_df = data_manager.select_table(
+                                table_name=players_gamelogs_table_name
+                        )
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - WRITE TEAMS STATS TO DATABASE IF NOT EXIST
-                ##################################################################################### 
+                #####################################################################################
 
-                if teams_gamelogs_table_name not in db_existing_tables:                
+                if teams_gamelogs_table_name not in db_existing_tables:
 
                         #DATA - WRITE NEW GAMELOGS AND BOXSCORES TABLES TO DATABASE
                         teams_gamelogs_tables = [
@@ -511,26 +500,25 @@ def get_basketball_data(
                         ]
 
                         for df_to_write, table_name, key in teams_gamelogs_tables:
-                                
+
                                 if df_to_write is not None and not df_to_write.empty:
-                                        
-                                        replace_db_table(
+
+                                        data_manager.replace_table(
                                                 new_df=df_to_write,
                                                 table_name=table_name,
-                                                engine=engine,
                                                 key_column_name=key
                                         )
 
                         #############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
-                        ############################################################################# 
-                        
+                        #############################################################################
+
                         #RETURN - TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
                         teams_gamelogs_df = new_teams_gamelogs_df
                         home_gamelogs = new_home_gamelogs
                         away_gamelogs = new_away_gamelogs
                         boxscores = new_boxscores
-                
+
                 else:
 
                         #DATA - APPEND NEW GAMELOGS AND BOXSCORES TABLES TO DATABASE
@@ -539,52 +527,47 @@ def get_basketball_data(
                                 (new_home_gamelogs, home_gamelogs_table_name, 'Game_ID'),
                                 (new_away_gamelogs, away_gamelogs_table_name, 'Game_ID'),
                                 (new_boxscores, boxscores_table_name, 'Game_ID')
-                        ]                        
+                        ]
 
                         for df_to_write, table_name, key in teams_gamelogs_tables:
-                         
-                                append_db_table_rows(
+
+                                data_manager.append_table_rows(
                                          new_df=df_to_write,
                                          table_name=table_name,
-                                         engine=engine,
                                          key_column_name=key
-                                )                        
-                        
+                                )
+
                         #############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
                         #############################################################################
 
                         #RETURN - PULL NEW TEAMS GAMELOGS
-                        teams_gamelogs_df = select_table(
-                                table_name=teams_gamelogs_table_name,
-                                engine=engine
-                        )    
+                        teams_gamelogs_df = data_manager.select_table(
+                                table_name=teams_gamelogs_table_name
+                        )
 
                         #RETURN - PULL NEW HOME GAMELOGS
-                        home_gamelogs = select_table(
-                                table_name=home_gamelogs_table_name,
-                                engine=engine
-                        )  
+                        home_gamelogs = data_manager.select_table(
+                                table_name=home_gamelogs_table_name
+                        )
 
                         #RETURN - PULL NEW AWAY GAMELOGS
-                        away_gamelogs = select_table(
-                                table_name=away_gamelogs_table_name,
-                                engine=engine
-                        )  
+                        away_gamelogs = data_manager.select_table(
+                                table_name=away_gamelogs_table_name
+                        )
 
                         #RETURN - PULL NEW BOXSCORES
-                        boxscores = select_table(
-                                table_name=boxscores_table_name,
-                                engine=engine
-                        )  
+                        boxscores = data_manager.select_table(
+                                table_name=boxscores_table_name
+                        )
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - CALCULATE AWAY & HOME OFFENSIVE & DEFENSIVE GAMELOGS & EFFICIENCY
                 #####################################################################################
-                
+
                 #DATA - CALCULATION COLUMNS
                 teams_gamelogs_calculation_columns = [
-                        'FG',                  
+                        'FG',
                         'FGA',
                         'FG%',
                         '3PM',
@@ -627,15 +610,15 @@ def get_basketball_data(
                         'Opp_TOV': 'TOV',
                         'Opp_PF': 'PF',
                         'Opp_PTS': 'PTS',
-                }  
+                }
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - CALCULATE TEAM AVERAGES - HOME & AWAY - OFFENSE
-                ##################################################################################### 
-                
+                #####################################################################################
+
                 #DATA - OFFENSIVE STATISTICS - AWAY
                 away_off_df = teams_gamelogs_df[
-                        ['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + 
+                        ['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] +
                         teams_gamelogs_calculation_columns
                 ]
 
@@ -650,7 +633,7 @@ def get_basketball_data(
 
                 #DATA - CALCULATE HOME OFFENSIVE EFFICIENCY
                 home_off_df = teams_gamelogs_df[
-                        ['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] + 
+                        ['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] +
                         ['Opp_' + col for col in teams_gamelogs_calculation_columns]
                 ]
 
@@ -663,13 +646,13 @@ def get_basketball_data(
                         bb_calc_cols=teams_gamelogs_calculation_columns
                 )
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - CALCULATE TEAM AVERAGES - HOME & AWAY - DEFENSE
-                ##################################################################################### 
+                #####################################################################################
 
                 #DATA - DEFENSIVE STATISTICS - AWAY
                 away_def_df = teams_gamelogs_df[
-                        ['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] + 
+                        ['Game_Date', 'Game_ID', 'Team_Name', 'Home_Away'] +
                         ['Opp_' + col for col in teams_gamelogs_calculation_columns]
                 ]
 
@@ -681,7 +664,7 @@ def get_basketball_data(
                         merge_df=teams_ids,
                         bb_calc_cols=teams_gamelogs_calculation_columns
                 )
-                
+
                 #DATA - DEFENSIVE STATISTICS - HOME
                 home_def_df = teams_gamelogs_df[
                         ['Game_Date', 'Game_ID', 'Opp_Team_Name', 'Opp_Home_Away'] +
@@ -697,9 +680,9 @@ def get_basketball_data(
                         bb_calc_cols=teams_gamelogs_calculation_columns
                 )
 
-                ##################################################################################### 
+                #####################################################################################
                 #DATA - WRITE TABLES TO DATABASE
-                ##################################################################################### 
+                #####################################################################################
 
                 home_away_off_def_tables = [
                         (away_off_df, df_away_off_table_name, 'Game_ID'),
@@ -715,117 +698,103 @@ def get_basketball_data(
                 for df_to_write, table_name, key in home_away_off_def_tables:
 
                         if df_to_write is not None and not df_to_write.empty:
-                                
-                                replace_db_table(
+
+                                data_manager.replace_table(
                                         new_df=df_to_write,
                                         table_name=table_name,
-                                        engine=engine,
                                         key_column_name=key
                                 )
-        
+
         else:
-                
+
                 #####################################################################################
                 #DATA - PULL DATABASE TABLES IF EXISTS
                 #####################################################################################
                 try:
-                
+
                         ############################################################################
                         #DATA - DEFINE PLAYERS GAMELOGSS
                         ############################################################################
-                        
+
                         #RETURN - PULL NEW PLAYERS GAMELOGS
-                        players_gamelogs_df = select_table(
-                                table_name=players_gamelogs_table_name,
-                                engine=engine
-                        )     
-        
+                        players_gamelogs_df = data_manager.select_table(
+                                table_name=players_gamelogs_table_name
+                        )
+
                         ############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
                         ############################################################################
-        
+
                         #RETURN - PULL NEW TEAMS GAMELOGS
-                        teams_gamelogs_df = select_table(
-                                table_name=teams_gamelogs_table_name,
-                                engine=engine
-                        )    
-        
+                        teams_gamelogs_df = data_manager.select_table(
+                                table_name=teams_gamelogs_table_name
+                        )
+
                         #RETURN - PULL NEW HOME GAMELOGS
-                        home_gamelogs = select_table(
-                                table_name=home_gamelogs_table_name,
-                                engine=engine
-                        )  
-        
+                        home_gamelogs = data_manager.select_table(
+                                table_name=home_gamelogs_table_name
+                        )
+
                         #RETURN - PULL NEW AWAY GAMELOGS
-                        away_gamelogs = select_table(
-                                table_name=away_gamelogs_table_name,
-                                engine=engine
-                        )  
-        
+                        away_gamelogs = data_manager.select_table(
+                                table_name=away_gamelogs_table_name
+                        )
+
                         #RETURN - PULL NEW BOXSCORES
-                        boxscores = select_table(
-                                table_name=boxscores_table_name,
-                                engine=engine
-                        )  
-        
+                        boxscores = data_manager.select_table(
+                                table_name=boxscores_table_name
+                        )
+
                         ############################################################################
                         #DATA - DEFINE TEAMS GAMELOGS / HOME GAMELOGS / AWAY GAMELOGS / BOXSCORES
                         ############################################################################
-               
+
                         #RETURN - PULL AWAY OFFENSIVE GAMELOGS
-                        away_off_df = select_table(
-                                table_name=df_away_off_table_name,
-                                engine=engine
+                        away_off_df = data_manager.select_table(
+                                table_name=df_away_off_table_name
                         )
-        
+
                         #RETURN - PULL HOME OFFENSIVE GAMELOGS
-                        home_off_df = select_table(
-                                table_name=df_home_off_table_name,
-                                engine=engine
+                        home_off_df = data_manager.select_table(
+                                table_name=df_home_off_table_name
                         )
-        
+
                         #RETURN - PULL AWAY DEFENSIVE GAMELOGS
-                        away_def_df = select_table(
-                                table_name=df_away_def_table_name,
-                                engine=engine
+                        away_def_df = data_manager.select_table(
+                                table_name=df_away_def_table_name
                         )
-        
+
                         #RETURN - PULL HOME DEFENSIVE GAMELOGS
-                        home_def_df = select_table(
-                                table_name=df_home_def_table_name,
-                                engine=engine
+                        home_def_df = data_manager.select_table(
+                                table_name=df_home_def_table_name
                         )
-        
+
                         #RETURN - PULL AVG AWAY DEFENSIVE EFFICIENCY
-                        avg_away_def = select_table(
-                                table_name=avg_away_def_table_name,
-                                engine=engine
+                        avg_away_def = data_manager.select_table(
+                                table_name=avg_away_def_table_name
                         )
-        
+
                         #RETURN - PULL AVG HOME DEFENSIVE EFFICIENCY
-                        avg_home_def = select_table(
-                                table_name=avg_home_def_table_name,
-                                engine=engine
+                        avg_home_def = data_manager.select_table(
+                                table_name=avg_home_def_table_name
                         )
-        
+
                         #RETURN - PULL AVG AWAY OFFENSIVE EFFICIENCY
-                        avg_away_off = select_table(
-                                table_name=avg_away_off_table_name,
-                                engine=engine
+                        avg_away_off = data_manager.select_table(
+                                table_name=avg_away_off_table_name
                         )
-        
+
                         #RETURN - PULL AVG HOME OFFENSIVE EFFICIENCY
-                        avg_home_off = select_table(
-                                table_name=avg_home_off_table_name,
-                                engine=engine
+                        avg_home_off = data_manager.select_table(
+                                table_name=avg_home_off_table_name
                         )
 
                 #####################################################################################
                 #RETURN - EMPTY DATAFRAMES IF NOT EXISTS
                 #####################################################################################
-                
+
                 except Exception as e:
-                
+
                         players_gamelogs_df = pd.DataFrame()
                         teams_gamelogs_df = pd.DataFrame()
                         home_gamelogs = pd.DataFrame()
@@ -839,104 +808,103 @@ def get_basketball_data(
                         avg_home_def = pd.DataFrame()
                         avg_away_off = pd.DataFrame()
                         avg_home_off = pd.DataFrame()
-        
+
         ############################################################################################
         #DATA - PLAYERS ROSTER
-        ############################################################################################            
+        ############################################################################################
 
         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
         update_progress(
-                progress_bar=progress_bar, 
+                progress_bar=progress_bar,
                 progress_text=progress_text,
                 pct=0.90,
                 msg='Data - Pulling Teams Rosters...'
         )
-        
+
         #DATA - ONLY WRITE ROSTER IF CURRENT SEASON
         if (
-                (nba_season_year == season and league_selection == 'nba') or 
+                (nba_season_year == season and league_selection == 'nba') or
                 (mbb_season_year == season and league_selection == 'mens-college-basketball')
         ):
 
                 #PROGRESS - TEAMS ROSTERS TO PULL
                 teams_rosters_to_pull = len(teams_ids)
-        
+
                 #PROGRESS - DEFINE START AND END PERCENTAGES
                 teams_rosters_start_pct = 0.90
                 teams_rosters_end_pct = 0.95
-                
+
                 #DATA - PULL TEAMS ROSTER
                 for team, team_id in enumerate(teams_ids['Team_ID'], start=1):
-                        
+
                         team_roster = get_team_roster(
                                 league_selection=league_selection,
                                 team_id=team_id,
                                 season=season,
                                 headers_list=headers_list
                         )
-        
+
                         teams_rosters.append(team_roster)
-        
+
                         #PROGRESS - CALCULATE PROGRESS BETWEEN START AND END PERCENTAGES
                         updated_pct = (
-                                teams_rosters_start_pct + 
-                                (team / teams_rosters_to_pull) * 
+                                teams_rosters_start_pct +
+                                (team / teams_rosters_to_pull) *
                                 (teams_rosters_end_pct - teams_rosters_start_pct)
                         )
-        
+
                         #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
                         update_progress(
-                                progress_bar=progress_bar, 
+                                progress_bar=progress_bar,
                                 progress_text=progress_text,
                                 pct=updated_pct,
                                 msg=f'Data - Pulling Team {team} of {teams_rosters_to_pull} - (Team_ID: {team_id})...'
-                        )        
-        
+                        )
+
                 #PROGRESS - UPDATE PROGRESS BAR AND PROGRESS TEXT
                 update_progress(
-                        progress_bar=progress_bar, 
+                        progress_bar=progress_bar,
                         progress_text=progress_text,
                         pct=1.00,
                         msg='Data - Appending Teams Rosters...'
                 )
-                
+
                 #DATA - CHECK IF LIST IS NOT EMPTY
                 if not all(df.empty for df in teams_rosters):
-                        
+
                         #DATA - COMBINE DATAFRAMES TOGETHER
                         teams_rosters_pre_merge = pd.concat(teams_rosters, ignore_index=True)
-                        
+
                         #RETURN - ADD TEAM_NAME TO COLUMN
                         teams_rosters_df = teams_rosters_pre_merge.merge(
                                 teams_ids[['Team_ID', 'Abbreviation', 'Team_Name']],
                                 on='Team_ID',
                                 how='left'
                         )
-        
+
                         #RETURN - PLAYERS LIST
                         players_list = teams_rosters_df['Player'].tolist()
-        
+
                         if teams_rosters_df is not None and not teams_rosters_df.empty:
-                                
+
                                 #DATA - WRITE TEAMS ROSTERS TO DATABASE
-                                replace_db_table(
+                                data_manager.replace_table(
                                         new_df=teams_rosters_df,
                                         table_name=players_roster_table_name,
-                                        engine=engine,
                                         key_column_name='Player_ID'
-                                )                       
-        
+                                )
+
         else:
                 #RETURN - EMPTY TEAMS ROSTERS
                 teams_rosters_df = pd.DataFrame()
 
                 #RETURN - PLAYERS LIST
                 players_list = []
-        
-        ############################################################################################ 
-        #DATA - RESULTS DICTIONARY           
-        ############################################################################################ 
-        
+
+        ############################################################################################
+        #DATA - RESULTS DICTIONARY
+        ############################################################################################
+
         results_dict = {'players_gamelogs_df': players_gamelogs_df,
                         'players_list': players_list,
                         'injury_df': injury_df,
@@ -960,7 +928,7 @@ def get_basketball_data(
                         'df_home_def': home_def_df
                         }
 
-        return results_dict 
+        return results_dict
 
 ######################################################################################################
 
@@ -1038,24 +1006,24 @@ def get_play_by_play(
         Returns
         - plays_df: returns pd.DataFrame of Plays
         - plays_list: returns list of Plays
-        '''       
+        '''
 
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
-        
+
         #DATA - API URL
         url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
                f'{league_selection}/summary?'
                f'event={event_id}/'
         )
-        
+
         r = requests.get(url)
         data = r.json()
 
         #DATA - IMPLEMENT URL CODE
         if r.status_code != 200:
                 if show_error:
-                        st.info(f'API Returned Status {r.status_code}')        
+                        st.info(f'API Returned Status {r.status_code}')
 
         #DATA - DEFINE SECTION
         plays_data = data.get('plays', [])
@@ -1077,11 +1045,11 @@ def get_play_by_play(
                 points_attempted = play.get('pointsAttempted')
 
                 player_ids = '_'.join(
-                        [p.get('athlete', {}).get('id', '') 
-                         for p in play.get('participants', []) 
+                        [p.get('athlete', {}).get('id', '')
+                         for p in play.get('participants', [])
                          if p.get('athlete', {}).get('id')]
                 )
-                        
+
                 plays_dict = {
                         'Game_ID': event_id,
                         'Unique_Play_ID': unique_play_id,
@@ -1103,7 +1071,7 @@ def get_play_by_play(
                 plays_list.append(plays_dict)
 
         plays_df = pd.DataFrame(plays_list)
-        
+
         return {
                 'plays_df': plays_df,
                 'plays_list': plays_list
@@ -1119,7 +1087,7 @@ def get_gamelogs(
         show_error=False,
         headers_list: list = None
 ):
-        
+
         '''
         Function - Pulls the Team and Players of an Event from a League
 
@@ -1133,24 +1101,24 @@ def get_gamelogs(
         Returns
         - player_df: pd.DataFrame of Players Stats
         - team_df: pd.DataFrame of Teams Stats
-        '''       
+        '''
 
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
-        
+
         #DATA - API URL
         url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
                f'{league_selection}/summary?'
                f'event={event_id}/'
         )
-        
+
         r = requests.get(url)
         data = r.json()
 
         #DATA - IMPLEMENT URL CODE
         if r.status_code != 200:
                 if show_error:
-                        st.info(f'API Returned Status {r.status_code}')        
+                        st.info(f'API Returned Status {r.status_code}')
 
         #DATA - DEFINE SECTION
         gamelog = data['boxscore']
@@ -1165,28 +1133,28 @@ def get_gamelogs(
                 game_date = game_date.strftime('%Y-%m-%d')
         else:
                 game_date = None
-                
+
         #DATA - INITIALIZE BOX SCORES / TEAM / PLAYER LISTS
         team_scores = {}
-        teams_list = []        
+        teams_list = []
         players_list = []
-        
+
         ##############################################################################################
         #DATA - BOX SCORES & WINNER
         ##############################################################################################
 
         for comp in data.get('header', {}).get('competitions', []):
-                
+
                 for competitor in comp.get('competitors', []):
-                        
+
                         #DATA - TEAM ID
                         team_id = competitor.get('team', {}).get('id')
                         team_scores[team_id] = int(competitor.get('score', 0))
-        
+
         ##############################################################################################
         #DATA - TEAMS
         ##############################################################################################
-        
+
         #DATA - NAVIGATE TO GAMELOG
         for t in gamelog.get('teams', []):
 
@@ -1219,7 +1187,7 @@ def get_gamelogs(
                         'fouls': 'PF',
                         'largestLead': 'Largest_Lead'
                 }
-                
+
                 #DATA - INITIALIZE TEAM STATS DICTIONARY
                 team_stats = {
                         'Game_ID': event_id,
@@ -1236,7 +1204,7 @@ def get_gamelogs(
                 for stat in t.get('statistics', []):
                         stat_name = stat.get('name')
                         display_value = stat.get('displayValue')
-                        
+
                         if stat_name in team_stats_columns:
                                 col_name = team_stats_columns[stat_name]
 
@@ -1262,7 +1230,7 @@ def get_gamelogs(
                                         if isinstance(display_value, str):
                                                 display_value = display_value.replace('%', '')
                                                 display_value = float(display_value)
-                                        
+
                                         team_stats[col_name] = display_value
 
                 teams_list.append(team_stats)
@@ -1313,13 +1281,13 @@ def get_gamelogs(
                         'plusMinus': 'Plus_Minus',
                         'points': 'PTS'
                 }
-                
+
                 #DATA - INITIALIZE PLAYER STATS DICTIONARY
                 for stat_group in p.get('statistics', []):
                         stat_keys = stat_group.get('keys', [])
-                        
+
                         for player in stat_group.get('athletes', []):
-                        
+
                                 #DATA - PLAYER INFO
                                 player_info = player.get('athlete', {})
 
@@ -1354,7 +1322,7 @@ def get_gamelogs(
                                         player_stats_columns.get(k, k): v for k, v in stats_dict.items()
                                         if k in player_stats_columns
                                 }
-                                
+
                                 for col_name, display_value in stats_dict_mapped.items():
 
                                         #DATA - SPLIT MAKES & ATTEMPTS FROM SPLIT
@@ -1364,35 +1332,35 @@ def get_gamelogs(
                                                         if col_name == 'FGM_FGA':
                                                                 player_stats['FG'] = int(made)
                                                                 player_stats['FGA'] = int(attempted)
-                        
+
                                                         elif col_name == '3PM_3PA':
                                                                 player_stats['3PM'] = int(made)
                                                                 player_stats['3PA'] = int(attempted)
-        
+
                                                         elif col_name == 'FTM_FTA':
                                                                 player_stats['FT'] = int(made)
                                                                 player_stats['FTA'] = int(attempted)
 
                                         #DATA - STORE ALL OTHER STATS AS IS
                                         else:
-                                                
+
                                                 #DATA - CONVERT TO FLOAT OR INT IF NUMERIC (REMOVE % FIRST)
                                                 if isinstance(display_value, str):
                                                         display_value = display_value.replace('%', '')
                                                         try:
-                                                                display_value = float(display_value)      
+                                                                display_value = float(display_value)
                                                         except:
                                                                 pass
-                                        
+
                                                 player_stats[col_name] = display_value
-                        
+
                                 players_list.append(player_stats)
 
         #DATA - PLAYERS DATAFRAME
         players_df = pd.DataFrame(players_list)
 
         return {
-                'teams': teams_df, 
+                'teams': teams_df,
                 'players': players_df
         }
 
@@ -1421,30 +1389,30 @@ def get_team_roster(
 
         Returns
         - team_roster: pd.DataFrame of Current Team Roster
-        '''       
+        '''
 
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
-        
+
         #DATA - API URL
         url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
                f'{league_selection}/teams/'
                f'{team_id}/roster'
         )
-        
+
         r = requests.get(url)
         data = r.json()
 
         #DATA - IMPLEMENT URL CODE
         if r.status_code != 200:
                 if show_error:
-                        st.info(f'API Returned Status {r.status_code}')        
+                        st.info(f'API Returned Status {r.status_code}')
 
         #DATA - INITIALIZE ROSTER LIST
         roster_list = []
 
         for player in data['athletes']:
-                
+
                 #DATA - INITIALIZE ROSTER DICTIONARY
                 roster_player = {
                         'Player_ID': player.get('id'),
@@ -1460,7 +1428,7 @@ def get_team_roster(
                                  if contract.get('season', {}).get('year') == season),
                                 None
                         )
-                }                
+                }
 
                 roster_list.append(roster_player)
 
@@ -1480,7 +1448,7 @@ def get_teams_schedule(
         show_error=False,
         headers_list: list = None
 ):
-        
+
         '''
         Function - Pulls a Team's Schedule
 
@@ -1498,11 +1466,11 @@ def get_teams_schedule(
 
         Returns
         - games_df: pd.DataFrame of Team Schedule
-        '''       
+        '''
 
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
-        
+
         #DATA - API URL
         url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
                f'{league_selection}/'
@@ -1510,20 +1478,20 @@ def get_teams_schedule(
                f'schedule?season={season}&'
                f'seasontype={season_type}'
         )
-        
+
         r = requests.get(url)
         data = r.json()
-        
+
         #DATA - IMPLEMENT URL CODE
         if r.status_code != 200:
                 if show_error:
-                        st.info(f'API Returned Status {r.status_code}')        
+                        st.info(f'API Returned Status {r.status_code}')
 
         #DATA - SCHEDULE LIST
         games_list = []
 
         #DATA - NAVIGATE TO EVENTS
-        events_data = data['events']     
+        events_data = data['events']
 
         for game in events_data:
                 #DATA - EVENT ID
@@ -1564,7 +1532,7 @@ def get_teams_schedule(
 
         #DATA - CONVERT TO DATAFRAME
         games_df = pd.DataFrame(games_list)
-        
+
         return games_df
 
 ######################################################################################################
@@ -1576,7 +1544,7 @@ def get_teams_ids(
         show_error=False,
         headers_list: list = None
 ):
-        
+
         '''
         Function - Pulls Team IDs for a League
 
@@ -1592,7 +1560,7 @@ def get_teams_ids(
 
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
-        
+
         #DATA - API URL
         url = (f'https://site.api.espn.com/apis/site/v2/sports/basketball/'
                f'{league_selection}/teams?'
@@ -1605,7 +1573,7 @@ def get_teams_ids(
         if r.status_code != 200:
                 if show_error:
                         st.info(f'API Returned Status {r.status_code}')
-        
+
         #DATA - NAVIGATE TO TEAMS LIST
         teams_data = data['sports'][0]['leagues'][0]['teams']
 
@@ -1632,7 +1600,7 @@ def get_teams_ids(
 
 #HELPER FUNCTION - COMBINE GAME IDS TO FLATTEN EACH EVENT INTO ROWS
 def calculate_game_id(df: pd.DataFrame):
-        
+
         '''
         Function - Combines Game_ID of Teams Gamelogs Together
 
@@ -1643,7 +1611,7 @@ def calculate_game_id(df: pd.DataFrame):
         - away_df: pd.DataFrame containing Away Teams Gamelogs
         - home_df: pd.DataFrame containing Home Teams Gamelogs
         - combined_df: pd.DataFrame containing Clean Teams Gamelogs
-        '''        
+        '''
 
         #DATA - SPLIT HOME AND AWAY DATAFRAMES
         away_df = df[df['Home_Away'] == 'away'].copy()
@@ -1655,26 +1623,26 @@ def calculate_game_id(df: pd.DataFrame):
 
         #DATA - FIX THE OPP_GAME_ID COLUMN NAME SO MERGE CAN HAPPEN
         combined_home_df = combined_home_df.rename(columns={'Opp_Game_ID': 'Game_ID'})
-        
+
         #DATA - MERGE HOME AND AWAY DATAFRAMES ON GAME_ID
         combined_df = pd.merge(
-                combined_away_df, 
-                combined_home_df, 
+                combined_away_df,
+                combined_home_df,
                 on='Game_ID',
                 how='inner'
         )
- 
+
         return {
                 'away_df': away_df,
                 'home_df': home_df,
                 'combined_df': combined_df
-        }          
+        }
 
 ######################################################################################################
 
 #FUNCTION TO GET BASKETBALL PLAYERS DATA FROM SCRAPING BASKETBALL REFERENCE FOR INJURY DATA
 def get_injury_data(
-        limit=200,        
+        limit=200,
         show_error=True,
         headers_list: list = None
 ):
@@ -1686,18 +1654,18 @@ def get_injury_data(
         - limit: Amount of Entries to Pull - Default is 200
         - show_error: Display Error - Default is True
         - headers_list: List of Headers for Web Browser Simulation
-        
+
         Returns
         injury_df: pd.DataFrame with Columns: Player, Team, Date, Description
         '''
 
         #DATA - SELECT RANDOM HEADER
         headers = random.choice(headers_list)
-        
+
         #DATA - API URL
         injury_url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries'
         r = requests.get(injury_url, headers=headers)
-        
+
         if r.status_code != 200:
                 if show_error:
                         st.info(f'ESPN Injuries API Returned Status {r.status_code}')
@@ -1719,7 +1687,7 @@ def get_injury_data(
 
                         else:
                                 player_id = None
-                                
+
                         injury_data.append({
                                 'Player_ID': player_id,
                                 'Player': player_info.get('displayName'),
@@ -1728,7 +1696,7 @@ def get_injury_data(
                                 'Status': injury_log.get('status'),
                                 'Description': injury_log.get('shortComment')
                         })
-        
+
         #CONVERT TO A DATAFRAME
         injury_df = pd.DataFrame(injury_data)
 
@@ -1739,14 +1707,14 @@ def get_injury_data(
         injury_df = injury_df.dropna(subset=['Player_ID'])
 
         #REPLACE NAMES IN INJURY DATAFRAME
-        injury_df = replace_names(df=injury_df, 
-                                  column_name='Player', 
+        injury_df = replace_names(df=injury_df,
+                                  column_name='Player',
                                   replace_dict=player_names_replacement_dict)
 
         #CONVERT THE DATE COLUMN TO DATETIME FORMAT & FORMAT DATE COLUMN TO DD/MM/YY
         injury_df['Date'] = pd.to_datetime(injury_df['Date'], errors='coerce', utc=True)
-        injury_df['Date'] = injury_df['Date'].dt.strftime('%y/%m/%d')          
-        
+        injury_df['Date'] = injury_df['Date'].dt.strftime('%y/%m/%d')
+
         return injury_df
 
 ######################################################################################################
@@ -1758,18 +1726,18 @@ def extract_player_odds(odds_df: pd.DataFrame,
                         odds_dict: dict,
                         selected_odds_type: str,
                         ):
-                         
+
         #EMPTY LIST TO STORE PROCESSED DATA
         odds_temp_dict = {}
 
-        #ITERATE OVER THE ODDS DATAFRAME    
+        #ITERATE OVER THE ODDS DATAFRAME
         for _, row in odds_df.iterrows():
                 #UNIQUE KEY TO IDENTIFY EACH PLAYER, BOOKMAKER, AND GAME
-                unique_key = (row['commence_time'], 
-                              row['bookmaker'], 
-                              row['home_team'], 
-                              row['away_team'], 
-                              row['description'], 
+                unique_key = (row['commence_time'],
+                              row['bookmaker'],
+                              row['home_team'],
+                              row['away_team'],
+                              row['description'],
                               row[odds_dict[selected_odds_type]])
 
                 #IF UNIQUE KEY NOT IN TEMP_DICT INITIALIZE ENTRY
@@ -1792,7 +1760,7 @@ def extract_player_odds(odds_df: pd.DataFrame,
 
         odds_data_list = list(odds_temp_dict.values())
         odds_df_updated = pd.DataFrame(odds_data_list)
-        
+
         return_dict = {'odds_temp_dict': odds_temp_dict,
                        'odds_df_updated': odds_df_updated,
                        'odds_data_list': odds_data_list
@@ -1817,7 +1785,7 @@ def get_odds(sport_key: str,
 
         #ODDS API PULL - URL FOR MONEYLINES AND SPREADS
         if odds_type == 'h2h,spreads':
-                                      
+
                 odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/odds?apiKey={odds_api_key}&regions={regions}&markets=h2h,spreads&oddsFormat=decimal'
 
                 #ODDS API PULL - MAKE THE REQUEST
@@ -1836,7 +1804,7 @@ def get_odds(sport_key: str,
                                              'home_team': event['home_team'],
                                              'away_team': event['away_team']
                                               }
-                                
+
                                 #LOOP THROUGH THE BOOKMAKERS
                                 for bookmaker in event['bookmakers']:
                                         bookmaker_name = bookmaker['title']
@@ -1848,19 +1816,19 @@ def get_odds(sport_key: str,
                                         home_spread_price = None
                                         away_spread = None
                                         away_spread_price = None
-                                    
+
                                         #LOOP THROUGH THE MARKETS
                                         for market in bookmaker['markets']:
 
                                                 #PROCESS MONEYLINES
                                                 if market['key'] == 'h2h':
-                                                
+
                                                         #LOOP THROUGH THE OUTCOMES
                                                         for outcome in market['outcomes']:
 
                                                                 if outcome['name'] == event['home_team']:
                                                                         moneyline_home = outcome['price']
-                                                                        
+
                                                                 elif outcome['name'] == event['away_team']:
                                                                         moneyline_away = outcome['price']
 
@@ -1877,7 +1845,7 @@ def get_odds(sport_key: str,
                                                                 elif outcome['name'] == event['away_team']:
                                                                         away_spread = outcome['point']
                                                                         away_spread_price = outcome['price']
-                                                                        
+
                                         #APPEND THE DATA TO THE LIST
                                         odds_results_list.append({**game_data,
                                                                   'bookmaker': bookmaker_name,
@@ -1897,12 +1865,12 @@ def get_odds(sport_key: str,
                         #503 - SERVICES UNAVAILABLE
                         #400 - BAD REQUEST
                         #404 - NOT FOUND
-                        return response.status_code     
-                  
-        ######################################################################################################                                                        
-                     
+                        return response.status_code
+
+        ######################################################################################################
+
         #ODDS API PULL - URL FOR PLAYER PROPS
-        elif odds_type in ('player_points', 
+        elif odds_type in ('player_points',
                            'player_rebounds',
                            'player_assists',
                            'player_threes',
@@ -1914,13 +1882,13 @@ def get_odds(sport_key: str,
                            'player_points_rebounds',
                            'player_points_assists'
                            ):
-                                        
-                #EXTRACT IDS & APPEND TO DATA LIST                       
+
+                #EXTRACT IDS & APPEND TO DATA LIST
                 for _, event in events_df.iterrows():
                         eventId = event['id']
-                                     
-                        odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'                
-                  
+
+                        odds_url = f'https://api.the-odds-api.com/v4/sports/{sport_key}/events/{eventId}/odds?apiKey={odds_api_key}&regions={regions}&markets={odds_type}&oddsFormat=decimal'
+
                         #ODDS API PULL - MAKE THE REQUEST
                         response = requests.get(odds_url)
 
@@ -1936,16 +1904,16 @@ def get_odds(sport_key: str,
                                               'home_team': result['home_team'],
                                               'away_team': result['away_team'],
                                              }
-                                
+
                                 #LOOP THROUGH BOOKMAKERS
                                 for bookmaker in result['bookmakers']:
-                                        
-                                        #LOOP THROUGH MARKETS                                        
+
+                                        #LOOP THROUGH MARKETS
                                         for market in bookmaker['markets']:
 
                                                 #LOOP THROUGH PROP TYPES
                                                 if market['key'] == odds_type:
-                                                        
+
                                                         for outcome in market['outcomes']:
                                                                 player_prop = {**event_info,
                                                                                'bookmaker': bookmaker['title'],
@@ -1955,7 +1923,7 @@ def get_odds(sport_key: str,
                                                                                'price': outcome['price'],
                                                                                odds_type: outcome.get('point', None)
                                                                               }
-        
+
                                                                 #APPEND THE DATA TO THE LIST
                                                                 odds_results_list.append(player_prop)
 
@@ -1968,16 +1936,16 @@ def get_odds(sport_key: str,
                                 #400 - BAD REQUEST
                                 #404 - NOT FOUND
                                 return response.status_code
-               
+
         #CONVERT TO DATAFRAME
         odds_df = pd.DataFrame(odds_results_list)
-                     
+
         #SUMMARY OF RESULTS DICTIONARY
         results_dict = {'odds_df': odds_df,
                         'events_df': events_df,
                         'odds_results_list': odds_results_list
                        }
-                     
+
         return results_dict
 
 ######################################################################################################
@@ -2002,7 +1970,7 @@ def get_events_odds_api(sport_key: str,
                 events_df['commence_time'] = pd.to_datetime(events_df['commence_time'])
 
                 return events_df
-                
+
         else:
                 #401 - RESPONSE FOR UNAUTHORIZED ACCESS (INVALID API KEY)
                 #403 - RESPONSE FOR FORBIDDEN (RATE LIMIT EXCEEDED OR PERMISSION ISSUE)
@@ -2014,531 +1982,224 @@ def get_events_odds_api(sport_key: str,
                 return response.status_code
 
 ######################################################################################################
-# DATABASE FUNCTIONS
-######################################################################################################
-
-#DATABASE FUNCTION - INITIALIZE THE ENGINE AND STORE IN CACHE RESOURCE
-@st.cache_resource
-def get_engine(db_url: str):
-        return create_engine(db_url)
-
-######################################################################################################
-
-#DATABASE FUNCTION - APPEND ROWS TO TABLE
-def append_db_table_rows(new_df: pd.DataFrame,
-                         table_name: str,
-                         engine: Engine,
-                         key_column_name: str):
-                                 
-        try:
-                #CHECK IF TABLE EXISTS
-                inspector = inspect(engine)
-
-                with engine.begin() as conn:
-                        if inspector.has_table(table_name):
-                                #TABLE EXISTS - FETCH EXISTING DATA
-                                db_df = pd.read_sql_table(table_name, con=conn)
-        
-                                #CHECK IF THE ID COLUMN EXISTS/IS CORRECT
-                                pk_columns = inspector.get_pk_constraint(table_name)['constrained_columns']
-        
-                                if not pk_columns or key_column_name not in pk_columns:
-                                        #SET THE ID COLuMN IF NO KEY COLUMN
-                                        set_id_column_table(table_name=table_name,
-                                                            key_column_name=key_column_name,
-                                                            engine=engine)
-                          
-                                #FIND NEW ROWS IN API DATAFRAME NOT IN DB DATAFRAME
-                                new_rows_df = new_df[~new_df[key_column_name].isin(db_df[key_column_name])]
-        
-                                #APPEND NEW ROWS TO THE TABLE
-                                if not new_rows_df.empty:
-                                        new_rows_df.to_sql(table_name, con=conn, if_exists='append', index=False)
-                                        return True, len(new_rows_df), new_rows_df
-                                else:
-                                        return True, 0, pd.DataFrame()
-                          
-                        else:
-                                #TABLE DOES NOT EXIST - CREATE NEW TABLE
-                                new_df.to_sql(table_name, con=conn, if_exists='fail', index=False)
-        
-                                #SET THE ID COLUMN
-                                set_id_column_table(table_name=table_name,
-                                                    key_column_name=key_column_name,
-                                                    engine=engine)
-                                
-                                return True, len(new_df), new_df
-                  
-        except Exception as e:
-                return False, 0, pd.DataFrame()
-
-######################################################################################################
-
-#CONNECT TO DATABASE, EXECUTE QUERY, AND CLOSE CONNECTION
-def execute_query(query: str, 
-                  engine: Engine,
-                  params: dict = None):
-
-        try:
-                with engine.begin() as connection:
-                        #EXECUTE THE QUERY
-                        result = connection.execute(text(query), params or {})
-
-                        #FETCH ALL ROWS
-                        if result.returns_rows:
-                                return result.fetchall()
-
-        except Exception as e:
-                st.error(f'Error Executing Query - execute_query: {e}')
-                return None
-
-######################################################################################################
-
-#DATABASE FUNCTION - PULL DATA FROM TABLE (ST.CACHE_DATA UNAVAILABLE)
-def get_db_table(table_names: list,
-                 engine: Engine,
-                 show_error=True):
-                   
-        #INITIALIZE EMPTY DICTIONARY TO STORE THE TABLES
-        tables_data = {}
-        error_tables_list = []
-                   
-        for table_name in table_names:
-                #SET THE QUERY
-                query = f'SELECT * FROM {table_name}'
-                                 
-                try:
-                        with engine.connect() as connection:
-                                result = connection.execute(text(query))
-                                if result.returns_rows:
-                                        data = result.fetchall()
-                                        columns = result.keys()
-                                        df = pd.DataFrame(data, columns=columns)
-                                        tables_data[table_name] = df
-                                  
-                except Exception as e:
-                        error_tables_list.append(table_name)
-                        tables_data[table_name] = pd.DataFrame()
-
-        if error_tables_list:
-                if show_error:
-                        with st.expander('Error Log'):
-                                for error in error_tables_list:
-                                        st.info(f'Error Executing "get_db_table" for {error}')
-                
-                        st.stop()
-
-                else:
-                        pass
-
-        return tables_data
-
-######################################################################################################
-
-#DATABASE FUNCTION - PULL NULL RESULTS FROM COLUMN IN SELECTED TABLE
-def get_db_null_table(engine: Engine,
-                      table_name: str,
-                      column_name: str):
-                              
-        query = f'SELECT * FROM {table_name} WHERE "{column_name}" IS NULL'  
-
-        with engine.connect() as connection:
-                result = connection.execute(text(query))
-                if result.returns_rows:
-                        data = result.fetchall()
-                        columns = result.keys()
-                        return pd.DataFrame(data, columns=columns)
-
-                else:
-                        return pd.DataFrame()
-
-######################################################################################################
-
-#DATABASE FUNCTION - DELETE ROW BY ID
-def delete_db_rows(engine: Engine,
-                   table_name: str,
-                   row_id: int):
-
-        query = f'DELETE FROM {table_name} WHERE "ID" = {row_id}'
-
-        with engine.begin() as connection:
-                connection.execute(text(query))
-
-######################################################################################################
-
-#FUNCTION TO GET LAST ID IN THE DATABASE
-def get_max_id(table_name: str,
-               id_column: str,
-               engine: Engine):
-                 
-        query = f'SELECT MAX("{id_column}") FROM {table_name}'
-
-        with engine.connect() as connection:
-                result = connection.execute(text(query))
-                data = result.fetchone()
-
-        return data[0] if data[0] is not None else 0
-
-######################################################################################################
-
-#DELETE DATABASE TABLE
-def drop_table(engine: Engine, table_name):
-        try:
-                with engine.connect() as connection:
-                        query = text(f'DROP TABLE IF EXISTS {table_name};')
-                        connection.execute(query)
-                        connection.commit()
-
-                return True
-
-        except Exception as e:
-                return False
-
-######################################################################################################
-
-#REPLACE DATABASE TABLE
-def replace_db_table(new_df: pd.DataFrame,
-                     table_name: str,
-                     engine: Engine,
-                     key_column_name: str):
-
-        try:
-                #REPLACE WITH NEW DATAFRAME
-                new_df.to_sql(name=table_name, con=engine, if_exists='replace', index=False)
-
-                #SET ID COLUMN QUERY
-                set_id_column_table(table_name=table_name,
-                                    key_column_name=key_column_name,
-                                    engine=engine)
-
-                return True
-                
-        except Exception as e:
-                st.error(f'Error Executing Query - replace_db_table: {e}')
-                return False
-
-######################################################################################################
-
-#REPLACE MULTIPLE EXISTING DATABASE TABLES
-def replace_multiple_db_tables(table_dict: dict,
-                               engine: Engine):
-
-        results = {}
-
-        for table_name, table_info in table_dict.items():
-                try:
-                        #EXTRACT DATAFRAME AND KEY COLUMN NAME
-                        new_df = table_info['dataframe']
-                        key_column_name = table_info['key_column']
-
-                        #REPLACE THE DATABASE TABLE
-                        replace_db_table(new_df=new_df, 
-                                         table_name=table_name, 
-                                         key_column_name=key_column_name,
-                                         engine=engine)
-
-                        results[table_name] = True
-                        
-                except Exception as e:
-                        st.error(f'Error Replacing Table {table_name} - replace_multiple_db_tables: {e}')
-                        results[table_name] = False
-                        
-        return results
-
-######################################################################################################
-
-#SELECT TABLE FROM DATABASE
-def select_table(table_name: str,
-                 engine: Engine):
-        #QUERY
-        query = text(f'SELECT * FROM {table_name}')
-                
-        #PULL TABLE
-        with engine.connect() as connection:
-                result = connection.execute(query)
-                rows = result.fetchall()
-                column_names = result.keys()
-
-        df = pd.DataFrame(rows, columns=column_names)
-
-        return df
-
-######################################################################################################
-
-#DATABASE FUNCTION - SET ID COLUMN
-def set_id_column_table(table_name: str,
-                        key_column_name: str,
-                        engine: Engine):
-
-        try:
-                #CHECK IF TABLE AND COLUMN EXIST
-                table_column_query = text(f"""SELECT column_name
-                                              FROM information_schema.columns
-                                              WHERE table_name = '{table_name}' AND column_name = '{key_column_name}'
-                                           """)
-
-                with engine.connect() as connection:
-                        result = connection.execute(table_column_query).fetchone()
-
-                if not result:
-                        return False
-                        
-                #QUERY
-                alter_query = text(f'''
-                                    ALTER TABLE {table_name}
-                                    ADD CONSTRAINT {table_name}_pk PRIMARY KEY ("{key_column_name}");
-                                    ''')
-
-                #ESTABLISH AND CLOSE CONNECTION
-                with engine.begin() as connection:
-                        connection.execute(alter_query)
-
-                return True
-
-        except Exception as e:
-                st.warning(f'Error Executing Query - set_id_column_table: {e}')
-                return False
-
-######################################################################################################
-
-#FUNCTION TO UPLOAD DATABASE FUNCTIONALITY TO UPLOAD TABLES TO DATABASE
-def upload_csv_to_db(uploaded_file, table_name):
-        if uploaded_file is not None:
-                df = pd.read_csv(uploaded_file)
-
-                df.to_sql(table_name, con=engine, if_exists='replace', index=False)
-
-                st.success(f'{table_name} Uploaded to DB')
-
-        else:
-                st.warning('Upload CSV')
-
-######################################################################################################
 
 # FUNCTION TO FETCH ROWS WITH NONE VALUES & ADD W/L FOR MONEYLINES & SPREADS
-def update_bets_results(engine: Engine, 
+def update_bets_results(data_manager: DataManager,
                         player_api_df: pd.DataFrame = None,
                         team_api_df: pd.DataFrame = None,
                         progress_col = None,
                         today = None,
                         league_selection = None,
                         ):
-                          
+
         ######################################################################################################
         # DEFINE QUERY FOR RESULT
         ######################################################################################################
-        query = f'SELECT * FROM model_tracker WHERE "Bet_Return" IS NULL'
-                          
-        with engine.begin() as connection:
-                result = connection.execute(text(query))
-                data = result.fetchall()
-                columns = result.keys()
-                db_df = pd.DataFrame(data, columns=columns)
-          
-                #CONVERT THE GAME_DATE COLUMN TO DATE
-                if player_api_df is not None:
-                        player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
-          
-                if db_df.empty:
-                        with progress_col[0]:
-                                st.success('No New Bets')
-                                return
-          
-                else:
-                        # DETERMINE IF BET WAS WON OR LOST
-                        for idx, row in db_df.iterrows():
-                                
-                                ######################################################################################################
-                                # LOCATE THE SPECIFIC PROP TO SEARCH A MATCH
-                                ######################################################################################################
-                          
-                                prop_category = row['Prop_Category']
-                                player_team = row['Player_Team']
-                                prop_type = row['Prop_Type']
-                                prop = float(row['Prop'])
-                                over_under = row['Over_Under']
-                                bet_date = row['Bet_Date']
+        db_df = data_manager.get_tracker_null_results()
 
-                                #CONVERT BET DATE TO DATE
-                                bet_date = datetime.strptime(bet_date, '%Y-%m-%d').date()
-                                
-                                #OBTAIN WINNING BETS - TRY/EXCEPT STATEMENT TO HANDLE INDEX ERRORS
-                                try:
-                                        
-                                        ######################################################################################################
-                                        # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
-                                        ######################################################################################################
-                                  
-                                        # PLAYER PROP CATEGORY
-                                        if prop_category == 'Player Prop' and player_api_df is not None:
-                                              
-                                                # MATCH DATAFRAME
-                                                match = player_api_df[(player_api_df['Player'] == player_team) &
-                                                               (player_api_df['Game_Date'] == bet_date)]       
-        
-                                                # PROP TYPE - STL_BLK
-                                                if prop_type == 'STL_BLK':
-                                                        actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
-        
-                                                # PROP TYPE - PTS_AST_TRB
-                                                elif prop_type == 'PTS_AST_TRB':
-                                                        actual_value = (float(match.iloc[0]['PTS']) +
-                                                                        float(match.iloc[0]['AST']) +
-                                                                        float(match.iloc[0]['TRB']))
-        
-                                                # PROP TYPE - PTS_AST
-                                                elif prop_type == 'PTS_AST':
-                                                        actual_value = (float(match.iloc[0]['PTS']) +
-                                                                        float(match.iloc[0]['AST']))
-                                                  
-                                                # PROP TYPE - AST_TRB
-                                                elif prop_type == 'AST_TRB':
-                                                        actual_value = (float(match.iloc[0]['AST']) +
-                                                                        float(match.iloc[0]['TRB']))
-                                                  
-                                                # PROP TYPE - PTS_TRB
-                                                elif prop_type == 'PTS_TRB':
-                                                        actual_value = (float(match.iloc[0]['PTS']) +
-                                                                        float(match.iloc[0]['TRB']))
-                                          
-                                                # PROP TYPE - PTS
-                                                elif prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
-                                                        actual_value = float(match.iloc[0][prop_type])
-        
-                                                # CALCULATE IF W/L BET
-                                                if (over_under == 'Over' and actual_value > prop) or (over_under == 'Under' and actual_value < prop):
+        #CONVERT THE GAME_DATE COLUMN TO DATE
+        if player_api_df is not None:
+                player_api_df['Game_Date'] = pd.to_datetime(player_api_df['Game_Date']).dt.date
+
+        if db_df.empty:
+                with progress_col[0]:
+                        st.success('No New Bets')
+                        return
+
+        else:
+                # DETERMINE IF BET WAS WON OR LOST
+                for idx, row in db_df.iterrows():
+
+                        ######################################################################################################
+                        # LOCATE THE SPECIFIC PROP TO SEARCH A MATCH
+                        ######################################################################################################
+
+                        prop_category = row['Prop_Category']
+                        player_team = row['Player_Team']
+                        prop_type = row['Prop_Type']
+                        prop = float(row['Prop'])
+                        over_under = row['Over_Under']
+                        bet_date = row['Bet_Date']
+
+                        #CONVERT BET DATE TO DATE
+                        bet_date = pd.to_datetime(bet_date).date()
+
+                        #OBTAIN WINNING BETS - TRY/EXCEPT STATEMENT TO HANDLE INDEX ERRORS
+                        try:
+
+                                ######################################################################################################
+                                # FIND CORRESPONDING ROW IN API DATAFRAME WITH THE PROP TYPE
+                                ######################################################################################################
+
+                                # PLAYER PROP CATEGORY
+                                if prop_category == 'Player Prop' and player_api_df is not None:
+
+                                        # MATCH DATAFRAME
+                                        match = player_api_df[(player_api_df['Player'] == player_team) &
+                                                       (player_api_df['Game_Date'] == bet_date)]
+
+                                        # PROP TYPE - STL_BLK
+                                        if prop_type == 'STL_BLK':
+                                                actual_value = float(match.iloc[0]['STL']) + float(match.iloc[0]['BLK'])
+
+                                        # PROP TYPE - PTS_AST_TRB
+                                        elif prop_type == 'PTS_AST_TRB':
+                                                actual_value = (float(match.iloc[0]['PTS']) +
+                                                                float(match.iloc[0]['AST']) +
+                                                                float(match.iloc[0]['TRB']))
+
+                                        # PROP TYPE - PTS_AST
+                                        elif prop_type == 'PTS_AST':
+                                                actual_value = (float(match.iloc[0]['PTS']) +
+                                                                float(match.iloc[0]['AST']))
+
+                                        # PROP TYPE - AST_TRB
+                                        elif prop_type == 'AST_TRB':
+                                                actual_value = (float(match.iloc[0]['AST']) +
+                                                                float(match.iloc[0]['TRB']))
+
+                                        # PROP TYPE - PTS_TRB
+                                        elif prop_type == 'PTS_TRB':
+                                                actual_value = (float(match.iloc[0]['PTS']) +
+                                                                float(match.iloc[0]['TRB']))
+
+                                        # PROP TYPE - PTS
+                                        elif prop_type in ('PTS', 'TRB', 'AST', 'STL', 'BLK', 'TOV', '3PM'):
+                                                actual_value = float(match.iloc[0][prop_type])
+
+                                        # CALCULATE IF W/L BET
+                                        if (over_under == 'Over' and actual_value > prop) or (over_under == 'Under' and actual_value < prop):
+                                                db_df.at[idx, 'Result'] = 'WON'
+                                        else:
+                                                db_df.at[idx, 'Result'] = 'LOST'
+
+                                # MONEYLINE OR SPREAD CATEGORY
+                                elif prop_category in ('Moneyline', 'Spread') and team_api_df is not None:
+                                        # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME OR OPP_TEAM_NAME
+                                        match = team_api_df[((team_api_df['Team_Name'] == player_team) | (team_api_df['Opp_Team_Name'] == player_team)) &
+                                                       (team_api_df['Game_Date'] == bet_date)]
+
+                                        # PROP TYPE - MONEYLINE
+                                        if prop_type == 'Moneyline':
+                                                actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
+
+                                                if (match.iloc[0]['Team_Name'] == player_team and actual_value > 0) or (
+                                                        match.iloc[0]['Opp_Team_Name'] == player_team and actual_value < 0):
                                                         db_df.at[idx, 'Result'] = 'WON'
                                                 else:
                                                         db_df.at[idx, 'Result'] = 'LOST'
-        
-                                        # MONEYLINE OR SPREAD CATEGORY
-                                        elif prop_category in ('Moneyline', 'Spread') and team_api_df is not None:                                          
-                                                # MATCH DATAFRAME - TEAM NAME IN TEAM_NAME OR OPP_TEAM_NAME
-                                                match = team_api_df[((team_api_df['Team_Name'] == player_team) | (team_api_df['Opp_Team_Name'] == player_team)) &
-                                                               (team_api_df['Game_Date'] == bet_date)]
-                                          
-                                                # PROP TYPE - MONEYLINE
-                                                if prop_type == 'Moneyline':
-                                                        actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
-        
-                                                        if (match.iloc[0]['Team_Name'] == player_team and actual_value > 0) or (
-                                                                match.iloc[0]['Opp_Team_Name'] == player_team and actual_value < 0):
-                                                                db_df.at[idx, 'Result'] = 'WON'
-                                                        else:
-                                                                db_df.at[idx, 'Result'] = 'LOST'
-        
-                                                # PROP TYPE - SPREAD
-                                                elif prop_type == 'Spread':
-                                                        if match.iloc[0]['Team_Name'] == player_team:
-                                                                if over_under == 'Favorite':
-                                                                        actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
-                                                                elif over_under == 'Underdog':
-                                                                        actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
-        
-                                                        elif match.iloc[0]['Opp_Team_Name'] == player_team:
-                                                                if over_under == 'Favorite':
-                                                                        actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
-                                                                elif over_under == 'Underdog':
-                                                                        actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
-        
-                                                        # CALCULATE IF W/L BET
-                                                        if (over_under == 'Favorite' and actual_value > prop) or (
-                                                                over_under == 'Underdog' and actual_value < prop):
-                                                                db_df.at[idx, 'Result'] = 'WON'
-                                                        else:
-                                                                db_df.at[idx, 'Result'] = 'LOST'
-        
-                                                # NO MATCH FOUND
-                                                if match.empty:
-                                                        st.warning('Match Not Found - Check Date')
-        
-                                        # CALCULATE RETURN BASED ON WAGER AND ODDS
-                                        wager = float(row['Bet_Wager'])
-                                        odds = float(row['Odds'])
-                                        odds_type = row['Odds_Type']
-        
-                                        ######################################################################################################
-                                        # AMERICAN VS DECIMAL ODDS - CALCULATION
-                                        ######################################################################################################
-        
-                                        # AMERICAN ODDS
-                                        if odds_type == 'American':
-                                                if odds > 0:
-                                                        bet_return = wager * (odds / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
+
+                                        # PROP TYPE - SPREAD
+                                        elif prop_type == 'Spread':
+                                                if match.iloc[0]['Team_Name'] == player_team:
+                                                        if over_under == 'Favorite':
+                                                                actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
+                                                        elif over_under == 'Underdog':
+                                                                actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
+
+                                                elif match.iloc[0]['Opp_Team_Name'] == player_team:
+                                                        if over_under == 'Favorite':
+                                                                actual_value = float(match.iloc[0]['Opp_PTS']) - float(match.iloc[0]['PTS'])
+                                                        elif over_under == 'Underdog':
+                                                                actual_value = float(match.iloc[0]['PTS']) - float(match.iloc[0]['Opp_PTS'])
+
+                                                # CALCULATE IF W/L BET
+                                                if (over_under == 'Favorite' and actual_value > prop) or (
+                                                        over_under == 'Underdog' and actual_value < prop):
+                                                        db_df.at[idx, 'Result'] = 'WON'
                                                 else:
-                                                        bet_return = wager / (abs(odds) / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
-        
-                                        # DECIMAL ODDS
-                                        elif odds_type == 'Decimal':
-                                                bet_return = wager * odds if db_df.at[idx, 'Result'] == 'WON' else 0
-        
-                                        # SETTING THE BET RETURN
-                                        db_df.at[idx, 'Bet_Return'] = bet_return
-                                        
-                                except (TypeError, IndexError) as e:
-                                        if isinstance(e, TypeError):
-                                                #PASS IF TODAY HAS NOT BEEN UPDATED YET
-                                                if str(bet_date) == str(today):
-                                                        continue
+                                                        db_df.at[idx, 'Result'] = 'LOST'
 
-                                                else:
-                                                
-                                                        row["Bet_Return"] = None
-                                                        row["Result"] = None
-        
-                                                        #PROVIDE RESULT FOR ERROR
-                                                        with progress_col[0]:
-                                                                if prop_category == 'Player Prop':
-                                                                        st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
-        
-                                                                elif prop_category == 'Moneyline':
-                                                                        st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop_type}')
-        
-                                                                elif prop_category == 'Spread':
-                                                                        st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop} {prop_type}')
+                                        # NO MATCH FOUND
+                                        if match.empty:
+                                                st.warning('Match Not Found - Check Date')
 
-                                        elif isinstance(e, IndexError):
+                                # CALCULATE RETURN BASED ON WAGER AND ODDS
+                                wager = float(row['Bet_Wager'])
+                                odds = float(row['Odds'])
+                                odds_type = row['Odds_Type']
 
-                                                #PASS IF TODAY HAS NOT BEEN UPDATED YET
-                                                if str(bet_date) == str(today):
-                                                        continue
+                                ######################################################################################################
+                                # AMERICAN VS DECIMAL ODDS - CALCULATION
+                                ######################################################################################################
 
-                                                else:
-                                          
-                                                        row["Bet_Return"] = None
-                                                        row["Result"] = None
-        
-                                                        #PROVIDE RESULT FOR ERROR
-                                                        with progress_col[0]:
-                                                                if prop_category == 'Player Prop':
-                                                                        st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
-        
-                                                                elif prop_category == 'Moneyline':
-                                                                        st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop_type}')
-        
-                                                                elif prop_category == 'Spread':
-                                                                        st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop} {prop_type}')
-                        
-                        ######################################################################################################
-                        # UPDATE MODIFIED ROWS IN THE DATABASE
-                        ######################################################################################################
-                        for idx, row in db_df.iterrows():
+                                # AMERICAN ODDS
+                                if odds_type == 'American':
+                                        if odds > 0:
+                                                bet_return = wager * (odds / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
+                                        else:
+                                                bet_return = wager / (abs(odds) / 100) if db_df.at[idx, 'Result'] == 'WON' else 0
 
-                                try:
-                                        update_query = text(f"""
-                                                            UPDATE model_tracker 
-                                                            SET "Bet_Return" = {float(row["Bet_Return"])}, "Result" = '{str(row["Result"])}'
-                                                            WHERE "ID" = {int(row["ID"])}
-                                                            """)  
-                                  
-                                        connection.execute(update_query)
+                                # DECIMAL ODDS
+                                elif odds_type == 'Decimal':
+                                        bet_return = wager * odds if db_df.at[idx, 'Result'] == 'WON' else 0
 
-                                except (TypeError, ValueError) as e:
-                                        continue
+                                # SETTING THE BET RETURN
+                                db_df.at[idx, 'Bet_Return'] = bet_return
 
-                        #DISPLAY RESULTS
-                        with progress_col[0]:
-                                st.success('Bets Updated')
+                        except (TypeError, IndexError) as e:
+                                if isinstance(e, TypeError):
+                                        #PASS IF TODAY HAS NOT BEEN UPDATED YET
+                                        if str(bet_date) == str(today):
+                                                continue
+
+                                        else:
+
+                                                row["Bet_Return"] = None
+                                                row["Result"] = None
+
+                                                #PROVIDE RESULT FOR ERROR
+                                                with progress_col[0]:
+                                                        if prop_category == 'Player Prop':
+                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
+
+                                                        elif prop_category == 'Moneyline':
+                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop_type}')
+
+                                                        elif prop_category == 'Spread':
+                                                                st.warning(f'Error Updating (Type) - {bet_date} - {player_team} {prop} {prop_type}')
+
+                                elif isinstance(e, IndexError):
+
+                                        #PASS IF TODAY HAS NOT BEEN UPDATED YET
+                                        if str(bet_date) == str(today):
+                                                continue
+
+                                        else:
+
+                                                row["Bet_Return"] = None
+                                                row["Result"] = None
+
+                                                #PROVIDE RESULT FOR ERROR
+                                                with progress_col[0]:
+                                                        if prop_category == 'Player Prop':
+                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {over_under} {prop} {prop_type}')
+
+                                                        elif prop_category == 'Moneyline':
+                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop_type}')
+
+                                                        elif prop_category == 'Spread':
+                                                                st.warning(f'Error Updating (Index) - {bet_date} - {player_team} {prop} {prop_type}')
+
+                ######################################################################################################
+                # UPDATE MODIFIED ROWS IN THE DATABASE
+                ######################################################################################################
+                for idx, row in db_df.iterrows():
+
+                        try:
+                                data_manager.update_tracker_row(
+                                        row_id=int(row['ID']),
+                                        updates={
+                                                'Bet_Return': float(row['Bet_Return']),
+                                                'Result': str(row['Result'])
+                                        }
+                                )
+                        except (TypeError, ValueError):
+                                continue
+
+                #DISPLAY RESULTS
+                with progress_col[0]:
+                        st.success('Bets Updated')
 
 ######################################################################################################
 ######################################################################################################
@@ -2576,17 +2237,17 @@ def bar_chart_visualization(df: pd.DataFrame,
                             chart_title: str,
                             x_column_name: str,
                             y_column_name: str):
-                              
+
         #BAR CHART FIGURE
-        fig = px.bar(df, 
-                     x=x_column, 
-                     y=y_column, 
-                     title=chart_title, 
+        fig = px.bar(df,
+                     x=x_column,
+                     y=y_column,
+                     title=chart_title,
                      labels={x_column: x_column_name,
                              y_column: y_column_name})
 
         return fig
-                    
+
 ######################################################################################################
 
 #PIE CHART VISUALIZATION - BINARY COUNT
@@ -2661,7 +2322,7 @@ def stacked_bar_chart_visualization(
         #ADD A DATA LABEL AT THE TOP WITH TOTAL
         if data_label:
                 total_value = df[value_col].sum()
-                
+
                 fig.add_trace(go.Scatter(
                         x=[x_label],
                         y=[total_value],
@@ -2677,7 +2338,7 @@ def stacked_bar_chart_visualization(
                 title=title,
                 xaxis_title='',
                 yaxis_title=value_col
-        )                
+        )
 
         return fig
 
@@ -2689,21 +2350,24 @@ def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame,
                                      ):
 
         #RESET INDEX FOR CUMULATIVE SUM OF TOTAL RETURNS
-        profit_loss_data = filtered_model_tracker.reset_index()
+        # [FIX] Sort chronologically before cumsum so the cumulative curve reflects actual time-ordered P&L.
+        # Without this sort, bets in non-date order produce a misleading cumulative trajectory even though
+        # the terminal total is still correct.
+        profit_loss_data = filtered_model_tracker.sort_values('Bet_Date').reset_index(drop=True)
         profit_loss_data['Bet_Index'] = profit_loss_data.index + 1
-        
+
         #CALCULATE CUMULATIVE RETURNS FOR ORIGINAL AND NEW PROFIT/LOSS
         profit_loss_data['Original_Cumulative_Return'] = profit_loss_data['Original_Profit_Loss'].cumsum()
 
         if new_cumulative_return == False:
                 pass
 
-        else:        
+        else:
                 profit_loss_data['New_Cumulative_Return'] = profit_loss_data['New_Profit_Loss'].cumsum()
 
         #DOWNSAMPLED DATA - DISPLAYING NTH DATAPOINT IN THE GRAPH AND FIRST AND LAST DATA POINTS
         downsampled_profit_loss_data = profit_loss_data.iloc[::5]
-        downsampled_profit_loss_data = pd.concat([profit_loss_data.head(1), 
+        downsampled_profit_loss_data = pd.concat([profit_loss_data.head(1),
                                                   downsampled_profit_loss_data,
                                                   profit_loss_data.tail(1)]).drop_duplicates()
 
@@ -2720,7 +2384,7 @@ def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame,
                                                                                 value_vars=['Original_Cumulative_Return', 'New_Cumulative_Return'],
                                                                                 var_name='Return_Type',
                                                                                 value_name='Cumulative_Return')
-                                             
+
         #DEFINE THE FIGURE GRAPH
         cumulative_profit_loss_fig = px.line(cumulative_profit_loss_data,
                                              x='Bet_Index',
@@ -2736,7 +2400,7 @@ def calculate_cumulative_profit_loss(filtered_model_tracker: pd.DataFrame,
                                                         mode='lines',
                                                         name='Break-Even',
                                                         line=dict(dash='dash', color='red')))
-        
+
         #UPDATE THE FIGURE LAYOUT
         cumulative_profit_loss_fig.update_layout(legend_title_text='EV Calculation',
                                                  xaxis_title='Bet Number',
@@ -2764,7 +2428,7 @@ def reset_players_page_number():
 
 #RESET TEAMS PAGE NUMBER
 def reset_teams_page_number():
-        st.session_state.teams_page_number = 1    
+        st.session_state.teams_page_number = 1
 
 ######################################################################################################
 
@@ -2852,7 +2516,7 @@ def append_db_fav_cov_bets_button():
         st.session_state.append_db_ud_cov_bets_button_count = 0
         st.session_state.append_db_away_ml_bets_button_count = 0
         st.session_state.append_db_home_ml_bets_button_count = 0
-        
+
 ######################################################################################################
 
 #BUTTON FUNCTION - ADD UNDERDOG COVER BET TO DATABASE BETTING TRACKER
@@ -2880,7 +2544,7 @@ def run_test_button():
 ######################################################################################################
 ######################################################################################################
 
-#APPLY EXPONENTIAL DECAY OF STATISTICS BEYOND A THRESHOLD - POSITIVE 
+#APPLY EXPONENTIAL DECAY OF STATISTICS BEYOND A THRESHOLD - POSITIVE
 def apply_decay(is_positive_stat: bool,
                 stat_min_simulations: np.array,
                 minutes_simulations: np.array,
@@ -2903,8 +2567,8 @@ def apply_decay(is_positive_stat: bool,
 ######################################################################################################
 
 #LEAGUE AVERAGE - OFFENSIVE POSSESSIONS - AWAY
-def calc_possessions(df: pd.DataFrame, 
-                     adj_ob_tips: float, 
+def calc_possessions(df: pd.DataFrame,
+                     adj_ob_tips: float,
                      adj_ft_poss: float):
         df['Possessions'] = adj_ob_tips * (df['FGA'] + df['TOV'] + adj_ft_poss * df['FTA'] - df['ORB'])
         return df
@@ -2912,10 +2576,10 @@ def calc_possessions(df: pd.DataFrame,
 ######################################################################################################
 
 #LEAGUE AVERAGE - CALCULATE MEDIAN STATISTICS
-def calc_median_stats(df: pd.DataFrame, 
-                      df_name: str, 
-                      drop_cols: list):       
-                        
+def calc_median_stats(df: pd.DataFrame,
+                      df_name: str,
+                      drop_cols: list):
+
         df_adj = df.drop(columns=drop_cols, errors='ignore').median()
         df_adj_dict = df_adj.to_dict()
         df_adj_dict['Team_Name'] = df_name
@@ -2935,6 +2599,11 @@ def calculate_new_ev_result(row):
         elif (((row['New_Expected_Value'] < 0 or row['New_Kelly_Criterion'] < 0) and row['Result'] == 'WON') or \
              ((row['New_Expected_Value'] > 0 and row['New_Kelly_Criterion'] > 0) and row['Result'] == 'LOST')):
                 return 'LOST'
+
+        # [FIX] Explicit None return for edge cases (EV or Kelly == 0, NaN, or any unhandled combination).
+        # New_Profit_Loss lambda defaults to $0 for None, which is correct since New_Optimal_Bet_Size is
+        # also 0 when neither condition above is satisfied.
+        return None
 
 ######################################################################################################
 
@@ -2968,25 +2637,25 @@ def calculate_off_def(gamelog_df: pd.DataFrame,
         calculated_df = gamelog_df.groupby('Team_Name')[bb_calc_cols].median().reset_index()
         calculated_df['Team_Name'] = calculated_df['Team_Name'].astype(str)
         calculated_df = pd.merge(merge_df, calculated_df, how='left', left_on='Team_Name', right_on='Team_Name')
-                             
+
         return calculated_df
 
 ######################################################################################################
 
 #STANDARD DEVIATION OF GAMELOGS
-def calculate_std_deviation(team_df: pd.DataFrame, 
+def calculate_std_deviation(team_df: pd.DataFrame,
                             stat_column: str):
-                              
+
         std_dev = team_df[stat_column].std(ddof=0)
         return std_dev
 
 ######################################################################################################
 
 #STANDARD DEVIATION FOR MuLTIPLE STATS
-def calculate_all_std_deviations(team_df: pd.DataFrame, 
-                                 prefix: str, 
+def calculate_all_std_deviations(team_df: pd.DataFrame,
+                                 prefix: str,
                                  exclude_cols=None):
-                                   
+
         std_devs = {}
 
         if exclude_cols is None:
@@ -3004,36 +2673,36 @@ def calculate_all_std_deviations(team_df: pd.DataFrame,
                         std_devs[stat_name] = calculate_std_deviation(team_df, stat)
                 except:
                         pass
-        
+
         return std_devs
 
 ######################################################################################################
 
 #EXTRACT STRING BEFORE DELIMITER IN DATAFRAME
-def extract_delimiter_dataframe(df: pd.DataFrame, 
-                                column_name: str, 
+def extract_delimiter_dataframe(df: pd.DataFrame,
+                                column_name: str,
                                 delimiter: str):
-                                  
+
         return df[column_name].str.split(delimiter).str[0]
 
 ######################################################################################################
 
 #FOUL OUT PERCENTAGE CALCULATION
-def foul_out_per(df: pd.DataFrame, 
+def foul_out_per(df: pd.DataFrame,
                  column_name: str):
-                   
+
         filtered_df = df[df[column_name] > 6]
         count_above_six = len(filtered_df)
         total_rows = len(df)
-        percentage_above_six = count_above_six / total_rows * 100
+        percentage_above_six = count_above_six / total_rows
         return percentage_above_six
 
 ######################################################################################################
 
 #OBTAIN KEY BY VALUE
-def get_key_by_value(d: dict, 
+def get_key_by_value(d: dict,
                      value: str):
-                       
+
         for key, val in d.items():
                 if val == value:
                         return key
@@ -3055,7 +2724,7 @@ def general_position(pos: list):
 #FUNCTION TO DETERMINE NBA SEASON YEAR
 def get_nba_season_year(current_date,
                         current_year):
-        
+
         #NBA SEASON RUNS FROM OCTOBER TO MAY
         if current_date.month >= 10: #OCTOBER TO DECEMBER (NBA SEASON START)
                 return current_year + 1
@@ -3087,27 +2756,27 @@ def get_ncaab_season_year(current_date,
 #LEAGUE AVERAGE STATS FUNCTION
 def league_avg_stats_calc(df: pd.DataFrame):
         avg_stats = {
-                     'avg_fg': df['FG'].median(), 
-                     'avg_fga': df['FGA'].median(), 
-                     'avg_fg_per': df['FG%'].median(), 
-                     'avg_three_pt': df['3PM'].median(), 
-                     'avg_three_pta': df['3PA'].median(), 
-                     'avg_three_pt_per': df['3P%'].median(), 
-                     'avg_ft': df['FT'].median(), 
-                     'avg_fta': df['FTA'].median(), 
-                     'avg_ft_per': df['FT%'].median(), 
-                     'avg_orb': df['ORB'].median(), 
-                     'avg_drb': df['DRB'].median(), 
-                     'avg_trb': df['TRB'].median(), 
-                     'avg_ast': df['AST'].median(), 
-                     'avg_stl': df['STL'].median(), 
-                     'avg_blk': df['BLK'].median(), 
-                     'avg_tov': df['TOV'].median(), 
-                     'avg_foul': df['PF'].median(), 
-                     'avg_pts': df['PTS'].median(), 
-                     'avg_poss': df['Possessions'].median() 
-                     } 
-        
+                     'avg_fg': df['FG'].median(),
+                     'avg_fga': df['FGA'].median(),
+                     'avg_fg_per': df['FG%'].median(),
+                     'avg_three_pt': df['3PM'].median(),
+                     'avg_three_pta': df['3PA'].median(),
+                     'avg_three_pt_per': df['3P%'].median(),
+                     'avg_ft': df['FT'].median(),
+                     'avg_fta': df['FTA'].median(),
+                     'avg_ft_per': df['FT%'].median(),
+                     'avg_orb': df['ORB'].median(),
+                     'avg_drb': df['DRB'].median(),
+                     'avg_trb': df['TRB'].median(),
+                     'avg_ast': df['AST'].median(),
+                     'avg_stl': df['STL'].median(),
+                     'avg_blk': df['BLK'].median(),
+                     'avg_tov': df['TOV'].median(),
+                     'avg_foul': df['PF'].median(),
+                     'avg_pts': df['PTS'].median(),
+                     'avg_poss': df['Possessions'].median()
+                     }
+
         return avg_stats
 
 ######################################################################################################
@@ -3115,16 +2784,16 @@ def league_avg_stats_calc(df: pd.DataFrame):
 #HELPER FUNCTION TO MAP LEAGUE AVERAGE STATS TO DICTIONARY
 def map_league_avg_stats(results: list):
         keys = [#AGGREGATE STATISTICS
-                "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per", 
-                "ft", "fta", "ft_per", "orb", "drb", "trb", "ast", "stl", "blk", 
+                "mp", "fg", "fga", "fg_per", "three_pt", "three_pta", "three_pt_per",
+                "ft", "fta", "ft_per", "orb", "drb", "trb", "ast", "stl", "blk",
                 "tov", "foul", "pts", "poss",
 
                 #PER POSSESSION STATISTICS
-                "fg/poss", "fga/poss", "fg_per/poss", "three_pt/poss", "three_pta/poss", 
-                "three_pt_per/poss", "ft/poss", "fta/poss", "ft_per/poss", "orb/poss", "drb/poss", 
-                "trb/poss", "ast/poss", "stl/poss", "blk/poss", "tov/poss", "foul/poss", "pts/poss"                
+                "fg/poss", "fga/poss", "fg_per/poss", "three_pt/poss", "three_pta/poss",
+                "three_pt_per/poss", "ft/poss", "fta/poss", "ft_per/poss", "orb/poss", "drb/poss",
+                "trb/poss", "ast/poss", "stl/poss", "blk/poss", "tov/poss", "foul/poss", "pts/poss"
                 ]
-        
+
         #Access Example: avg_def_stats['mp'] if it was stored in avg_def_stats as a df
         return dict(zip(keys, results))
 
@@ -3134,7 +2803,7 @@ def map_league_avg_stats(results: list):
 #MINUTES PLAYED CALCULATION
 def minutes_played(time_str: str):
         if time_str is None:
-                return None           
+                return None
         parts = time_str.split(':')
         if len(parts) == 3:
                 minutes = int(parts[0])
@@ -3151,21 +2820,21 @@ def minutes_played(time_str: str):
 ######################################################################################################
 
 #OBTAIN STATISTICS FROM DATAFRAME
-def obtain_team_stats(df: pd.DataFrame, 
-                      obtain_team_stats_list: list, 
-                      team_name_column: str, 
+def obtain_team_stats(df: pd.DataFrame,
+                      obtain_team_stats_list: list,
+                      team_name_column: str,
                       team_name: str):
         stats = {}
 
         #GET THE ROW CORRESPONDING TO THE TEAM NAME
         team_row = df[df[team_name_column] == team_name]
-  
+
         #ITERATE OVER THE REQUIRED TEAM STATS REQUIRED STATS
         for stat in obtain_team_stats_list:
                 if stat in df.columns:
                         stats[stat] = team_row.iloc[0][stat]
-        
-        return stats  
+
+        return stats
 
 ######################################################################################################
 
@@ -3205,26 +2874,26 @@ def per_possession_stats(df: pd.DataFrame):
                 except ZeroDivisionError:
                         #SET TO 0 OR HANDLE DIVISION BY 0
                         df.loc[:, new_col] = 0
-                        
+
         return df
 
 ######################################################################################################
 
 #REMOVE ACCENTS FROM STRINGS
-def replace_names(df: pd.DataFrame, 
-                  column_name: str, 
+def replace_names(df: pd.DataFrame,
+                  column_name: str,
                   replace_dict: dict):
-                    
+
         df[column_name] = df[column_name].replace(replace_dict)
         return df
 
 ######################################################################################################
 
 #REMOVE ACCENTS FROM STRINGS
-def replace_list_dict_names(data_list: list, 
-                            selected_player_key: str, 
+def replace_list_dict_names(data_list: list,
+                            selected_player_key: str,
                             replace_dict: dict):
-                              
+
         for item in data_list:
                 if selected_player_key in item:
                         player_name = item[selected_player_key]
@@ -3236,7 +2905,7 @@ def replace_list_dict_names(data_list: list,
 ######################################################################################################
 
 #REPLACE COLUMN NAMES
-def replace_col_names(df: pd.DataFrame, 
+def replace_col_names(df: pd.DataFrame,
                       replace_dict: dict):
         df.rename(columns=replace_dict, inplace=True)
         return df
@@ -3244,19 +2913,19 @@ def replace_col_names(df: pd.DataFrame,
 ######################################################################################################
 
 #SEARCH WORD IN DATAFRAME
-def search_dataframe(df: pd.DataFrame, 
-                     column_name: str, 
+def search_dataframe(df: pd.DataFrame,
+                     column_name: str,
                      word: str):
         return df[df[column_name].str.contains(word, case=False, na=False)]
 
 ######################################################################################################
 
 #SEARCH & RETURN VALUE
-def search_and_return(df: pd.DataFrame, 
-                      search_column: str, 
-                      search_value: str, 
+def search_and_return(df: pd.DataFrame,
+                      search_column: str,
+                      search_value: str,
                       return_column: str):
-                        
+
         result = df.loc[df[search_column] == search_value, return_column]
         return result.iloc[0] if not result.empty else None
 
@@ -3268,7 +2937,7 @@ def upload_file(file_data):
                 file_extension = file_data.name.split(".")[-1].lower()
 
                 #FOR CSV FILES
-                try:  
+                try:
                         #CSV FILES
                         if file_extension == "csv":
                                 csv_file = pd.read_csv(file_data, encoding='latin1')
@@ -3288,14 +2957,14 @@ def upload_file(file_data):
                                                 with zip_file.open(csv_file) as file:
                                                         df = pd.read_csv(file, encoding='latin1')
                                                         csv_dataframes[csv_file] = df
-                                        return csv_dataframes               
+                                        return csv_dataframes
 
                         else:
                                 st.error("Unsupported file format. Please upload a CSV or ZIP file")
                                 return None
-                                
+
                 except Exception as e:
                         st.error(f"An error occurred: {e}")
-        
+
         else:
                 return None

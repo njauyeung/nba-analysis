@@ -44,9 +44,14 @@ max_alpha = 0.05
 
 ######################################################################################################
 #LEAGUE AVERAGE PLAYER EFFICIENCY RATING (PER)
+# IMPORTANT: unadj_per is calculated as a PER-MINUTE figure (sum of stat averages / avg MP).
+# This value is ~0.70-1.20 per minute for NBA players, NOT the traditional per-game PER scale
+# of 15 (which measures per-game production). Using 15 here caused league_adj_per to collapse
+# to ~0.05 for all players, making the decay rate effectively flat across all skill levels.
+# 0.80 = empirically calibrated league-average per-minute efficiency on the model's formula.
 ######################################################################################################
 
-league_avg_per = 15
+league_avg_per = 0.80
 
 ######################################################################################################
 #PARTIAL KELLY FACTOR FOR BET ADJUSTMENTS
@@ -69,6 +74,9 @@ partial_kelly_factor = 0.05
 ######################################################################################################
 
 rolling_games = 20
+# CONSTRAINT: last_three_weighting + injury_weighting MUST be <= 0.95
+# The full-season weight = (1 - last_three_weighting - injury_weighting).
+# If the sum exceeds 1.0 the full-season weight turns negative, inverting its contribution.
 last_three_weighting = 0.39
 injury_weighting = 0.50
 

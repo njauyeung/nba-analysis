@@ -1,3 +1,34 @@
+######################################################################################################################
+# AUTO-LAUNCHER: Allows running with 'python sports.py' by re-launching via 'streamlit run'
+######################################################################################################################
+import sys
+import os
+
+if __name__ == '__main__' and 'streamlit.runtime' not in sys.modules:
+        import subprocess
+        import webbrowser
+        import threading
+
+        port = 8501
+        url = f'http://localhost:{port}'
+
+        def open_browser():
+                import time
+                time.sleep(3)
+                webbrowser.open(url)
+
+        threading.Thread(target=open_browser, daemon=True).start()
+
+        subprocess.run([
+                sys.executable, '-m', 'streamlit', 'run',
+                os.path.abspath(__file__),
+                '--server.port', str(port),
+                '--server.headless', 'true'
+        ])
+        sys.exit()
+
+######################################################################################################################
+
 #LIBRARIES
 from  datetime import datetime, timedelta
 import datetime as dt
@@ -8,14 +39,24 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 import time as t
 import traceback
- 
+
 #FUNCTIONS & DICTIONARIES
 from _basic_functions import *
 from headers import headers_list
 from _model_functions import *
 from creds import *
+from data_manager import DataManager, get_data_manager
 from levers import *
 from names_props_list import *
+
+def convert_numeric_columns(df):
+        '''Converts columns with numeric data from string to numeric type.'''
+        for col in df.columns:
+                converted = pd.to_numeric(df[col], errors='coerce')
+                non_null_count = df[col].notna().sum()
+                if non_null_count > 0 and converted.notna().sum() / non_null_count > 0.5:
+                        df[col] = converted
+        return df
 
 ######################################################################################################################
 ######################################################################################################################
@@ -53,8 +94,8 @@ backtest_disclaimer = '''
                       2. Ensure All Bets are Updated
                       ''' 
 
-#INITIATE ENGINE & STORE IN CACHE_RESOURCE
-engine = get_engine(db_url=db_url)
+#INITIATE DATA MANAGER FOR LOCAL CSV STORAGE
+data_manager = get_data_manager()
 
 ######################################################################################################################
 ######################################################################################################################
@@ -369,7 +410,7 @@ if option == 'Tests':
                                                         results = get_basketball_data(
                                                                 league_selection=league_selection_dict[st.session_state.league],
                                                                 season=st.session_state.season,
-                                                                engine=engine,
+                                                                data_manager=data_manager,
                                                                 headers_list=headers_list,
                                                                 progress_text=unit_test_progress_placeholder,
                                                                 progress_bar=unit_test_progress_bar
@@ -685,9 +726,8 @@ if option == 'Tests':
                                                         #TEST API - GET PLAYERS ROSTERS FROM DATABASE
                                                         players_roster_list = [f'nba_players_roster_{st.session_state.season}']
                                                  
-                                                        players_roster_df = get_db_table(
+                                                        players_roster_df = data_manager.get_tables(
                                                                 table_names=players_roster_list,
-                                                                engine=engine,
                                                                 show_error=False
                                                         )
 
@@ -882,9 +922,8 @@ if option == 'Tests':
                                                         unit_test_table_names = [f'nba_teams_schedule_{st.session_state.season}']
                         
                                                         #TEST TABLE - PULL DATA
-                                                        unit_test_table_results = get_db_table(
+                                                        unit_test_table_results = data_manager.get_tables(
                                                                 table_names=unit_test_table_names,
-                                                                engine=engine,
                                                                 show_error=False
                                                         ) 
                                                                 
@@ -1001,13 +1040,11 @@ if option == 'Stats':
 
                 if st.session_state.league == 'NBA':
                         #DATABASE - DATA PULL
-                        bb_results = get_db_table(table_names=nba_table_names,
-                                                  engine=engine)
+                        bb_results = data_manager.get_tables(table_names=nba_table_names)
 
                 elif st.session_state.league == 'NCAAB':
                         #DATABASE - DATA PULL
-                        bb_results = get_db_table(table_names=mbb_table_names,
-                                                  engine=engine)
+                        bb_results = data_manager.get_tables(table_names=mbb_table_names)
         
                 #UPDATE PROGRESS BAR
                 db_pull_progress_bar.progress(1 / 2)
@@ -1112,14 +1149,15 @@ if option == 'Stats':
                         nba_players_stats = st.session_state.players_database_data[f'nba_players_stats_{st.session_state.season}']
                         nba_players_stats['Game_Date'] = pd.to_datetime(nba_players_stats['Game_Date'])
                         nba_players_stats['Game_Date'] = nba_players_stats['Game_Date'].dt.date
+                        convert_numeric_columns(nba_players_stats)
 
-                        nba_players_roster = st.session_state.players_database_data[f'nba_players_roster_{st.session_state.season}']  
+                        nba_players_roster = st.session_state.players_database_data[f'nba_players_roster_{st.session_state.season}']
 
                 ###########################################################################################
                 #NCAAB DATA - ACCESS SESSION STATE
                 ###########################################################################################
-                
-                elif st.session_state.league == 'NCAAB':    
+
+                elif st.session_state.league == 'NCAAB':
                         #TRY/eXCEPT STATEMENT IN CASES WHERE GAMELOGS HAVE NOT BEEN PULLED YET
                         try:
                                 mbb_teams_df = st.session_state.players_database_data[f'mbb_teams_table_{st.session_state.season}']
@@ -1145,9 +1183,10 @@ if option == 'Stats':
                         #ACCESS SESSION STATE - PLAYERS DATA
                         mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{st.session_state.season}']
                         mbb_players_stats['Game_Date'] = pd.to_datetime(mbb_players_stats['Game_Date'])
-                        mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
+                        mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date
+                        convert_numeric_columns(mbb_players_stats)
 
-                        mbb_players_roster = st.session_state.players_database_data[f'nba_players_roster_{st.session_state.season}']  
+                        mbb_players_roster = st.session_state.players_database_data[f'nba_players_roster_{st.session_state.season}']
 
                 stat_options = option_menu(menu_title=None,
                                            options=['Player', 'Team', 'Fantasy', 'Stats'],
@@ -1213,7 +1252,7 @@ if option == 'Stats':
                         #3P% MEAN
                         try:
                                 threept_per_mean = threept_mean / threepta_mean
-                        except ZeroDivsionError:
+                        except ZeroDivisionError:
                                 threept_per_mean = 0
 
                         #FT% MEAN
@@ -2255,14 +2294,18 @@ if option == 'Backtest':
                         adj_ft_poss = st.number_input('FT Poss', value=adj_ft_poss)
                         base_alpha = st.number_input('Base Alpha', value=base_alpha)
                         last_three_weighting = st.number_input('Rolling Games Weighting', value=last_three_weighting)
-                        teams_stat_factor = float(st.number_input('Team Stat Factor', value=teams_stat_factor))                  
-                        rolling_games = st.number_input('Rolling Games', value=rolling_games)
-                        
+                        teams_stat_factor = float(st.number_input('Team Stat Factor', value=teams_stat_factor))
+                        # [FIX Bug #5] Cast to int — st.number_input returns float by default.
+                        # rolling_games is used as a slice index (df[-rolling_games:]) which
+                        # raises TypeError if a float is passed.
+                        rolling_games = int(st.number_input('Rolling Games', value=rolling_games))
+
                 with lever_col3:
                         decay_factor = st.number_input('Decay', value=decay_factor)
                         max_alpha = st.number_input('Max Alpha', value=max_alpha)
                         injury_weighting = st.number_input('Injury Weighting', value=injury_weighting)
-                        max_team_factor = float(st.number_input('Min Team Stat Factor', value=max_team_factor))   
+                        # [FIX Bug #6] Label was incorrectly "Min Team Stat Factor" — corrected to "Max".
+                        max_team_factor = float(st.number_input('Max Team Stat Factor', value=max_team_factor))   
                   
                 st.divider()
 
@@ -2343,6 +2386,18 @@ if option == 'Backtest':
                         stat_pos_weights = {'G': {'MP': g_MP, 'PTS': g_PTS, 'TRB': g_TRB, 'AST': g_AST, '3PM': g_3PM, 'BLK': g_BLK, 'STL': g_STL, 'TOV': g_TOV},
                                             'F': {'MP': f_MP, 'PTS': f_PTS, 'TRB': f_TRB, 'AST': f_AST, '3PM': f_3PM, 'BLK': f_BLK, 'STL': f_STL, 'TOV': f_TOV},
                                             'C': {'MP': c_MP, 'PTS': c_PTS, 'TRB': c_TRB, 'AST': c_AST, '3PM': c_3PM, 'BLK': c_BLK, 'STL': c_STL, 'TOV': c_TOV}}
+
+                # [FIX Bug #8] Enforce weighting constraint regardless of injury toggle state.
+                # Full-season weight = (1 - last_three_weighting - injury_weighting).
+                # If the sum exceeds 1.0 that weight inverts, corrupting the simulation blend.
+                _weighting_sum = last_three_weighting + injury_weighting
+                if _weighting_sum > 0.95:
+                        st.warning(
+                                f'Weighting constraint violated: Rolling Weighting ({last_three_weighting}) + '
+                                f'Injury Weighting ({injury_weighting}) = {_weighting_sum:.2f} > 0.95. '
+                                f'Full-season weight = {1 - _weighting_sum:.2f} (negative — simulation blend is inverted). '
+                                f'Reduce one or both weightings so their sum is ≤ 0.95.'
+                        )
 
                 ######################################################################################################################
                 #EXPORTING THE LEVERS TO A CSV FILE
@@ -2436,8 +2491,8 @@ if option == 'Backtest':
                                 db_pull_progress_bar = st.progress(0, 'Pulling DB Data')  
 
                         #MODEL TRACKER QUERY
-                        model_tracker = select_table(table_name='model_tracker', engine=engine)
-                        model_tracker['Bet_Date'] = pd.to_datetime(model_tracker['Bet_Date'])
+                        model_tracker = data_manager.get_tracker()
+                        model_tracker['Bet_Date'] = pd.to_datetime(model_tracker['Bet_Date'], format='mixed')
                         
                         #UPDATE PROGRESS BAR
                         db_pull_progress_bar.progress(1 / 2)
@@ -2488,13 +2543,11 @@ if option == 'Backtest':
                         
                         if st.session_state.league == 'NBA':
                                 #DATABASE - DATA PULL
-                                bb_results = get_db_table(table_names=nba_table_names,
-                                                          engine=engine)
+                                bb_results = data_manager.get_tables(table_names=nba_table_names)
 
                         elif st.session_state.league == 'NCAAB':
                                 #DATABASE - DATA PULL
-                                bb_results = get_db_table(table_names=mbb_table_names,
-                                                          engine=engine)
+                                bb_results = data_manager.get_tables(table_names=mbb_table_names)
                                 
                         #UPDATE PROGRESS BAR
                         db_pull_progress_bar.progress(1 / 2)
@@ -2619,6 +2672,7 @@ if option == 'Backtest':
                                 nba_players_stats = st.session_state.players_database_data[f'nba_players_stats_{st.session_state.season}']
                                 nba_players_stats['Game_Date'] = pd.to_datetime(nba_players_stats['Game_Date'])
                                 nba_players_stats['Game_Date'] = nba_players_stats['Game_Date'].dt.date
+                                convert_numeric_columns(nba_players_stats)
 
                                 #DATE TYPES - ENSURING COMPATABILITY OF DATES
                                 nba_gamelog['Game_Date'] = pd.to_datetime(nba_gamelog['Game_Date']).dt.date
@@ -2658,7 +2712,8 @@ if option == 'Backtest':
                                 #ACCESS SESSION STATE - PLAYERS DATA
                                 mbb_players_stats = st.session_state.players_database_data[f'mbb_players_stats_{st.session_state.season}']
                                 mbb_players_stats['Game_Date'] = pd.to_datetime(mbb_players_stats['Game_Date'])
-                                mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date            
+                                mbb_players_stats['Game_Date'] = mbb_players_stats['Game_Date'].dt.date
+                                convert_numeric_columns(mbb_players_stats)
 
                                 #DATE TYPES - ENSURING COMPATABILITY OF DATES
                                 mbb_gamelog['Game_Date'] = pd.to_datetime(mbb_gamelog['Game_Date']).dt.date
@@ -2910,11 +2965,23 @@ if option == 'Backtest':
                                         if bet_line > 0:
                                                 bet_line = (bet_line/100)+1
                                         else:
-                                                bet_line = (100/abs(bet_line))+1 
+                                                bet_line = (100/abs(bet_line))+1
 
                                         #SET THE ODDS TO DECIMAL IN THE MODEL TRACKER
                                         model_tracker.at[idx, 'Odds'] = bet_line
-                                
+
+                                # [FIX Bug #7] Kelly denominator is (bet_line - 1). A decimal
+                                # bet_line of exactly 1.0 (i.e. American odds of 0 or +0 — invalid)
+                                # causes division by zero, producing inf/NaN in kelly_criterion and
+                                # expected_value. Skip and record nulls for this row.
+                                if bet_line <= 1.0:
+                                        model_tracker.at[idx, 'New_Kelly_Criterion'] = None
+                                        model_tracker.at[idx, 'New_Expected_Value'] = None
+                                        model_tracker.at[idx, 'New_Optimal_Bet_Size'] = 0
+                                        ev_progress_bar.progress((i + 1) / len(model_tracker))
+                                        progress_placeholder.write(f'{i + 1} of {len(model_tracker)}')
+                                        continue
+
                                 ##############################################################################################################
                                 #BOX SCORES CALCULATION
                                 ##############################################################################################################   
@@ -2963,14 +3030,16 @@ if option == 'Backtest':
                                         fav_cover_spread_per = fav_cover_spread_count / num_simulations
                                         ud_cover_spread_per = ud_cover_spread_count / num_simulations
                                         
-                                        #EXPECTED VALue SPREADS
+                                        #EXPECTED VALUE SPREADS
+                                        # [FIX] Corrected EV formula: EV = p*(b-1) - (1-p) = p*b - 1
+                                        # Old formula `p*b - q` expanded to p*(b+1)-1, overestimating edge by p.
                                         if fav_ud == 'Underdog':
-                                                kelly_criterion = ((bet_line - 1) * ud_cover_spread_per - (1 - ud_cover_spread_per)) / (bet_line - 1)  
-                                                expected_value = (fav_cover_spread_per * bet_line) - (ud_cover_spread_per)
-                
-                                        elif fav_ud == 'Favorite': 
-                                                kelly_criterion = ((bet_line - 1) * fav_cover_spread_per - (1 - fav_cover_spread_per)) / (bet_line - 1) 
-                                                expected_value = (ud_cover_spread_per * bet_line) - (fav_cover_spread_per)
+                                                kelly_criterion = ((bet_line - 1) * ud_cover_spread_per - (1 - ud_cover_spread_per)) / (bet_line - 1)
+                                                expected_value = (ud_cover_spread_per * (bet_line - 1)) - (fav_cover_spread_per)
+
+                                        elif fav_ud == 'Favorite':
+                                                kelly_criterion = ((bet_line - 1) * fav_cover_spread_per - (1 - fav_cover_spread_per)) / (bet_line - 1)
+                                                expected_value = (fav_cover_spread_per * (bet_line - 1)) - (ud_cover_spread_per)
                 
                                 ##############################################################################################################
                                 #TEAMS MONEYLINE EXPECTED VALUE CALCULATION
@@ -2991,13 +3060,14 @@ if option == 'Backtest':
                                         away_win_per = away_wins_count / num_simulations
                                         
                                         #EXPECTED VALUE & KELLY CRITERION MONEYLINE
+                                        # [FIX] Corrected EV formula: EV = p*(b-1) - (1-p)
                                         if row['Player_Team'] == home_team:
-                                                kelly_criterion = ((bet_line - 1) * home_win_per - (1 - home_win_per)) / (bet_line - 1)  
-                                                expected_value = (home_win_per * bet_line) - (away_win_per)
-                                                
+                                                kelly_criterion = ((bet_line - 1) * home_win_per - (1 - home_win_per)) / (bet_line - 1)
+                                                expected_value = (home_win_per * (bet_line - 1)) - (away_win_per)
+
                                         elif row['Player_Team'] == away_team:
-                                                kelly_criterion = ((bet_line - 1) * away_win_per - (1 - away_win_per)) / (bet_line - 1)                                              
-                                                expected_value = (away_win_per * bet_line) - (home_win_per)
+                                                kelly_criterion = ((bet_line - 1) * away_win_per - (1 - away_win_per)) / (bet_line - 1)
+                                                expected_value = (away_win_per * (bet_line - 1)) - (home_win_per)
                           
                                 ##############################################################################################################
                                 #PLAYERS EXPECTED VALUE CALCULATION
@@ -3184,13 +3254,15 @@ if option == 'Backtest':
                                         under_per = count_below_threshold / num_simulations
                 
                                         #EXPECTED VALUE CALCULATION
+                                        # [FIX] Corrected EV formula: EV = p*(b-1) - (1-p)
+                                        # Old formula `p*b - q` overstated EV by p; Kelly criterion was already correct.
                                         if row['Over_Under'] == 'Over':
-                                                kelly_criterion = ((bet_line - 1) * over_per - (1 - over_per)) / (bet_line - 1)                                            
-                                                expected_value = (over_per * bet_line) - (under_per)  
-                                        
+                                                kelly_criterion = ((bet_line - 1) * over_per - (1 - over_per)) / (bet_line - 1)
+                                                expected_value = (over_per * (bet_line - 1)) - (under_per)
+
                                         elif row['Over_Under'] == 'Under':
-                                                kelly_criterion = ((bet_line - 1) * under_per - (1 - under_per)) / (bet_line - 1)       
-                                                expected_value = (under_per * bet_line) - (over_per)                        
+                                                kelly_criterion = ((bet_line - 1) * under_per - (1 - under_per)) / (bet_line - 1)
+                                                expected_value = (under_per * (bet_line - 1)) - (over_per)
 
                                 ######################################################################################################
                                 #OPTIMAL BET SIZING
@@ -3271,50 +3343,46 @@ if option == 'Backtest':
                 #CLEAN UP RESULTS FROM BACKTEST
                 ######################################################################################################################
                 
+                #COMPUTE NET_RETURN BEFORE COLUMN SELECTION SO Original_Profit_Loss CAN USE IT DIRECTLY
+                model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
+
                 #DISPLAY THE UPDATED EXPECTED VALUES
-                final_model_tracker = model_tracker[['Bet_Date', 
+                final_model_tracker = model_tracker[['Bet_Date',
                                                      'Bet_Wager',
+                                                     'Bet_Return',
+                                                     'Net_Return',
                                                      'Over_Under',
                                                      'Odds',
-                                                     'Player_Team', 
-                                                     'Prop_Type', 
-                                                     'Prop', 
-                                                     'Result', 
-                                                     'Calculated_Edge', 
+                                                     'Player_Team',
+                                                     'Prop_Type',
+                                                     'Prop',
+                                                     'Result',
+                                                     'Calculated_Edge',
                                                      'New_Expected_Value',
                                                      'New_Kelly_Criterion',
                                                      'New_Optimal_Bet_Size'
                                                     ]]
-                
+
                 final_model_tracker = final_model_tracker.dropna(subset=['New_Expected_Value'])
                 final_model_tracker['New_Result'] = final_model_tracker.apply(calculate_new_ev_result, axis=1)
 
                 #ORIGINAL PROFIT & LOSS COLUMN
-                final_model_tracker['Original_Profit_Loss'] = final_model_tracker.apply(lambda row: 
-                                                                                        #CASE 1 - ROW RESULT WAS WON (EXPECTED VALUE)
-                                                                                        (row['Odds'] * row['Bet_Wager'] - row['Bet_Wager']) if row['Result'] == 'WON'
-
-                                                                                        #CASE 2 - ROW RESULT WAS LOST (LOST WAGER)
-                                                                                        else -row['Bet_Wager'] if row['Result'] == 'LOST'
-
-                                                                                        #CASE 3 - OTHER CASES
-                                                                                        else 0, axis=1)
+                #Direct pass-through of Net_Return (Bet_Return - Bet_Wager) — no recalculation.
+                #This reflects exactly what was won/lost on each historical bet as stored in the dataset.
+                final_model_tracker['Original_Profit_Loss'] = final_model_tracker['Net_Return']
 
                 #NEW PROFIT & LOSS COLUMN
-                final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row: 
-                                                                                   #CASE 1 - ORIGINAL AND NEW RESULTS WERE BOTH WON (EXPECTED VALUE)
-                                                                                   (row['Odds'] * row['New_Optimal_Bet_Size'] - row['New_Optimal_Bet_Size']) if row['New_Result'] == 'WON' and row['Result'] == 'WON'
+                #Logic: if the current model flagged positive edge (New_Optimal_Bet_Size > 0),
+                #take the bet at that size and resolve using the actual game Result.
+                #If the model found no edge (New_Optimal_Bet_Size == 0), P&L is $0 — bet is skipped.
+                final_model_tracker['New_Profit_Loss'] = final_model_tracker.apply(lambda row:
+                                                                                   #CASE 1 - MODEL FOUND EDGE AND BET WON → PROFIT AT NEW SIZING
+                                                                                   (row['Odds'] * row['New_Optimal_Bet_Size'] - row['New_Optimal_Bet_Size']) if row['New_Optimal_Bet_Size'] > 0 and row['Result'] == 'WON'
 
-                                                                                   #CASE 2 - ORIGINAL RESULT WAS WON AND NEW RESULT WAS LOST (SAVED BET)
-                                                                                   else 0 if row['New_Result'] == 'WON' and row['Result'] == 'LOST'
+                                                                                   #CASE 2 - MODEL FOUND EDGE AND BET LOST → LOSS AT NEW SIZING
+                                                                                   else -row['New_Optimal_Bet_Size'] if row['New_Optimal_Bet_Size'] > 0 and row['Result'] == 'LOST'
 
-                                                                                   #CASE 3 - ORIGINAL AND NEW RESULTS WERE BOTH LOST (NEGATIVE BET WAGER)
-                                                                                   else -row['New_Optimal_Bet_Size'] if row['New_Result'] == 'LOST' and row['Result'] == 'LOST'
-
-                                                                                   #CASE 4 - ORIGINAL RESULT WAS WON AND NEW RESULT WAS LOST (SAVED BET)
-                                                                                   else 0 if row['New_Result'] == 'LOST' and row['Result'] == 'WON'
-
-                                                                                   #CASE 5 - OTHER CASES
+                                                                                   #CASE 3 - MODEL FOUND NO EDGE → BET SKIPPED, NO P&L
                                                                                    else 0, axis=1)
 
                 st.divider()
@@ -3401,7 +3469,7 @@ if option == 'Results':
                 ##############################################################################################################
         
                 #MODEL TRACKER QUERY
-                model_tracker = select_table(table_name='model_tracker', engine=engine)
+                model_tracker = data_manager.get_tracker()
                 model_tracker['Net_Return'] = model_tracker['Bet_Return'] - model_tracker['Bet_Wager']
 
         except:
@@ -3410,7 +3478,7 @@ if option == 'Results':
         
                         if st.button('Upload to DB'):
                                 if uploaded_file:
-                                        df = upload_csv_to_db(uploaded_file=uploaded_file, 
+                                        df = data_manager.upload_csv_to_table(uploaded_file=uploaded_file,
                                                               table_name='model_tracker')
         
                                 else:
@@ -3418,8 +3486,7 @@ if option == 'Results':
                 st.stop()
 
         #NULL BETS QUERY
-        model_null_results = get_db_null_table(engine=engine,
-                                               table_name='model_tracker',
+        model_null_results = data_manager.get_null_rows(table_name='model_tracker',
                                                column_name='Result')     
 
         ######################################################################################################
@@ -3448,9 +3515,7 @@ if option == 'Results':
                                 st.session_state.delete_null_bet_button_count = True
 
                                 #DELETE THE SELECTED BET
-                                delete_db_rows(engine=engine,
-                                               table_name='model_tracker',
-                                               row_id=selected_null_bet_id)
+                                data_manager.delete_tracker_row(row_id=selected_null_bet_id)
 
                                 #SHOW SUCCESS
                                 st.success(f'Row {selected_null_bet_option} Deleted')
@@ -3487,9 +3552,7 @@ if option == 'Results':
                                 st.session_state.delete_bet_button_count = True
 
                                 #DELETE THE SELECTED BET
-                                delete_db_rows(engine=engine,
-                                               table_name='model_tracker',
-                                               row_id=selected_bet_id)
+                                data_manager.delete_tracker_row(row_id=selected_bet_id)
         
                                 #SHOW SUCCESS
                                 st.success(f'Row {selected_bet_option} Deleted')
@@ -3806,7 +3869,7 @@ if option == 'Teams':
                         bb_results = get_basketball_data(
                                 league_selection=league_selection_dict[st.session_state.league],
                                 season=st.session_state.season,
-                                engine=engine,
+                                data_manager=data_manager,
                                 headers_list=headers_list,
                                 progress_text=api_pull_progress_text,
                                 progress_bar=api_pull_progress_bar
@@ -3864,8 +3927,7 @@ if option == 'Teams':
                                         ]
 
                         #DATABASE - DATA PULL
-                        bb_results = get_db_table(table_names=table_names,
-                                                  engine=engine)
+                        bb_results = data_manager.get_tables(table_names=table_names)
 
                         #UPDATE PROGRESS BAR
                         db_pull_progress_bar.progress(1 / 1)
@@ -3952,7 +4014,7 @@ if option == 'Teams':
                                 update_bets_progress_bar = st.progress(0, 'Updating Bets') 
                         
                         update_bets_results(team_api_df=box_scores, 
-                                            engine=engine,
+                                            data_manager=data_manager,
                                             progress_col=progress_col,
                                             today=today)
 
@@ -4388,8 +4450,9 @@ if option == 'Teams':
                                         away_team_kelly = ((away_ml_decimal_odds - 1) * away_win_per - (1 - away_win_per)) / (away_ml_decimal_odds - 1)
         
                                         #EXPECTED VALUE MONEYLINE
-                                        home_expected_value = (home_win_per * home_ml_decimal_odds) - (away_win_per)
-                                        away_expected_value = (away_win_per * away_ml_decimal_odds) - (home_win_per)
+                                        # [FIX] Corrected EV formula: EV = p*(b-1) - (1-p)
+                                        home_expected_value = (home_win_per * (home_ml_decimal_odds - 1)) - (away_win_per)
+                                        away_expected_value = (away_win_per * (away_ml_decimal_odds - 1)) - (home_win_per)
         
                                         #OPTIMAL BETTING SIZES
                                         if home_team_kelly > 0 and home_expected_value > 0:
@@ -4418,8 +4481,9 @@ if option == 'Teams':
                                         ud_cover_spread_kelly = ((ud_cover_spread_decimal_odds - 1) * ud_cover_spread_per - (1 - ud_cover_spread_per)) / (ud_cover_spread_decimal_odds - 1)
         
                                         #EXPECTED VALUE SPREAD - TRY/EXCEPT FOR TYPE ERRORS WHERE VALUE IS NULL WHEN RETURNED
-                                        fav_cover_spread_expected_value = (fav_cover_spread_per * fav_cover_spread_decimal_odds) - (ud_cover_spread_per)
-                                        ud_cover_spread_expected_value = (ud_cover_spread_per * ud_cover_spread_decimal_odds) - (fav_cover_spread_per)
+                                        # [FIX] Corrected EV formula: EV = p*(b-1) - (1-p)
+                                        fav_cover_spread_expected_value = (fav_cover_spread_per * (fav_cover_spread_decimal_odds - 1)) - (ud_cover_spread_per)
+                                        ud_cover_spread_expected_value = (ud_cover_spread_per * (ud_cover_spread_decimal_odds - 1)) - (fav_cover_spread_per)
         
                                         #OPTIMAL BETTING SIZES
                                         if fav_cover_spread_kelly > 0 and fav_cover_spread_expected_value > 0:
@@ -4696,7 +4760,7 @@ if option == 'Teams':
                                                                 st.warning(f'{home_team} ML Unavailable - Bet Not Added')
                 
                                                         else:
-                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                id = data_manager.get_tracker_max_id() + 1
                                                                 bet_date = game_date
                                                                 prop_category = 'Moneyline'
                                                                 player_team = home_team
@@ -4728,10 +4792,9 @@ if option == 'Teams':
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)   
                                                                 
-                                                                append_db_table_rows(new_df=bet_df,
+                                                                data_manager.append_table_rows(new_df=bet_df,
                                                                                      table_name='model_tracker',
-                                                                                     key_column_name='ID',
-                                                                                     engine=engine)
+                                                                                     key_column_name='ID')
                         
                                                                 st.success(f'Added {home_team} ML Bet')
                 
@@ -4753,7 +4816,7 @@ if option == 'Teams':
                                                         elif away_expected_value is None:
                                                                 st.warning(f'{away_team} ML Unavailable - Bet Not Added')                
                                                         else:
-                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                id = data_manager.get_tracker_max_id() + 1
                                                                 bet_date = game_date
                                                                 prop_category = 'Moneyline'
                                                                 player_team = away_team
@@ -4785,10 +4848,9 @@ if option == 'Teams':
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)
                                 
-                                                                append_db_table_rows(new_df=bet_df,
+                                                                data_manager.append_table_rows(new_df=bet_df,
                                                                                      table_name='model_tracker',
-                                                                                     key_column_name='ID',
-                                                                                     engine=engine)
+                                                                                     key_column_name='ID')
                         
                                                                 st.success(f'Added {away_team} ML Bet') 
                 
@@ -4811,7 +4873,7 @@ if option == 'Teams':
                                                                 st.warning(f'{fav_team} Spread Unavailable - Bet Not Added')
             
                                                         else:
-                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                id = data_manager.get_tracker_max_id() + 1
                                                                 bet_date = game_date
                                                                 prop_category = 'Spread'
                                                                 player_team = fav_team
@@ -4843,10 +4905,9 @@ if option == 'Teams':
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)      
                                                                 
-                                                                append_db_table_rows(new_df=bet_df,
+                                                                data_manager.append_table_rows(new_df=bet_df,
                                                                                      table_name='model_tracker',
-                                                                                     key_column_name='ID',
-                                                                                     engine=engine)
+                                                                                     key_column_name='ID')
                         
                                                                 st.success(f'Added {fav_team} Spread Bet') 
                 
@@ -4869,7 +4930,7 @@ if option == 'Teams':
                                                                 st.warning(f'{ud_team} Spread Unavailable - Bet Not Added')  
                                                                 
                                                         else:
-                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                id = data_manager.get_tracker_max_id() + 1
                                                                 bet_date = game_date
                                                                 prop_category = 'Spread'
                                                                 player_team = ud_team
@@ -4901,10 +4962,9 @@ if option == 'Teams':
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)     
                                 
-                                                                append_db_table_rows(new_df=bet_df,
+                                                                data_manager.append_table_rows(new_df=bet_df,
                                                                                      table_name='model_tracker',
-                                                                                     key_column_name='ID',
-                                                                                     engine=engine)
+                                                                                     key_column_name='ID')
                         
                                                                 st.success(f'Added {ud_team} Spread Bet') 
                 
@@ -4995,7 +5055,7 @@ if option == 'Teams':
                                                         st.warning(f'{home_team} ML EV and/or Kelly < 0 - Bet Not Added')
                                                         
                                                 else:
-                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        id = data_manager.get_tracker_max_id() + 1
                                                         bet_date = today
                                                         prop_category = 'Moneyline'
                                                         player_team = home_team
@@ -5027,10 +5087,9 @@ if option == 'Teams':
                                         
                                                         bet_df = pd.DataFrame(bet_data)   
                                                         
-                                                        append_db_table_rows(new_df=bet_df,
+                                                        data_manager.append_table_rows(new_df=bet_df,
                                                                              table_name='model_tracker',
-                                                                             key_column_name='ID',
-                                                                             engine=engine)
+                                                                             key_column_name='ID')
                 
                                                         with ml_spread_col3:
                                                                 st.success(f'Added {home_team} ML Bet')
@@ -5062,7 +5121,7 @@ if option == 'Teams':
                                                         st.warning(f'{away_team} ML EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
-                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        id = data_manager.get_tracker_max_id() + 1
                                                         bet_date = today
                                                         prop_category = 'Moneyline'
                                                         player_team = away_team
@@ -5094,10 +5153,9 @@ if option == 'Teams':
                                         
                                                         bet_df = pd.DataFrame(bet_data)
                         
-                                                        append_db_table_rows(new_df=bet_df,
+                                                        data_manager.append_table_rows(new_df=bet_df,
                                                                              table_name='model_tracker',
-                                                                             key_column_name='ID',
-                                                                             engine=engine)
+                                                                             key_column_name='ID')
                 
                                                         with ml_spread_col3:
                                                                 st.success(f'Added {away_team} ML Bet') 
@@ -5130,7 +5188,7 @@ if option == 'Teams':
                                                         st.warning(f'{fav_team} Spread EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
-                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        id = data_manager.get_tracker_max_id() + 1
                                                         bet_date = today
                                                         prop_category = 'Spread'
                                                         player_team = fav_team
@@ -5162,10 +5220,9 @@ if option == 'Teams':
                                         
                                                         bet_df = pd.DataFrame(bet_data)      
                                                         
-                                                        append_db_table_rows(new_df=bet_df,
+                                                        data_manager.append_table_rows(new_df=bet_df,
                                                                              table_name='model_tracker',
-                                                                             key_column_name='ID',
-                                                                             engine=engine)
+                                                                             key_column_name='ID')
                 
                                                         with ml_spread_col3:
                                                                 st.success(f'Added {fav_team} Spread Bet') 
@@ -5197,7 +5254,7 @@ if option == 'Teams':
                                                         st.warning(f'{ud_team} Spread EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
-                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        id = data_manager.get_tracker_max_id() + 1
                                                         bet_date = today
                                                         prop_category = 'Spread'
                                                         player_team = ud_team
@@ -5229,10 +5286,9 @@ if option == 'Teams':
                                         
                                                         bet_df = pd.DataFrame(bet_data)     
                         
-                                                        append_db_table_rows(new_df=bet_df,
+                                                        data_manager.append_table_rows(new_df=bet_df,
                                                                              table_name='model_tracker',
-                                                                             key_column_name='ID',
-                                                                             engine=engine)
+                                                                             key_column_name='ID')
                 
                                                         with ml_spread_col3:
                                                                 st.success(f'Added {ud_team} Spread Bet') 
@@ -5366,7 +5422,7 @@ elif option == 'Players':
                         bb_results = get_basketball_data(
                                 league_selection=league_selection_dict[st.session_state.league],
                                 season=st.session_state.season,
-                                engine=engine,
+                                data_manager=data_manager,
                                 headers_list=headers_list,
                                 progress_text=api_pull_progress_text,
                                 progress_bar=api_pull_progress_bar
@@ -5434,8 +5490,7 @@ elif option == 'Players':
                                         ]
 
                         #DATABASE - DATA PULL
-                        bb_results = get_db_table(table_names=table_names,
-                                                  engine=engine)
+                        bb_results = data_manager.get_tables(table_names=table_names)
 
                         #UPDATE PROGRESS BAR
                         db_pull_progress_bar.progress(1 / 1)
@@ -5563,7 +5618,7 @@ elif option == 'Players':
                                 
                         update_bets_results(team_api_df=box_scores, 
                                             player_api_df=players_stats,
-                                            engine=engine,
+                                            data_manager=data_manager,
                                             progress_col=progress_col,
                                             today=today)
 
@@ -6210,8 +6265,9 @@ elif option == 'Players':
                                 #KELLY CRITERION OVER - TRY/EXCEPT STATEMENT
                                 try:                        
                                         #KELLY CRITERION/EXPECTED VALUE & OPTIMAL OVER BET SIZE - OVER ODDS
+                                        # [FIX] Corrected EV formula: EV = p*(b-1) - (1-p)
                                         kelly_criterion_over = ((ol_decimal_odds - 1) * over_per - (1 - over_per)) / (ol_decimal_odds - 1)
-                                        over_expected_value = (over_per * ol_decimal_odds) - (under_per)
+                                        over_expected_value = (over_per * (ol_decimal_odds - 1)) - (under_per)
         
                                         #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
                                         if over_expected_value > 0 and kelly_criterion_over > 0:
@@ -6241,8 +6297,9 @@ elif option == 'Players':
                                 #KELLY CRITERION UNDER - TRY/EXCEPT STATEMENT
                                 try:
                                         #KELLY CRITERION
+                                        # [FIX] Corrected EV formula: EV = p*(b-1) - (1-p)
                                         kelly_criterion_under = ((ul_decimal_odds - 1) * under_per - (1 - under_per)) / (ul_decimal_odds - 1)
-                                        under_expected_value = (under_per * ul_decimal_odds) - (over_per)
+                                        under_expected_value = (under_per * (ul_decimal_odds - 1)) - (over_per)
         
                                         #CALCULATE OPTIMAL BET SIZE - ONLY IF EV AND KELLY CRITERION ARE POSITIVE
                                         if under_expected_value > 0 and kelly_criterion_under > 0:
@@ -6538,7 +6595,7 @@ elif option == 'Players':
                                                                 st.warning(f'{selected_player} Over {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
                 
                                                         else:
-                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                id = data_manager.get_tracker_max_id() + 1
                                                                 bet_date = game_date
                                                                 prop_category = 'Player Prop'
                                                                 player_team = selected_player
@@ -6570,10 +6627,9 @@ elif option == 'Players':
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)
                                 
-                                                                append_db_table_rows(new_df=bet_df,
+                                                                data_manager.append_table_rows(new_df=bet_df,
                                                                                      table_name='model_tracker',
-                                                                                     key_column_name='ID',
-                                                                                     engine=engine)
+                                                                                     key_column_name='ID')
                                                                 
                                                                 st.success(f'Added {selected_player} Over {selected_props} {player_prop} Bet')  
                 
@@ -6593,7 +6649,7 @@ elif option == 'Players':
                                                                 st.warning(f'{selected_player} Under {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
                 
                                                         else:
-                                                                id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                                id = data_manager.get_tracker_max_id() + 1
                                                                 bet_date = game_date
                                                                 prop_category = 'Player Prop'
                                                                 player_team = selected_player
@@ -6625,10 +6681,9 @@ elif option == 'Players':
                                                 
                                                                 bet_df = pd.DataFrame(bet_data)                     
                                 
-                                                                append_db_table_rows(new_df=bet_df,
+                                                                data_manager.append_table_rows(new_df=bet_df,
                                                                                      table_name='model_tracker',
-                                                                                     key_column_name='ID',
-                                                                                     engine=engine)
+                                                                                     key_column_name='ID')
                                                                 
                                                                 st.success(f'Added {selected_player} Under {selected_props} {player_prop} Bet') 
                 
@@ -6711,7 +6766,7 @@ elif option == 'Players':
                                                         st.warning(f'{selected_player} Over {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
-                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        id = data_manager.get_tracker_max_id() + 1
                                                         bet_date = game_date
                                                         prop_category = 'Player Prop'
                                                         player_team = selected_player
@@ -6743,10 +6798,9 @@ elif option == 'Players':
                                         
                                                         bet_df = pd.DataFrame(bet_data)
                         
-                                                        append_db_table_rows(new_df=bet_df,
+                                                        data_manager.append_table_rows(new_df=bet_df,
                                                                              table_name='model_tracker',
-                                                                             key_column_name='ID',
-                                                                             engine=engine)
+                                                                             key_column_name='ID')
                                                         
                                                         with bet_col3:
                                                                 st.success(f'Added {selected_player} Over {selected_props} {player_prop} Bet')  
@@ -6777,7 +6831,7 @@ elif option == 'Players':
                                                         st.warning(f'{selected_player} Under {player_prop} {selected_props} EV and/or Kelly < 0 - Bet Not Added')
         
                                                 else:
-                                                        id = get_max_id(table_name='model_tracker', id_column='ID', engine=engine) + 1
+                                                        id = data_manager.get_tracker_max_id() + 1
                                                         bet_date = game_date
                                                         prop_category = 'Player Prop'
                                                         player_team = selected_player
@@ -6809,10 +6863,9 @@ elif option == 'Players':
                                         
                                                         bet_df = pd.DataFrame(bet_data)                     
                         
-                                                        append_db_table_rows(new_df=bet_df,
+                                                        data_manager.append_table_rows(new_df=bet_df,
                                                                              table_name='model_tracker',
-                                                                             key_column_name='ID',
-                                                                             engine=engine)
+                                                                             key_column_name='ID')
                                                         
                                                         with bet_col3:
                                                                 st.success(f'Added {selected_player} Under {selected_props} {player_prop} Bet') 
